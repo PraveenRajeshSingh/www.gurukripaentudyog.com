@@ -109,12 +109,15 @@
     }
     </script>
 
-    <!-- Service Worker -->
+    <!-- Service Worker: one relative registration, after load, with no automatic reload. -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(err => console.error('SW registration failed:', err));
-        });
+          if (window.__gbServiceWorkerRegistered) return;
+          window.__gbServiceWorkerRegistered = true;
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .catch(err => console.error('SW registration failed:', err));
+        }, { once: true });
       }
     </script>
 
@@ -151,4 +154,5 @@
     <!-- Last: the checkout slide-over and the yard console override the
          generic bottom-sheet rules above them. -->
     <link rel="stylesheet" href="src/styles/ops-console.css">
+    <link rel="stylesheet" href="src/styles/ios-ui.css">
 </head>

@@ -1,0 +1,172 @@
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         iOS EXPERIENCE — editorial home, bento, and clay-to-brick story
+         Static markup only: all motion is progressive enhancement.
+         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="sec ios-editorial" id="home-editorial" aria-labelledby="iosJournalTitle">
+        <div class="container">
+            <header class="ios-mag-head">
+                <div>
+                    <span class="ios-kicker">The Gurukripa Journal · Issue 01</span>
+                    <h2 id="iosJournalTitle">Built from earth.<br><em>Made to last.</em></h2>
+                </div>
+                <p>Stories, specifications, and practical guidance from our Jaunpur kiln.</p>
+            </header>
+
+            <div class="ios-mag-grid">
+                <article class="ios-lead ios-reveal">
+                    <figure class="ios-caption-block">
+                        <img src="src/assets/images/hero-banner.png" alt="Kiln-fired red clay bricks ready at Gurukripa" width="1024" height="1024" loading="lazy" decoding="async">
+                        <figcaption>Grade-A bricks after the final kiln cycle · Jalalpur, Jaunpur</figcaption>
+                    </figure>
+                    <span class="ios-card-label">Lead story · Our craft</span>
+                    <h3>The patient work behind every strong wall</h3>
+                    <p class="ios-dropcap">Good masonry begins long before the first brick is laid. At Gurukripa, local clay is mixed, moulded, dried, and fired with the same care we have practised since 1998. The result is a brick with consistent dimensions, a clean face, and the density to stand up to monsoon after monsoon.</p>
+                    <p>This is not a story about shortcuts. It is about knowing the material, respecting the fire, and giving every order the attention a builder would give their own home.</p>
+                    <a class="ios-text-link" href="#about">Read our story <span aria-hidden="true">→</span></a>
+                </article>
+
+                <blockquote class="ios-pullquote ios-reveal">
+                    <span aria-hidden="true">“</span>
+                    <p>A wall is only as honest as the brick inside it.</p>
+                    <cite>Gurukripa kiln philosophy</cite>
+                </blockquote>
+
+                <article class="ios-story-card ios-reveal">
+                    <figure class="ios-caption-block">
+                        <img src="src/assets/images/gurukripaEnt1.png" alt="Production and moulding area at Gurukripa Bricks" width="600" height="400" loading="lazy" decoding="async">
+                        <figcaption>Moulding yard · uniform size, batch after batch</figcaption>
+                    </figure>
+                    <span class="ios-card-label">Inside the kiln</span>
+                    <h3>Why double firing matters</h3>
+                    <p>A controlled second firing improves density and reduces moisture absorption, helping bricks hold their edge and colour through heavy use.</p>
+                    <a class="ios-text-link" href="#clay-story">Follow the process <span aria-hidden="true">→</span></a>
+                </article>
+
+                <article class="ios-guide-card ios-reveal">
+                    <span class="ios-card-label">Brick guide · 4 min read</span>
+                    <h3>Choose the right grade for the job</h3>
+                    <p>Load-bearing wall, exposed finish, or boundary? Start with strength and exposure, then compare the per-piece and trolley rates.</p>
+                    <ul class="ios-guide-list">
+                        <li><strong>Grade-A / Shiv Eent</strong><span>Structural and exposed work</span></li>
+                        <li><strong>Awwal</strong><span>Heavy-duty load-bearing walls</span></li>
+                        <li><strong>Laal Peti</strong><span>Everyday residential masonry</span></li>
+                    </ul>
+                    <a class="ios-text-link" href="#products">Compare brick grades <span aria-hidden="true">→</span></a>
+                </article>
+
+                <aside class="ios-facts ios-reveal" aria-label="Brick facts">
+                    <span class="ios-card-label">Brick facts</span>
+                    <h3>Small facts.<br>Strong foundations.</h3>
+                    <dl>
+                        <div><dt>Founded</dt><dd>1998</dd></div>
+                        <div><dt>Standard size</dt><dd>230 × 110 × 70 mm</dd></div>
+                        <div><dt>Trolley load</dt><dd>4,000 bricks</dd></div>
+                        <div><dt>Core coverage</dt><dd>Jaunpur &amp; Varanasi</dd></div>
+                    </dl>
+                    <button type="button" class="ios-gradient-btn" onclick="GBiOS.openOrder()">Plan an order</button>
+                </aside>
+            </div>
+
+            <div class="ios-grades" aria-label="Brick grades">
+                <span class="ios-grades__label">Brick grades</span>
+                <div class="ios-hscroll ios-grade-row">
+                    <button type="button" onclick="filterProducts('shiv-eent',this)"><strong>Grade-A</strong><span>₹12 / pc</span></button>
+                    <button type="button" onclick="filterProducts('awwal',this)"><strong>Awwal</strong><span>₹7.05 / pc</span></button>
+                    <button type="button" onclick="filterProducts('laal-peti',this)"><strong>Laal Peti</strong><span>₹6.25 / pc</span></button>
+                    <button type="button" onclick="filterProducts('machine-made',this)"><strong>Wirecut</strong><span>₹11 / pc</span></button>
+                    <button type="button" onclick="filterProducts('standard',this)"><strong>Standard</strong><span>₹8 / pc</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec ios-bento-sec" id="why-gurukripa" aria-labelledby="iosWhyTitle">
+        <div class="container">
+            <header class="ios-section-head">
+                <span class="ios-kicker">Why Gurukripa</span>
+                <h2 id="iosWhyTitle">Four reasons builders<br><em>come back.</em></h2>
+            </header>
+            <div class="ios-bento">
+                <article class="ios-bento-tile ios-bento-tile--quality ios-reveal">
+                    <span class="ios-bento-no">01</span>
+                    <div>
+                        <h3>Quality you can inspect</h3>
+                        <p>Uniform dimensions, clean edges, and Grade-A firing checks before dispatch.</p>
+                    </div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 15.4 6.8 18.2l1-5.8L3.5 8.2l5.9-.9z"/></svg>
+                </article>
+                <article class="ios-bento-tile ios-reveal">
+                    <span class="ios-bento-no">02</span>
+                    <h3>Same-day dispatch</h3>
+                    <p>Morning orders move quickly from the Newada yard to sites across the core district.</p>
+                </article>
+                <article class="ios-bento-tile ios-reveal">
+                    <span class="ios-bento-no">03</span>
+                    <h3>Direct kiln pricing</h3>
+                    <p>Clear per-piece and 4,000-brick trolley rates, without dealer guesswork.</p>
+                </article>
+                <article class="ios-bento-tile ios-bento-tile--capacity ios-reveal">
+                    <span class="ios-bento-no">04</span>
+                    <div>
+                        <h3>Capacity for real projects</h3>
+                        <p>From a home boundary wall to commercial loads, plan quantity with the built-in estimator.</p>
+                        <a href="#calculator" class="ios-text-link">Open calculator <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ios-story" id="clay-story" aria-labelledby="iosStoryTitle">
+        <div class="container ios-story-layout">
+            <header class="ios-story-intro">
+                <span class="ios-kicker">From clay to brick</span>
+                <h2 id="iosStoryTitle">Five stages.<br><em>One honest material.</em></h2>
+                <p>Scroll through the process. Each stage changes the view from our yard.</p>
+            </header>
+            <div class="ios-story-visual">
+                <div class="ios-story-scene is-active" data-scene="01">
+                    <img src="src/assets/images/gurukripaEnt.jpg" alt="Clay being prepared at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="02">
+                    <img src="src/assets/images/gurukripaEnt1.png" alt="Brick moulding at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="03">
+                    <img src="src/assets/images/newbricks_2.png" alt="Green bricks drying in rows" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="04">
+                    <img src="src/assets/images/gurukripaEnt2.png" alt="Kiln firing at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="05">
+                    <img src="src/assets/images/trolley_brick.png" alt="Bricks ready for dispatch" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p></div>
+                </div>
+            </div>
+            <div class="ios-story-steps">
+                <article class="ios-story-step is-active" data-stage="01" data-title="Mix" data-image="src/assets/images/gurukripaEnt.jpg" data-text="Clay and water are blended into a workable, even body.">
+                    <span>01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p>
+                </article>
+                <article class="ios-story-step" data-stage="02" data-title="Mould" data-image="src/assets/images/gurukripaEnt1.png" data-text="The mixture is pressed into consistent shapes before drying.">
+                    <span>02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p>
+                </article>
+                <article class="ios-story-step" data-stage="03" data-title="Dry" data-image="src/assets/images/newbricks_2.png" data-text="Green bricks rest in arranged rows so moisture leaves slowly.">
+                    <span>03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p>
+                </article>
+                <article class="ios-story-step" data-stage="04" data-title="Fire" data-image="src/assets/images/gurukripaEnt2.png" data-text="Kiln heat transforms the dried clay into dense, durable brick.">
+                    <span>04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p>
+                </article>
+                <article class="ios-story-step" data-stage="05" data-title="Deliver" data-image="src/assets/images/trolley_brick.png" data-text="Sorted, counted, and dispatched for your site.">
+                    <span>05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p>
+                </article>
+            </div>
+        </div>
+    </section>

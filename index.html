@@ -112,12 +112,15 @@
     }
     </script>
 
-    <!-- Service Worker -->
+    <!-- Service Worker: one relative registration, after load, with no automatic reload. -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(err => console.error('SW registration failed:', err));
-        });
+          if (window.__gbServiceWorkerRegistered) return;
+          window.__gbServiceWorkerRegistered = true;
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .catch(err => console.error('SW registration failed:', err));
+        }, { once: true });
       }
     </script>
 
@@ -154,6 +157,7 @@
     <!-- Last: the checkout slide-over and the yard console override the
          generic bottom-sheet rules above them. -->
     <link rel="stylesheet" href="src/styles/ops-console.css">
+    <link rel="stylesheet" href="src/styles/ios-ui.css">
 </head>
 
 <body>
@@ -467,7 +471,7 @@
 
     <!-- ━━━━━━━━━━━━━━━━━ MOBILE DRAWER ━━━━━━━━━━━━━━━━━ -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()" aria-hidden="true"></div>
-    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu" aria-hidden="true" inert>
         <div class="drawer-head">
             <div class="nav-brand">
                 <div class="nav-logo-mark">
@@ -715,6 +719,179 @@
         </div>
     </div>
 
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+         iOS EXPERIENCE — editorial home, bento, and clay-to-brick story
+         Static markup only: all motion is progressive enhancement.
+         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="sec ios-editorial" id="home-editorial" aria-labelledby="iosJournalTitle">
+        <div class="container">
+            <header class="ios-mag-head">
+                <div>
+                    <span class="ios-kicker">The Gurukripa Journal · Issue 01</span>
+                    <h2 id="iosJournalTitle">Built from earth.<br><em>Made to last.</em></h2>
+                </div>
+                <p>Stories, specifications, and practical guidance from our Jaunpur kiln.</p>
+            </header>
+
+            <div class="ios-mag-grid">
+                <article class="ios-lead ios-reveal">
+                    <figure class="ios-caption-block">
+                        <img src="src/assets/images/hero-banner.png" alt="Kiln-fired red clay bricks ready at Gurukripa" width="1024" height="1024" loading="lazy" decoding="async">
+                        <figcaption>Grade-A bricks after the final kiln cycle · Jalalpur, Jaunpur</figcaption>
+                    </figure>
+                    <span class="ios-card-label">Lead story · Our craft</span>
+                    <h3>The patient work behind every strong wall</h3>
+                    <p class="ios-dropcap">Good masonry begins long before the first brick is laid. At Gurukripa, local clay is mixed, moulded, dried, and fired with the same care we have practised since 1998. The result is a brick with consistent dimensions, a clean face, and the density to stand up to monsoon after monsoon.</p>
+                    <p>This is not a story about shortcuts. It is about knowing the material, respecting the fire, and giving every order the attention a builder would give their own home.</p>
+                    <a class="ios-text-link" href="#about">Read our story <span aria-hidden="true">→</span></a>
+                </article>
+
+                <blockquote class="ios-pullquote ios-reveal">
+                    <span aria-hidden="true">“</span>
+                    <p>A wall is only as honest as the brick inside it.</p>
+                    <cite>Gurukripa kiln philosophy</cite>
+                </blockquote>
+
+                <article class="ios-story-card ios-reveal">
+                    <figure class="ios-caption-block">
+                        <img src="src/assets/images/gurukripaEnt1.png" alt="Production and moulding area at Gurukripa Bricks" width="600" height="400" loading="lazy" decoding="async">
+                        <figcaption>Moulding yard · uniform size, batch after batch</figcaption>
+                    </figure>
+                    <span class="ios-card-label">Inside the kiln</span>
+                    <h3>Why double firing matters</h3>
+                    <p>A controlled second firing improves density and reduces moisture absorption, helping bricks hold their edge and colour through heavy use.</p>
+                    <a class="ios-text-link" href="#clay-story">Follow the process <span aria-hidden="true">→</span></a>
+                </article>
+
+                <article class="ios-guide-card ios-reveal">
+                    <span class="ios-card-label">Brick guide · 4 min read</span>
+                    <h3>Choose the right grade for the job</h3>
+                    <p>Load-bearing wall, exposed finish, or boundary? Start with strength and exposure, then compare the per-piece and trolley rates.</p>
+                    <ul class="ios-guide-list">
+                        <li><strong>Grade-A / Shiv Eent</strong><span>Structural and exposed work</span></li>
+                        <li><strong>Awwal</strong><span>Heavy-duty load-bearing walls</span></li>
+                        <li><strong>Laal Peti</strong><span>Everyday residential masonry</span></li>
+                    </ul>
+                    <a class="ios-text-link" href="#products">Compare brick grades <span aria-hidden="true">→</span></a>
+                </article>
+
+                <aside class="ios-facts ios-reveal" aria-label="Brick facts">
+                    <span class="ios-card-label">Brick facts</span>
+                    <h3>Small facts.<br>Strong foundations.</h3>
+                    <dl>
+                        <div><dt>Founded</dt><dd>1998</dd></div>
+                        <div><dt>Standard size</dt><dd>230 × 110 × 70 mm</dd></div>
+                        <div><dt>Trolley load</dt><dd>4,000 bricks</dd></div>
+                        <div><dt>Core coverage</dt><dd>Jaunpur &amp; Varanasi</dd></div>
+                    </dl>
+                    <button type="button" class="ios-gradient-btn" onclick="GBiOS.openOrder()">Plan an order</button>
+                </aside>
+            </div>
+
+            <div class="ios-grades" aria-label="Brick grades">
+                <span class="ios-grades__label">Brick grades</span>
+                <div class="ios-hscroll ios-grade-row">
+                    <button type="button" onclick="filterProducts('shiv-eent',this)"><strong>Grade-A</strong><span>₹12 / pc</span></button>
+                    <button type="button" onclick="filterProducts('awwal',this)"><strong>Awwal</strong><span>₹7.05 / pc</span></button>
+                    <button type="button" onclick="filterProducts('laal-peti',this)"><strong>Laal Peti</strong><span>₹6.25 / pc</span></button>
+                    <button type="button" onclick="filterProducts('machine-made',this)"><strong>Wirecut</strong><span>₹11 / pc</span></button>
+                    <button type="button" onclick="filterProducts('standard',this)"><strong>Standard</strong><span>₹8 / pc</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sec ios-bento-sec" id="why-gurukripa" aria-labelledby="iosWhyTitle">
+        <div class="container">
+            <header class="ios-section-head">
+                <span class="ios-kicker">Why Gurukripa</span>
+                <h2 id="iosWhyTitle">Four reasons builders<br><em>come back.</em></h2>
+            </header>
+            <div class="ios-bento">
+                <article class="ios-bento-tile ios-bento-tile--quality ios-reveal">
+                    <span class="ios-bento-no">01</span>
+                    <div>
+                        <h3>Quality you can inspect</h3>
+                        <p>Uniform dimensions, clean edges, and Grade-A firing checks before dispatch.</p>
+                    </div>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 15.4 6.8 18.2l1-5.8L3.5 8.2l5.9-.9z"/></svg>
+                </article>
+                <article class="ios-bento-tile ios-reveal">
+                    <span class="ios-bento-no">02</span>
+                    <h3>Same-day dispatch</h3>
+                    <p>Morning orders move quickly from the Newada yard to sites across the core district.</p>
+                </article>
+                <article class="ios-bento-tile ios-reveal">
+                    <span class="ios-bento-no">03</span>
+                    <h3>Direct kiln pricing</h3>
+                    <p>Clear per-piece and 4,000-brick trolley rates, without dealer guesswork.</p>
+                </article>
+                <article class="ios-bento-tile ios-bento-tile--capacity ios-reveal">
+                    <span class="ios-bento-no">04</span>
+                    <div>
+                        <h3>Capacity for real projects</h3>
+                        <p>From a home boundary wall to commercial loads, plan quantity with the built-in estimator.</p>
+                        <a href="#calculator" class="ios-text-link">Open calculator <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="ios-story" id="clay-story" aria-labelledby="iosStoryTitle">
+        <div class="container ios-story-layout">
+            <header class="ios-story-intro">
+                <span class="ios-kicker">From clay to brick</span>
+                <h2 id="iosStoryTitle">Five stages.<br><em>One honest material.</em></h2>
+                <p>Scroll through the process. Each stage changes the view from our yard.</p>
+            </header>
+            <div class="ios-story-visual">
+                <div class="ios-story-scene is-active" data-scene="01">
+                    <img src="src/assets/images/gurukripaEnt.jpg" alt="Clay being prepared at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="02">
+                    <img src="src/assets/images/gurukripaEnt1.png" alt="Brick moulding at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="03">
+                    <img src="src/assets/images/newbricks_2.png" alt="Green bricks drying in rows" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="04">
+                    <img src="src/assets/images/gurukripaEnt2.png" alt="Kiln firing at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p></div>
+                </div>
+                <div class="ios-story-scene" data-scene="05">
+                    <img src="src/assets/images/trolley_brick.png" alt="Bricks ready for dispatch" width="600" height="400" loading="lazy" decoding="async">
+                    <div class="ios-story-visual__shade"></div>
+                    <div class="ios-story-visual__copy"><span>Stage 05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p></div>
+                </div>
+            </div>
+            <div class="ios-story-steps">
+                <article class="ios-story-step is-active" data-stage="01" data-title="Mix" data-image="src/assets/images/gurukripaEnt.jpg" data-text="Clay and water are blended into a workable, even body.">
+                    <span>01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p>
+                </article>
+                <article class="ios-story-step" data-stage="02" data-title="Mould" data-image="src/assets/images/gurukripaEnt1.png" data-text="The mixture is pressed into consistent shapes before drying.">
+                    <span>02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p>
+                </article>
+                <article class="ios-story-step" data-stage="03" data-title="Dry" data-image="src/assets/images/newbricks_2.png" data-text="Green bricks rest in arranged rows so moisture leaves slowly.">
+                    <span>03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p>
+                </article>
+                <article class="ios-story-step" data-stage="04" data-title="Fire" data-image="src/assets/images/gurukripaEnt2.png" data-text="Kiln heat transforms the dried clay into dense, durable brick.">
+                    <span>04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p>
+                </article>
+                <article class="ios-story-step" data-stage="05" data-title="Deliver" data-image="src/assets/images/trolley_brick.png" data-text="Sorted, counted, and dispatched for your site.">
+                    <span>05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- ━━━━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━━━━ -->
     <section class="sec" id="categories">
         <div class="container">
@@ -722,6 +899,15 @@
                 <span class="sec-tag" data-i18n="categories.tag">Premium Categories</span>
                 <h2 class="sec-title" data-i18n="categories.title">Explore Our Range</h2>
                 <p class="sec-sub" data-i18n="categories.desc">Choose from our wide range of premium quality bricks engineered for strength</p>
+            </div>
+            <div class="ios-hscroll ios-category-chips" aria-label="Filter products by category">
+                <button type="button" onclick="filterProducts('all',this)">All bricks</button>
+                <button type="button" onclick="filterProducts('shiv-eent',this)">Grade-A</button>
+                <button type="button" onclick="filterProducts('awwal',this)">Awwal</button>
+                <button type="button" onclick="filterProducts('laal-peti',this)">Laal Peti</button>
+                <button type="button" onclick="filterProducts('premium',this)">Premium</button>
+                <button type="button" onclick="filterProducts('machine-made',this)">Wirecut</button>
+                <button type="button" onclick="filterProducts('standard',this)">Standard</button>
             </div>
             <div class="categories-grid">
                 <div class="cat-card" onclick="filterProducts('shiv-eent')">
@@ -899,8 +1085,11 @@
                     </div>
 
                     <!-- Products Grid -->
-                    <div class="products-grid" id="productsGrid">
-                        <!-- Rendered dynamically by JS -->
+                    <div class="products-grid" id="productsGrid" aria-busy="true">
+                        <div class="ios-skeleton ios-skeleton--product"></div>
+                        <div class="ios-skeleton ios-skeleton--product"></div>
+                        <div class="ios-skeleton ios-skeleton--product"></div>
+                        <div class="ios-skeleton ios-skeleton--product"></div>
                     </div>
                 </div>
             </div>
@@ -974,6 +1163,7 @@
                                     <option value="ft" selected>Feet (ft)</option>
                                     <option value="m">Metres (m)</option>
                                 </select>
+                                <button type="button" class="ios-info-btn" data-ios-popover="Changing units updates the input labels. Press Calculate Estimate to convert and recalculate the quantities." aria-label="About measurement units">i</button>
                             </label>
                         </div>
 
@@ -999,6 +1189,7 @@
                                     <option value="9" selected data-i18n="calculator.th9">9 inch — main load-bearing wall</option>
                                     <option value="13.5" data-i18n="calculator.th135">13.5 inch — foundation / triple wall</option>
                                 </select>
+                                <p class="studio-err" id="calcThicknessErr" aria-live="polite"></p>
                             </div>
 
                             <h4 class="studio-legend studio-legend--sub" data-i18n="calculator.openingsGroup">Openings (optional)</h4>
@@ -1044,6 +1235,7 @@
                                         <option value="2" selected data-i18n="calculator.fg1">Ground + 1st (G+1)</option>
                                         <option value="3" data-i18n="calculator.fg2">Ground + 2 (G+2)</option>
                                     </select>
+                                    <p class="studio-err" id="houseFloorsErr" aria-live="polite"></p>
                                 </div>
                                 <div class="studio-field">
                                     <label class="studio-label" for="houseBrickRate" data-i18n="calculator.grade">Brick grade</label>
@@ -1101,7 +1293,7 @@
                         <!-- Live 2D wall preview (kept for Wall & Boundary modes) -->
                         <div class="studio-preview" id="wallPreviewWrap">
                             <div class="studio-preview__head" data-i18n="calculator.preview">Live wall preview</div>
-                            <svg id="wallPreviewSvg" width="100%" height="160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wall brick pattern preview"></svg>
+                            <canvas id="wallPreviewCanvas" class="ios-wall-canvas" width="720" height="320" role="img" aria-label="Running-bond brick pattern preview"></canvas>
                         </div>
 
                         <!-- Pincode delivery checker -->
@@ -1120,7 +1312,10 @@
                         <!-- Saved estimates (device) -->
                         <div class="calc-saved-head">
                             <span data-i18n="calculator.savedHead">Saved estimates (this device)</span>
-                            <button type="button" class="calc-saved-clear" onclick="clearSavedEstimates()" data-i18n="calculator.savedClear">Clear</button>
+                            <div class="calc-saved-actions">
+                                <button type="button" class="calc-saved-open" onclick="GBiOS.openSavedEstimates()">View all</button>
+                                <button type="button" class="calc-saved-clear" onclick="clearSavedEstimates()" data-i18n="calculator.savedClear">Clear</button>
+                            </div>
                         </div>
                         <div id="calcSavedEstimates" class="calc-saved-list">
                             <div class="calc-saved-empty" data-i18n="calculator.savedEmpty">No saved estimates yet — every calculation is stored here for site visits.</div>
@@ -1128,6 +1323,23 @@
                     </aside>
                 </div>
             </div>
+
+            <section class="ios-wall-designer" id="wall-designer" aria-labelledby="iosDesignerTitle">
+                <div class="ios-wall-designer__intro">
+                    <span class="ios-kicker">Wall Designer</span>
+                    <h3 id="iosDesignerTitle">See the running bond before you order.</h3>
+                    <p>Adjust the wall and opening area. The canvas redraws only after input settles.</p>
+                </div>
+                <div class="ios-wall-designer__controls">
+                    <label for="designerLength">Length (ft)<input type="number" id="designerLength" min="0.1" step="0.5" value="20" inputmode="decimal"></label>
+                    <label for="designerHeight">Height (ft)<input type="number" id="designerHeight" min="0.1" step="0.5" value="10" inputmode="decimal"></label>
+                    <label for="designerOpenings">Openings (sq ft)<input type="number" id="designerOpenings" min="0" step="1" value="0" inputmode="decimal"></label>
+                </div>
+                <div class="ios-wall-designer__stage">
+                    <canvas id="wallDesignerCanvas" width="960" height="480" role="img" aria-label="Wall designer brick-pattern preview"></canvas>
+                    <output id="designerStatus" aria-live="polite">20 ft × 10 ft · no openings</output>
+                </div>
+            </section>
 
             <!-- Saved construction sites / quick re-order -->
             <div class="studio-sites">
@@ -1153,19 +1365,21 @@
     <!-- ━━━━━━━━━━━━━━━━━ ABOUT ━━━━━━━━━━━━━━━━━ -->
     <section class="sec sec-alt" id="about">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-img-wrap">
+            <div class="about-grid ios-about-mag">
+                <figure class="about-img-wrap ios-about-image">
                     <img src="src/assets/images/gurukripaEnt.jpg" alt="Gurukripa Bricks factory kiln in Jaunpur"
-                        loading="lazy" decoding="async">
+                        loading="lazy" decoding="async" width="960" height="720">
                     <div class="about-img-card">
                         <div class="about-img-card-num">25+</div>
                         <div class="about-img-card-label" data-i18n="about.yearsLabel">Years of Excellence</div>
                     </div>
-                </div>
-                <div class="about-copy">
+                    <figcaption>The Newada kiln and yard · Jalalpur, Jaunpur</figcaption>
+                </figure>
+                <div class="about-copy ios-about-copy">
                     <span class="sec-tag" data-i18n="about.tag">Our Story</span>
                     <h2 class="sec-title about-title" data-i18n="about.title">Jaunpur's Most<br><em>Trusted</em> Brick Maker</h2>
-                    <p class="about-lead" data-i18n="about.desc">Since 1998, Gurukripa Bricks Industry has been the backbone of construction across Jaunpur, Varanasi and all of UP. Founded by Prem Narayan Singh, we've grown from a small kiln to a full-scale premium brick manufacturer supplying customers across Eastern UP.</p>
+                    <p class="about-lead ios-dropcap" data-i18n="about.desc">Since 1998, Gurukripa Bricks Industry has been the backbone of construction across Jaunpur, Varanasi and all of UP. Founded by Prem Narayan Singh, we've grown from a small kiln to a full-scale premium brick manufacturer supplying customers across Eastern UP.</p>
+                    <blockquote class="ios-about-quote">“Consistency is not a final check. It is every batch, every brick, every load.”</blockquote>
                     <div class="about-features">
                         <div class="about-feat">
                             <div class="about-feat-icon" aria-hidden="true">
@@ -1272,7 +1486,7 @@
                 <h2 class="sec-title" data-i18n="reviews.title">What Our Customers Say</h2>
                 <p class="sec-sub" data-i18n="reviews.desc">10,000+ happy builders across Jaunpur, Varanasi & UP</p>
             </div>
-            <div class="reviews-grid">
+            <div class="reviews-grid ios-testimonials" aria-label="Customer testimonials">
                 <div class="review-card">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
                         <div class="review-stars">★★★★★</div>
@@ -1518,26 +1732,32 @@
                 </div>
                 <!-- Google Maps — Guru Kripa Eant Udyog, Newada, Jalalpur (verified Place) -->
                 <div class="contact-map-card">
-                    <div class="contact-map-info">
-                        <div class="contact-map-info__title">Kiln &amp; Dispatch Yard</div>
-                        <div class="contact-map-info__addr">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
-                        <div class="contact-map-info__coords">25.6041° N, 82.7939° E</div>
+                    <div class="ios-map-layout">
+                        <div class="ios-location-list" id="iosLocationList" aria-label="Gurukripa locations">
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                        </div>
+                        <div class="contact-map-info" id="contactMapInfo" aria-live="polite">
+                            <div class="contact-map-info__title" id="contactMapTitle">Kiln &amp; Dispatch Yard</div>
+                            <div class="contact-map-info__addr" id="contactMapAddress">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
+                            <div class="contact-map-info__coords" id="contactMapCoords">25.6041° N, 82.7939° E</div>
+                        </div>
                     </div>
                     <div class="contact-map-wrap">
                         <div class="contact-map-loading" id="contactMapLoading" aria-hidden="true">Loading map…</div>
                         <iframe class="contact-map-frame" id="contactMapFrame"
-                            src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
+                            data-src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
                             width="100%" height="280" allowfullscreen
                             loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            title="Gurukripa Bricks Industry — Newada, Jalalpur, Jaunpur"
-                            onload="var el=document.getElementById('contactMapLoading'); if(el) el.hidden=true;">
+                            title="Gurukripa Bricks Industry — Newada, Jalalpur, Jaunpur">
                         </iframe>
                         <noscript>
                             <p class="contact-map-noscript">Map requires JavaScript. <a href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Open directions</a>.</p>
                         </noscript>
                     </div>
                     <div class="contact-map-actions">
-                        <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Get Directions</a>
+                        <a class="btn btn-primary btn-sm" id="contactDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Get Directions</a>
                         <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf" target="_blank" rel="noopener" data-i18n="contact.openMaps">Open in Google Maps</a>
                     </div>
                 </div>
@@ -2783,7 +3003,7 @@
     </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ PRODUCT DETAIL MODAL ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay product-detail-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details" onclick="handleProductModalClick(event)">
+    <div class="modal-overlay product-detail-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details" aria-hidden="true" inert onclick="handleProductModalClick(event)">
         <div class="modal-box modal-box--lg" id="productModalBox">
             <div class="modal-head">
                 <div>
@@ -2794,7 +3014,7 @@
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="modal-body" style="padding-top:8px">
+            <div class="modal-body ios-popup-body" style="padding-top:8px" id="productModalBody">
                 <div class="pd-grid" id="pdContent"></div>
             </div>
         </div>
@@ -3310,8 +3530,8 @@
                 <span class="mn-label" data-i18n="mobile.products">Products</span>
             </a>
 
-            <!-- 3. Estimator -->
-            <button type="button" class="mn-item" onclick="openMobileEstimator(this)" aria-label="Brick estimator">
+            <!-- 3. Calculator -->
+            <a href="#calculator" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Brick calculator">
                 <span class="mn-icon-wrap">
                     <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
@@ -3320,21 +3540,18 @@
                         <line x1="8" y1="14" x2="12" y2="14" />
                     </svg>
                 </span>
-                <span class="mn-label" data-i18n="mobile.calc">Estimator</span>
-            </button>
+                <span class="mn-label" data-i18n="mobile.calc">Calculator</span>
+            </a>
 
-            <!-- 4. Cart -->
-            <button type="button" class="mn-item mn-item-cart" onclick="setMNActive(this, false);openCart();mnFeedback()" aria-label="Shopping cart">
+            <!-- 4. Contact -->
+            <a href="#contact" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Contact and locations">
                 <span class="mn-icon-wrap">
                     <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                        <line x1="3" y1="6" x2="21" y2="6" />
-                        <path d="M16 10a4 4 0 01-8 0" />
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
                     </svg>
-                    <span class="mn-badge cart-badge-off" id="mobileCartBadge">0</span>
                 </span>
-                <span class="mn-label" data-i18n="mobile.cart">Cart</span>
-            </button>
+                <span class="mn-label" data-i18n="mobile.contact">Contact</span>
+            </a>
 
             <!-- 5. Account (single, consistent profile entry — Track lives in the drawer) -->
             <button type="button" class="mn-item" onclick="handleMobileProfile();mnFeedback()" aria-label="My account and profile">
@@ -3348,6 +3565,156 @@
             </button>
         </div>
     </nav>
+
+    <!-- ━━━━━━━━━━━━━━━━━ iOS FEEDBACK & POPUPS ━━━━━━━━━━━━━━━━━ -->
+    <div class="ios-island" id="iosIsland" role="status" aria-live="polite" aria-atomic="true">
+        <span class="ios-island__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path class="ios-checkmark" d="M5 12.5l4.2 4.2L19 7"/>
+            </svg>
+        </span>
+        <span id="iosIslandText"></span>
+    </div>
+
+    <div class="ios-hud" id="iosHud" role="status" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 7"/>
+        </svg>
+        <span id="iosHudText"></span>
+    </div>
+
+    <div class="ios-popover" id="iosPopover" popover="manual" role="dialog" aria-label="More information">
+        <div class="ios-popover__arrow" aria-hidden="true"></div>
+        <p id="iosPopoverText"></p>
+    </div>
+
+    <div class="ios-sheet-layer" id="iosActionSheet" aria-hidden="true">
+        <div class="ios-sheet-backdrop" data-ios-close-sheet></div>
+        <section class="ios-action-sheet" role="dialog" aria-modal="true" aria-labelledby="iosActionTitle">
+            <div class="ios-sheet-grab" aria-hidden="true"></div>
+            <h2 id="iosActionTitle">Product actions</h2>
+            <p id="iosActionProductName"></p>
+            <div class="ios-action-list">
+                <button type="button" data-product-action="share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+                    <span>Share</span>
+                </button>
+                <button type="button" data-product-action="whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 005.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
+                    <span>Enquire on WhatsApp</span>
+                </button>
+                <button type="button" data-product-action="save">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
+                    <span>Save estimate</span>
+                </button>
+                <button type="button" data-product-action="call">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+                    <span>Call</span>
+                </button>
+            </div>
+            <button type="button" class="ios-action-cancel" data-ios-close-sheet>Cancel</button>
+        </section>
+    </div>
+
+    <div class="modal-overlay ios-order-modal" id="orderModal" role="dialog" aria-modal="true" aria-label="Order and enquiry" aria-hidden="true" onclick="if(event.target===this)GBiOS.closeOrder()">
+        <div class="modal-box modal-box--xl ios-order-box">
+            <div class="modal-head ios-sticky-head">
+                <div>
+                    <div class="modal-title">Order &amp; enquiry</div>
+                    <div class="modal-subtitle">Plan the load, then move it through the yard stages.</div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeOrder()" aria-label="Close order and enquiry">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body ios-popup-body">
+                <div class="ios-order-stepper ios-hscroll" role="navigation" aria-label="Order stages">
+                    <button type="button" class="is-active" data-order-stage="enquiry"><span>1</span>Enquiry</button>
+                    <button type="button" data-order-stage="confirmed"><span>2</span>Confirmed</button>
+                    <button type="button" data-order-stage="dispatched"><span>3</span>Dispatched</button>
+                    <button type="button" data-order-stage="delivered"><span>4</span>Delivered</button>
+                </div>
+
+                <section class="ios-live-activity" id="iosLiveActivity" aria-labelledby="iosLiveTitle" hidden>
+                    <button type="button" class="ios-live-activity__head" id="iosLiveToggle" aria-expanded="false" aria-controls="iosLiveDetails">
+                        <span class="ios-live-activity__orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </span>
+                        <span class="ios-live-activity__title"><strong id="iosLiveTitle">Order update</strong><small id="iosLiveStatus">Dispatched</small></span>
+                        <span class="ios-live-activity__chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="ios-live-activity__details" id="iosLiveDetails" hidden>
+                        <div class="ios-live-activity__progress" role="progressbar" id="iosLiveProgress" aria-label="Delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+                        <div class="ios-live-activity__stages"><span>Dispatched</span><span>On the way</span><span>Delivered</span></div>
+                        <p id="iosLiveMeta"></p>
+                    </div>
+                </section>
+
+                <div class="ios-kanban" id="iosOrderBoard" aria-label="Order stages">
+                    <section class="ios-kanban-column" data-kanban-status="enquiry" aria-labelledby="kanbanEnquiryTitle">
+                        <header><h3 id="kanbanEnquiryTitle">Enquiry</h3><span id="kanbanEnquiryCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanEnquiryList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="confirmed" aria-labelledby="kanbanConfirmedTitle">
+                        <header><h3 id="kanbanConfirmedTitle">Confirmed</h3><span id="kanbanConfirmedCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanConfirmedList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="dispatched" aria-labelledby="kanbanDispatchedTitle">
+                        <header><h3 id="kanbanDispatchedTitle">Dispatched</h3><span id="kanbanDispatchedCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanDispatchedList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="delivered" aria-labelledby="kanbanDeliveredTitle">
+                        <header><h3 id="kanbanDeliveredTitle">Delivered</h3><span id="kanbanDeliveredCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanDeliveredList"></div>
+                    </section>
+                </div>
+
+                <section class="ios-enquiry" aria-labelledby="iosEnquiryTitle">
+                    <div class="ios-enquiry__intro">
+                        <span class="ios-kicker">New enquiry</span>
+                        <h3 id="iosEnquiryTitle">Tell the yard what you need.</h3>
+                        <p>This saves a local enquiry card. Sending to WhatsApp remains an explicit action.</p>
+                    </div>
+                    <form id="iosEnquiryForm" onsubmit="GBiOS.submitEnquiry(event)" novalidate>
+                        <div class="ios-form-grid">
+                            <label>Your name<input type="text" id="iosEnquiryName" name="name" autocomplete="name" required minlength="2"></label>
+                            <label>Mobile number<input type="tel" id="iosEnquiryPhone" name="phone" autocomplete="tel" inputmode="tel" required></label>
+                            <label>Site / locality<input type="text" id="iosEnquirySite" name="site" autocomplete="street-address" required minlength="3"></label>
+                            <label>Brick quantity<input type="number" id="iosEnquiryQty" name="qty" min="100" step="100" value="1000" required inputmode="numeric"></label>
+                        </div>
+                        <label>Grade or notes<textarea id="iosEnquiryNotes" name="notes" rows="3" maxlength="500" placeholder="Grade, trolley access, preferred dispatch date…"></textarea></label>
+                        <p class="ios-form-error" id="iosEnquiryError" role="alert"></p>
+                        <button type="submit" class="ios-gradient-btn ios-gradient-btn--full">Save enquiry</button>
+                    </form>
+                    <div class="ios-enquiry-notice" id="iosEnquiryNotice" role="status" hidden>
+                        <span>Enquiry saved on this device.</span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="GBiOS.sendEnquiryWhatsApp()">Send on WhatsApp</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay ios-saved-modal" id="savedEstimatesModal" role="dialog" aria-modal="true" aria-label="Saved estimates" aria-hidden="true" onclick="if(event.target===this)GBiOS.closeSavedEstimates()">
+        <div class="modal-box modal-box--md ios-saved-box">
+            <div class="modal-head ios-sticky-head">
+                <div>
+                    <div class="modal-title">Saved estimates</div>
+                    <div class="modal-subtitle">Swipe left for actions, or use the Actions button.</div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeSavedEstimates()" aria-label="Close saved estimates">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body ios-popup-body">
+                <div id="iosSavedEstimatesList" class="ios-saved-list" aria-live="polite">
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ JAVASCRIPT MODULES ━━━━━━━━━━━━━━━━━ -->
     <script src="src/js/utils.js" defer></script>
@@ -3394,6 +3761,7 @@
     <script src="src/js/invoice.js" defer></script>
     <script src="src/js/platform.js" defer></script>
     <script src="src/js/main.js" defer></script>
+    <script src="src/js/ios-ui.js" defer></script>
 </body>
 
 </html>

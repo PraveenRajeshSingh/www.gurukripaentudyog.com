@@ -221,6 +221,8 @@ function toggleDrawer() {
     // aria-hidden keeps the off-screen panel out of the accessibility tree while
     // it is closed; visibility:hidden alone does not remove it from the tree.
     d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (isOpen) d.removeAttribute('inert');
+    else d.setAttribute('inert', '');
     if (isOpen) {
         // Land the first Tab press inside the menu instead of behind it.
         setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
@@ -391,16 +393,23 @@ document.addEventListener('click', e => {
     closeUserDropdown();
 });
 
-window.addEventListener('resize', () => {
-    const dd = document.getElementById('userDropdown');
-    if (dd && dd.classList.contains('open')) positionAccountPopup();
-}, { passive: true });
+let accountPopupFrame = 0;
+function requestAccountPopupUpdate() {
+    if (accountPopupFrame) return;
+    accountPopupFrame = window.requestAnimationFrame(() => {
+        accountPopupFrame = 0;
+        const dd = document.getElementById('userDropdown');
+        if (!dd || !dd.classList.contains('open')) return;
+        if (isAccountSheetMode()) positionAccountPopup();
+        else closeUserDropdown();
+    });
+}
+
+window.addEventListener('resize', requestAccountPopupUpdate, { passive: true });
 
 // Desktop: close on scroll so the menu never floats over moving content.
 // Mobile sheet stays open while the page behind is locked.
-window.addEventListener('scroll', () => {
-    if (!isAccountSheetMode()) closeUserDropdown();
-}, { passive: true });
+window.addEventListener('scroll', requestAccountPopupUpdate, { passive: true });
 window.addEventListener('hashchange', () => closeUserDropdown());
 
 // ══════════════════════════════════════════
@@ -550,6 +559,9 @@ const OVERLAY_STACK = [
     ['gstInvoiceModal',  () => typeof closeGstInvoice     === 'function' && closeGstInvoice()],
     ['invoicePdfModal',  () => typeof closeInvoicePdf     === 'function' && closeInvoicePdf()],
     ['companyProfileModal', () => typeof closeCompanyProfile === 'function' && closeCompanyProfile()],
+    ['iosActionSheet',    () => window.GBiOS && typeof GBiOS.closeActionSheet === 'function' && GBiOS.closeActionSheet()],
+    ['orderModal',        () => window.GBiOS && typeof GBiOS.closeOrder === 'function' && GBiOS.closeOrder()],
+    ['savedEstimatesModal', () => window.GBiOS && typeof GBiOS.closeSavedEstimates === 'function' && GBiOS.closeSavedEstimates()],
     ['productModal',     () => typeof closeProductModal   === 'function' && closeProductModal()],
     ['profileModal',     () => typeof closeProfile        === 'function' && closeProfile()],
     ['authModal',        () => typeof closeAuth           === 'function' && closeAuth()],

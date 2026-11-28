@@ -126,6 +126,7 @@ function handlePriceRangeFilter(val) {
     const max = parseFloat(val);
     const filtered = PRODUCTS.filter(p => p.price <= max && (currentFilter === 'all' || p.category === currentFilter));
     grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+    grid.setAttribute('aria-busy', 'false');
     const countEl = document.getElementById('productsCount');
     if (countEl) countEl.textContent = `Showing ${filtered.length} products (under ₹${max.toFixed(2)})`;
 }
@@ -159,11 +160,13 @@ function renderProducts(filter) {
     if (!filtered.length) {
         const emptyMsg = typeof t === 'function' ? t('products.empty') : 'No products found in this category.';
         grid.innerHTML = `<div class="products-empty" style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-3)">${emptyMsg}</div>`;
+        grid.setAttribute('aria-busy', 'false');
         if (count) count.textContent = '0 products';
         return;
     }
     if (count) count.textContent = filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
     grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+    grid.setAttribute('aria-busy', 'false');
 }
 
 function sortProducts(sortBy) {
@@ -177,6 +180,7 @@ function sortProducts(sortBy) {
         case 'rating-desc':  filtered.sort((a,b) => b.rating - a.rating); break;
     }
     grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+    grid.setAttribute('aria-busy', 'false');
     const count = document.getElementById('productsCount');
     if (count) count.textContent = filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
 }
@@ -195,7 +199,7 @@ function handleAddToCart(btn, id) {
     btn.setAttribute('aria-disabled', 'true');
     triggerCartBounce(btn);
     addToCart(id);
-    if (navigator.vibrate) navigator.vibrate(30);
+    if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
     setTimeout(function () {
         btn.dataset.busy = '0';
         btn.removeAttribute('aria-disabled');
@@ -216,59 +220,145 @@ function toggleFilterSheet(force) {
     if (btn) btn.setAttribute('aria-expanded', String(isOpen));
 }
 
+const PD_GRADES = {
+    'shiv-eent': [['Grade-A / Shiv Eent', 12], ['Premium Red', 10], ['Standard', 8]],
+    'awwal': [['Awwal', 7.05], ['Laal Peti', 6.25], ['Standard', 8]],
+    'laal-peti': [['Laal Peti', 6.25], ['Awwal', 7.05], ['Standard', 8]],
+    'premium': [['Premium Red', 10], ['Grade-A / Shiv Eent', 12], ['Standard', 8]],
+    'machine-made': [['Machine Wirecut', 11], ['Premium Red', 10], ['Grade-A / Shiv Eent', 12]],
+    'standard': [['Standard', 8], ['Laal Peti', 6.25], ['Awwal', 7.05]]
+};
+
 function openProductDetail(id) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
     const content = document.getElementById('pdContent');
     if (!content) return;
+    const baseGrades = PD_GRADES[p.category] || [[p.name, p.price]];
+    const grades = baseGrades.some((grade) => grade[1] === p.price) ? baseGrades : [[p.name, p.price], ...baseGrades];
+    const gallery = [p.img, p.category === 'standard' ? 'src/assets/images/brick_product_1.png' : 'src/assets/images/brick_product_2.png', 'src/assets/images/gurukripaEnt.jpg'];
+    const trolleyPrice = TROLLEY_PRICES[p.category] || Math.round(p.price * 4000);
+    content.dataset.productId = String(p.id);
+    content.dataset.grade = grades[0][0];
     content.innerHTML = `
-        <div class="pd-img"><img src="${p.img}" alt="${sanitizeHTML(p.name)}"></div>
-        <div>
-          <span class="sec-tag" style="margin-bottom:10px">${sanitizeHTML(p.category.replace('-', ' '))}</span>
-          <div style="font-family:var(--display);font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:6px">${sanitizeHTML(p.name)}</div>
-          <div style="display:flex;gap:2px;align-items:center;margin-bottom:10px">
-            ${Array.from({length:5},(_,i)=>_starSVG(i < Math.floor(p.rating))).join('')}
-            <span style="font-size:.8rem;color:var(--ink-3);margin-left:6px">${p.rating} · ${p.reviews} verified reviews</span>
-          </div>
-          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px">
-            <div style="font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--brand)">₹${p.price} <span style="font-size:.8rem;color:var(--ink-3);font-family:var(--body);font-weight:400">/ ${(p.unit||'piece').replace(/^per\s+/i,'')}</span></div>
-            ${p.oldPrice ? `<span style="font-size:.85rem;color:var(--ink-3);text-decoration:line-through">₹${p.oldPrice}</span>` : ''}
-          </div>
-          <div class="pd-meta-row">
-            <span class="product-stock-status ${p.stock === 'low-stock' ? 'low' : (p.stock === 'out-of-stock' ? 'out' : 'in')}" style="margin:0"><span class="stock-status-dot"></span> ${sanitizeHTML(p.stockText || 'In Stock')}</span>
-            <span class="pd-per1000">≈ ₹${Math.round(p.price * 1000).toLocaleString('en-IN')} / 1,000 pcs</span>
-          </div>
-          <div style="font-size:.86rem;color:var(--ink-2);line-height:1.6;margin-bottom:14px">${sanitizeHTML(p.desc)}</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px">${p.features.map(f => `<div style="font-size:.78rem;color:var(--ink-2)"><span style="color:var(--success);font-weight:700">✓</span> ${sanitizeHTML(f)}</div>`).join('')}</div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
-            <span style="font-size:.84rem;font-weight:600">Quantity:</span>
-            <div style="display:flex;align-items:center;gap:4px">
-              <button class="qty-btn" onclick="changePdQty(-1)">−</button>
-              <input type="number" id="pdQty" class="qty-val" value="1000" min="100" step="100" style="width:70px;text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:var(--r-sm)">
-              <button class="qty-btn" onclick="changePdQty(1)">+</button>
+        <div class="pd-layout">
+            <div>
+                <div class="pd-gallery" aria-label="${sanitizeHTML(p.name)} image gallery">
+                    ${gallery.map((src, i) => `<figure><img src="${src}" alt="${sanitizeHTML(p.name)} view ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${i ? 'Material and yard detail' : 'Selected brick grade'}</figcaption></figure>`).join('')}
+                </div>
+                <div class="pd-section-title">Specifications</div>
+                <div class="pd-spec-wrap">
+                    <table class="pd-spec-table"><thead><tr><th scope="col">Specification</th><th scope="col">Detail</th></tr></thead><tbody>
+                        <tr><td>Material</td><td>Red clay masonry brick</td></tr>
+                        <tr><td>Nominal size</td><td>230 × 110 × 70 mm</td></tr>
+                        <tr><td>Selected grade</td><td id="pdSpecGrade">${sanitizeHTML(grades[0][0])}</td></tr>
+                        <tr><td>Trolley load</td><td>4,000 bricks</td></tr>
+                        <tr><td>Listed trolley rate</td><td>₹${trolleyPrice.toLocaleString('en-IN')}</td></tr>
+                        <tr><td>Stock</td><td>${sanitizeHTML(p.stockText || 'In Stock')}</td></tr>
+                    </tbody></table>
+                </div>
             </div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:8px 12px;background:var(--bg-subtle);border-radius:var(--r-sm)">
-            <span style="font-size:0.78rem;color:var(--ink-2)">🚚 Need delivery estimate?</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="openPincodeModal('${sanitizeHTML(p.name)}')" style="font-size:0.75rem;padding:4px 10px;min-height:30px">Check Pincode →</button>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" style="flex:2 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:7px" onclick="addToCart(${p.id},parseInt(document.getElementById('pdQty').value)||1000);closeProductModal();if(navigator.vibrate)navigator.vibrate(30)">${_cartSVG} Add to Cart</button>
-            <a href="${waOrderURL(p.name, 1000)}" target="_blank" rel="noopener" class="btn pd-wa-btn" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:0 14px" aria-label="Order on WhatsApp">${_waSVG}</a>
-            <a href="tel:+919198923230" class="btn btn-outline" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px">${_phoneSVG} Call</a>
-          </div>
+            <div>
+                <span class="sec-tag" style="margin-bottom:10px">${sanitizeHTML(p.category.replace('-', ' '))}</span>
+                <h3 class="pd-title">${sanitizeHTML(p.name)}</h3>
+                <div class="pd-rating">${Array.from({length:5},(_,i)=>_starSVG(i < Math.floor(p.rating))).join('')}<span>${p.rating} · ${p.reviews} reviews</span></div>
+                <div class="pd-price" id="pdCurrentPrice">₹${p.price} <small>/ piece</small></div>
+                <p class="pd-copy">${sanitizeHTML(p.desc)}</p>
+                <div class="pd-section-title">Choose grade</div>
+                <div class="pd-grade-select" role="group" aria-label="Brick grade selector">
+                    ${grades.map((grade, i) => `<button type="button" class="pd-grade-option${i === 0 ? ' is-active' : ''}" data-grade-price="${grade[1]}" data-grade-name="${sanitizeHTML(grade[0])}" aria-pressed="${i === 0}"><strong>${sanitizeHTML(grade[0])}</strong><span>₹${grade[1]} / pc</span></button>`).join('')}
+                </div>
+                <div class="pd-feature-list">${p.features.map(f => `<span>✓ ${sanitizeHTML(f)}</span>`).join('')}</div>
+                <div class="pd-qty-row"><span style="font-size:.82rem;font-weight:700">Quantity</span>
+                    <button type="button" class="qty-btn" onclick="changePdQty(-1)" aria-label="Decrease quantity">−</button>
+                    <input type="number" id="pdQty" class="qty-val" value="1000" min="100" step="100" inputmode="numeric" aria-label="Brick quantity">
+                    <button type="button" class="qty-btn" onclick="changePdQty(1)" aria-label="Increase quantity">+</button>
+                </div>
+                <div class="pd-sticky-bar">
+                    <div class="pd-sticky-bar__price" id="pdStickyPrice">₹${p.price}<small>per piece</small></div>
+                    <button type="button" class="ios-gradient-btn" onclick="addPdToCart()">${_cartSVG} Add to cart</button>
+                    <button type="button" class="pd-more-btn" data-open-product-actions aria-label="More product actions" aria-haspopup="dialog">•••</button>
+                </div>
+                <button type="button" class="btn btn-outline btn-full" style="margin-top:12px;min-height:48px" onclick="GBiOS.openOrder(${p.id})">Add to enquiry</button>
+            </div>
         </div>`;
-    document.getElementById('productModal').classList.add('open');
-    overlayLock();
+    const modal = document.getElementById('productModal');
+    if (!modal) return;
+    const changed = !modal.classList.contains('open');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.removeAttribute('inert');
+    if (changed) overlayLock();
 }
+
+function updatePdGrade(button) {
+    const content = document.getElementById('pdContent');
+    if (!content || !button) return;
+    const price = Number(button.dataset.gradePrice);
+    if (!Number.isFinite(price) || price <= 0) return;
+    content.dataset.grade = button.dataset.gradeName || 'Selected grade';
+    content.querySelectorAll('.pd-grade-option').forEach((option) => {
+        const active = option === button;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    const current = document.getElementById('pdCurrentPrice');
+    const sticky = document.getElementById('pdStickyPrice');
+    const spec = document.getElementById('pdSpecGrade');
+    if (current) current.innerHTML = `₹${price} <small>/ piece</small>`;
+    if (sticky) sticky.innerHTML = `₹${price}<small>per piece</small>`;
+    if (spec) spec.textContent = content.dataset.grade;
+}
+
+function readPdQty() {
+    const qty = Number(document.getElementById('pdQty')?.value);
+    return Number.isInteger(qty) && qty >= 100 ? qty : null;
+}
+
+function addPdToCart() {
+    const content = document.getElementById('pdContent');
+    const p = PRODUCTS.find((item) => item.id === Number(content?.dataset.productId));
+    const qty = readPdQty();
+    if (!p || qty === null) {
+        if (window.GBiOS) GBiOS.hud('Enter at least 100 whole bricks');
+        else showToast('Enter at least 100 whole bricks.', 'error');
+        return;
+    }
+    const active = content.querySelector('.pd-grade-option.is-active');
+    const price = Number(active?.dataset.gradePrice);
+    if (!Number.isFinite(price) || price <= 0) return;
+    const existing = cart.find((item) => item.id === p.id);
+    if (existing) { existing.qty += qty; existing.price = price; }
+    else { cart.push({ ...p, price, grade: content.dataset.grade, qty }); }
+    saveCart();
+    updateCartUI();
+    closeProductModal();
+    if (window.GBiOS) { GBiOS.island('Added to cart'); GBiOS.haptic(); }
+    showToast(t('toast.addedToCart', { name: sanitizeHTML(p.name) }), 'success');
+}
+
+document.addEventListener('click', (event) => {
+    const grade = event.target.closest?.('.pd-grade-option');
+    if (grade) updatePdGrade(grade);
+});
 
 function changePdQty(d) {
     const i = document.getElementById('pdQty');
-    if (i) i.value = Math.max(100, parseInt(i.value || 100) + d * 100);
+    if (!i) return;
+    const current = Number(i.value);
+    if (!Number.isInteger(current) || current < 100) {
+        if (window.GBiOS) GBiOS.hud('Enter at least 100 whole bricks');
+        return;
+    }
+    i.value = Math.max(100, current + d * 100);
 }
 
 function closeProductModal() {
-    document.getElementById('productModal')?.classList.remove('open');
+    const modal = document.getElementById('productModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
     overlayUnlock();
 }
 

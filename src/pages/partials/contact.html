@@ -46,26 +46,32 @@
                 </div>
                 <!-- Google Maps — Guru Kripa Eant Udyog, Newada, Jalalpur (verified Place) -->
                 <div class="contact-map-card">
-                    <div class="contact-map-info">
-                        <div class="contact-map-info__title">Kiln &amp; Dispatch Yard</div>
-                        <div class="contact-map-info__addr">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
-                        <div class="contact-map-info__coords">25.6041° N, 82.7939° E</div>
+                    <div class="ios-map-layout">
+                        <div class="ios-location-list" id="iosLocationList" aria-label="Gurukripa locations">
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                            <div class="ios-skeleton ios-skeleton--location"></div>
+                        </div>
+                        <div class="contact-map-info" id="contactMapInfo" aria-live="polite">
+                            <div class="contact-map-info__title" id="contactMapTitle">Kiln &amp; Dispatch Yard</div>
+                            <div class="contact-map-info__addr" id="contactMapAddress">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
+                            <div class="contact-map-info__coords" id="contactMapCoords">25.6041° N, 82.7939° E</div>
+                        </div>
                     </div>
                     <div class="contact-map-wrap">
                         <div class="contact-map-loading" id="contactMapLoading" aria-hidden="true">Loading map…</div>
                         <iframe class="contact-map-frame" id="contactMapFrame"
-                            src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
+                            data-src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
                             width="100%" height="280" allowfullscreen
                             loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            title="Gurukripa Bricks Industry — Newada, Jalalpur, Jaunpur"
-                            onload="var el=document.getElementById('contactMapLoading'); if(el) el.hidden=true;">
+                            title="Gurukripa Bricks Industry — Newada, Jalalpur, Jaunpur">
                         </iframe>
                         <noscript>
                             <p class="contact-map-noscript">Map requires JavaScript. <a href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Open directions</a>.</p>
                         </noscript>
                     </div>
                     <div class="contact-map-actions">
-                        <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Get Directions</a>
+                        <a class="btn btn-primary btn-sm" id="contactDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener">Get Directions</a>
                         <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf" target="_blank" rel="noopener" data-i18n="contact.openMaps">Open in Google Maps</a>
                     </div>
                 </div>

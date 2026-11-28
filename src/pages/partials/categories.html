@@ -6,6 +6,15 @@
                 <h2 class="sec-title" data-i18n="categories.title">Explore Our Range</h2>
                 <p class="sec-sub" data-i18n="categories.desc">Choose from our wide range of premium quality bricks engineered for strength</p>
             </div>
+            <div class="ios-hscroll ios-category-chips" aria-label="Filter products by category">
+                <button type="button" onclick="filterProducts('all',this)">All bricks</button>
+                <button type="button" onclick="filterProducts('shiv-eent',this)">Grade-A</button>
+                <button type="button" onclick="filterProducts('awwal',this)">Awwal</button>
+                <button type="button" onclick="filterProducts('laal-peti',this)">Laal Peti</button>
+                <button type="button" onclick="filterProducts('premium',this)">Premium</button>
+                <button type="button" onclick="filterProducts('machine-made',this)">Wirecut</button>
+                <button type="button" onclick="filterProducts('standard',this)">Standard</button>
+            </div>
             <div class="categories-grid">
                 <div class="cat-card" onclick="filterProducts('shiv-eent')">
                     <img class="cat-card-img" src="src/assets/images/brick_product_3.png" alt="Shiv Eent Grade-A Bricks"

@@ -20,7 +20,7 @@ const OfflineStore = (function () {
     const DB_VERSION = 1;
     const STORE_NAMES = ['catalog', 'estimates', 'outbox', 'photos', 'meta'];
     const LS_PREFIX = 'gb_offline_';
-    const MAX_ESTIMATES = 25;
+    const MAX_ESTIMATES = 20;
 
     let dbPromise = null;
     let fallback = false;
@@ -190,14 +190,23 @@ const OfflineStore = (function () {
         const row = Object.assign({ createdAt: Date.now() }, estimate);
         return putRow('estimates', row).then((id) => {
             row.id = id;
-            return row;
+            return listRows('estimates').then((rows) => {
+                const excess = rows
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                    .slice(MAX_ESTIMATES);
+                return Promise.all(excess.map((old) => deleteRow('estimates', old.id))).then(() => row);
+            });
         });
     }
 
     function listEstimates(limit) {
         return listRows('estimates').then((rows) => rows
             .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-            .slice(0, limit || MAX_ESTIMATES));
+            .slice(0, Math.min(limit || MAX_ESTIMATES, MAX_ESTIMATES)));
+    }
+
+    function deleteEstimate(id) {
+        return deleteRow('estimates', id);
     }
 
     function clearEstimates() {
@@ -296,6 +305,7 @@ const OfflineStore = (function () {
         getCachedCatalog,
         saveEstimate,
         listEstimates,
+        deleteEstimate,
         clearEstimates,
         queueOrder,
         listOutbox,

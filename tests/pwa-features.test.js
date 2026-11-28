@@ -312,6 +312,17 @@ describe('Offline-first store', () => {
         assert.equal((await store.listEstimates()).length, 0);
     });
 
+    test('saved estimates are capped at twenty and support deletion', async () => {
+        const store = loadOfflineStore();
+        for (let i = 0; i < 22; i++) await store.saveEstimate({ label: `Wall ${i}`, bricks: i + 1, createdAt: i + 1 });
+        const rows = await store.listEstimates(20);
+        assert.equal(rows.length, 20);
+        assert.equal(rows[0].label, 'Wall 21');
+        assert.equal(rows[19].label, 'Wall 2');
+        await store.deleteEstimate(rows[0].id);
+        assert.equal((await store.listEstimates(20)).length, 19);
+    });
+
     test('meta flags survive a round-trip (alert baseline)', async () => {
         const store = loadOfflineStore();
         assert.equal(await store.getMeta('priceCheck'), null);
@@ -476,7 +487,7 @@ describe('Mobile bottom navigation', () => {
         const labels = [...partial.matchAll(/class="mn-label"[^>]*>([^<]+)</g)].map(m => m[1].trim());
         // Phase 3/4 IA: Account (profile) is the consistent mobile profile entry;
         // Live Track lives in the drawer so the bar never exceeds five targets.
-        assert.deepEqual(labels, ['Home', 'Products', 'Estimator', 'Cart', 'Account']);
+        assert.deepEqual(labels, ['Home', 'Products', 'Calculator', 'Contact', 'Account']);
     });
 
     test('drops the elevated cart FAB and the legacy profile FAB shortcut', () => {
@@ -485,14 +496,74 @@ describe('Mobile bottom navigation', () => {
         assert.equal((partial.match(/class="mn-item/g) || []).length, 5);
     });
 
-    test('estimator and account open overlays, not bare hash hops', () => {
-        assert.ok(partial.includes('openMobileEstimator(this)'));
+    test('calculator and contact are hash destinations; account opens the profile popup', () => {
+        assert.ok(partial.includes('href="#calculator"'));
+        assert.ok(partial.includes('href="#contact"'));
         assert.ok(partial.includes('handleMobileProfile()'));
-        assert.ok(partial.includes('id="mobileCartBadge"'));
+        assert.ok(!partial.includes('mobileCartBadge'));
     });
 
     test('track and account remain reachable from the drawer', () => {
         assert.ok(drawer.includes('openTrackerModal()'));
         assert.ok(drawer.includes('handleMobileProfile()'));
+    });
+});
+
+// ── iOS interaction layer contracts ─────────────────────────────────────
+describe('iOS static PWA integration', () => {
+    test('service worker version invalidates old caches and precaches the iOS assets', () => {
+        const sw = read('sw.js');
+        assert.ok(sw.includes("const CACHE_VERSION = '4.5.1'"));
+        assert.ok(sw.includes("'./src/styles/ios-ui.css'"));
+        assert.ok(sw.includes("'./src/js/ios-ui.js'"));
+        assert.ok(sw.includes('caches.delete(key)'));
+        assert.ok(!sw.includes('location.reload'));
+    });
+
+    test('calculator saves immediately once per accepted click and reuses without saving', () => {
+        const calc = read('src/js/calculator.js');
+        assert.ok(calc.includes('const CALC_SAVED_LIMIT = 20'));
+        assert.ok(calc.includes('async function saveEstimateOnce(payload)'));
+        assert.ok(calc.includes('await OfflineStore.saveEstimate(payload)'));
+        assert.ok(calc.includes('runEstimate(false)'));
+        assert.ok(!calc.includes('estimateSaveTimer'));
+        assert.ok(calc.includes('out.preview.openings || 0'));
+    });
+
+    test('interaction subsystems are isolated and avoid observer feedback loops', () => {
+        const ios = read('src/js/ios-ui.js');
+        assert.ok(!ios.includes('new MutationObserver'));
+        ['tab bar', 'reveals', 'story', 'map', 'canvas designer', 'swipe rows', 'delegation', 'closed states', 'enquiry storage'].forEach((name) => {
+            assert.ok(ios.includes("safe('" + name + "'"));
+        });
+        assert.ok(ios.includes("modal.classList.toggle('is-open', open)"));
+        assert.ok(ios.includes("control.classList.contains('ios-swipe-main')"));
+        assert.ok(ios.includes("style.transform = delivered ? 'scaleX(1)' : 'scaleX(.66)'"));
+    });
+
+    test('critical HTML stays BOM-free with charset first and no mojibake', () => {
+        const html = read('index.html');
+        const head = read('src/pages/partials/head.html');
+        assert.ok(!html.startsWith('\uFEFF'));
+        assert.ok(!html.includes('â€”'));
+        assert.ok(head.indexOf('<meta charset="UTF-8">') < head.indexOf('<title'));
+        assert.ok(html.includes('src/styles/ios-ui.css'));
+        assert.ok(html.includes('src/js/ios-ui.js'));
+    });
+
+    test('stylesheet sources stay valid UTF-8 without mojibake or BOMs', () => {
+        const styleDir = path.join(ROOT, 'src/styles');
+        for (const file of fs.readdirSync(styleDir).filter((name) => name.endsWith('.css'))) {
+            const css = fs.readFileSync(path.join(styleDir, file), 'utf8');
+            assert.ok(!css.startsWith('\uFEFF'), file + ' must not start with a BOM');
+            assert.doesNotMatch(css, /[\u9239\u4F72\u6523\uFFFD]|â€”/, file + ' contains mojibake');
+        }
+    });
+
+    test('account popup scroll and resize work is frame-throttled and passive', () => {
+        const ui = read('src/js/ui.js');
+        assert.ok(ui.includes('function requestAccountPopupUpdate()'));
+        assert.ok(ui.includes("window.addEventListener('resize', requestAccountPopupUpdate, { passive: true })"));
+        assert.ok(ui.includes("window.addEventListener('scroll', requestAccountPopupUpdate, { passive: true })"));
     });
 });

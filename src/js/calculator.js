@@ -43,8 +43,8 @@ function clearErrs() { document.querySelectorAll('.studio-err').forEach(e => { e
 function readPositive(id, errId, label) {
     const el = $(id);
     const raw = el ? el.value.trim() : '';
-    const n = parseFloat(raw);
-    if (raw === '' || !isFinite(n) || n <= 0) {
+    const n = Number(raw);
+    if (raw === '' || !Number.isFinite(n) || n <= 0) {
         showErr(errId, t('studio.errPositive').replace('{x}', label));
         return null;
     }
@@ -59,12 +59,15 @@ function computeWall() {
     const ht = readPositive('calcHeight', 'calcHeightErr', t('calculator.height'));
     if (len === null || ht === null) return null;
     const rateEl = $('calcRate');
-    const price = parseFloat(rateEl ? rateEl.value : '0');
-    if (!isFinite(price) || price <= 0) { showErr('calcRateErr', t('studio.errPositive').replace('{x}', t('calculator.rate'))); return null; }
+    const price = Number(rateEl ? rateEl.value : '');
+    if (!Number.isFinite(price) || price <= 0) { showErr('calcRateErr', t('studio.errPositive').replace('{x}', t('calculator.rate'))); return null; }
     showErr('calcRateErr', '');
-    const thick = parseFloat(($('calcThickness') || {}).value || 9);
-    const openingsRaw = parseFloat(($('calcOpenings') || {}).value || '0');
-    const openings = (isFinite(openingsRaw) && openingsRaw > 0) ? openingsRaw : 0;
+    const thick = Number($('calcThickness')?.value);
+    if (!Number.isFinite(thick) || thick <= 0) { showErr('calcThicknessErr', 'Choose a valid wall thickness.'); return null; }
+    showErr('calcThicknessErr', '');
+    const openingsRaw = ($('calcOpenings')?.value || '').trim();
+    const openings = openingsRaw === '' ? 0 : Number(openingsRaw);
+    if (!Number.isFinite(openings) || openings < 0) { showErr('calcOpeningsErr', 'Openings must be zero or a positive area.'); return null; }
 
     const k = u === 'm' ? FT_PER_M : 1, ka = u === 'm' ? SQFT_PER_SQM : 1;
     const lenFt = len * k, htFt = ht * k, openingsFt2 = openings * ka;
@@ -82,7 +85,7 @@ function computeWall() {
     return {
         spec: { tab: 'wall', project: `Wall (${len}${u} × ${ht}${u}, ${thick}" thick)`, bricks, trolleys: +trolleys.toFixed(1), cementBags: cement, sandCuFt: sand, cost },
         payload: { tab: 'wall', label: `Wall ${len}${u} × ${ht}${u}`, bricks, cost, inputs: { len, ht, thick, price, openings, unit: u } },
-        preview: { len: lenFt, ht: htFt, thick },
+        preview: { len: lenFt, ht: htFt, thick, openings: openingsFt2 },
         result: { tab: 'wall', bricks, trolleys, cement, sand, cost, price, unit: u, hasCement: true,
             dims: `${len} ${u} L × ${ht} ${u} H`, netLabel: `${Math.round(net)} sq ft`, grossLabel: `${Math.round(gross)} sq ft`, thickLabel: `${thick}"`,
             deducted: openingsFt2 > 0 ? `${Math.round(openingsFt2)} sq ft` : null }
@@ -95,10 +98,12 @@ function computeHouse() {
     const area = readPositive('houseArea', 'houseAreaErr', t('calculator.area'));
     if (area === null) return null;
     const rateEl = $('houseRate');
-    const price = parseFloat(rateEl ? rateEl.value : '0');
-    if (!isFinite(price) || price <= 0) { showErr('houseRateErr', t('studio.errPositive').replace('{x}', t('calculator.rate'))); return null; }
+    const price = Number(rateEl ? rateEl.value : '');
+    if (!Number.isFinite(price) || price <= 0) { showErr('houseRateErr', t('studio.errPositive').replace('{x}', t('calculator.rate'))); return null; }
     showErr('houseRateErr', '');
-    const floors = parseInt(($('houseFloors') || {}).value || '2', 10);
+    const floors = Number($('houseFloors')?.value);
+    if (!Number.isInteger(floors) || floors <= 0) { showErr('houseFloorsErr', 'Choose a valid number of floors.'); return null; }
+    showErr('houseFloorsErr', '');
     const ka = u === 'm' ? SQFT_PER_SQM : 1;
     const areaSqft = area * ka;
 
@@ -140,30 +145,39 @@ function computeBoundary() {
 }
 
 // ── Calculate (guarded against duplicate taps) ──
-function runEstimate() {
+function runEstimate(save = true) {
     const btn = $('studioCalculate');
-    if (btn && btn.dataset.busy === '1') return;
-    let out = currentCalcTab === 'wall' ? computeWall() : (currentCalcTab === 'house' ? computeHouse() : computeBoundary());
+    if (btn && save && btn.dataset.busy === '1') return;
+    const out = currentCalcTab === 'wall' ? computeWall() : (currentCalcTab === 'house' ? computeHouse() : computeBoundary());
     if (!out) return;
 
-    if (btn) {
-        btn.dataset.busy = '1'; btn.classList.add('is-busy');
-        setTimeout(() => { btn.dataset.busy = '0'; btn.classList.remove('is-busy'); }, 450);
+    if (btn && save) {
+        btn.dataset.busy = '1';
+        btn.classList.add('is-busy');
+        btn.setAttribute('aria-busy', 'true');
     }
     lastEstimateSpec = out.spec;
     window.lastCalcEstimate = out.spec;
     lastEstimateResult = out.result;
-    scheduleEstimateSave(out.payload);
-
     renderEstimate(out.result);
 
     const pv = $('wallPreviewWrap');
     if (out.preview && pv) {
         pv.hidden = false;
-        if (window.drawWallPreview) window.drawWallPreview(out.preview.len, out.preview.ht, out.preview.thick);
+        if (window.drawWallPreview) window.drawWallPreview(out.preview.len, out.preview.ht, out.preview.thick, out.preview.openings || 0);
     } else if (pv) { pv.hidden = true; }
 
-    if (navigator.vibrate) navigator.vibrate(30);
+    if (window.GBiOS && typeof GBiOS.haptic === 'function') GBiOS.haptic();
+    else if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
+
+    if (!save) return;
+    const saving = window.OfflineStore ? saveEstimateOnce(out.payload) : Promise.resolve(false);
+    saving.finally(() => {
+        if (!btn) return;
+        btn.dataset.busy = '0';
+        btn.classList.remove('is-busy');
+        btn.setAttribute('aria-busy', 'false');
+    });
 }
 
 function renderEstimate(r) {
@@ -190,7 +204,7 @@ function renderEstimate(r) {
         <div class="studio-grid-tiles">${tiles.join('')}</div>
         <div class="studio-cost">
             <div class="studio-cost__head">${t('studio.costTitle')}</div>
-            <table class="studio-ctable"><tbody>${rows}</tbody></table>
+            <table class="studio-ctable"><thead><tr><th scope="col">Material</th><th scope="col">Quantity × rate</th><th scope="col">Amount</th></tr></thead><tbody>${rows}</tbody></table>
             <div class="studio-total">
                 <div><div class="studio-total__lab">${t('studio.totalLabel')}</div><div class="studio-total__sub">${t('studio.totalSub')}</div></div>
                 <div class="studio-total__val">${formatINR(r.cost)}</div>
@@ -352,9 +366,8 @@ function switchCalcTab(tab) {
 // Builders often work at sites with no signal. Every estimate is stored on
 // the device so dimensions, brick counts and budgets can be re-opened later
 // without a network round-trip.
-const CALC_SAVED_LIMIT = 5;
+const CALC_SAVED_LIMIT = 20;
 let savedEstimatesCache = [];
-let estimateSaveTimer = null;
 
 function calcTimeLabel(ts) {
     if (!ts) return '';
@@ -379,19 +392,18 @@ function updateCalcOfflineState() {
     });
 }
 
-function scheduleEstimateSave(payload) {
-    // Expose the working estimate so "Save this site" can carry the brick count
-    // into the address book even when IndexedDB is blocked.
-    window.lastCalcEstimate = (lastEstimateSpec) ? lastEstimateSpec : payload;
-    if (!window.OfflineStore) return;
-    clearTimeout(estimateSaveTimer);
-    estimateSaveTimer = setTimeout(() => {
-        const last = savedEstimatesCache[0];
-        const duplicate = last && last.tab === payload.tab && last.bricks === payload.bricks
-            && last.cost === payload.cost && (Date.now() - (last.createdAt || 0)) < 10 * 60 * 1000;
-        if (duplicate) { updateCalcOfflineState(); return; }
-        OfflineStore.saveEstimate(payload).then(() => renderSavedEstimates());
-    }, 1400);
+async function saveEstimateOnce(payload) {
+    if (!window.OfflineStore) return false;
+    try {
+        await OfflineStore.saveEstimate(payload);
+        renderSavedEstimates();
+        if ($('savedEstimatesModal')?.classList.contains('open') && window.GBiOS) GBiOS.renderSavedEstimates();
+        if (window.GBiOS) GBiOS.island('Estimate saved');
+        return true;
+    } catch (_error) {
+        showToast('Estimate could not be saved on this device.', 'error');
+        return false;
+    }
 }
 
 function renderSavedEstimates() {
@@ -428,6 +440,14 @@ function reuseEstimate(index) {
     const row = savedEstimatesCache[index];
     if (!row || !row.inputs) return;
     const inputs = row.inputs;
+    if (row.tab === 'product') {
+        if (typeof openProductDetail === 'function') openProductDetail(inputs.productId);
+        const grade = Array.from(document.querySelectorAll('.pd-grade-option')).find((option) => option.dataset.gradeName === inputs.grade);
+        if (grade) updatePdGrade(grade);
+        setCalcInput('pdQty', inputs.qty);
+        showToast('Saved product estimate loaded.', 'success');
+        return;
+    }
     if (inputs.unit) { setCalcInput('calcUnit', inputs.unit); }
     switchCalcTab(row.tab || 'wall');
     if (row.tab === 'house') {
@@ -447,7 +467,7 @@ function reuseEstimate(index) {
         setCalcInput('calcOpenings', inputs.openings || 0);
     }
     onCalcUnitChange();
-    runEstimate();
+    runEstimate(false);
     showToast('Saved estimate loaded — adjust dimensions to recalculate.', 'success');
 }
 
@@ -456,6 +476,7 @@ function clearSavedEstimates() {
     OfflineStore.clearEstimates().then(() => {
         savedEstimatesCache = [];
         renderSavedEstimates();
+        if (window.GBiOS) GBiOS.renderSavedEstimates();
         showToast('Saved estimates cleared from this device.', 'success');
     });
 }

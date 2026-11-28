@@ -9,17 +9,17 @@
    Optimised for TWA / PWA (Android + iOS App Store) + Web
    Hierarchy: mobile-first base → desktop enhancements → app-mode
 
-   APP-FIRST DESIGN SYSTEM 鈥� v2.0
+   APP-FIRST DESIGN SYSTEM 鈥 v2.0
    Optimised for TWA / PWA (Android + iOS App Store) + Web
-   Hierarchy: mobile-first base 鈫� desktop enhancements 鈫� app-mode
-   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺� */
+   Hierarchy: mobile-first base 鈫 desktop enhancements 鈫 app-mode
+   鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺愨晲鈺 */
 
-/* 鈹€鈹€ 0. Global App Shell & Safe Areas 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 0. Global App Shell & Safe Areas €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 :root {
     /* App-specific spacing */
     --nav-h: 56px;          /* compact app nav height */
     --bottom-nav-h: 68px;   /* taller bottom nav for comfortable thumb tap */
-    --quick-bar-h: 0px;    /* stacked quick-contact strip (鈮�768px) */
+    --quick-bar-h: 0px;    /* stacked quick-contact strip (鈮768px) */
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
@@ -48,14 +48,14 @@ html {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* 鈹€鈹€ 1. Topbar 鈥� Hide on Mobile & in App Mode 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 1. Topbar 鈥 Hide on Mobile & in App Mode €€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 768px) {
     .topbar {
         display: none;
     }
 }
 
-/* In standalone PWA / TWA mode 鈥� hide topbar always */
+/* In standalone PWA / TWA mode 鈥 hide topbar always */
 @media (display-mode: standalone) {
     .topbar {
         display: none;
@@ -77,7 +77,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 2. Navbar 鈥� Glass + Compact App Bar 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 2. Navbar 鈥 Glass + Compact App Bar €€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 1024px) {
     .nav {
         background: var(--nav-glass);
@@ -153,7 +153,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 3. Mobile Bottom Nav 鈥� Native App Style 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 3. Mobile Bottom Nav 鈥 Native App Style €€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 1024px) {
     .mobile-nav {
         height: auto;
@@ -184,7 +184,7 @@ html {
         transition: color .18s var(--ease);
     }
 
-    /* Active pill indicator 鈥� slides into place */
+    /* Active pill indicator 鈥 slides into place */
     .mn-item::before {
         content: '';
         position: absolute;
@@ -218,7 +218,7 @@ html {
         transform: scale(0.9);
     }
 
-    /* Cart FAB 鈥� Elevated center button */
+    /* Cart FAB 鈥 Elevated center button */
     .mn-cart-fab {
         position: relative;
         top: -18px;
@@ -320,7 +320,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 4. WhatsApp FAB 鈥� Above Bottom Nav, Never Overlap 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 4. WhatsApp FAB 鈥 Above Bottom Nav, Never Overlap €€€€€€€€€€€€€€ */
 @media (max-width: 1024px) {
     .wa-float {
         bottom: calc(var(--bottom-nav-h) + max(var(--safe-bottom), 4px) + 14px);
@@ -347,7 +347,7 @@ html {
         height: 48px;
     }
     .wa-float-bubble {
-        display: none; /* hide text 鈥� just show green button */
+        display: none; /* hide text 鈥 just show green button */
     }
     .wa-float-btn svg {
         width: 26px;
@@ -355,7 +355,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 5. FAB Help Button & Scroll-to-Top 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 5. FAB Help Button & Scroll-to-Top €€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 1024px) {
     .fab-wrap {
         bottom: calc(var(--bottom-nav-h) + max(var(--safe-bottom), 4px) + 14px);
@@ -386,7 +386,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 6. Hero Section 鈥� Powerful Mobile Layout 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 6. Hero Section 鈥 Powerful Mobile Layout €€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
@@ -502,7 +502,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 7. Product Cards 鈥� App Store-Style 2-Column Grid 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 7. Product Cards 鈥 App Store-Style 2-Column Grid €€€€€€€€€€€€€€€ */
 /* Product-card density for phones. Grid column counts live only in
    refinements.css (.products-grid) so a single layer owns the layout. */
 @media (max-width: 640px) {
@@ -559,7 +559,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 8. Categories Grid 鈥� App Store Rows 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 8. Categories Grid 鈥 App Store Rows €€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .categories-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -580,7 +580,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 9. Section Typography 鈥� App Scale 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 9. Section Typography 鈥 App Scale €€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .sec {
         padding: clamp(36px, 9vw, 52px) 0;
@@ -601,7 +601,7 @@ html {
         padding: 4px 12px;
         margin-bottom: 10px;
     }
-    /* Buttons 鈥� bigger minimum touch target */
+    /* Buttons 鈥 bigger minimum touch target */
     .btn {
         min-height: 44px;
     }
@@ -615,7 +615,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 10. Scroll Progress Bar 鈥� Thicker with glow 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 10. Scroll Progress Bar 鈥 Thicker with glow €€€€€€€€€€€€€€€€€€€ */
 #spbar {
     height: 4px;
 }
@@ -631,9 +631,9 @@ html {
     box-shadow: 0 0 10px var(--brand-amber), 0 0 4px var(--brand);
 }
 
-/* 鈹€鈹€ 11. Page Loader 鈥� Native App Splash 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 11. Page Loader 鈥 Native App Splash €€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 
-/* 鈹€鈹€ 12. Cart Drawer 鈥� Full-Screen Sheet on Mobile 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 12. Cart Drawer 鈥 Full-Screen Sheet on Mobile €€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .cart-drawer {
         width: 100vw;
@@ -665,7 +665,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 13. Modal 鈥� Bottom Sheet on Mobile 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 13. Modal 鈥 Bottom Sheet on Mobile €€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 540px) {
     .modal-overlay {
         padding: 0;
@@ -689,7 +689,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 14. Contact & Form Sections 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 14. Contact & Form Sections €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 /* Contact map card + directions */
 .contact-map-card {
     border-radius: var(--r-lg, 16px);
@@ -895,7 +895,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 15. Footer 鈥� App-Friendly 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 15. Footer 鈥 App-Friendly €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .footer {
         padding: 36px 0 0;
@@ -919,7 +919,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 16. CTA Banner 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 16. CTA Banner €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .cta-banner {
         padding: 32px 0;
@@ -942,7 +942,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 17. FAQ 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 17. FAQ €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .faq-q {
         padding: 14px 16px;
@@ -958,7 +958,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 18. Reviews 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 18. Reviews €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 640px) {
     .reviews-grid {
         grid-template-columns: 1fr;
@@ -970,7 +970,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 19. Gallery 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 19. Gallery €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 640px) {
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -988,7 +988,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 20. Calculator 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 20. Calculator €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 640px) {
     .calc-wrap {
         grid-template-columns: 1fr;
@@ -1005,7 +1005,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 21. Toast Notifications 鈥� Mobile Position 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 21. Toast Notifications 鈥 Mobile Position €€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 768px) {
     #toast-container {
         top: auto;
@@ -1024,7 +1024,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 22. Drawer Sidebar 鈥� Mobile 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 22. Drawer Sidebar 鈥 Mobile €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 @media (max-width: 480px) {
     .drawer {
         width: 100vw;
@@ -1040,7 +1040,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 23. Display-mode Standalone (TWA/PWA App) Overrides 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 23. Display-mode Standalone (TWA/PWA App) Overrides €€€€€€€€€€€ */
 @media (display-mode: standalone) {
     /* Hide browser-specific elements */
     .topbar {
@@ -1056,7 +1056,7 @@ html {
     .mobile-nav {
         padding-bottom: max(env(safe-area-inset-bottom, 8px), 8px);
     }
-    /* App-style hero 鈥� fill viewport nicely */
+    /* App-style hero 鈥 fill viewport nicely */
     .hero {
         min-height: calc(100svh - var(--nav-h) - var(--bottom-nav-h));
     }
@@ -1072,7 +1072,7 @@ html {
     }
 }
 
-/* 鈹€鈹€ 24. App-Wide Quality of Life 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* €€ 24. App-Wide Quality of Life €€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ */
 
 /* Prevent sideways overflow WITHOUT turning each block into a scroll
    container. `overflow-x:hidden` + `overflow-y:visible` makes the browser
@@ -1093,7 +1093,7 @@ section, .container, header, footer {
     -webkit-overflow-scrolling: touch;
 }
 
-/* Input focus 鈥� prevent iOS zoom (needs font-size 鈮� 16px) */
+/* Input focus 鈥 prevent iOS zoom (needs font-size 鈮 16px) */
 @media (max-width: 768px) {
     input[type="text"],
     input[type="email"],
@@ -1345,4 +1345,4 @@ section, .container, header, footer {
     margin-bottom: 10px;
 }
 
-/* All interactive elements 鈥� comfortable touch target */
+/* All interactive elements 鈥 comfortable touch target */

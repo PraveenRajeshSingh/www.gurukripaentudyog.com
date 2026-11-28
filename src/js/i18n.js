@@ -288,7 +288,7 @@ const TRANSLATIONS = {
         'drawer.aboutUs': 'About Us',
         // Mobile bottom nav
         'mobile.home': 'Home', 'mobile.products': 'Products',
-        'mobile.cart': 'Cart', 'mobile.calc': 'Estimator', 'mobile.profile': 'Account',
+        'mobile.contact': 'Contact', 'mobile.calc': 'Calculator', 'mobile.profile': 'Account',
         // CTA Banner
         'cta.title': 'Order Premium Bricks Today \u2014<br>Fast Delivery in Jaunpur!',
         'cta.subtitle': 'Order today and build with confidence',
@@ -588,7 +588,7 @@ const TRANSLATIONS = {
         'drawer.aboutUs': '\u0939\u092e\u093e\u0930\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902',
         // Mobile bottom nav
         'mobile.home': '\u0939\u094b\u092e', 'mobile.products': '\u0909\u0924\u094d\u092a\u093e\u0926',
-        'mobile.cart': '\u0915\u093e\u0930\u094d\u091f', 'mobile.calc': '\u0905\u0928\u0941\u092e\u093e\u0928\u0915', 'mobile.profile': '\u0916\u093e\u0924\u093e',
+        'mobile.contact': '\u0938\u0902\u092a\u0930\u094d\u0915', 'mobile.calc': '\u0915\u0948\u0932\u0915\u094d\u092f\u0941\u0932\u0947\u091f\u0930', 'mobile.profile': '\u0916\u093e\u0924\u093e',
         // CTA Banner
         'cta.title': '\u0906\u091c \u0939\u0940 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0908\u0902\u091f\u0947\u0902 \u0911\u0930\u094d\u0921\u0930 \u0915\u0930\u0947\u0902 \u2014<br>\u091c\u094c\u0928\u092a\u0941\u0930 \u092e\u0947\u0902 \u0924\u0947\u091c\u093c \u0921\u093f\u0932\u0940\u0935\u0930\u0940!',
         'cta.subtitle': '\u0906\u091c \u0939\u0940 \u0911\u0930\u094d\u0921\u0930 \u0915\u0930\u0947\u0902 \u0914\u0930 \u0935\u093f\u0936\u094d\u0935\u093e\u0938 \u0915\u0947 \u0938\u093e\u0925 \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0915\u0930\u0947\u0902',

@@ -1,0 +1,149 @@
+    <!-- ━━━━━━━━━━━━━━━━━ iOS FEEDBACK & POPUPS ━━━━━━━━━━━━━━━━━ -->
+    <div class="ios-island" id="iosIsland" role="status" aria-live="polite" aria-atomic="true">
+        <span class="ios-island__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path class="ios-checkmark" d="M5 12.5l4.2 4.2L19 7"/>
+            </svg>
+        </span>
+        <span id="iosIslandText"></span>
+    </div>
+
+    <div class="ios-hud" id="iosHud" role="status" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 7"/>
+        </svg>
+        <span id="iosHudText"></span>
+    </div>
+
+    <div class="ios-popover" id="iosPopover" popover="manual" role="dialog" aria-label="More information">
+        <div class="ios-popover__arrow" aria-hidden="true"></div>
+        <p id="iosPopoverText"></p>
+    </div>
+
+    <div class="ios-sheet-layer" id="iosActionSheet" aria-hidden="true">
+        <div class="ios-sheet-backdrop" data-ios-close-sheet></div>
+        <section class="ios-action-sheet" role="dialog" aria-modal="true" aria-labelledby="iosActionTitle">
+            <div class="ios-sheet-grab" aria-hidden="true"></div>
+            <h2 id="iosActionTitle">Product actions</h2>
+            <p id="iosActionProductName"></p>
+            <div class="ios-action-list">
+                <button type="button" data-product-action="share">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+                    <span>Share</span>
+                </button>
+                <button type="button" data-product-action="whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 005.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
+                    <span>Enquire on WhatsApp</span>
+                </button>
+                <button type="button" data-product-action="save">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h12l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>
+                    <span>Save estimate</span>
+                </button>
+                <button type="button" data-product-action="call">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+                    <span>Call</span>
+                </button>
+            </div>
+            <button type="button" class="ios-action-cancel" data-ios-close-sheet>Cancel</button>
+        </section>
+    </div>
+
+    <div class="modal-overlay ios-order-modal" id="orderModal" role="dialog" aria-modal="true" aria-label="Order and enquiry" aria-hidden="true" onclick="if(event.target===this)GBiOS.closeOrder()">
+        <div class="modal-box modal-box--xl ios-order-box">
+            <div class="modal-head ios-sticky-head">
+                <div>
+                    <div class="modal-title">Order &amp; enquiry</div>
+                    <div class="modal-subtitle">Plan the load, then move it through the yard stages.</div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeOrder()" aria-label="Close order and enquiry">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body ios-popup-body">
+                <div class="ios-order-stepper ios-hscroll" role="navigation" aria-label="Order stages">
+                    <button type="button" class="is-active" data-order-stage="enquiry"><span>1</span>Enquiry</button>
+                    <button type="button" data-order-stage="confirmed"><span>2</span>Confirmed</button>
+                    <button type="button" data-order-stage="dispatched"><span>3</span>Dispatched</button>
+                    <button type="button" data-order-stage="delivered"><span>4</span>Delivered</button>
+                </div>
+
+                <section class="ios-live-activity" id="iosLiveActivity" aria-labelledby="iosLiveTitle" hidden>
+                    <button type="button" class="ios-live-activity__head" id="iosLiveToggle" aria-expanded="false" aria-controls="iosLiveDetails">
+                        <span class="ios-live-activity__orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </span>
+                        <span class="ios-live-activity__title"><strong id="iosLiveTitle">Order update</strong><small id="iosLiveStatus">Dispatched</small></span>
+                        <span class="ios-live-activity__chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="ios-live-activity__details" id="iosLiveDetails" hidden>
+                        <div class="ios-live-activity__progress" role="progressbar" id="iosLiveProgress" aria-label="Delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+                        <div class="ios-live-activity__stages"><span>Dispatched</span><span>On the way</span><span>Delivered</span></div>
+                        <p id="iosLiveMeta"></p>
+                    </div>
+                </section>
+
+                <div class="ios-kanban" id="iosOrderBoard" aria-label="Order stages">
+                    <section class="ios-kanban-column" data-kanban-status="enquiry" aria-labelledby="kanbanEnquiryTitle">
+                        <header><h3 id="kanbanEnquiryTitle">Enquiry</h3><span id="kanbanEnquiryCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanEnquiryList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="confirmed" aria-labelledby="kanbanConfirmedTitle">
+                        <header><h3 id="kanbanConfirmedTitle">Confirmed</h3><span id="kanbanConfirmedCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanConfirmedList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="dispatched" aria-labelledby="kanbanDispatchedTitle">
+                        <header><h3 id="kanbanDispatchedTitle">Dispatched</h3><span id="kanbanDispatchedCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanDispatchedList"></div>
+                    </section>
+                    <section class="ios-kanban-column" data-kanban-status="delivered" aria-labelledby="kanbanDeliveredTitle">
+                        <header><h3 id="kanbanDeliveredTitle">Delivered</h3><span id="kanbanDeliveredCount">0</span></header>
+                        <div class="ios-kanban-list" id="kanbanDeliveredList"></div>
+                    </section>
+                </div>
+
+                <section class="ios-enquiry" aria-labelledby="iosEnquiryTitle">
+                    <div class="ios-enquiry__intro">
+                        <span class="ios-kicker">New enquiry</span>
+                        <h3 id="iosEnquiryTitle">Tell the yard what you need.</h3>
+                        <p>This saves a local enquiry card. Sending to WhatsApp remains an explicit action.</p>
+                    </div>
+                    <form id="iosEnquiryForm" onsubmit="GBiOS.submitEnquiry(event)" novalidate>
+                        <div class="ios-form-grid">
+                            <label>Your name<input type="text" id="iosEnquiryName" name="name" autocomplete="name" required minlength="2"></label>
+                            <label>Mobile number<input type="tel" id="iosEnquiryPhone" name="phone" autocomplete="tel" inputmode="tel" required></label>
+                            <label>Site / locality<input type="text" id="iosEnquirySite" name="site" autocomplete="street-address" required minlength="3"></label>
+                            <label>Brick quantity<input type="number" id="iosEnquiryQty" name="qty" min="100" step="100" value="1000" required inputmode="numeric"></label>
+                        </div>
+                        <label>Grade or notes<textarea id="iosEnquiryNotes" name="notes" rows="3" maxlength="500" placeholder="Grade, trolley access, preferred dispatch date…"></textarea></label>
+                        <p class="ios-form-error" id="iosEnquiryError" role="alert"></p>
+                        <button type="submit" class="ios-gradient-btn ios-gradient-btn--full">Save enquiry</button>
+                    </form>
+                    <div class="ios-enquiry-notice" id="iosEnquiryNotice" role="status" hidden>
+                        <span>Enquiry saved on this device.</span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="GBiOS.sendEnquiryWhatsApp()">Send on WhatsApp</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay ios-saved-modal" id="savedEstimatesModal" role="dialog" aria-modal="true" aria-label="Saved estimates" aria-hidden="true" onclick="if(event.target===this)GBiOS.closeSavedEstimates()">
+        <div class="modal-box modal-box--md ios-saved-box">
+            <div class="modal-head ios-sticky-head">
+                <div>
+                    <div class="modal-title">Saved estimates</div>
+                    <div class="modal-subtitle">Swipe left for actions, or use the Actions button.</div>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeSavedEstimates()" aria-label="Close saved estimates">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body ios-popup-body">
+                <div id="iosSavedEstimatesList" class="ios-saved-list" aria-live="polite">
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                    <div class="ios-skeleton ios-skeleton--row"></div>
+                </div>
+            </div>
+        </div>
+    </div>

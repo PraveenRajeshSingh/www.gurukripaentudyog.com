@@ -28,8 +28,8 @@
                 <span class="mn-label" data-i18n="mobile.products">Products</span>
             </a>
 
-            <!-- 3. Estimator -->
-            <button type="button" class="mn-item" onclick="openMobileEstimator(this)" aria-label="Brick estimator">
+            <!-- 3. Calculator -->
+            <a href="#calculator" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Brick calculator">
                 <span class="mn-icon-wrap">
                     <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
@@ -38,21 +38,18 @@
                         <line x1="8" y1="14" x2="12" y2="14" />
                     </svg>
                 </span>
-                <span class="mn-label" data-i18n="mobile.calc">Estimator</span>
-            </button>
+                <span class="mn-label" data-i18n="mobile.calc">Calculator</span>
+            </a>
 
-            <!-- 4. Cart -->
-            <button type="button" class="mn-item mn-item-cart" onclick="setMNActive(this, false);openCart();mnFeedback()" aria-label="Shopping cart">
+            <!-- 4. Contact -->
+            <a href="#contact" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Contact and locations">
                 <span class="mn-icon-wrap">
                     <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                        <line x1="3" y1="6" x2="21" y2="6" />
-                        <path d="M16 10a4 4 0 01-8 0" />
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
                     </svg>
-                    <span class="mn-badge cart-badge-off" id="mobileCartBadge">0</span>
                 </span>
-                <span class="mn-label" data-i18n="mobile.cart">Cart</span>
-            </button>
+                <span class="mn-label" data-i18n="mobile.contact">Contact</span>
+            </a>
 
             <!-- 5. Account (single, consistent profile entry — Track lives in the drawer) -->
             <button type="button" class="mn-item" onclick="handleMobileProfile();mnFeedback()" aria-label="My account and profile">

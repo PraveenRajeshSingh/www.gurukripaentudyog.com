@@ -1,4 +1,5 @@
-const VERSION = '4.4.0';
+const CACHE_VERSION = '4.5.1';
+const VERSION = CACHE_VERSION;
 const CACHE_NAME = `gurukripa-cache-v${VERSION}`;
 
 // Only cache files that actually exist in this SPA
@@ -11,6 +12,12 @@ const ASSETS_TO_PRECACHE = [
     './sitemap.xml',
     './404.html',
     './500.html',
+    './src/styles/ios-ui.css',
+    './src/js/ios-ui.js',
+    './src/js/estimatorPreview.js',
+    './src/js/calculator.js',
+    './src/js/products.js',
+    './src/js/offline-store.js',
 ];
 
 // ── Install: precache critical assets ─────────────────────────────────
