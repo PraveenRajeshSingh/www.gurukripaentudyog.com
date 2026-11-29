@@ -173,9 +173,13 @@
                 p.category === 'standard' ? 'partition 4.5 four inch hollow' : '',
                 'brick kiln bhatta price rate trolley delivery'
             ].join(' ');
-            const nameNorm = normalizeText(p.name);
+            const nameNorm = normalizeText((p.name || '') + ' ' + (p.name_hi || ''));
             const catNorm = normalizeText(p.category);
-            const descNorm = normalizeText((p.desc || '') + ' ' + (p.features || []).join(' ') + ' ' + extraTags);
+            const descNorm = normalizeText(
+                (p.desc || '') + ' ' + (p.desc_hi || '') + ' ' +
+                (p.grade || '') + ' ' + (p.grade_hi || '') + ' ' +
+                (p.features || []).join(' ') + ' ' + (p.features_hi || []).join(' ') + ' ' + extraTags
+            );
             const vocab = Array.from(new Set((nameNorm + ' ' + catNorm + ' ' + descNorm).split(' ').filter(w => w.length >= 2)));
             return {
                 product: p,

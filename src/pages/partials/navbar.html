@@ -117,8 +117,13 @@
                     </div>
 
                     <!-- Mobile Navigation Hamburger -->
-                    <button type="button" class="nav-toggle" onclick="toggleDrawer()" id="navToggle" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
-                        <span></span><span></span><span></span>
+                    <button type="button" class="nav-toggle" onclick="toggleDrawer()" id="navToggle"
+                            aria-label="Open menu" data-i18n-aria-label="nav.openMenu"
+                            aria-expanded="false" aria-controls="mobileDrawer">
+                        <span class="nav-toggle__icon" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </span>
+                        <span class="nav-toggle__dot" id="navToggleDot" aria-hidden="true" hidden></span>
                     </button>
                 </div>
             </div>

@@ -51,10 +51,18 @@
         return map[String(sectionId || '').toLowerCase()] || '#home';
     }
 
+    function shouldCloseDrawerSwipe(opts) {
+        const dx = Number(opts && opts.dx) || 0;
+        const dy = Number(opts && opts.dy) || 0;
+        const width = Math.max(1, Number(opts && opts.width) || 360);
+        return dx > 0 && dx >= Math.min(96, width * 0.28) && dx >= Math.abs(dy) * 1.25;
+    }
+
     const api = {
         computeScrollState,
         computeTabbarHeight,
-        resolveActiveTabSection
+        resolveActiveTabSection,
+        shouldCloseDrawerSwipe
     };
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -182,6 +190,75 @@
             });
         }
 
+        // Swipe right to dismiss without stealing vertical scrolling from the drawer.
+        let swipe = null;
+        let suppressClickUntil = 0;
+        drawer.addEventListener('pointerdown', (e) => {
+            if (!drawer.classList.contains('open') || e.isPrimary === false || e.button !== 0) return;
+            swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+        }, { passive: true });
+
+        drawer.addEventListener('pointermove', (e) => {
+            if (!swipe || swipe.id !== e.pointerId) return;
+            const dx = e.clientX - swipe.x;
+            const dy = e.clientY - swipe.y;
+            if (!swipe.active) {
+                if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                if (dx <= 0 || Math.abs(dx) <= Math.abs(dy)) {
+                    swipe = null;
+                    return;
+                }
+                swipe.active = true;
+                drawer.classList.add('is-swiping');
+                try { drawer.setPointerCapture?.(e.pointerId); } catch (_) {}
+            }
+            const width = drawer.offsetWidth || 360;
+            drawer.style.transform = `translateX(${Math.max(0, Math.min(dx, width))}px)`;
+        }, { passive: true });
+
+        function finishDrawerSwipe(event, cancelled) {
+            if (!swipe || swipe.id !== event.pointerId) return;
+            const dx = event.clientX - swipe.x;
+            const dy = event.clientY - swipe.y;
+            const wasActive = swipe.active;
+            swipe = null;
+            drawer.classList.remove('is-swiping');
+            drawer.style.transform = '';
+            try { drawer.releasePointerCapture?.(event.pointerId); } catch (_) {}
+            if (!wasActive || cancelled) return;
+            if (shouldCloseDrawerSwipe({ dx, dy, width: drawer.offsetWidth || 360 })) {
+                suppressClickUntil = Date.now() + 350;
+                if (typeof window.toggleDrawer === 'function') window.toggleDrawer(false);
+            }
+        }
+
+        drawer.addEventListener('pointerup', (event) => finishDrawerSwipe(event, false), { passive: true });
+        drawer.addEventListener('pointercancel', (event) => finishDrawerSwipe(event, true), { passive: true });
+        drawer.addEventListener('click', (event) => {
+            if (Date.now() >= suppressClickUntil) return;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
+
+        // Keep the hamburger notification dot in sync with the existing unread badge.
+        const alertBadge = document.getElementById('alertBadgeNav');
+        const menuDot = document.getElementById('navToggleDot');
+        function syncMenuNotificationDot() {
+            if (!menuDot) return;
+            const unread = Boolean(alertBadge && !alertBadge.hidden && String(alertBadge.textContent || '').trim() !== '0');
+            menuDot.hidden = !unread;
+        }
+        syncMenuNotificationDot();
+        if (alertBadge && menuDot && typeof MutationObserver === 'function') {
+            new MutationObserver(syncMenuNotificationDot).observe(alertBadge, {
+                attributes: true,
+                attributeFilter: ['hidden'],
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+        }
+
         // Focus trap inside drawer when open
         drawer.addEventListener('keydown', (e) => {
             if (!drawer.classList.contains('open')) return;
@@ -209,7 +286,13 @@
         if (themeBtn) {
             function syncThemeLabel() {
                 const cur = document.documentElement.getAttribute('data-theme') || 'light';
-                themeBtn.textContent = cur === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+                const dark = cur === 'dark';
+                const translate = typeof window.t === 'function'
+                    ? window.t
+                    : (key, fallback) => fallback || key;
+                themeBtn.textContent = translate(dark ? 'drawer.themeDark' : 'drawer.themeLight', dark ? 'Theme: Dark' : 'Theme: Light');
+                themeBtn.setAttribute('aria-label', translate(dark ? 'drawer.switchLight' : 'drawer.switchDark', dark ? 'Switch to light theme' : 'Switch to dark theme'));
+                themeBtn.setAttribute('title', themeBtn.getAttribute('aria-label'));
             }
             syncThemeLabel();
             themeBtn.addEventListener('click', () => {

@@ -73,6 +73,35 @@ function updateCartUI() {
             tLadder.innerHTML = `<span style="color:#16a34a;font-weight:700">🎉 Full Trolley Load (${trolleys} Trolleys) · 5% Bulk Discount Unlocked!</span>`;
         }
     }
+    updateEnquiryDock();
+}
+
+function updateEnquiryDock() {
+    const dock = document.getElementById('catalogEnquiryDock');
+    if (!dock) return;
+    const quantity = cart.reduce((sum, item) => sum + cartFiniteNumber(item.qty), 0);
+    const subtotal = cart.reduce((sum, item) => sum + cartFiniteNumber(item.price) * cartFiniteNumber(item.qty), 0);
+    const discount = typeof couponDiscount !== 'undefined' ? cartFiniteNumber(couponDiscount) : 0;
+    const amount = Math.max(0, subtotal - discount);
+    dock.hidden = cart.length === 0;
+    const count = document.getElementById('catalogDockCount');
+    const total = document.getElementById('catalogDockTotal');
+    if (count) count.textContent = (typeof currentLang !== 'undefined' && currentLang === 'hi'
+        ? `${quantity.toLocaleString('en-IN')} ईंट`
+        : `${quantity.toLocaleString('en-IN')} bricks`);
+    if (total) total.textContent = '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const whatsapp = document.getElementById('catalogDockWhatsapp');
+    if (whatsapp) {
+        const lines = cart.map(item => `${item.name} × ${item.qty} @ ₹${item.price}`).join('\n');
+        const message = (typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'नमस्ते, मैं यह सामान ऑर्डर करना चाहता/चाहती हूँ:' : 'Namaste, I would like to order:')
+            + `\n${lines}\n${typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'अनुमानित कुल' : 'Estimated total'}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+        whatsapp.href = `https://wa.me/919198923230?text=${encodeURIComponent(message)}`;
+    }
+}
+
+function cartFiniteNumber(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
 }
 
 function openCart() {

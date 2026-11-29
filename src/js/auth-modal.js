@@ -310,10 +310,20 @@ function updateAuthUI() {
         if (typeof fillAccountPopupIdentity === 'function') fillAccountPopupIdentity(user);
         else if (typeof refreshAccountPopupStats === 'function') refreshAccountPopupStats();
 
+        const drawerName = document.getElementById('drawerUserName');
+        const drawerSubtitle = document.getElementById('drawerUserSub');
+        const drawerAvatar = document.getElementById('drawerUserAvatar');
+        if (drawerName) drawerName.textContent = user.name || t('drawer.guestName');
+        if (drawerSubtitle) drawerSubtitle.textContent = t('drawer.signedInSubtitle');
+        if (drawerAvatar) {
+            drawerAvatar.textContent = initial;
+            drawerAvatar.style.background = getAvatarBg(user.name);
+        }
+
         if (drawerAuth) {
             drawerAuth.innerHTML =
-                `<button type="button" class="btn btn-primary btn-full" onclick="openProfile();toggleDrawer()">My Account</button>` +
-                `<button type="button" class="btn btn-ghost btn-full" onclick="requestSignOut();toggleDrawer()">Sign Out (${sanitizeHTML(user.name?.split(' ')[0] || '')})</button>`;
+                `<button type="button" class="btn btn-primary btn-full" onclick="closeDrawerThen(function(){openProfile();})" data-i18n="auth.myProfile">My Account</button>` +
+                `<button type="button" class="btn btn-ghost btn-full" onclick="closeDrawerThen(function(){requestSignOut();})"><span data-i18n="auth.signOut">Sign Out</span><span class="drawer-signout-name">· ${sanitizeHTML(user.name?.split(' ')[0] || '')}</span></button>`;
         }
         const mnLabel = document.getElementById('mnProfileLabel');
         if (mnLabel) mnLabel.textContent = user.name?.split(' ')[0] || 'Me';
@@ -321,14 +331,30 @@ function updateAuthUI() {
         authBtns?.classList.remove('hidden');
         userMenu?.classList.add('hidden');
         closeUserDropdown();
+        const drawerName = document.getElementById('drawerUserName');
+        const drawerSubtitle = document.getElementById('drawerUserSub');
+        const drawerAvatar = document.getElementById('drawerUserAvatar');
+        if (drawerName) drawerName.textContent = t('drawer.guestName');
+        if (drawerSubtitle) drawerSubtitle.textContent = t('drawer.guestSubtitle');
+        if (drawerAvatar) {
+            drawerAvatar.textContent = 'G';
+            drawerAvatar.style.background = '';
+        }
         if (drawerAuth) {
             drawerAuth.innerHTML =
-                `<button type="button" class="btn btn-primary btn-full" onclick="openAuth('register');toggleDrawer()">Sign Up — Free</button>` +
-                `<button type="button" class="btn btn-outline btn-full" onclick="openAuth('login');toggleDrawer()">Sign In</button>`;
+                `<button type="button" class="btn btn-primary btn-full" onclick="closeDrawerThen(function(){openAuth('register');})" data-i18n="drawer.signUp">Sign Up — Free</button>` +
+                `<button type="button" class="btn btn-outline btn-full" onclick="closeDrawerThen(function(){openAuth('login');})" data-i18n="drawer.signIn">Sign In</button>`;
         }
         const mnLabel = document.getElementById('mnProfileLabel');
         if (mnLabel) mnLabel.textContent = 'Profile';
     }
+}
+
+function handleDrawerProfile() {
+    closeDrawerThen(function () {
+        if (typeof user !== 'undefined' && user) openProfile();
+        else openAuth('login');
+    });
 }
 
 function handleMobileProfile() {

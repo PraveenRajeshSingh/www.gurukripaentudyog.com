@@ -23,6 +23,15 @@
 const SITES_KEY = 'gb_saved_sites';
 const MAX_SITES = 12;
 
+function savedSiteText(key, fallback, vars) {
+    if (typeof t !== 'function') {
+        return String(fallback || key).replace(/\{(\w+)\}/g, (_, name) => vars && vars[name] != null ? String(vars[name]) : '');
+    }
+    const value = t(key, vars);
+    if (value && value !== key) return value;
+    return String(fallback || key).replace(/\{(\w+)\}/g, (_, name) => vars && vars[name] != null ? String(vars[name]) : '');
+}
+
 // ── Saved construction sites ─────────────────────────────────────
 const SavedSites = (function () {
 
@@ -87,9 +96,9 @@ const SavedSites = (function () {
         site.notes = String(site.notes || '').trim().slice(0, 120);
         site.updatedAt = Date.now();
 
-        if (site.nickname.length < 2) return { error: 'Give the site a name, e.g. "Jalalpur Site #2".' };
-        if (!validPincode(site.pincode)) return { error: 'Delivery pincode must be 6 digits.' };
-        if (rows.length >= MAX_SITES) return { error: 'Address book is full (' + MAX_SITES + ' sites). Delete one first.' };
+        if (site.nickname.length < 2) return { error: savedSiteText('savedSites.nameRequired', 'Give the site a name, e.g. "Jalalpur Site #2".') };
+        if (!validPincode(site.pincode)) return { error: savedSiteText('savedSites.pincodeInvalid', 'Delivery pincode must be 6 digits.') };
+        if (rows.length >= MAX_SITES) return { error: savedSiteText('savedSites.full', 'Address book is full ({n} sites). Delete one first.', { n: MAX_SITES }) };
 
         // First site saved is automatically the default.
         if (!rows.length) site.isDefault = true;
@@ -104,11 +113,11 @@ const SavedSites = (function () {
     function update(id, patch) {
         const rows = list();
         const at = rows.findIndex((s) => String(s.id) === String(id));
-        if (at < 0) return { error: 'Site not found.' };
+        if (at < 0) return { error: savedSiteText('savedSites.notFound', 'Site not found.') };
         const next = Object.assign({}, rows[at], patch || {}, { updatedAt: Date.now() });
         next.pincode = String(next.pincode || '').trim();
-        if (next.nickname && next.nickname.trim().length < 2) return { error: 'Site name is too short.' };
-        if (!validPincode(next.pincode)) return { error: 'Delivery pincode must be 6 digits.' };
+        if (next.nickname && next.nickname.trim().length < 2) return { error: savedSiteText('savedSites.nameShort', 'Site name is too short.') };
+        if (!validPincode(next.pincode)) return { error: savedSiteText('savedSites.pincodeInvalid', 'Delivery pincode must be 6 digits.') };
         if (patch && patch.isDefault) rows.forEach((r) => { r.isDefault = false; });
         rows[at] = next;
         persist(rows);
@@ -137,17 +146,19 @@ const SavedSites = (function () {
     // One-line locality used by the profile quick-access tile.
     function localityHint() {
         const rows = list();
-        if (!rows.length) return 'None yet';
+        if (!rows.length) return savedSiteText('savedSites.none', 'None yet');
         const def = defaultSite();
-        const town = (def && (def.city || def.pincode)) || 'site';
+        const town = (def && (def.city || def.pincode)) || savedSiteText('savedSites.site', 'site');
         return rows.length === 1
             ? String(town)
-            : rows.length + ' sites · ' + String(town);
+            : savedSiteText('savedSites.locality', '{n} sites · {town}', { n: rows.length, town });
     }
 
     // ── Rendering ────────────────────────────────────────────────
     function roadLabel(v) {
-        return v === 'narrow' ? 'Narrow lane · mini trolley' : 'Wide road · truck / trolley';
+        return v === 'narrow'
+            ? savedSiteText('savedSites.roadNarrow', 'Narrow lane · mini trolley')
+            : savedSiteText('savedSites.roadWide', 'Wide road · truck / trolley');
     }
 
     function cardHtml(s, opts) {
@@ -155,23 +166,23 @@ const SavedSites = (function () {
         const id = sanitizeHTML(s.id);
         const actions = [];
         if (o.picker) {
-            actions.push(`<button type="button" class="site-card__btn site-card__btn--use" onclick="useSavedSite('${id}')">Deliver here</button>`);
+            actions.push(`<button type="button" class="site-card__btn site-card__btn--use" onclick="useSavedSite('${id}')">${sanitizeHTML(savedSiteText('savedSites.deliverHere', 'Deliver here'))}</button>`);
         } else {
             if (!s.isDefault) {
-                actions.push(`<button type="button" class="site-card__btn" onclick="makeSavedSiteDefault('${id}')">Set as default</button>`);
+                actions.push(`<button type="button" class="site-card__btn" onclick="makeSavedSiteDefault('${id}')">${sanitizeHTML(savedSiteText('savedSites.setDefault', 'Set as default'))}</button>`);
             }
-            actions.push(`<button type="button" class="site-card__btn" onclick="editSavedSite('${id}')">Edit</button>`);
-            actions.push(`<button type="button" class="site-card__btn site-card__btn--del" onclick="deleteSavedSite('${id}')">Delete</button>`);
+            actions.push(`<button type="button" class="site-card__btn" onclick="editSavedSite('${id}')">${sanitizeHTML(savedSiteText('savedSites.edit', 'Edit'))}</button>`);
+            actions.push(`<button type="button" class="site-card__btn site-card__btn--del" onclick="deleteSavedSite('${id}')">${sanitizeHTML(savedSiteText('savedSites.delete', 'Delete'))}</button>`);
         }
         return `
             <div class="site-card${s.isDefault ? ' site-card--default' : ''}" data-site-id="${id}">
                 <div class="site-card__head">
                     <span class="site-card__name">${sanitizeHTML(s.nickname)}</span>
-                    ${s.isDefault ? '<span class="site-card__flag">Default</span>' : ''}
+                    ${s.isDefault ? `<span class="site-card__flag">${sanitizeHTML(savedSiteText('savedSites.default', 'Default'))}</span>` : ''}
                 </div>
-                <p class="site-card__addr">${sanitizeHTML(s.address || 'No street address saved.')}</p>
+                <p class="site-card__addr">${sanitizeHTML(s.address || savedSiteText('savedSites.noStreet', 'No street address saved.'))}</p>
                 <p class="site-card__meta">${sanitizeHTML(s.city || '')}${s.pincode ? ' · ' + sanitizeHTML(s.pincode) : ''}</p>
-                <p class="site-card__road">${roadLabel(s.roadAccess)}${s.notes ? ' · ' + sanitizeHTML(s.notes) : ''}</p>
+                <p class="site-card__road">${sanitizeHTML(roadLabel(s.roadAccess))}${s.notes ? ' · ' + sanitizeHTML(s.notes) : ''}</p>
                 <div class="site-card__actions">${actions.join('')}</div>
             </div>`;
     }
@@ -181,7 +192,10 @@ const SavedSites = (function () {
         if (!box) return;
         const rows = list();
         if (!rows.length) {
-            box.innerHTML = `<div class="site-empty">${(opts && opts.emptyText) || 'No saved sites yet. Save a site once and every future order can reuse its pincode and road access.'}</div>`;
+            const empty = opts && Object.prototype.hasOwnProperty.call(opts, 'emptyText')
+                ? opts.emptyText
+                : savedSiteText('profile.sites.empty', 'No saved sites yet. Save a site once and every future order can reuse its pincode and road access.');
+            box.innerHTML = `<div class="site-empty">${sanitizeHTML(empty)}</div>`;
             return;
         }
         box.innerHTML = `<div class="site-grid">${rows.map((s) => cardHtml(s, opts)).join('')}</div>`;
@@ -262,7 +276,7 @@ function saveConstructionSite() {
         const panel = document.getElementById(id);
         if (panel) panel.classList.add('hidden');
     });
-    showToast('"' + res.site.nickname + '" saved to your sites on this device.', 'success');
+    showToast(savedSiteText('savedSites.saved', '"{name}" saved to your sites on this device.', { name: res.site.nickname }), 'success');
     if (typeof renderAccountHub === 'function' && document.getElementById('profileModal')?.classList.contains('open')) renderAccountHub();
 }
 
@@ -270,17 +284,17 @@ function saveConstructionSite() {
 async function addSiteFromProfile() {
     if (!user) { openAuth('login'); return; }
     if (!window.GBDialogs) return;
-    const nickname = await GBDialogs.prompt({ title: 'Add saved site', label: 'Site name', placeholder: 'e.g. Jalalpur Site #2', required: true, confirmLabel: 'Next' });
+    const nickname = await GBDialogs.prompt({ title: savedSiteText('savedSites.addTitle', 'Add saved site'), label: savedSiteText('savedSites.nameLabel', 'Site name'), placeholder: savedSiteText('savedSites.namePlaceholder', 'e.g. Jalalpur Site #2'), required: true, confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (nickname === null) return;
-    const address = await GBDialogs.prompt({ title: 'Add saved site', label: 'Street / village / landmark', value: user.address || '', confirmLabel: 'Next' });
+    const address = await GBDialogs.prompt({ title: savedSiteText('savedSites.addTitle', 'Add saved site'), label: savedSiteText('savedSites.addressLabel', 'Street / village / landmark'), value: user.address || '', confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (address === null) return;
-    const pincode = await GBDialogs.prompt({ title: 'Add saved site', label: 'Delivery pincode (6 digits)', confirmLabel: 'Next' });
+    const pincode = await GBDialogs.prompt({ title: savedSiteText('savedSites.addTitle', 'Add saved site'), label: savedSiteText('savedSites.pincodeLabel', 'Delivery pincode (6 digits)'), confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (pincode === null) return;
     const road = await GBDialogs.prompt({
-        title: 'Add saved site',
-        label: 'Road access at the plot',
+        title: savedSiteText('savedSites.addTitle', 'Add saved site'),
+        label: savedSiteText('savedSites.roadLabel', 'Road access at the plot'),
         value: 'wide',
-        message: 'Type "narrow" for a village lane; anything else means a truck can reach it.'
+        message: savedSiteText('savedSites.roadMessage', 'Type "narrow" for a village lane; anything else means a truck can reach it.')
     });
     if (road === null) return;
 
@@ -292,7 +306,7 @@ async function addSiteFromProfile() {
         roadAccess: /narrow/i.test(road) ? 'narrow' : 'wide'
     });
     if (res.error) { showToast(res.error, 'error'); return; }
-    showToast('"' + res.site.nickname + '" added to your sites.', 'success');
+    showToast(savedSiteText('savedSites.added', '"{name}" added to your sites.', { name: res.site.nickname }), 'success');
     if (typeof renderAccountHub === 'function') renderAccountHub();
 }
 
@@ -301,35 +315,35 @@ function renderSavedSites() { SavedSites.renderAll(); }
 async function editSavedSite(id) {
     const s = SavedSites.get(id);
     if (!s || !window.GBDialogs) return;
-    const nickname = await GBDialogs.prompt({ title: 'Edit saved site', label: 'Site name', value: s.nickname, required: true, confirmLabel: 'Next' });
+    const nickname = await GBDialogs.prompt({ title: savedSiteText('savedSites.editTitle', 'Edit saved site'), label: savedSiteText('savedSites.nameLabel', 'Site name'), value: s.nickname, required: true, confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (nickname === null) return;
-    const address = await GBDialogs.prompt({ title: 'Edit saved site', label: 'Street / landmark', value: s.address || '', confirmLabel: 'Next' });
+    const address = await GBDialogs.prompt({ title: savedSiteText('savedSites.editTitle', 'Edit saved site'), label: savedSiteText('savedSites.editAddressLabel', 'Street / landmark'), value: s.address || '', confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (address === null) return;
-    const pincode = await GBDialogs.prompt({ title: 'Edit saved site', label: 'Delivery pincode', value: s.pincode || '' });
+    const pincode = await GBDialogs.prompt({ title: savedSiteText('savedSites.editTitle', 'Edit saved site'), label: savedSiteText('savedSites.editPincodeLabel', 'Delivery pincode'), value: s.pincode || '', confirmLabel: savedSiteText('savedSites.next', 'Next') });
     if (pincode === null) return;
     const res = SavedSites.update(id, { nickname: nickname.trim(), address: address.trim(), pincode: pincode.trim() });
     if (res.error) { showToast(res.error, 'error'); return; }
-    showToast('Site updated.', 'success');
+    showToast(savedSiteText('savedSites.updated', 'Site updated.'), 'success');
 }
 
 function deleteSavedSite(id) {
     const s = SavedSites.get(id);
     if (!s || !window.GBDialogs) return;
     GBDialogs.confirm({
-        title: 'Remove saved site?',
-        message: 'Remove "' + s.nickname + '" from your saved sites on this device?',
-        confirmLabel: 'Remove',
+        title: savedSiteText('savedSites.removeTitle', 'Remove saved site?'),
+        message: savedSiteText('savedSites.removeMessage', 'Remove "{name}" from your saved sites on this device?', { name: s.nickname }),
+        confirmLabel: savedSiteText('savedSites.removeConfirm', 'Remove'),
         danger: true
     }).then(function (go) {
         if (!go) return;
         SavedSites.remove(id);
-        showToast('Site removed from this device.', 'success');
+        showToast(savedSiteText('savedSites.removed', 'Site removed from this device.'), 'success');
     });
 }
 
 function makeSavedSiteDefault(id) {
     SavedSites.setDefault(id);
-    showToast('Default delivery site updated.', 'success');
+    showToast(savedSiteText('savedSites.defaultUpdated', 'Default delivery site updated.'), 'success');
 }
 
 // Fills the checkout delivery block from a saved site.
@@ -347,7 +361,7 @@ function useSavedSite(id) {
     document.querySelectorAll('#coSiteChips .site-card').forEach((c) => c.classList.remove('site-card--picked'));
     const chip = document.querySelector('#coSiteChips [data-site-id="' + s.id + '"]');
     if (chip) chip.classList.add('site-card--picked');
-    showToast('Delivering to ' + s.nickname + ' (' + s.pincode + ').', 'success');
+    showToast(savedSiteText('savedSites.deliveringTo', 'Delivering to {name} ({pincode}).', { name: s.nickname, pincode: s.pincode }), 'success');
 }
 
 // ── Buyer profile: account type + GST business info ──────────────
@@ -379,12 +393,24 @@ const BuyerProfile = (function () {
     // business name is on file — not a government verification.
     function badge() {
         if (type() === 'contractor' && isGstSaved()) {
-            return { label: 'GST Business · Number Valid', tone: 'verified', title: 'GSTIN format validated on this device. The yard confirms registration before issuing a tax invoice.' };
+            return {
+                label: savedSiteText('profile.badge.verified', 'GST Business · Number Valid'),
+                tone: 'verified',
+                title: savedSiteText('profile.gst.note', 'What the tick means: the number is checked on this device against the Indian GSTIN structure. It is not a government verification — the yard confirms the registration before a tax invoice is issued.')
+            };
         }
         if (type() === 'contractor') {
-            return { label: 'Contractor · Add GSTIN', tone: 'pending', title: 'Add your GSTIN to receive GST invoices with your business name.' };
+            return {
+                label: savedSiteText('profile.badge.pending', 'Contractor · Add GSTIN'),
+                tone: 'pending',
+                title: savedSiteText('profile.gst.addPrompt', 'Add the 15-character GSTIN so the yard can bill your firm by name.')
+            };
         }
-        return { label: 'Retail Buyer', tone: 'neutral', title: 'Home and individual orders. Switch to GST business for tax invoices.' };
+        return {
+            label: savedSiteText('profile.badge.retail', 'Retail Buyer'),
+            tone: 'neutral',
+            title: savedSiteText('profile.gst.retailNote', 'Home owner or individual. Supply on a plain cash bill.')
+        };
     }
 
     function piecesOrdered() {
@@ -393,7 +419,7 @@ const BuyerProfile = (function () {
     }
 
     function saveFromForm() {
-        if (!user) return { error: 'Sign in first.' };
+        if (!user) return { error: savedSiteText('savedSites.signIn', 'Sign in first.') };
         const typeEl = document.querySelector('input[name="buyerType"]:checked');
         const gstinEl = document.getElementById('editGstin');
         const bizEl = document.getElementById('editBusinessName');
@@ -403,8 +429,8 @@ const BuyerProfile = (function () {
         const gstin = gstinEl ? gstinEl.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '') : '';
         const business = bizEl ? bizEl.value.trim() : '';
 
-        if (gstin && !GSTIN_RE.test(gstin)) return { error: 'That GSTIN does not look right — 15 characters, e.g. 09AAACG1234A1Z5.' };
-        if (nextType === 'contractor' && !gstin && !business) return { error: 'For a GST business, enter the business name or the GSTIN.' };
+        if (gstin && !GSTIN_RE.test(gstin)) return { error: savedSiteText('savedSites.gstInvalid', 'That GSTIN does not look right — 15 characters, e.g. 09AAACG1234A1Z5.') };
+        if (nextType === 'contractor' && !gstin && !business) return { error: savedSiteText('savedSites.businessRequired', 'For a GST business, enter the business name or the GSTIN.') };
 
         user.buyerType = nextType;
         user.gstin = gstin;

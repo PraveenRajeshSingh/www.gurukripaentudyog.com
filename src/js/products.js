@@ -26,6 +26,7 @@ const _heartSVG = (filled) => filled
     : `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
 
 const _cartSVG = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>`;
+const _checkSVG = `<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
 
 const _eyeSVG = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
@@ -43,193 +44,583 @@ function waOrderURL(name, qty) {
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 }
 
-// Trolley price data keyed by category
-const TROLLEY_PRICES = { 'awwal': 28200, 'laal-peti': 25000 };
-
-// Search is another catalog filter. Keep its results in the same render path as
-// category, price and sort so clearing or changing one control cannot resurrect
-// products excluded by another.
+// Catalog state is shared by chips, sidebar, search, sort and pagination.
+const CATALOG_PRICE_MIN = 5;
+const CATALOG_PRICE_MAX = 15;
+const CATALOG_PAGE_SIZE = 12;
+const CATEGORY_DEFS = [
+    { id: 'shiv-eent', key: 'catalog.category.shivEent' },
+    { id: 'awwal', key: 'catalog.category.awwal' },
+    { id: 'laal-peti', key: 'catalog.category.laalPeti' },
+    { id: 'premium', key: 'catalog.category.premium' },
+    { id: 'standard', key: 'catalog.category.standard' },
+    { id: 'machine-made', key: 'catalog.category.machineMade' }
+];
+const CAT_LABELS = {
+    'shiv-eent': 'Shiv Eent', 'awwal': 'Awwal', 'laal-peti': 'Laal Peti',
+    'premium': 'First Class', 'standard': 'Standard', 'machine-made': 'Machine Made'
+};
+const GRADE_GROUPS = ['a', 'heavy', 'first', 'standard', 'machine'];
+const DISPATCH_GROUPS = ['same-day', 'scheduled'];
+const catalogState = {
+    categories: [], minPrice: CATALOG_PRICE_MIN, maxPrice: CATALOG_PRICE_MAX,
+    dispatch: [], grades: [], sort: 'default', density: 'compact', page: 1, initialized: false
+};
+const catalogDraftState = {
+    categories: [], minPrice: CATALOG_PRICE_MIN, maxPrice: CATALOG_PRICE_MAX,
+    dispatch: [], grades: []
+};
+const renderedProductCards = new Map();
 let currentSearchQuery = '';
 let currentSearchResults = null;
+let catalogFilterTimer = 0;
 
-// Category display labels
-const CAT_LABELS = {
-    'shiv-eent': 'Shiv Eent',
-    'awwal': 'Awwal ईंट',
-    'laal-peti': 'Laal Peti',
-    'premium': 'Premium',
-    'standard': 'Standard',
-    'machine-made': 'Machine Made'
-};
-
-function renderProductCard(p) {
-    const isWish = wishlist.includes(p.id);
-    const name = sanitizeHTML(p.name);
-    const desc = sanitizeHTML(p.desc);
-    const catLabel = CAT_LABELS[p.category] || sanitizeHTML(p.category);
-    const fullStars = Math.floor(p.rating);
-    const starHTML = Array.from({length:5}, (_,i) => _starSVG(i < fullStars)).join('');
-    const trolleyPrice = TROLLEY_PRICES[p.category] || Math.round(p.price * 4000);
-    const discountPct = p.oldPrice ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 14;
-    const unitLabel = (p.unit || 'per piece').replace(/^per\s+/i, '').trim() || 'piece';
-    const per1000 = Math.round(p.price * 1000).toLocaleString('en-IN');
-    const stockCls = p.stock === 'low-stock' ? 'low' : (p.stock === 'out-of-stock' ? 'out' : 'in');
-    const stockTxt = sanitizeHTML(p.stockText || (p.stock === 'in-stock' ? 'In Stock (10k+) · Chamber #3 Live' : 'Limited Stock'));
-
-    return `
-    <article class="product-card industrial-card fade-in" data-category="${sanitizeHTML(p.category)}" data-product-id="${p.id}">
-      <div class="product-card-media">
-        <img class="product-card-img" src="${p.img}" alt="${name}" loading="lazy" decoding="async" width="320" height="240" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;">
-        <!-- Badges and the wishlist control share one flow row, so the heart
-             can never land on top of a badge, the image caption or the price. -->
-        <div class="card-media-bar">
-            <div class="card-pill-tags">
-                ${p.badge ? `<span class="product-pill-badge best-seller">${sanitizeHTML(p.badge)}</span>` : '<span class="product-pill-badge best-seller">Grade-A</span>'}
-                <span class="product-pill-badge discount">-${discountPct}%</span>
-            </div>
-            <button type="button" class="wishlist-btn ${isWish ? 'active' : ''}" data-wish-id="${p.id}"
-                aria-pressed="${isWish ? 'true' : 'false'}"
-                aria-label="${isWish ? 'Remove ' + name + ' from wishlist' : 'Add ' + name + ' to wishlist'}">
-                ${_heartSVG(isWish)}
-            </button>
-        </div>
-      </div>
-
-      <div class="product-card-body">
-        <div class="product-card-rating">
-          <span class="product-card-stars" role="img" aria-label="${p.rating} out of 5 stars">${starHTML}</span>
-          <span class="product-card-rating-num">(${p.reviews || 48})</span>
-        </div>
-
-        <h3 class="product-card-name">
-          <button type="button" class="product-card-name-btn" onclick="openProductDetail(${p.id})">${name}</button>
-        </h3>
-
-        <p class="product-card-desc">${desc}</p>
-
-        <div class="product-card-price-row">
-          <div class="price-val-group">
-            <span class="product-price-current">₹${p.price}</span>
-            ${p.oldPrice ? `<span class="product-price-old">₹${p.oldPrice}</span>` : `<span class="product-price-old">₹${(p.price * 1.15).toFixed(1)}</span>`}
-          </div>
-          <span class="product-price-unit">/ ${unitLabel}</span>
-        </div>
-
-        <div class="product-per1000">≈ ₹${per1000} per 1,000 pcs · Min 100 pcs</div>
-        <div class="product-stock-status ${stockCls}">
-          <span class="stock-status-dot" aria-hidden="true"></span>
-          <span>${stockTxt}</span>
-        </div>
-
-        <div class="product-trolley-badge">Trolley Rate: <strong>₹${trolleyPrice.toLocaleString('en-IN')}</strong> (4k pcs)</div>
-
-        <div class="product-delivery-meta">
-            <span class="product-delivery-meta__label">${_truckSVG} Same-day dispatch</span>
-            <button type="button" class="link-btn" onclick="openPincodeModal('${name}')">Check Delivery ${_chevRightSVG}</button>
-        </div>
-
-        <div class="product-card-actions">
-          <button type="button" class="product-add-btn btn-full" aria-label="Add ${name} to cart" onclick="handleAddToCart(this, ${p.id})">
-            ${_cartSVG}<span class="pa-btn-full">${typeof t === 'function' ? t('products.addToCart') : 'Add to Cart'}</span><span class="pa-btn-short">${typeof t === 'function' ? t('product.add') : 'Add'}</span>
-          </button>
-          <a class="product-wa-btn" href="${waOrderURL(p.name, 1000)}" target="_blank" rel="noopener" aria-label="Order ${name} on WhatsApp" title="Order on WhatsApp">${_waSVG}</a>
-        </div>
-      </div>
-    </article>`;
+function isHindi() {
+    return typeof currentLang !== 'undefined' && currentLang === 'hi';
 }
 
-function getPriceLimit() {
-    const range = document.getElementById('filterPriceRange');
-    const max = parseFloat(range?.value);
-    return Number.isFinite(max) ? max : Infinity;
+function interpolateCatalogText(value, vars) {
+    let text = String(value || '');
+    if (vars) {
+        Object.keys(vars).forEach(name => {
+            text = text.split('{' + name + '}').join(vars[name] == null ? '' : String(vars[name]));
+        });
+    }
+    return text;
+}
+
+function catalogText(key, fallback, vars) {
+    if (typeof t !== 'function') return interpolateCatalogText(fallback, vars);
+    const value = t(key, vars);
+    return value && value !== key ? value : interpolateCatalogText(fallback, vars);
+}
+
+function categoryLabel(id) {
+    const def = CATEGORY_DEFS.find(item => item.id === id);
+    return def ? catalogText(def.key, CAT_LABELS[id] || id) : (CAT_LABELS[id] || id);
+}
+
+function productName(p) {
+    return isHindi() && p.name_hi ? p.name_hi : p.name;
+}
+
+function productDescription(p) {
+    return isHindi() && p.desc_hi ? p.desc_hi : p.desc;
+}
+
+function productGrade(p) {
+    return isHindi() && p.grade_hi ? p.grade_hi : (p.grade || p.name);
+}
+
+function productFeatures(p) {
+    return isHindi() && Array.isArray(p.features_hi) ? p.features_hi : (p.features || []);
+}
+
+function finiteNonNegative(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+}
+
+function discountPercent(price, mrp) {
+    const rate = finiteNonNegative(price);
+    const listPrice = finiteNonNegative(mrp);
+    if (!listPrice || rate >= listPrice) return 0;
+    return Math.max(0, Math.round((1 - rate / listPrice) * 100));
+}
+
+function formatRupee(value) {
+    const number = finiteNonNegative(value);
+    const fractionDigits = Number.isInteger(number) ? 0 : 2;
+    return new Intl.NumberFormat('en-IN', {
+        minimumFractionDigits: fractionDigits,
+        maximumFractionDigits: 2
+    }).format(number);
+}
+
+function perThousand(price) {
+    return finiteNonNegative(price) * 1000;
+}
+
+function trolleyPrice(product) {
+    const listed = finiteNonNegative(product && product.trolleyPrice);
+    return listed > 0 ? listed : finiteNonNegative(product && product.price) * 4000;
+}
+
+function clampQuantity(value, min = 100, step = 100) {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number <= 0) return min;
+    return Math.max(min, Math.round(number / step) * step);
+}
+
+function productGradeGroup(product) {
+    if (product.category === 'shiv-eent') return 'a';
+    if (product.category === 'awwal') return 'heavy';
+    if (product.category === 'machine-made') return 'machine';
+    if (product.category === 'premium') return 'first';
+    return 'standard';
+}
+
+function filterProductList(list, state) {
+    const categories = Array.isArray(state.categories) ? state.categories : [];
+    const dispatch = Array.isArray(state.dispatch) ? state.dispatch : [];
+    const grades = Array.isArray(state.grades) ? state.grades : [];
+    const min = finiteNonNegative(state.minPrice);
+    const max = finiteNonNegative(state.maxPrice);
+    return list.filter(product => {
+        const price = finiteNonNegative(product.price);
+        if (price < min || price > max) return false;
+        if (categories.length && !categories.includes(product.category)) return false;
+        if (dispatch.length && !dispatch.includes(product.dispatch)) return false;
+        if (grades.length && !grades.includes(productGradeGroup(product))) return false;
+        return true;
+    });
 }
 
 function sortProductList(list, sortBy) {
     const sorted = [...list];
     switch (sortBy) {
-        case 'price-asc':    sorted.sort((a, b) => a.price - b.price); break;
-        case 'price-desc':   sorted.sort((a, b) => b.price - a.price); break;
-        case 'name-asc':     sorted.sort((a, b) => a.name.localeCompare(b.name)); break;
-        case 'rating-desc':  sorted.sort((a, b) => b.rating - a.rating); break;
+        case 'price-asc': sorted.sort((a, b) => a.price - b.price); break;
+        case 'price-desc': sorted.sort((a, b) => b.price - a.price); break;
+        case 'name-asc': sorted.sort((a, b) => productName(a).localeCompare(productName(b))); break;
+        case 'newest': sorted.sort((a, b) => finiteNonNegative(b.newest) - finiteNonNegative(a.newest)); break;
+        case 'rating-desc': sorted.sort((a, b) => finiteNonNegative(b.rating) - finiteNonNegative(a.rating)); break;
     }
     return sorted;
 }
 
-function handlePriceRangeFilter(val) {
-    const range = document.getElementById('filterPriceRange');
-    if (range) range.value = val;
-    const max = getPriceLimit();
-    const label = document.getElementById('currentMaxPriceLabel');
-    if (label) label.textContent = `Up to ₹${max.toFixed(2)}`;
+function getPriceLimit() {
+    return finiteNonNegative(catalogState.maxPrice) || CATALOG_PRICE_MAX;
+}
+
+function imageVariant(path, width) {
+    if (!path) return '';
+    return width ? path.replace(/\.(webp|jpe?g|png)$/i, '-' + width + '.$1') : path;
+}
+
+function stockLabel(product) {
+    if (product.stock === 'low-stock') return catalogText('catalog.stock.low', 'Low stock');
+    if (product.stock === 'out-of-stock') return catalogText('catalog.stock.out', 'Out of stock');
+    return catalogText('catalog.stock.in', 'In stock');
+}
+
+function catalogFirstRowCount() {
+    if (catalogState.density === 'list') return 1;
+    const grid = document.getElementById('productsGrid');
+    if (grid && typeof getComputedStyle === 'function') {
+        const columns = getComputedStyle(grid).gridTemplateColumns;
+        const count = columns.split(/\s+/).filter(Boolean).length;
+        if (count > 0) return count;
+    }
+    const width = typeof window !== 'undefined' ? window.innerWidth : 390;
+    if (width < 600) return 2;
+    if (width < 900) return 3;
+    return 4;
+}
+
+function renderProductCard(product, index = 0) {
+    const isWish = Array.isArray(wishlist) && wishlist.includes(product.id);
+    const name = sanitizeHTML(productName(product));
+    const grade = sanitizeHTML(productGrade(product));
+    const size = sanitizeHTML(product.size || '9 × 4.5 × 3 in');
+    const price = finiteNonNegative(product.price);
+    const mrp = finiteNonNegative(product.mrp);
+    const discount = discountPercent(price, mrp);
+    const stockClass = product.stock === 'low-stock' ? 'low' : (product.stock === 'out-of-stock' ? 'out' : 'in');
+    const badge = product.badgeKey
+        ? catalogText(product.badgeKey, product.badge || productGrade(product))
+        : productGrade(product);
+    const image = product.img || 'src/assets/images/brick-product-1.jpg';
+    const webp = product.imageWebp || image;
+    const eager = index < catalogFirstRowCount();
+    const wishlistLabel = catalogText(isWish ? 'catalog.wishlist.remove' : 'catalog.wishlist.add',
+        isWish ? 'Remove ' + productName(product) + ' from wishlist' : 'Add ' + productName(product) + ' to wishlist',
+        { name: productName(product) });
+    const addLabel = catalogText('catalog.addLabel', 'Add ' + productName(product) + ' to cart', { name: productName(product) });
+    const whatsappLabel = catalogText('catalog.whatsapp', 'Order on WhatsApp');
+    const imageAlt = catalogText('catalog.imageAlt', productName(product) + ' brick', { name: productName(product) });
+    const outOfStock = product.stock === 'out-of-stock';
+
+    return `
+    <li class="product-card-item">
+      <article class="product-card industrial-card" data-category="${sanitizeHTML(product.category)}" data-product-id="${product.id}" data-render-key="${isHindi() ? 'hi' : 'en'}:${isWish ? '1' : '0'}">
+        <div class="product-card-media">
+          <button type="button" class="product-image-button" data-action="quick-view" data-product-id="${product.id}" aria-label="${sanitizeHTML(catalogText('catalog.quickView', 'Quick view'))}: ${name}">
+            <picture class="product-card-picture is-loading">
+              <source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px">
+              <img class="product-card-img" src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px" alt="${sanitizeHTML(imageAlt)}" width="640" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>
+            </picture>
+          </button>
+          <span class="product-pill-badge product-card-badge">${sanitizeHTML(badge)}</span>
+          <button type="button" class="wishlist-btn ${isWish ? 'active' : ''}" data-wish-id="${product.id}" aria-pressed="${isWish ? 'true' : 'false'}" aria-label="${sanitizeHTML(wishlistLabel)}">${_heartSVG(isWish)}</button>
+          ${discount >= 5 ? `<span class="product-discount-chip">-${discount}%</span>` : ''}
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-card-name"><button type="button" class="product-card-name-btn" data-action="quick-view" data-product-id="${product.id}">${name}</button></h3>
+          <div class="product-card-meta">
+            <span class="product-card-grade">${grade} <span aria-hidden="true">|</span> ${size}</span>
+            <span class="product-card-rating" aria-label="${product.rating} out of 5 stars"><span aria-hidden="true">★</span> ${product.rating} (${product.reviews || 0})</span>
+          </div>
+          <div class="product-card-price-row">
+            <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}</div>
+            <span class="product-price-unit">${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</span>
+          </div>
+          <div class="product-per1000">${sanitizeHTML(catalogText('catalog.perThousand', '₹{price} per 1,000 pcs', { price: formatRupee(perThousand(price)) }))}</div>
+          <div class="product-stock-status ${stockClass}"><span class="stock-status-dot" aria-hidden="true"></span><span>${sanitizeHTML(stockLabel(product))}</span></div>
+          <div class="product-card-actions">
+            <button type="button" class="product-add-btn" data-action="add-cart" data-product-id="${product.id}" aria-label="${sanitizeHTML(addLabel)}" ${outOfStock ? 'disabled' : ''}>${_cartSVG}<span>${sanitizeHTML(catalogText('catalog.add', 'Add'))}</span></button>
+            ${outOfStock
+                ? `<a class="product-wa-btn product-notify-btn" href="${waOrderURL(productName(product), product.minOrder || 100)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(catalogText('catalog.notify', 'Notify on WhatsApp'))}">${_waSVG}</a>`
+                : `<a class="product-wa-btn" href="${waOrderURL(productName(product), 1000)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(whatsappLabel)}" title="${sanitizeHTML(whatsappLabel)}">${_waSVG}</a>`}
+          </div>
+        </div>
+      </article>
+    </li>`;
+}
+
+function copyCatalogFilters(target, source) {
+    target.categories = [...source.categories];
+    target.dispatch = [...source.dispatch];
+    target.grades = [...source.grades];
+    target.minPrice = source.minPrice;
+    target.maxPrice = source.maxPrice;
+}
+
+function filterSheetIsOpen() {
+    return !!document.getElementById('catalogSidebar')?.classList?.contains('open');
+}
+
+function activeCatalogFilterState() {
+    return filterSheetIsOpen() ? catalogDraftState : catalogState;
+}
+
+function updateRangeControls(state = activeCatalogFilterState()) {
+    const min = document.getElementById('filterPriceMin');
+    const max = document.getElementById('filterPriceMax');
+    const legacy = document.getElementById('filterPriceRange');
+    if (min) min.value = String(state.minPrice);
+    if (max) max.value = String(state.maxPrice);
+    if (legacy) legacy.value = String(state.maxPrice);
+    const span = CATALOG_PRICE_MAX - CATALOG_PRICE_MIN;
+    const start = ((state.minPrice - CATALOG_PRICE_MIN) / span * 100) + '%';
+    const end = ((state.maxPrice - CATALOG_PRICE_MIN) / span * 100) + '%';
+    if (min?.style?.setProperty) min.style.setProperty('--range-start', start);
+    if (max?.style?.setProperty) max.style.setProperty('--range-start', end);
+    const minLabel = document.getElementById('currentMinPriceLabel');
+    const maxLabel = document.getElementById('currentMaxPriceLabel');
+    if (minLabel) minLabel.textContent = '₹' + formatRupee(state.minPrice);
+    if (maxLabel) maxLabel.textContent = '₹' + formatRupee(state.maxPrice);
+    const apply = document.getElementById('filterApplyLabel');
+    if (apply) {
+        const source = currentSearchQuery ? (currentSearchResults || []) : PRODUCTS;
+        apply.textContent = catalogText('catalog.apply', 'Show {n} products', { n: filterProductList(source, state).length });
+    }
+    const track = document.querySelector('.dual-range-track');
+    if (track?.style?.setProperty) {
+        track.style.setProperty('--range-start', start);
+        track.style.setProperty('--range-end', end);
+    }
+    document.querySelectorAll('[data-price-preset]').forEach(button => {
+        const active = Number(button.dataset.min) === state.minPrice && Number(button.dataset.max) === state.maxPrice;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    updateCatalogFilterCount();
+}
+
+function updateDraftCheckboxes() {
+    document.querySelectorAll('[data-dispatch-filter]').forEach(input => {
+        input.checked = catalogDraftState.dispatch.includes(input.dataset.dispatchFilter);
+    });
+    document.querySelectorAll('[data-grade-filter]').forEach(input => {
+        input.checked = catalogDraftState.grades.includes(input.dataset.gradeFilter);
+    });
+}
+
+function previewDraftFilters() {
+    updateRangeControls(catalogDraftState);
+}
+
+function finishFilterChange(state) {
+    state.page = 1;
+    if (state === catalogDraftState) previewDraftFilters();
+    else renderProducts();
+}
+
+function schedulePriceFilter() {
+    clearTimeout(catalogFilterTimer);
+    if (filterSheetIsOpen()) {
+        previewDraftFilters();
+        return;
+    }
+    catalogFilterTimer = setTimeout(() => {
+        if (!filterSheetIsOpen()) renderProducts();
+    }, 120);
+}
+
+function handlePriceRangeFilter(value) {
+    ensureCatalogState();
+    const state = activeCatalogFilterState();
+    state.maxPrice = Math.min(CATALOG_PRICE_MAX, Math.max(state.minPrice, finiteNonNegative(value) || CATALOG_PRICE_MAX));
+    state.page = 1;
+    schedulePriceFilter();
+}
+
+function handleMinPriceFilter(value) {
+    ensureCatalogState();
+    const state = activeCatalogFilterState();
+    state.minPrice = Math.min(state.maxPrice, Math.max(CATALOG_PRICE_MIN, finiteNonNegative(value) || CATALOG_PRICE_MIN));
+    state.page = 1;
+    schedulePriceFilter();
+}
+
+function applyPricePreset(min, max) {
+    ensureCatalogState();
+    const state = activeCatalogFilterState();
+    const nextMin = Math.max(CATALOG_PRICE_MIN, finiteNonNegative(min));
+    const nextMax = Math.min(CATALOG_PRICE_MAX, finiteNonNegative(max));
+    if (nextMin > nextMax) return;
+    state.minPrice = nextMin;
+    state.maxPrice = nextMax;
+    finishFilterChange(state);
+}
+
+function toggleCategoryFilter(category, checkbox) {
+    ensureCatalogState();
+    if (category === 'all') {
+        filterProducts('all');
+        return;
+    }
+    const selected = checkbox ? checkbox.checked : !catalogState.categories.includes(category);
+    catalogState.categories = selected
+        ? Array.from(new Set([...catalogState.categories, category]))
+        : catalogState.categories.filter(item => item !== category);
+    currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
+    finishFilterChange(catalogState);
+}
+
+function filterProducts(category) {
+    ensureCatalogState();
+    if (category === 'all') catalogState.categories = [];
+    else if (catalogState.categories.includes(category)) catalogState.categories = catalogState.categories.filter(item => item !== category);
+    else catalogState.categories = Array.from(new Set([...catalogState.categories, category]));
+    currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
+    finishFilterChange(catalogState);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('products')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
+function removeCategoryFilter(category) {
+    ensureCatalogState();
+    catalogState.categories = catalogState.categories.filter(item => item !== category);
+    currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
+    finishFilterChange(catalogState);
+}
+
+function toggleCatalogListFilter(type, value, checked) {
+    ensureCatalogState();
+    const state = activeCatalogFilterState();
+    const key = type === 'dispatch' ? 'dispatch' : 'grades';
+    state[key] = checked
+        ? Array.from(new Set([...state[key], value]))
+        : state[key].filter(item => item !== value);
+    finishFilterChange(state);
+}
+
+function removeCatalogListFilter(type, value) {
+    toggleCatalogListFilter(type, value, false);
+}
+
+function clearFilterSheetDraft() {
+    catalogDraftState.categories = [];
+    catalogDraftState.dispatch = [];
+    catalogDraftState.grades = [];
+    catalogDraftState.minPrice = CATALOG_PRICE_MIN;
+    catalogDraftState.maxPrice = CATALOG_PRICE_MAX;
+    updateDraftCheckboxes();
+    previewDraftFilters();
+}
+
+function applyProductFilters() {
+    ensureCatalogState();
+    copyCatalogFilters(catalogState, catalogDraftState);
+    currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
+    catalogState.page = 1;
+    renderProducts();
+    toggleFilterSheet(false);
+}
+
+function toggleFilterGroup(button) {
+    if (!button) return;
+    const body = document.getElementById(button.getAttribute('aria-controls'));
+    if (!body) return;
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(expanded));
+    body.hidden = !expanded;
+}
+
+function setCatalogDensity(density) {
+    ensureCatalogState();
+    if (!['compact', 'comfortable', 'list'].includes(density)) return;
+    catalogState.density = density;
+    try { localStorage.setItem('gb_catalog_density', density); } catch (_) { /* storage is optional */ }
     renderProducts();
 }
 
-function toggleCategoryFilter(cat, checkbox) {
-    if (cat === 'all') {
-        filterProducts('all');
-    } else {
-        filterProducts(cat);
-    }
+function updateCategoryControls() {
+    document.querySelectorAll('.filter-btn[data-category]').forEach(button => {
+        const category = button.dataset.category;
+        const active = category === 'all' ? catalogState.categories.length === 0 : catalogState.categories.includes(category);
+        const count = category === 'all'
+            ? PRODUCTS.length
+            : PRODUCTS.filter(product => product.category === category).length;
+        const countNode = button.querySelector('[data-category-count]');
+        if (countNode) countNode.textContent = String(count);
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-dispatch-filter]').forEach(input => {
+        input.checked = catalogState.dispatch.includes(input.dataset.dispatchFilter);
+    });
+    document.querySelectorAll('[data-grade-filter]').forEach(input => {
+        input.checked = catalogState.grades.includes(input.dataset.gradeFilter);
+    });
+    updateRangeControls();
 }
 
-function filterProducts(cat, btn) {
-    currentFilter = cat;
-    if (btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-    // Reset sort dropdown when filter changes
-    const sortEl = document.getElementById('productsSort');
-    if (sortEl) sortEl.value = 'default';
-    renderProducts(cat);
-    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+let categoryRailFrame = 0;
+function updateCategoryRailEdges() {
+    categoryRailFrame = 0;
+    const rail = document.querySelector('.products-filters');
+    if (!rail) return;
+    const overflow = rail.scrollWidth - rail.clientWidth > 2;
+    rail.classList.toggle('has-overflow', overflow);
+    rail.classList.toggle('at-start', rail.scrollLeft <= 2);
+    rail.classList.toggle('at-end', rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2);
 }
 
-function renderProductsSkeleton(count = 6) {
+function scheduleCategoryRailUpdate() {
+    if (categoryRailFrame || typeof window.requestAnimationFrame !== 'function') return;
+    categoryRailFrame = window.requestAnimationFrame(updateCategoryRailEdges);
+}
+
+function updateDensityControls() {
+    document.querySelectorAll('[data-density]').forEach(button => {
+        const active = button.dataset.density === catalogState.density;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.getElementById('productsGrid')?.classList?.toggle('density-' + catalogState.density, true);
+}
+
+function updateCatalogFilterCount() {
+    const count = catalogState.categories.length + catalogState.dispatch.length + catalogState.grades.length
+        + (catalogState.minPrice > CATALOG_PRICE_MIN || catalogState.maxPrice < CATALOG_PRICE_MAX ? 1 : 0);
+    const label = document.getElementById('filterCountLabel');
+    if (label) label.textContent = count ? String(count) : '';
+    const button = document.getElementById('catalogFilterButton');
+    if (button) button.setAttribute('aria-label', catalogText('catalog.filterCount', 'Filters ({n})', { n: count }));
+}
+
+function restoreCatalogState() {
+    let params = null;
+    try { params = new URLSearchParams(window.location.search || ''); } catch (_) { params = null; }
+    const validCategories = CATEGORY_DEFS.map(item => item.id);
+    const categories = params ? (params.get('category') || '').split(',').filter(id => validCategories.includes(id)) : [];
+    const dispatch = params ? (params.get('dispatch') || '').split(',').filter(id => DISPATCH_GROUPS.includes(id)) : [];
+    const grades = params ? (params.get('grade') || '').split(',').filter(id => GRADE_GROUPS.includes(id)) : [];
+    let density = params?.get('density') || '';
+    if (!density) {
+        try { density = localStorage.getItem('gb_catalog_density') || ''; } catch (_) { density = ''; }
+    }
+    const sort = params?.get('sort') || 'default';
+    catalogState.categories = Array.from(new Set(categories));
+    catalogState.dispatch = Array.from(new Set(dispatch));
+    catalogState.grades = Array.from(new Set(grades));
+    catalogState.minPrice = params ? Math.max(CATALOG_PRICE_MIN, Math.min(CATALOG_PRICE_MAX, finiteNonNegative(params.get('min')) || CATALOG_PRICE_MIN)) : CATALOG_PRICE_MIN;
+    catalogState.maxPrice = params ? Math.max(catalogState.minPrice, Math.min(CATALOG_PRICE_MAX, finiteNonNegative(params.get('max')) || CATALOG_PRICE_MAX)) : CATALOG_PRICE_MAX;
+    catalogState.density = ['compact', 'comfortable', 'list'].includes(density) ? density : 'compact';
+    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'rating-desc'].includes(sort) ? sort : 'default';
+    catalogState.page = 1;
+    currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
+}
+
+function ensureCatalogState() {
+    if (catalogState.initialized) return;
+    restoreCatalogState();
+    catalogState.initialized = true;
+    updateCategoryControls();
+    updateDensityControls();
+    const sort = document.getElementById('productsSort');
+    if (sort) sort.value = catalogState.sort;
+}
+
+function syncCatalogUrl() {
+    if (typeof history === 'undefined' || !history.replaceState || !window.location) return;
+    try {
+        const url = new URL(window.location.href);
+        const set = (key, value) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+        set('category', catalogState.categories.join(','));
+        set('min', catalogState.minPrice > CATALOG_PRICE_MIN ? String(catalogState.minPrice) : '');
+        set('max', catalogState.maxPrice < CATALOG_PRICE_MAX ? String(catalogState.maxPrice) : '');
+        set('dispatch', catalogState.dispatch.join(','));
+        set('grade', catalogState.grades.join(','));
+        set('sort', catalogState.sort !== 'default' ? catalogState.sort : '');
+        set('density', catalogState.density !== 'compact' ? catalogState.density : '');
+        set('q', currentSearchQuery);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) { /* URL synchronization must never block filtering */ }
+}
+
+function renderProductsSkeleton(count = 8) {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
     grid.setAttribute('aria-busy', 'true');
     grid.innerHTML = Array.from({ length: count }, () => `
-        <div class="product-card skeleton-card" aria-hidden="true">
-            <div class="skeleton-box skeleton-media"></div>
-            <div class="product-card-body">
-                <div class="skeleton-box skeleton-line skeleton-line--sm"></div>
-                <div class="skeleton-box skeleton-line skeleton-line--lg"></div>
-                <div class="skeleton-box skeleton-line"></div>
-                <div class="skeleton-box skeleton-line skeleton-line--md"></div>
-                <div class="skeleton-box skeleton-btn"></div>
+        <li class="product-card-item skeleton-card" aria-hidden="true">
+            <div class="product-card industrial-card">
+                <div class="skeleton-box skeleton-media"></div>
+                <div class="product-card-body">
+                    <div class="skeleton-box skeleton-line skeleton-line--sm"></div>
+                    <div class="skeleton-box skeleton-line skeleton-line--lg"></div>
+                    <div class="skeleton-box skeleton-line"></div>
+                    <div class="skeleton-box skeleton-line skeleton-line--md"></div>
+                    <div class="skeleton-box skeleton-btn"></div>
+                </div>
             </div>
-        </div>`).join('');
+        </li>`).join('');
 }
 
 function renderEmptyProductsHTML(msg) {
     return `
-        <div class="empty-state products-empty" style="grid-column:1/-1">
-            <div class="empty-state__illus" aria-hidden="true">
-                <svg width="72" height="56" viewBox="0 0 72 56" fill="none">
-                    <rect x="4" y="6" width="28" height="12" rx="3" fill="#9a2a1a" opacity=".85"/>
-                    <rect x="36" y="6" width="32" height="12" rx="3" fill="#c2410c" opacity=".85"/>
-                    <rect x="14" y="22" width="32" height="12" rx="3" fill="#f59e0b" opacity=".85"/>
-                    <rect x="50" y="22" width="18" height="12" rx="3" fill="#9a2a1a" opacity=".7"/>
-                    <rect x="4" y="38" width="28" height="12" rx="3" fill="#c2410c" opacity=".65"/>
-                    <rect x="36" y="38" width="32" height="12" rx="3" fill="#9a2a1a" opacity=".65"/>
-                </svg>
+        <li class="product-card-item products-empty">
+            <div class="empty-state products-empty-state">
+                <div class="empty-state__illus" aria-hidden="true">
+                    <svg width="72" height="56" viewBox="0 0 72 56" fill="none">
+                        <rect x="4" y="6" width="28" height="12" rx="3" fill="#9a2a1a" opacity=".85"/>
+                        <rect x="36" y="6" width="32" height="12" rx="3" fill="#c2410c" opacity=".85"/>
+                        <rect x="14" y="22" width="32" height="12" rx="3" fill="#f59e0b" opacity=".85"/>
+                        <rect x="50" y="22" width="18" height="12" rx="3" fill="#9a2a1a" opacity=".7"/>
+                        <rect x="4" y="38" width="28" height="12" rx="3" fill="#c2410c" opacity=".65"/>
+                        <rect x="36" y="38" width="32" height="12" rx="3" fill="#9a2a1a" opacity=".65"/>
+                    </svg>
+                </div>
+                <h3 class="empty-state__title">${sanitizeHTML(msg || catalogText('catalog.emptyTitle', 'No bricks match these filters'))}</h3>
+                <p class="empty-state__desc">${sanitizeHTML(catalogText('catalog.emptyText', 'Try another category or widen the price range.'))}</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="resetProductFilters()">${sanitizeHTML(catalogText('catalog.clearFilters', 'Clear filters'))}</button>
             </div>
-            <h3 class="empty-state__title">${sanitizeHTML(msg || 'No bricks match these filters')}</h3>
-            <p class="empty-state__desc">Try clearing a category or increasing the maximum price per brick.</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="resetProductFilters()">Show All Bricks</button>
-        </div>`;
+        </li>`;
 }
 
 function resetPriceFilter() {
-    const range = document.getElementById('filterPriceRange');
-    if (range) range.value = range.max || '15';
-    const label = document.getElementById('currentMaxPriceLabel');
-    if (label) label.textContent = 'Up to ₹15.00';
+    ensureCatalogState();
+    catalogState.minPrice = CATALOG_PRICE_MIN;
+    catalogState.maxPrice = CATALOG_PRICE_MAX;
+    catalogState.page = 1;
     renderProducts();
 }
 
 function clearProductSearch() {
+    ensureCatalogState();
     currentSearchQuery = '';
     currentSearchResults = null;
     const input = document.getElementById('navSearch');
@@ -238,70 +629,214 @@ function clearProductSearch() {
 }
 
 function resetProductFilters() {
+    ensureCatalogState();
+    if (filterSheetIsOpen()) {
+        clearFilterSheetDraft();
+        return;
+    }
+    clearTimeout(catalogFilterTimer);
     currentSearchQuery = '';
     currentSearchResults = null;
+    catalogState.categories = [];
+    catalogState.dispatch = [];
+    catalogState.grades = [];
+    catalogState.minPrice = CATALOG_PRICE_MIN;
+    catalogState.maxPrice = CATALOG_PRICE_MAX;
+    catalogState.page = 1;
+    currentFilter = 'all';
     const input = document.getElementById('navSearch');
     if (input) input.value = '';
-    resetPriceFilter();
-    filterProducts('all', document.querySelector('.products-filters .filter-btn'));
+    renderProducts();
+}
+
+function catalogListLabel(type, value) {
+    if (type === 'dispatch') {
+        return catalogText(value === 'same-day' ? 'catalog.dispatch.sameDay' : 'catalog.dispatch.scheduled', value);
+    }
+    const keys = {
+        a: 'catalog.grade.a', heavy: 'catalog.grade.heavy', first: 'catalog.grade.first',
+        standard: 'catalog.grade.standard', machine: 'catalog.grade.machine'
+    };
+    return catalogText(keys[value] || '', value);
 }
 
 function renderActiveFilterChips() {
     const host = document.getElementById('activeFilterChips');
     if (!host) return;
     const chips = [];
-    if (currentFilter && currentFilter !== 'all') {
-        chips.push(`<button type="button" class="active-filter-chip" onclick="filterProducts('all', document.querySelector('.products-filters .filter-btn'))">Category: ${sanitizeHTML(CAT_LABELS[currentFilter] || currentFilter)} <span aria-hidden="true">✕</span></button>`);
+    catalogState.categories.forEach(category => {
+        const label = categoryLabel(category);
+        chips.push(`<button type="button" class="active-filter-chip" onclick="removeCategoryFilter('${category}')" aria-label="${sanitizeHTML(catalogText('catalog.removeFilter', 'Remove {name}', { name: label }))}">${sanitizeHTML(label)} <span aria-hidden="true">✕</span></button>`);
+    });
+    if (catalogState.minPrice > CATALOG_PRICE_MIN || catalogState.maxPrice < CATALOG_PRICE_MAX) {
+        const price = catalogState.minPrice > CATALOG_PRICE_MIN
+            ? `${catalogText('catalog.minPrice', 'Min ₹{price}', { price: formatRupee(catalogState.minPrice) })} · ${catalogText('catalog.maxPrice', 'Max ₹{price}', { price: formatRupee(catalogState.maxPrice) })}`
+            : catalogText('catalog.maxPrice', 'Max ₹{price}', { price: formatRupee(catalogState.maxPrice) });
+        chips.push(`<button type="button" class="active-filter-chip" onclick="resetPriceFilter()" aria-label="${sanitizeHTML(catalogText('catalog.removeFilter', 'Remove {name}', { name: price }))}">${sanitizeHTML(price)}${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))} <span aria-hidden="true">✕</span></button>`);
     }
-    const range = document.getElementById('filterPriceRange');
-    if (range && parseFloat(range.value) < parseFloat(range.max || '15')) {
-        chips.push(`<button type="button" class="active-filter-chip" onclick="resetPriceFilter()">Max ₹${parseFloat(range.value).toFixed(2)}/pc <span aria-hidden="true">✕</span></button>`);
-    }
+    catalogState.dispatch.forEach(value => {
+        const label = catalogListLabel('dispatch', value);
+        chips.push(`<button type="button" class="active-filter-chip" onclick="removeCatalogListFilter('dispatch', '${value}')" aria-label="${sanitizeHTML(catalogText('catalog.removeFilter', 'Remove {name}', { name: label }))}">${sanitizeHTML(label)} <span aria-hidden="true">✕</span></button>`);
+    });
+    catalogState.grades.forEach(value => {
+        const label = catalogListLabel('grade', value);
+        chips.push(`<button type="button" class="active-filter-chip" onclick="removeCatalogListFilter('grade', '${value}')" aria-label="${sanitizeHTML(catalogText('catalog.removeFilter', 'Remove {name}', { name: label }))}">${sanitizeHTML(label)} <span aria-hidden="true">✕</span></button>`);
+    });
     if (currentSearchQuery) {
-        chips.push(`<button type="button" class="active-filter-chip" onclick="clearProductSearch()">Search: ${sanitizeHTML(currentSearchQuery)} <span aria-hidden="true">✕</span></button>`);
+        const label = catalogText('catalog.search', 'Search') + ': ' + currentSearchQuery;
+        chips.push(`<button type="button" class="active-filter-chip" onclick="clearProductSearch()">${sanitizeHTML(label)} <span aria-hidden="true">✕</span></button>`);
     }
+    if (chips.length) chips.push(`<button type="button" class="active-filter-chip active-filter-chip--clear" onclick="resetProductFilters()">${sanitizeHTML(catalogText('catalog.clearAll', 'Clear all'))}</button>`);
     host.innerHTML = chips.join('');
     host.hidden = chips.length === 0;
+}
+
+function updateCardImagePriority(item, index, firstRowCount = catalogFirstRowCount()) {
+    const img = item.querySelector?.('.product-card-img');
+    if (!img) return;
+    img.loading = index < firstRowCount ? 'eager' : 'lazy';
+    if (index === 0) img.setAttribute('fetchpriority', 'high');
+    else img.removeAttribute('fetchpriority');
+}
+
+function syncProductImageStates(root) {
+    if (!root?.querySelectorAll) return;
+    root.querySelectorAll('.product-card-picture.is-loading').forEach(picture => {
+        const img = picture.querySelector('.product-card-img');
+        if (!img) return;
+        if (img.complete) {
+            if (img.naturalWidth > 0) {
+                picture.classList.remove('is-loading');
+                picture.classList.add('is-loaded');
+            } else {
+                handleProductImageError(img);
+            }
+        }
+    });
+}
+
+function handleProductImageLoad(img) {
+    const picture = img.closest?.('.product-card-picture');
+    if (!picture) return;
+    picture.classList.remove('is-loading', 'is-error');
+    picture.classList.add('is-loaded');
+}
+
+function handleProductImageError(img) {
+    if (!img || img.dataset.failed === '1') return;
+    img.dataset.failed = '1';
+    const picture = img.closest?.('.product-card-picture');
+    picture?.classList.remove('is-loading');
+    picture?.classList.add('is-error');
+    img.removeAttribute('srcset');
+    picture?.querySelectorAll('source').forEach(source => source.removeAttribute('srcset'));
+    img.src = BRICK_PLACEHOLDER_SVG;
+}
+
+function updateCatalogLoadMore(shown, total) {
+    const host = document.getElementById('catalogLoadMore');
+    if (!host) return;
+    host.hidden = shown >= total;
+    const button = document.getElementById('loadMoreProducts');
+    if (button) {
+        button.textContent = catalogText('catalog.loadMore', 'Load more');
+        button.setAttribute('aria-label', catalogText('catalog.showing', 'Showing {shown} of {total}', { shown, total }));
+    }
+}
+
+function loadMoreProducts() {
+    ensureCatalogState();
+    const firstNewIndex = catalogState.page * CATALOG_PAGE_SIZE;
+    catalogState.page += 1;
+    renderProducts();
+    const grid = document.getElementById('productsGrid');
+    const firstNewCard = grid?.querySelectorAll?.('.product-card-item')[firstNewIndex];
+    const target = firstNewCard?.querySelector?.('.product-card-name-btn');
+    if (target && typeof target.focus === 'function') target.focus();
 }
 
 function renderProducts(filter, options = {}) {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
-    if (typeof filter === 'string') currentFilter = filter;
+    ensureCatalogState();
+    if (typeof filter === 'string') {
+        catalogState.categories = filter === 'all' ? [] : (CATEGORY_DEFS.some(item => item.id === filter) ? [filter] : []);
+        currentFilter = catalogState.categories.length ? catalogState.categories[0] : 'all';
+        catalogState.page = 1;
+    }
     if (Object.prototype.hasOwnProperty.call(options, 'query')) {
         currentSearchQuery = String(options.query || '').trim();
         currentSearchResults = currentSearchQuery && Array.isArray(options.products)
             ? options.products.slice()
             : null;
+        catalogState.page = 1;
     }
+    if (options.sortBy) catalogState.sort = options.sortBy;
 
     const source = currentSearchQuery ? (currentSearchResults || []) : PRODUCTS;
-    const maxPrice = getPriceLimit();
-    let filtered = source.filter(p =>
-        p.price <= maxPrice && (currentFilter === 'all' || p.category === currentFilter)
-    );
-    const sortBy = options.sortBy || document.getElementById('productsSort')?.value || 'default';
-    filtered = sortProductList(filtered, sortBy);
-
+    const filtered = sortProductList(filterProductList(source, catalogState), catalogState.sort);
+    const visible = filtered.slice(0, catalogState.page * CATALOG_PAGE_SIZE);
     const count = document.getElementById('productsCount');
+    const live = document.getElementById('catalogLiveRegion');
+    const countText = filtered.length === 1
+        ? catalogText('catalog.countOne', '1 product')
+        : catalogText('catalog.count', '{n} products', { n: filtered.length });
+    if (count) count.textContent = countText;
+    if (live) live.textContent = catalogText('catalog.showing', 'Showing {shown} of {total}', { shown: visible.length, total: filtered.length });
+
+    updateCategoryControls();
+    updateDensityControls();
+    scheduleCategoryRailUpdate();
     renderActiveFilterChips();
+    updateCatalogLoadMore(visible.length, filtered.length);
+    syncCatalogUrl();
+    grid.setAttribute('aria-busy', 'false');
+
     if (!filtered.length) {
         const emptyMsg = currentSearchQuery
-            ? `No bricks matching "${currentSearchQuery}"`
-            : (typeof t === 'function' ? t('products.empty') : 'No products found in this category.');
+            ? `${catalogText('catalog.emptyTitle', 'No bricks match these filters')}: ${currentSearchQuery}`
+            : catalogText('catalog.emptyTitle', 'No bricks match these filters');
         grid.innerHTML = renderEmptyProductsHTML(emptyMsg);
-        grid.setAttribute('aria-busy', 'false');
-        if (count) count.textContent = '0 products';
         return;
     }
-    if (count) count.textContent = filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
-    grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
-    grid.setAttribute('aria-busy', 'false');
+
+    ['compact', 'comfortable', 'list'].forEach(density => grid.classList?.remove('density-' + density));
+    grid.classList?.add('density-' + catalogState.density);
+
+    // The Node test harness intentionally has no DOM implementation. Keep a
+    // small string-render fallback while browsers reuse keyed card nodes so a
+    // filter or sort never reloads an image that is already on screen.
+    if (typeof document.createElement !== 'function' || typeof grid.querySelectorAll !== 'function' || typeof grid.replaceChildren !== 'function') {
+        grid.innerHTML = visible.map((product, index) => renderProductCard(product, index)).join('');
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const firstRowCount = catalogFirstRowCount();
+    visible.forEach((product, index) => {
+        const key = String(product.id);
+        const renderKey = `${isHindi() ? 'hi' : 'en'}:${Array.isArray(wishlist) && wishlist.includes(product.id) ? '1' : '0'}`;
+        let item = renderedProductCards.get(key);
+        const article = item?.querySelector?.('.product-card');
+        if (!item || article?.dataset.renderKey !== renderKey) {
+            const template = document.createElement('template');
+            template.innerHTML = renderProductCard(product, index);
+            item = template.content.firstElementChild;
+            renderedProductCards.set(key, item);
+        }
+        updateCardImagePriority(item, index, firstRowCount);
+        fragment.appendChild(item);
+    });
+    grid.replaceChildren(fragment);
+    syncProductImageStates(grid);
 }
 
 function sortProducts(sortBy) {
+    ensureCatalogState();
+    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'rating-desc'].includes(sortBy) ? sortBy : 'default';
+    catalogState.page = 1;
     const sortEl = document.getElementById('productsSort');
-    if (sortEl) sortEl.value = sortBy;
+    if (sortEl) sortEl.value = catalogState.sort;
     renderProducts();
 }
 
@@ -318,26 +853,72 @@ function handleAddToCart(btn, id) {
     btn.dataset.busy = '1';
     btn.setAttribute('aria-disabled', 'true');
     triggerCartBounce(btn);
+    const originalContent = btn.innerHTML;
+    btn.classList.add('is-added');
+    btn.innerHTML = `${_checkSVG}<span>${sanitizeHTML(catalogText('catalog.added', 'Added'))}</span>`;
     addToCart(id);
+    if (window.GBiOS && typeof GBiOS.island === 'function') GBiOS.island(catalogText('catalog.toast.added', 'Added to enquiry'));
     if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
     setTimeout(function () {
         btn.dataset.busy = '0';
         btn.removeAttribute('aria-disabled');
+        btn.classList.remove('is-added');
+        if (btn.isConnected) btn.innerHTML = originalContent;
     }, 450);
 }
 
-// Mobile/app filter bottom sheet — the desktop sidebar becomes a slide-up sheet
-// on small screens so phone users keep full filtering without a shrunk desktop.
-function toggleFilterSheet(force) {
+// The same sidebar is a sticky desktop panel and a staged mobile bottom sheet.
+function filterSheetUsesMobileLayout() {
+    return !window.matchMedia || window.matchMedia('(max-width: 899px)').matches;
+}
+
+function syncFilterSheetMode() {
     const sb = document.getElementById('catalogSidebar');
     if (!sb) return;
+    const mobile = filterSheetUsesMobileLayout();
+    const open = mobile && sb.classList.contains('open');
+    sb.setAttribute?.('role', mobile ? 'dialog' : 'complementary');
+    if (mobile) sb.setAttribute?.('aria-modal', 'true');
+    else sb.removeAttribute?.('aria-modal');
+    sb.setAttribute?.('aria-hidden', String(!open));
+    if ('inert' in sb) sb.inert = !open;
     const bd = document.getElementById('filterSheetBackdrop');
-    const btn = document.querySelector('.mobile-filter-toggle');
-    const isOpen = (typeof force === 'boolean') ? force : !sb.classList.contains('open');
+    if (!mobile) {
+        sb.classList.remove('open');
+        bd?.classList.remove('open');
+    }
+}
+
+function toggleFilterSheet(force) {
+    const sb = document.getElementById('catalogSidebar');
+    if (!sb || !filterSheetUsesMobileLayout()) return;
+    const wasOpen = sb.classList.contains('open');
+    const isOpen = (typeof force === 'boolean') ? force : !wasOpen;
+    if (isOpen === wasOpen) return;
+    const bd = document.getElementById('filterSheetBackdrop');
+    const btn = document.getElementById('catalogFilterButton');
+    if (isOpen) {
+        copyCatalogFilters(catalogDraftState, catalogState);
+        updateDraftCheckboxes();
+        updateRangeControls(catalogDraftState);
+    }
     sb.classList.toggle('open', isOpen);
     if (bd) bd.classList.toggle('open', isOpen);
-    isOpen ? overlayLock() : overlayUnlock();
+    sb.setAttribute?.('aria-hidden', String(!isOpen));
+    if ('inert' in sb) sb.inert = !isOpen;
+    if (isOpen) overlayLock();
+    else overlayUnlock();
     if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) sb.querySelector?.('.filter-sheet-close')?.focus?.({ preventScroll: true });
+    else btn?.focus?.({ preventScroll: true });
+}
+
+syncFilterSheetMode();
+if (window.matchMedia) {
+    const filterLayoutQuery = window.matchMedia('(max-width: 899px)');
+    if (typeof filterLayoutQuery.addEventListener === 'function') {
+        filterLayoutQuery.addEventListener('change', syncFilterSheetMode);
+    }
 }
 
 const PD_GRADES = {
@@ -348,59 +929,98 @@ const PD_GRADES = {
     'machine-made': [['Machine Wirecut', 11], ['Premium Red', 10], ['Grade-A / Shiv Eent', 12]],
     'standard': [['Standard', 8], ['Laal Peti', 6.25], ['Awwal', 7.05]]
 };
+const PD_GRADE_HI = {
+    'Grade-A / Shiv Eent': 'ग्रेड-A / शिव ईंट', 'Premium Red': 'प्रीमियम लाल',
+    'Standard': 'स्टैंडर्ड', 'Awwal': 'आव्वल', 'Laal Peti': 'लाल पेटी',
+    'Machine Wirecut': 'मशीन वायरकट'
+};
+
+function pdGradeLabel(name) {
+    if (!isHindi()) return name;
+    const product = PRODUCTS.find(item => item.name === name);
+    return PD_GRADE_HI[name] || (product ? productGrade(product) : name);
+}
+
+function selectedPdProduct() {
+    const content = document.getElementById('pdContent');
+    return PRODUCTS.find(item => item.id === Number(content?.dataset.productId));
+}
 
 function openProductDetail(id) {
-    const p = PRODUCTS.find(x => x.id === id);
+    const p = PRODUCTS.find(x => x.id === Number(id));
     if (!p) return;
     const content = document.getElementById('pdContent');
     if (!content) return;
     const baseGrades = PD_GRADES[p.category] || [[p.name, p.price]];
     const grades = baseGrades.some((grade) => grade[1] === p.price) ? baseGrades : [[p.name, p.price], ...baseGrades];
-    const gallery = [p.img, p.category === 'standard' ? 'src/assets/images/brick_product_1.png' : 'src/assets/images/brick_product_2.png', 'src/assets/images/gurukripaEnt.jpg'];
-    const trolleyPrice = TROLLEY_PRICES[p.category] || Math.round(p.price * 4000);
+    const related = PRODUCTS.filter(item => item.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 2);
+    const galleryProducts = [p, ...related];
+    const minOrder = finiteNonNegative(p.minOrder) || 100;
     content.dataset.productId = String(p.id);
     content.dataset.grade = grades[0][0];
+    content.dataset.unitPrice = String(grades[0][1]);
+    content.dataset.minOrder = String(minOrder);
     content.innerHTML = `
         <div class="pd-layout">
-            <div>
-                <div class="pd-gallery" aria-label="${sanitizeHTML(p.name)} image gallery">
-                    ${gallery.map((src, i) => `<figure><img src="${src}" alt="${sanitizeHTML(p.name)} view ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"><figcaption>${i ? 'Material and yard detail' : 'Selected brick grade'}</figcaption></figure>`).join('')}
+            <section class="pd-gallery-column">
+                <div class="pd-gallery" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
+                    ${galleryProducts.map((item, i) => {
+                        const image = item.img || 'src/assets/images/brick-product-1.jpg';
+                        const webp = item.imageWebp || image;
+                        return `<figure><picture class="pd-gallery-picture"><source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 767px) 100vw, 440px"><img src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 767px) 100vw, 440px" alt="${sanitizeHTML(productName(p))} — ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"></picture><figcaption>${i ? sanitizeHTML(productName(related[i - 1])) : sanitizeHTML(productGrade(p))}</figcaption></figure>`;
+                    }).join('')}
                 </div>
-                <div class="pd-section-title">Specifications</div>
+                <div class="pd-gallery-dots" role="group" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
+                    ${galleryProducts.map((_, i) => `<button type="button" class="${i === 0 ? 'is-active' : ''}" data-gallery-dot="${i}" aria-label="${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}
+                </div>
+                <div class="pd-section-title">${sanitizeHTML(catalogText('catalog.quick.specs', 'Specifications'))}</div>
                 <div class="pd-spec-wrap">
-                    <table class="pd-spec-table"><thead><tr><th scope="col">Specification</th><th scope="col">Detail</th></tr></thead><tbody>
-                        <tr><td>Material</td><td>Red clay masonry brick</td></tr>
-                        <tr><td>Nominal size</td><td>230 × 110 × 70 mm</td></tr>
-                        <tr><td>Selected grade</td><td id="pdSpecGrade">${sanitizeHTML(grades[0][0])}</td></tr>
-                        <tr><td>Trolley load</td><td>4,000 bricks</td></tr>
-                        <tr><td>Listed trolley rate</td><td>₹${trolleyPrice.toLocaleString('en-IN')}</td></tr>
-                        <tr><td>Stock</td><td>${sanitizeHTML(p.stockText || 'In Stock')}</td></tr>
+                    <table class="pd-spec-table"><tbody>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.material', 'Material'))}</td><td>${sanitizeHTML(catalogText('catalog.quick.materialValue', 'Red clay masonry brick'))}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.size', 'Nominal size'))}</td><td>${sanitizeHTML(p.size || '230 × 110 × 70 mm')}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.selectedGrade', 'Selected grade'))}</td><td id="pdSpecGrade">${sanitizeHTML(pdGradeLabel(grades[0][0]))}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.trolleyLoad', 'Trolley load'))}</td><td>4,000 ${sanitizeHTML(catalogText('studio.bricks', 'Bricks'))}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.trolleyRate', 'Trolley rate'))}</td><td id="pdTrolleyRate">₹${formatRupee(trolleyPrice(p))}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.stock', 'Stock'))}</td><td>${sanitizeHTML(stockLabel(p))}</td></tr>
                     </tbody></table>
                 </div>
-            </div>
-            <div>
-                <span class="sec-tag" style="margin-bottom:10px">${sanitizeHTML(p.category.replace('-', ' '))}</span>
-                <h3 class="pd-title">${sanitizeHTML(p.name)}</h3>
-                <div class="pd-rating">${Array.from({length:5},(_,i)=>_starSVG(i < Math.floor(p.rating))).join('')}<span>${p.rating} · ${p.reviews} reviews</span></div>
-                <div class="pd-price" id="pdCurrentPrice">₹${p.price} <small>/ piece</small></div>
-                <p class="pd-copy">${sanitizeHTML(p.desc)}</p>
-                <div class="pd-section-title">Choose grade</div>
-                <div class="pd-grade-select" role="group" aria-label="Brick grade selector">
-                    ${grades.map((grade, i) => `<button type="button" class="pd-grade-option${i === 0 ? ' is-active' : ''}" data-grade-price="${grade[1]}" data-grade-name="${sanitizeHTML(grade[0])}" aria-pressed="${i === 0}"><strong>${sanitizeHTML(grade[0])}</strong><span>₹${grade[1]} / pc</span></button>`).join('')}
+            </section>
+            <section class="pd-info">
+                <span class="sec-tag">${sanitizeHTML(categoryLabel(p.category))}</span>
+                <h3 class="pd-title">${sanitizeHTML(productName(p))}</h3>
+                <div class="pd-rating">${Array.from({ length: 5 }, (_, i) => _starSVG(i < Math.floor(p.rating))).join('')}<span>${p.rating} · ${sanitizeHTML(catalogText('catalog.reviews', '{n} reviews', { n: p.reviews || 0 }))}</span></div>
+                <div class="pd-price" id="pdCurrentPrice">₹${formatRupee(p.price)} <small>${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</small></div>
+                <div class="pd-rate-summary">
+                    <span><strong id="pdPerThousandRate">₹${formatRupee(perThousand(p.price))}</strong> ${sanitizeHTML(catalogText('catalog.perThousandUnit', 'per 1,000 pcs'))}</span>
+                    <span><strong id="pdSummaryTrolleyRate">₹${formatRupee(trolleyPrice(p))}</strong> ${sanitizeHTML(catalogText('catalog.quick.trolleyRate', 'Trolley rate'))}</span>
                 </div>
-                <div class="pd-feature-list">${p.features.map(f => `<span>✓ ${sanitizeHTML(f)}</span>`).join('')}</div>
-                <div class="pd-qty-row"><span style="font-size:.82rem;font-weight:700">Quantity</span>
-                    <button type="button" class="qty-btn" onclick="changePdQty(-1)" aria-label="Decrease quantity">−</button>
-                    <input type="number" id="pdQty" class="qty-val" value="1000" min="100" step="100" inputmode="numeric" aria-label="Brick quantity">
-                    <button type="button" class="qty-btn" onclick="changePdQty(1)" aria-label="Increase quantity">+</button>
+                <p class="pd-copy">${sanitizeHTML(productDescription(p))}</p>
+                <div class="pd-section-title">${sanitizeHTML(catalogText('catalog.quick.chooseGrade', 'Choose grade'))}</div>
+                <div class="pd-grade-select" role="group" aria-label="${sanitizeHTML(catalogText('catalog.quick.chooseGrade', 'Choose grade'))}">
+                    ${grades.map((grade, i) => `<button type="button" class="pd-grade-option${i === 0 ? ' is-active' : ''}" data-grade-price="${grade[1]}" data-grade-name="${sanitizeHTML(grade[0])}" aria-pressed="${i === 0}"><strong>${sanitizeHTML(pdGradeLabel(grade[0]))}</strong><span>₹${formatRupee(grade[1])} ${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</span></button>`).join('')}
                 </div>
-                <div class="pd-sticky-bar">
-                    <div class="pd-sticky-bar__price" id="pdStickyPrice">₹${p.price}<small>per piece</small></div>
-                    <button type="button" class="ios-gradient-btn" onclick="addPdToCart()">${_cartSVG} Add to cart</button>
-                    <button type="button" class="pd-more-btn" data-open-product-actions aria-label="More product actions" aria-haspopup="dialog">•••</button>
+                <div class="pd-feature-list">${productFeatures(p).map(feature => `<span>✓ ${sanitizeHTML(feature)}</span>`).join('')}</div>
+                <div class="pd-quantity-block">
+                    <div class="pd-qty-row">
+                        <span>${sanitizeHTML(catalogText('catalog.quick.quantity', 'Quantity'))}</span>
+                        <div class="pd-qty-controls">
+                            <button type="button" class="qty-btn" onclick="changePdQty(-1)" aria-label="${sanitizeHTML(catalogText('catalog.quick.decrease', 'Decrease quantity'))}">−</button>
+                            <input type="number" id="pdQty" class="qty-val" value="${minOrder}" min="${minOrder}" step="100" inputmode="numeric" aria-label="${sanitizeHTML(catalogText('catalog.quick.quantity', 'Quantity'))}" oninput="updatePdTotals()" onblur="normalizePdQuantity()">
+                            <button type="button" class="qty-btn" onclick="changePdQty(1)" aria-label="${sanitizeHTML(catalogText('catalog.quick.increase', 'Increase quantity'))}">+</button>
+                        </div>
+                    </div>
+                    <p class="pd-min-order">${sanitizeHTML(catalogText('catalog.quick.minOrder', 'Minimum {n} bricks', { n: minOrder }))}</p>
+                    <div class="pd-total-row"><span>${sanitizeHTML(catalogText('catalog.quick.total', 'Estimated total'))}</span><strong id="pdEstimatedTotal">₹${formatRupee(p.price * minOrder)}</strong></div>
                 </div>
-                <button type="button" class="btn btn-outline btn-full" style="margin-top:12px;min-height:48px" onclick="GBiOS.openOrder(${p.id})">Add to enquiry</button>
-            </div>
+                <form class="pd-delivery" onsubmit="checkPdDelivery(event)">
+                    <div class="pd-section-title">${sanitizeHTML(catalogText('catalog.quick.delivery', 'Delivery estimate'))}</div>
+                    <div class="pd-delivery-controls">
+                        <input type="text" id="pdPincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="${sanitizeHTML(catalogText('catalog.quick.pincode', '6-digit pincode'))}" aria-label="${sanitizeHTML(catalogText('catalog.quick.pincode', '6-digit pincode'))}">
+                        <button type="submit" class="btn btn-outline btn-sm">${sanitizeHTML(catalogText('catalog.quick.checkDelivery', 'Check'))}</button>
+                    </div>
+                    <div id="pdDeliveryResult" class="pd-delivery-result" aria-live="polite">${sanitizeHTML(catalogText('catalog.quick.deliveryUnknown', 'Enter a valid pincode to check delivery.'))}</div>
+                </form>
+            </section>
         </div>`;
     const modal = document.getElementById('productModal');
     if (!modal) return;
@@ -408,7 +1028,48 @@ function openProductDetail(id) {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     modal.removeAttribute('inert');
+    const body = document.getElementById('productModalBody');
+    if (body) body.scrollTop = 0;
+    updatePdTotals();
     if (changed) overlayLock();
+}
+
+function refreshProductDetailLanguage() {
+    const content = document.getElementById('pdContent');
+    const modal = document.getElementById('productModal');
+    if (!content || !modal?.classList.contains('open') || !content.dataset.productId) return;
+
+    const id = content.dataset.productId;
+    const grade = content.dataset.grade;
+    const unitPrice = content.dataset.unitPrice;
+    const quantity = readPdQty();
+    const pincode = document.getElementById('pdPincode')?.value || '';
+    const deliveryChecked = document.getElementById('pdDeliveryResult')?.dataset.checked === '1';
+    const gallery = content.querySelector('.pd-gallery');
+    const galleryIndex = gallery?.clientWidth ? Math.round(gallery.scrollLeft / gallery.clientWidth) : 0;
+    const body = document.getElementById('productModalBody');
+    const scrollTop = body?.scrollTop || 0;
+
+    openProductDetail(id);
+    const restoredContent = document.getElementById('pdContent');
+    if (!restoredContent) return;
+    restoredContent.dataset.grade = grade;
+    restoredContent.dataset.unitPrice = unitPrice;
+    const qtyInput = document.getElementById('pdQty');
+    if (qtyInput) qtyInput.value = String(quantity);
+    restoredContent.querySelectorAll('.pd-grade-option').forEach((option) => {
+        const active = option.dataset.gradeName === grade;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    updatePdTotals();
+
+    const restoredPin = document.getElementById('pdPincode');
+    if (restoredPin) restoredPin.value = pincode;
+    if (deliveryChecked && pincode.length === 6) checkPdDelivery();
+    const restoredGallery = restoredContent.querySelector('.pd-gallery');
+    if (restoredGallery) restoredGallery.scrollLeft = restoredGallery.clientWidth * galleryIndex;
+    if (body) body.scrollTop = scrollTop;
 }
 
 function updatePdGrade(button) {
@@ -417,60 +1078,173 @@ function updatePdGrade(button) {
     const price = Number(button.dataset.gradePrice);
     if (!Number.isFinite(price) || price <= 0) return;
     content.dataset.grade = button.dataset.gradeName || 'Selected grade';
+    content.dataset.unitPrice = String(price);
     content.querySelectorAll('.pd-grade-option').forEach((option) => {
         const active = option === button;
         option.classList.toggle('is-active', active);
         option.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    const current = document.getElementById('pdCurrentPrice');
-    const sticky = document.getElementById('pdStickyPrice');
-    const spec = document.getElementById('pdSpecGrade');
-    if (current) current.innerHTML = `₹${price} <small>/ piece</small>`;
-    if (sticky) sticky.innerHTML = `₹${price}<small>per piece</small>`;
-    if (spec) spec.textContent = content.dataset.grade;
+    updatePdTotals();
 }
 
 function readPdQty() {
-    const qty = Number(document.getElementById('pdQty')?.value);
-    return Number.isInteger(qty) && qty >= 100 ? qty : null;
+    const content = document.getElementById('pdContent');
+    const min = finiteNonNegative(content?.dataset.minOrder) || 100;
+    return clampQuantity(document.getElementById('pdQty')?.value, min, 100);
+}
+
+function normalizePdQuantity() {
+    const input = document.getElementById('pdQty');
+    if (!input) return;
+    input.value = String(readPdQty());
+    updatePdTotals();
+}
+
+function updatePdTotals() {
+    const content = document.getElementById('pdContent');
+    const p = selectedPdProduct();
+    if (!content || !p) return;
+    const price = finiteNonNegative(content.dataset.unitPrice) || finiteNonNegative(p.price);
+    const qty = readPdQty();
+    const current = document.getElementById('pdCurrentPrice');
+    const footerPrice = document.getElementById('pdStickyPrice');
+    const spec = document.getElementById('pdSpecGrade');
+    const total = document.getElementById('pdEstimatedTotal');
+    const footerTotal = document.getElementById('pdFooterTotal');
+    const trolley = document.getElementById('pdTrolleyRate');
+    const perThousandRate = document.getElementById('pdPerThousandRate');
+    const summaryTrolleyRate = document.getElementById('pdSummaryTrolleyRate');
+    const resolvedTrolleyPrice = price === p.price ? trolleyPrice(p) : price * 4000;
+    if (current) current.innerHTML = `₹${formatRupee(price)} <small>${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</small>`;
+    if (footerPrice) footerPrice.innerHTML = `₹${formatRupee(price)}<small>${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</small>`;
+    if (spec) spec.textContent = pdGradeLabel(content.dataset.grade);
+    if (total) total.textContent = '₹' + formatRupee(price * qty);
+    if (footerTotal) footerTotal.textContent = '₹' + formatRupee(price * qty);
+    if (perThousandRate) perThousandRate.textContent = '₹' + formatRupee(perThousand(price));
+    if (summaryTrolleyRate) summaryTrolleyRate.textContent = '₹' + formatRupee(resolvedTrolleyPrice);
+    if (trolley) trolley.textContent = '₹' + formatRupee(resolvedTrolleyPrice);
+    const whatsapp = document.getElementById('pdWhatsappAction');
+    if (whatsapp) {
+        whatsapp.href = waOrderURL(`${productName(p)} — ${pdGradeLabel(content.dataset.grade)}`, qty);
+        whatsapp.setAttribute('aria-label', catalogText('catalog.whatsapp', 'Order on WhatsApp'));
+    }
+    const result = document.getElementById('pdDeliveryResult');
+    if (result?.dataset.checked === '1' && document.getElementById('pdPincode')?.value.length === 6) checkPdDelivery();
+}
+
+function checkPdDelivery(event) {
+    if (event) event.preventDefault();
+    const input = document.getElementById('pdPincode');
+    const result = document.getElementById('pdDeliveryResult');
+    if (!input || !result) return;
+    const pin = String(input.value || '').trim();
+    result.dataset.checked = pin.length === 6 ? '1' : '0';
+    if (typeof window.checkPincodeDelivery !== 'function') {
+        result.textContent = catalogText('catalog.quick.deliveryUnknown', 'Enter a valid pincode to check delivery.');
+        return;
+    }
+    const trolleys = Math.max(1, Math.ceil(readPdQty() / 4000));
+    const delivery = window.checkPincodeDelivery(pin, trolleys, 'trolley');
+    if (!delivery.found) {
+        result.textContent = delivery.error || catalogText('catalog.quick.deliveryUnknown', 'Enter a valid pincode to check delivery.');
+        return;
+    }
+    const freight = delivery.charge === 0
+        ? catalogText('catalog.quick.deliveryFree', 'Free delivery')
+        : `${catalogText('catalog.quick.deliveryCharge', 'Estimated freight')}: ₹${formatRupee(delivery.charge)}`;
+    result.innerHTML = `<strong>${sanitizeHTML(delivery.area)}</strong><span>${sanitizeHTML(delivery.zone)} · ${delivery.km} km</span><span>${sanitizeHTML(freight)}</span><span>${sanitizeHTML(delivery.eta)}</span><small>${sanitizeHTML(delivery.accessNotice)}</small>`;
 }
 
 function addPdToCart() {
     const content = document.getElementById('pdContent');
-    const p = PRODUCTS.find((item) => item.id === Number(content?.dataset.productId));
+    const p = selectedPdProduct();
+    if (!p || !content) return;
     const qty = readPdQty();
-    if (!p || qty === null) {
-        if (window.GBiOS) GBiOS.hud('Enter at least 100 whole bricks');
-        else showToast('Enter at least 100 whole bricks.', 'error');
-        return;
-    }
-    const active = content.querySelector('.pd-grade-option.is-active');
-    const price = Number(active?.dataset.gradePrice);
-    if (!Number.isFinite(price) || price <= 0) return;
+    const price = finiteNonNegative(content.dataset.unitPrice) || finiteNonNegative(p.price);
+    if (price <= 0) return;
     const existing = cart.find((item) => item.id === p.id);
     if (existing) { existing.qty += qty; existing.price = price; }
     else { cart.push({ ...p, price, grade: content.dataset.grade, qty }); }
     saveCart();
     updateCartUI();
     closeProductModal();
-    if (window.GBiOS) { GBiOS.island('Added to cart'); GBiOS.haptic(); }
-    showToast(t('toast.addedToCart', { name: sanitizeHTML(p.name) }), 'success');
+    if (window.GBiOS) { GBiOS.island(catalogText('catalog.add', 'Added')); GBiOS.haptic(); }
+    showToast(t('toast.addedToCart', { name: sanitizeHTML(productName(p)) }), 'success');
 }
+
+function addPdToEnquiry() {
+    const p = selectedPdProduct();
+    if (!p) return;
+    closeProductModal();
+    if (window.GBiOS && typeof GBiOS.openOrder === 'function') GBiOS.openOrder(p.id);
+    else window.open(waOrderURL(productName(p), readPdQty()), '_blank', 'noopener');
+}
+
+function selectPdGallery(index) {
+    const gallery = document.querySelector('#pdContent .pd-gallery');
+    if (!gallery) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gallery.scrollTo({ left: gallery.clientWidth * index, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+function updatePdGalleryDots(gallery) {
+    if (!gallery || !gallery.clientWidth) return;
+    const index = Math.max(0, Math.min(2, Math.round(gallery.scrollLeft / gallery.clientWidth)));
+    gallery.parentElement?.querySelectorAll('[data-gallery-dot]').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+}
+
+document.addEventListener('keydown', (event) => {
+    const sheet = document.getElementById('catalogSidebar');
+    if (!sheet?.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        toggleFilterSheet(false);
+        return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(sheet.querySelectorAll?.('button:not([disabled]), input:not([disabled]), select, a[href]') || [])
+        .filter(element => element.getClientRects?.().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
 
 document.addEventListener('click', (event) => {
     const grade = event.target.closest?.('.pd-grade-option');
-    if (grade) updatePdGrade(grade);
+    if (grade) { updatePdGrade(grade); return; }
+    const dot = event.target.closest?.('[data-gallery-dot]');
+    if (dot) { selectPdGallery(Number(dot.dataset.galleryDot)); return; }
+    const action = event.target.closest?.('[data-action]');
+    if (!action) return;
+    const id = Number(action.dataset.productId);
+    if (action.dataset.action === 'quick-view') openProductDetail(id);
+    if (action.dataset.action === 'add-cart') handleAddToCart(action, id);
 });
 
+document.addEventListener('scroll', (event) => {
+    if (event.target.classList?.contains('pd-gallery')) updatePdGalleryDots(event.target);
+    if (event.target.classList?.contains('products-filters')) scheduleCategoryRailUpdate();
+}, { passive: true, capture: true });
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', scheduleCategoryRailUpdate, { passive: true });
+}
+
 function changePdQty(d) {
-    const i = document.getElementById('pdQty');
-    if (!i) return;
-    const current = Number(i.value);
-    if (!Number.isInteger(current) || current < 100) {
-        if (window.GBiOS) GBiOS.hud('Enter at least 100 whole bricks');
-        return;
-    }
-    i.value = Math.max(100, current + d * 100);
+    const input = document.getElementById('pdQty');
+    if (!input) return;
+    const current = readPdQty();
+    input.value = String(Math.max(finiteNonNegative(document.getElementById('pdContent')?.dataset.minOrder) || 100, current + d * 100));
+    updatePdTotals();
 }
 
 function closeProductModal() {
@@ -485,6 +1259,14 @@ function closeProductModal() {
 function handleProductModalClick(e) {
     if (e.target.id === 'productModal') closeProductModal();
 }
+
+// Image events are delegated because cards are keyed and reordered in place.
+document.addEventListener('load', (event) => {
+    if (event.target.classList?.contains('product-card-img')) handleProductImageLoad(event.target);
+}, true);
+document.addEventListener('error', (event) => {
+    if (event.target.classList?.contains('product-card-img')) handleProductImageError(event.target);
+}, true);
 
 // Wishlist hearts are event-delegated: cards are re-rendered on every
 // filter/sort, so binding per-button would leak handlers.
@@ -507,5 +1289,8 @@ function toggleWishlist(id, btn) {
         setTimeout(() => btn.classList.remove('pop'), 400);
     }
     if (window.Platform) Platform.haptic('light');
+    if (wasAdded && window.GBiOS && typeof GBiOS.island === 'function') {
+        GBiOS.island(catalogText('catalog.toast.wishlist', 'Saved to wishlist'));
+    }
     showToast(wasAdded ? t('wishlist.added') : t('wishlist.removed'), wasAdded ? 'success' : '');
 }

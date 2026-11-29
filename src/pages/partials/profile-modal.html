@@ -1,291 +1,179 @@
-    <!-- ━━━━━━━━━━━━━━━━━ ACCOUNT HUB — PROFILE MODAL ━━━━━━━━━━━━━━━━━
-         Mobile: bottom sheet (grab handle, sticky header + tabs, scrolling
-         body, safe-area aware). Desktop: centred 620px dialog.
-         All geometry lives in refinements.css / overlays.css / popups.css - no inline styles,
-         because inline styles cannot respond to viewport or open mobile keyboard.
-    -->
-    <div class="modal-overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileHeaderName" onclick="handleProfileOverlayClick(event)">
-        <div class="modal-box modal-box--lg profile-modal-box">
-            <!-- Compact header card: who is buying + what proof is on file -->
-            <div class="profile-header">
-                <div class="profile-title-bar">
-                    <span class="profile-title-bar__label">My Account</span>
-                    <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" aria-label="Close profile">
+    <!-- ━━━━━━━━━━━━━━━━━━━ ACCOUNT HUB — PROFILE MODAL ━━━━━━━━━━━━━━━━━
+         Fixed header and tab rail are siblings of the single scrolling body.
+         Metrics, shortcuts and every account panel live inside that body. -->
+    <div class="modal-overlay profile-overlay" id="profileModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="profileHeaderName" inert onclick="handleProfileOverlayClick(event)">
+        <div class="modal-box modal-box--lg profile-modal-box profile-shell">
+            <header class="profile__header">
+                <div class="profile__grab" aria-hidden="true"></div>
+                <div class="profile__titlebar">
+                    <span class="profile__eyebrow" data-i18n="profile.title">My Account</span>
+                    <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" data-i18n-aria-label="profile.close" aria-label="Close profile" data-autofocus>
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <div class="profile-header-inner">
-                    <div class="profile-avatar-large" id="profileAvatarLg" aria-hidden="true">
-                        <span id="profileAvatarLetter">U</span>
-                    </div>
-                    <div class="profile-header-info">
+                <div class="profile__identity">
+                    <div class="profile-avatar-large" id="profileAvatarLg" aria-hidden="true"><span id="profileAvatarLetter">U</span></div>
+                    <div class="profile__identity-info">
                         <div class="profile-header-name" id="profileHeaderName">User</div>
                         <div class="profile-header-email" id="profileHeaderEmail">user@email.com</div>
                         <div class="profile-header-meta-row">
-                            <!-- Customer type + verification state, rendered by renderAccountHub() -->
                             <span class="profile-header-badge" id="profileBuyerBadge">
                                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                                 <span id="profileBuyerBadgeText">Retail Buyer</span>
                             </span>
-                            <button type="button" class="profile-header-edit" onclick="switchProfileTab('info');switchToEditProfile()">Edit Profile</button>
+                            <button type="button" class="profile-header-edit" onclick="switchProfileTab('info');switchToEditProfile()" data-i18n="profile.edit">Edit Profile</button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <!-- Quick account metrics — counted from this device's ledger -->
-            <div class="profile-hub-metrics">
-                <div class="hub-metric">
-                    <span class="hub-metric__val" id="profileStatOrders">0</span>
-                    <span class="hub-metric__label">Orders</span>
-                </div>
-                <div class="hub-metric hub-metric--accent">
-                    <span class="hub-metric__val" id="profileStatBricks">0</span>
-                    <span class="hub-metric__label">Bricks Ordered</span>
-                </div>
-                <div class="hub-metric hub-metric--ok">
-                    <span class="hub-metric__val" id="profileStatSites">0</span>
-                    <span class="hub-metric__label">Saved Sites</span>
-                </div>
-                <div class="hub-metric">
-                    <span class="hub-metric__val" id="profileStatWishlist">0</span>
-                    <span class="hub-metric__label">Wishlist</span>
-                </div>
-            </div>
-
-            <!-- Quick access grid (2x2) -->
-            <div class="hub-quick">
-                <button type="button" class="hub-tile" onclick="openProfileTab('orders')">
-                    <span class="hub-tile__top">
-                        <span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
-                        <span class="hub-tile__badge" id="hubOrdersBadge">0</span>
-                    </span>
-                    <span class="hub-tile__label">My Orders &amp; Invoices</span>
-                    <span class="hub-tile__meta" id="hubOrdersMeta">Track, reorder &amp; download bills</span>
+            <nav class="profile__tabs" role="tablist" aria-label="Account sections" data-i18n-aria-label="profile.sections" onkeydown="handleProfileTabKeydown(event)">
+                <button type="button" role="tab" id="profileTabInfo" class="profile-tab active" aria-controls="pTabInfo" aria-selected="true" tabindex="0" data-profile-tab="info" onclick="switchProfileTab('info',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="profile.tab.info">Account</span>
                 </button>
-                <button type="button" class="hub-tile" onclick="openProfileTab('sites')">
-                    <span class="hub-tile__top">
-                        <span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                        <span class="hub-tile__badge" id="hubSitesBadge">0</span>
-                    </span>
-                    <span class="hub-tile__label">Saved Construction Sites</span>
-                    <span class="hub-tile__meta" id="hubSitesMeta">None yet</span>
+                <button type="button" role="tab" id="profileTabOrders" class="profile-tab" aria-controls="pTabOrders" aria-selected="false" tabindex="-1" data-profile-tab="orders" onclick="switchProfileTab('orders',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span data-i18n="profile.tab.orders">Orders</span>
                 </button>
-                <button type="button" class="hub-tile" onclick="openProfileTab('wishlist')">
-                    <span class="hub-tile__top">
-                        <span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-                        <span class="hub-tile__badge" id="hubWishlistBadge">0</span>
-                    </span>
-                    <span class="hub-tile__label">Wishlist</span>
-                    <span class="hub-tile__meta">Bricks &amp; rates you are watching</span>
+                <button type="button" role="tab" id="profileTabEnquiries" class="profile-tab" aria-controls="pTabEnquiries" aria-selected="false" tabindex="-1" data-profile-tab="enquiries" onclick="switchProfileTab('enquiries',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span data-i18n="profile.tab.enquiries">Enquiries</span>
                 </button>
-                <button type="button" class="hub-tile" onclick="openProfileTab('enquiries')">
-                    <span class="hub-tile__top">
-                        <span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
-                        <span class="hub-tile__badge" id="hubEnquiryBadge">0</span>
-                    </span>
-                    <span class="hub-tile__label">Enquiries &amp; Quotations</span>
-                    <span class="hub-tile__meta" id="hubEnquiryMeta">RFQs logged on this device</span>
+                <button type="button" role="tab" id="profileTabSites" class="profile-tab" aria-controls="pTabSites" aria-selected="false" tabindex="-1" data-profile-tab="sites" onclick="switchProfileTab('sites',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="profile.tab.sites">Sites</span>
                 </button>
+                <button type="button" role="tab" id="profileTabWishlist" class="profile-tab" aria-controls="pTabWishlist" aria-selected="false" tabindex="-1" data-profile-tab="wishlist" onclick="switchProfileTab('wishlist',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span data-i18n="profile.tab.wishlist">Wishlist</span>
+                </button>
+                <button type="button" role="tab" id="profileTabGst" class="profile-tab" aria-controls="pTabGst" aria-selected="false" tabindex="-1" data-profile-tab="gst" onclick="switchProfileTab('gst',this)">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="profile.tab.gst">GST</span>
+                </button>
+            </nav>
+
+            <div class="profile__body modal-body profile-modal-body" id="profileBody" tabindex="-1">
+                <section class="profile-tab-panel active" id="pTabInfo" role="tabpanel" aria-labelledby="profileTabInfo" tabindex="0">
+                    <div class="profile__panel-inner">
+                        <div class="profile-hub-metrics" aria-label="Account summary" data-i18n-aria-label="profile.summary">
+                            <div class="hub-metric"><span class="hub-metric__val" id="profileStatOrders">0</span><span class="hub-metric__label" data-i18n="profile.stat.orders">Orders</span></div>
+                            <div class="hub-metric hub-metric--accent"><span class="hub-metric__val" id="profileStatBricks">0</span><span class="hub-metric__label" data-i18n="profile.stat.bricks">Bricks Ordered</span></div>
+                            <div class="hub-metric hub-metric--ok"><span class="hub-metric__val" id="profileStatSites">0</span><span class="hub-metric__label" data-i18n="profile.stat.sites">Saved Sites</span></div>
+                            <div class="hub-metric"><span class="hub-metric__val" id="profileStatWishlist">0</span><span class="hub-metric__label" data-i18n="profile.stat.wishlist">Wishlist</span></div>
+                        </div>
+
+                        <div class="hub-quick" aria-label="Quick account links" data-i18n-aria-label="profile.quickLinks">
+                            <button type="button" class="hub-tile" onclick="openProfileTab('orders')">
+                                <span class="hub-tile__top"><span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><span class="hub-tile__badge" id="hubOrdersBadge">0</span></span>
+                                <span class="hub-tile__label" data-i18n="profile.quick.orders">My Orders &amp; Invoices</span><span class="hub-tile__meta" id="hubOrdersMeta">Track, reorder &amp; download bills</span>
+                            </button>
+                            <button type="button" class="hub-tile" onclick="openProfileTab('sites')">
+                                <span class="hub-tile__top"><span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="hub-tile__badge" id="hubSitesBadge">0</span></span>
+                                <span class="hub-tile__label" data-i18n="profile.quick.sites">Saved Construction Sites</span><span class="hub-tile__meta" id="hubSitesMeta">None yet</span>
+                            </button>
+                            <button type="button" class="hub-tile" onclick="openProfileTab('wishlist')">
+                                <span class="hub-tile__top"><span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="hub-tile__badge" id="hubWishlistBadge">0</span></span>
+                                <span class="hub-tile__label" data-i18n="profile.quick.wishlist">Wishlist</span><span class="hub-tile__meta" data-i18n="profile.quick.wishlistMeta">Bricks &amp; rates you are watching</span>
+                            </button>
+                            <button type="button" class="hub-tile" onclick="openProfileTab('enquiries')">
+                                <span class="hub-tile__top"><span class="hub-tile__icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span><span class="hub-tile__badge" id="hubEnquiryBadge">0</span></span>
+                                <span class="hub-tile__label" data-i18n="profile.quick.enquiries">Enquiries &amp; Quotations</span><span class="hub-tile__meta" id="hubEnquiryMeta">RFQs logged on this device</span>
+                            </button>
+                        </div>
+
+                        <div id="profileViewMode">
+                            <div class="profile-info-grid">
+                                <div class="profile-info-card"><div class="profile-info-label" id="profileNameLabel" data-i18n="profile.field.name">FULL NAME</div><div class="profile-info-value" id="profileViewName">—</div></div>
+                                <div class="profile-info-card profile-info-card--email"><div class="profile-info-label" id="profileEmailLabel" data-i18n="profile.field.email">EMAIL ADDRESS</div><div class="profile-info-value profile-info-value--break" id="profileViewEmail">—</div><button type="button" class="profile-copy-btn" id="profileCopyEmailBtn" onclick="copyProfileEmail()" data-i18n-aria-label="profile.copyEmail" aria-label="Copy email address"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span data-i18n="profile.copy">Copy</span></button></div>
+                                <div class="profile-info-card"><div class="profile-info-label" id="profileMobileLabel" data-i18n="profile.field.mobile">MOBILE NUMBER</div><div class="profile-info-value" id="profileViewMobile">—</div></div>
+                                <div class="profile-info-card"><div class="profile-info-label" id="profileRefLabel" data-i18n="profile.field.ref">CUSTOMER ID</div><div class="profile-info-value" id="profileViewRef">—</div></div>
+                                <div class="profile-info-card profile-info-card--wide"><div class="profile-info-label" id="profileAddressLabel" data-i18n="profile.field.address">DEFAULT DELIVERY ADDRESS</div><div class="profile-info-value profile-info-value--break" id="profileViewAddress">—</div></div>
+                            </div>
+                            <div class="profile-view-actions"><button type="button" class="btn btn-primary btn-full" onclick="switchToEditProfile()" id="profileEditBtn" data-i18n="profile.edit">Edit Profile</button></div>
+
+                            <nav class="hub-nav" aria-label="Account shortcuts" data-i18n-aria-label="profile.shortcuts">
+                                <div class="hub-section-title" data-i18n="profile.shortcutsTitle">Account Shortcuts</div>
+                                <button type="button" class="hub-nav__row" onclick="openProfileTab('orders')"><span data-i18n="profile.quick.orders">My Orders &amp; Invoices</span><span class="hub-nav__aside" id="hubNavOrders">0 orders</span></button>
+                                <button type="button" class="hub-nav__row" onclick="openProfileTab('enquiries')"><span data-i18n="profile.quick.enquiries">My Enquiries &amp; Quotations</span><span class="hub-nav__aside" id="hubNavEnquiries">0 RFQs</span></button>
+                                <button type="button" class="hub-nav__row" onclick="openProfileTab('sites')"><span data-i18n="profile.quick.sites">Saved Construction Sites</span><span class="hub-nav__aside" id="hubNavSites">0 sites</span></button>
+                                <button type="button" class="hub-nav__row" onclick="openProfileTab('gst')"><span data-i18n="profile.gstSettings">Account Settings — GSTIN &amp; Business Info</span><span class="hub-nav__aside" id="hubNavGst">Not on file</span></button>
+                                <button type="button" class="hub-nav__row" onclick="openNotificationCenter()"><span data-i18n="profile.notifications">Notifications</span><span class="hub-nav__aside" id="hubNavAlerts">Order &amp; rate alerts</span></button>
+                                <button type="button" class="hub-nav__row" onclick="openProfileTab('wishlist')"><span data-i18n="profile.quick.wishlist">Wishlist</span><span class="hub-nav__aside" id="hubNavWishlist">0 items</span></button>
+                            </nav>
+
+                            <div class="hub-support">
+                                <a class="hub-support__btn" href="tel:+919198923230"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg><span data-i18n="profile.callYard">Call the Yard</span></a>
+                                <a class="hub-support__btn hub-support__btn--wa" href="https://wa.me/919198923230" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg><span data-i18n="profile.support">Help &amp; Support</span></a>
+                            </div>
+                            <div class="profile-view-footer"><button type="button" class="btn btn-outline btn-full" onclick="requestProfileSignOut()" data-i18n="profile.signOut">Sign Out</button></div>
+                        </div>
+
+                        <div id="profileEditMode" hidden>
+                            <form id="profileEditForm" onsubmit="saveProfile(event)" novalidate>
+                                <div class="auth-field"><label class="co-form-label" for="editName" id="editNameLabel" data-i18n="profile.field.name">Full Name</label><input type="text" class="co-input" id="editName" autocomplete="name" required aria-describedby="errEditName"><p class="field-error" id="errEditName" aria-live="polite"></p></div>
+                                <div class="auth-field"><label class="co-form-label" for="editEmail" id="editEmailLabel" data-i18n="profile.field.email">Email Address</label><input type="email" class="co-input" id="editEmail" autocomplete="email" inputmode="email" required aria-describedby="errEditEmail"><p class="field-error" id="errEditEmail" aria-live="polite"></p></div>
+                                <div class="auth-field"><label class="co-form-label" for="editMobile" id="editMobileLabel" data-i18n="profile.field.mobile">Mobile Number</label><input type="tel" class="co-input" id="editMobile" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" aria-describedby="errEditMobile"><p class="field-error" id="errEditMobile" aria-live="polite"></p></div>
+                                <div class="auth-field"><label class="co-form-label" for="editAddress" id="editAddressLabel" data-i18n="profile.field.address">Delivery Address</label><textarea class="co-input" id="editAddress" autocomplete="street-address" rows="3" data-i18n="profile.addressPlaceholder" placeholder="Enter default delivery address"></textarea></div>
+                                <div class="profile-edit-bar"><button type="button" class="btn btn-outline" onclick="cancelEditProfile()" id="profileCancelEditBtn" data-i18n="profile.cancel">Cancel</button><button type="submit" class="btn btn-primary" id="profileSaveBtn" data-i18n="profile.save">Save Changes</button></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="profile-tab-panel" id="pTabOrders" role="tabpanel" aria-labelledby="profileTabOrders" tabindex="0" hidden>
+                    <div class="profile__panel-inner">
+                        <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.orders.kicker">Order ledger</span><h2 data-i18n="profile.orders.title">My Orders &amp; Invoices</h2></div></div>
+                        <div class="order-filter-bar" id="orderFilterBar" role="group" aria-label="Filter orders" data-i18n-aria-label="profile.orders.filter">
+                            <button type="button" class="active" data-order-filter="all" aria-pressed="true" onclick="setOrderFilter('all')" data-i18n="profile.orders.all">All</button>
+                            <button type="button" data-order-filter="active" aria-pressed="false" onclick="setOrderFilter('active')" data-i18n="profile.orders.active">Active</button>
+                            <button type="button" data-order-filter="delivered" aria-pressed="false" onclick="setOrderFilter('delivered')" data-i18n="profile.orders.delivered">Delivered</button>
+                        </div>
+                        <div id="orderHistoryList" aria-live="polite"></div>
+                    </div>
+                </section>
+
+                <section class="profile-tab-panel" id="pTabEnquiries" role="tabpanel" aria-labelledby="profileTabEnquiries" tabindex="0" hidden>
+                    <div class="profile__panel-inner">
+                        <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.enquiries.kicker">Quotation requests</span><h2 data-i18n="profile.enquiries.title">Enquiries &amp; Quotations</h2></div></div>
+                        <div id="enquiryList" aria-live="polite"></div>
+                        <div class="profile-view-actions"><button type="button" class="btn btn-primary btn-full" onclick="openBulkQuoteModal()" data-i18n="profile.enquiries.new">Raise a New Quotation Request</button></div>
+                        <p class="gst-note" data-i18n="profile.enquiries.note">Enquiries and RFQs raised from this app are listed from this device's log. A Bhatta Manager reviews each one and replies on WhatsApp; the yard backend does not yet mirror them to your other devices.</p>
+                    </div>
+                </section>
+
+                <section class="profile-tab-panel" id="pTabSites" role="tabpanel" aria-labelledby="profileTabSites" tabindex="0" hidden>
+                    <div class="profile__panel-inner">
+                        <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.sites.kicker">Delivery address book</span><h2 data-i18n="profile.sites.title">Saved Sites &amp; Pincodes</h2></div></div>
+                        <div class="order-success-box"><div class="sites-default-label"><svg width="15" height="15" fill="none" stroke="var(--brand)" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="profile.sites.default">Default Delivery Address</span></div><div id="profileAddressDisplay">No saved address yet.</div></div>
+                        <div id="pTabSitesList" aria-live="polite"></div>
+                        <div class="profile-view-actions profile-view-actions--pair"><button type="button" class="btn btn-primary btn-full" onclick="addSiteFromProfile()" data-i18n="profile.sites.add">+ Save a Site</button><button type="button" class="btn btn-outline btn-full" onclick="switchProfileTab('info');switchToEditProfile()" data-i18n="profile.sites.editAddress">Edit Default Address</button></div>
+                        <p class="gst-note" data-i18n="profile.sites.note">Each site keeps its own nickname, delivery pincode and road access, so checkout can fill the whole address block in one tap. Saved on this device — the yard backend does not sync them between your phone and your desk yet.</p>
+                    </div>
+                </section>
+
+                <section class="profile-tab-panel" id="pTabWishlist" role="tabpanel" aria-labelledby="profileTabWishlist" tabindex="0" hidden>
+                    <div class="profile__panel-inner">
+                        <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.wishlist.kicker">Saved products</span><h2 data-i18n="profile.wishlist.title">Wishlist</h2></div></div>
+                        <div class="wishlist-grid" id="profileWishlistGrid" aria-live="polite"></div>
+                    </div>
+                </section>
+
+                <section class="profile-tab-panel" id="pTabGst" role="tabpanel" aria-labelledby="profileTabGst" tabindex="0" hidden>
+                    <div class="profile__panel-inner">
+                        <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.gst.kicker">Billing identity</span><h2 data-i18n="profile.gst.title">GST &amp; Business Info</h2></div></div>
+                        <div id="gstFormContent">
+                            <div class="gst-state gst-state--neutral" id="gstState"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span id="gstStateText">Retail buyer — no GSTIN on file.</span></div>
+                            <div class="buyer-type-picker">
+                                <label class="buyer-type-opt"><input type="radio" name="buyerType" value="retail" id="buyerTypeRetail" onchange="renderGstState()"><span><span class="buyer-type-opt__label" data-i18n="profile.gst.retail">Retail Buyer</span><span class="buyer-type-opt__note" data-i18n="profile.gst.retailNote">Home owner or individual. Supply on a plain cash bill.</span></span></label>
+                                <label class="buyer-type-opt"><input type="radio" name="buyerType" value="contractor" id="buyerTypeContractor" onchange="renderGstState()"><span><span class="buyer-type-opt__label" data-i18n="profile.gst.contractor">Contractor / GST Business</span><span class="buyer-type-opt__note" data-i18n="profile.gst.contractorNote">Builders &amp; dealers taking input tax credit on the invoice.</span></span></label>
+                            </div>
+                            <div class="auth-field"><label class="co-form-label" for="editBusinessName" data-i18n="profile.gst.business">Business / Firm Name</label><input type="text" class="co-input" id="editBusinessName" data-i18n="profile.gst.businessPlaceholder" placeholder="e.g. Singh Construction Co."></div>
+                            <div class="auth-field"><label class="co-form-label" for="editGstin">GSTIN</label><input type="text" class="co-input input-mono input-upper" id="editGstin" maxlength="15" placeholder="09AAACG1234A1Z5" oninput="renderGstState()"></div>
+                            <div class="auth-field"><label class="co-form-label" for="editPan" data-i18n="profile.gst.pan">PAN (optional)</label><input type="text" class="co-input input-mono input-upper" id="editPan" maxlength="10" placeholder="AAACG1234A"></div>
+                            <button type="button" class="btn btn-primary btn-full" onclick="saveBuyerProfileType()" data-i18n="profile.gst.save">Save Business Info</button>
+                            <p class="gst-note" data-i18n="profile.gst.note">What the tick means: the number is checked on this device against the Indian GSTIN structure. It is not a government verification — the yard confirms the registration before a tax invoice is issued.</p>
+                            <p class="gst-note" data-i18n="profile.gst.invoiceNote">With a GST business on file, invoices print your firm name and GSTIN, and inter-state loads are billed as IGST instead of CGST + SGST.</p>
+                        </div>
+                    </div>
+                </section>
             </div>
 
-            <!-- Profile Navigation Tabs. These WRAP - a sideways-scrolling tab
-                 rail hid "Sites", "Wishlist" and "GST" completely on a phone.
-                 Plain buttons with aria-current rather than role="tab": every
-                 panel is reachable by Tab and the inactive ones are removed from
-                 the a11y tree with display:none, which is what the markup does. -->
-            <div class="profile-tabs" role="group" aria-label="Account sections">
-                <button type="button" aria-current="true" class="profile-tab active" onclick="switchProfileTab('info',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Account</button>
-                <button type="button" class="profile-tab" onclick="switchProfileTab('orders',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> Orders</button>
-                <button type="button" class="profile-tab" onclick="switchProfileTab('enquiries',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Enquiries</button>
-                <button type="button" class="profile-tab" onclick="switchProfileTab('sites',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Sites</button>
-                <button type="button" class="profile-tab" onclick="switchProfileTab('wishlist',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> Wishlist</button>
-                <button type="button" class="profile-tab" onclick="switchProfileTab('gst',this)"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> GST</button>
-            </div>
-
-            <div class="modal-body profile-modal-body">
-                <!-- Tab 1: Account Info -->
-                <div class="profile-tab-panel active" id="pTabInfo">
-                    <!-- View Mode -->
-                    <div id="profileViewMode">
-                        <div class="profile-info-grid">
-                            <div class="profile-info-card">
-                                <div class="profile-info-label" id="profileNameLabel">FULL NAME</div>
-                                <div class="profile-info-value" id="profileViewName">—</div>
-                            </div>
-                            <div class="profile-info-card">
-                                <div class="profile-info-label" id="profileEmailLabel">EMAIL ADDRESS</div>
-                                <div class="profile-info-value profile-info-value--break" id="profileViewEmail">—</div>
-                            </div>
-                            <div class="profile-info-card">
-                                <div class="profile-info-label" id="profileMobileLabel">MOBILE NUMBER</div>
-                                <div class="profile-info-value" id="profileViewMobile">—</div>
-                            </div>
-                            <div class="profile-info-card">
-                                <div class="profile-info-label" id="profileRefLabel">CUSTOMER ID</div>
-                                <div class="profile-info-value" id="profileViewRef">—</div>
-                            </div>
-                            <div class="profile-info-card profile-info-card--wide">
-                                <div class="profile-info-label" id="profileAddressLabel">DEFAULT DELIVERY ADDRESS</div>
-                                <div class="profile-info-value" id="profileViewAddress">—</div>
-                            </div>
-                        </div>
-                        <div class="profile-view-actions">
-                            <button type="button" class="btn btn-primary btn-full" onclick="switchToEditProfile()" id="profileEditBtn">Edit Profile</button>
-                        </div>
-
-                        <!-- Every account surface a buyer looks for, wired to what
-                             actually exists on this build. -->
-                        <nav class="hub-nav" aria-label="Account shortcuts">
-                            <div class="hub-section-title">Account Shortcuts</div>
-                            <button type="button" class="hub-nav__row" onclick="openProfileTab('orders')">
-                                <span>My Orders &amp; Invoices</span>
-                                <span class="hub-nav__aside" id="hubNavOrders">0 orders</span>
-                            </button>
-                            <button type="button" class="hub-nav__row" onclick="openProfileTab('enquiries')">
-                                <span>My Enquiries &amp; Quotations</span>
-                                <span class="hub-nav__aside" id="hubNavEnquiries">0 RFQs</span>
-                            </button>
-                            <button type="button" class="hub-nav__row" onclick="openProfileTab('sites')">
-                                <span>Saved Construction Sites</span>
-                                <span class="hub-nav__aside" id="hubNavSites">0 sites</span>
-                            </button>
-                            <button type="button" class="hub-nav__row" onclick="openProfileTab('gst')">
-                                <span>Account Settings — GSTIN &amp; Business Info</span>
-                                <span class="hub-nav__aside" id="hubNavGst">Not on file</span>
-                            </button>
-                            <button type="button" class="hub-nav__row" onclick="openNotificationCenter()">
-                                <span>Notifications</span>
-                                <span class="hub-nav__aside" id="hubNavAlerts">Order &amp; rate alerts</span>
-                            </button>
-                            <button type="button" class="hub-nav__row" onclick="openProfileTab('wishlist')">
-                                <span>Wishlist</span>
-                                <span class="hub-nav__aside" id="hubNavWishlist">0 items</span>
-                            </button>
-                        </nav>
-
-                        <div class="hub-support">
-                            <a class="hub-support__btn" href="tel:+919198923230">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
-                                Call the Yard
-                            </a>
-                            <a class="hub-support__btn hub-support__btn--wa" href="https://wa.me/919198923230" target="_blank" rel="noopener">
-                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
-                                Help &amp; Support
-                            </a>
-                        </div>
-
-                        <div class="profile-view-footer">
-                            <button type="button" class="btn btn-outline btn-full" onclick="requestProfileSignOut()">Sign Out</button>
-                        </div>
-                    </div>
-
-                    <!-- Edit Mode -->
-                    <div id="profileEditMode" hidden>
-                        <form id="profileEditForm" onsubmit="saveProfile(event)" novalidate>
-                            <div class="auth-field">
-                                <label class="co-form-label" for="editName" id="editNameLabel">Full Name</label>
-                                <input type="text" class="co-input" id="editName" autocomplete="name" required>
-                                <p class="field-error" id="errEditName"></p>
-                            </div>
-                            <div class="auth-field">
-                                <label class="co-form-label" for="editEmail" id="editEmailLabel">Email Address</label>
-                                <input type="email" class="co-input" id="editEmail" autocomplete="email" inputmode="email" required>
-                                <p class="field-error" id="errEditEmail"></p>
-                            </div>
-                            <div class="auth-field">
-                                <label class="co-form-label" for="editMobile" id="editMobileLabel">Mobile Number</label>
-                                <input type="tel" class="co-input" id="editMobile" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10">
-                                <p class="field-error" id="errEditMobile"></p>
-                            </div>
-                            <div class="auth-field">
-                                <label class="co-form-label" for="editAddress" id="editAddressLabel">Delivery Address</label>
-                                <input type="text" class="co-input" id="editAddress" autocomplete="street-address" placeholder="Enter default delivery address">
-                            </div>
-                            <div class="profile-edit-actions">
-                                <button type="submit" class="btn btn-primary btn-full" id="profileSaveBtn">Save Changes</button>
-                                <button type="button" class="btn btn-outline btn-full" onclick="cancelEditProfile()" id="profileCancelEditBtn">Cancel</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Tab 2: Order History -->
-                <div class="profile-tab-panel" id="pTabOrders">
-                    <div id="orderHistoryList"></div>
-                </div>
-
-                <!-- Tab 3: Enquiries & bulk quotation requests (gb_quotations ledger) -->
-                <div class="profile-tab-panel" id="pTabEnquiries">
-                    <div id="enquiryList"></div>
-                    <div class="profile-view-actions">
-                        <button type="button" class="btn btn-primary btn-full" onclick="openBulkQuoteModal()">Raise a New Quotation Request</button>
-                    </div>
-                    <p class="gst-note">Enquiries and RFQs raised from this app are listed from this device's log. A Bhatta Manager reviews each one and replies on WhatsApp; the yard backend does not yet mirror them to your other devices.</p>
-                </div>
-
-                <!-- Tab 4: Saved construction sites + address book -->
-                <div class="profile-tab-panel" id="pTabSites">
-                    <div class="order-success-box">
-                        <div class="sites-default-label"><svg width="15" height="15" fill="none" stroke="var(--brand)" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Default Delivery Address</div>
-                        <div id="profileAddressDisplay">No saved address yet.</div>
-                    </div>
-                    <div class="hub-section-title">Saved Sites &amp; Delivery Pincodes</div>
-                    <div id="pTabSitesList"></div>
-                    <div class="profile-view-actions profile-view-actions--pair">
-                        <button type="button" class="btn btn-primary btn-full" onclick="addSiteFromProfile()">+ Save a Site</button>
-                        <button type="button" class="btn btn-outline btn-full" onclick="switchProfileTab('info');switchToEditProfile()">Edit Default Address</button>
-                    </div>
-                    <p class="gst-note">Each site keeps its own nickname, delivery pincode and road access, so checkout can fill the whole address block in one tap. Saved on this device — the yard backend does not sync them between your phone and your desk yet.</p>
-                </div>
-
-                <!-- Tab 5: Wishlist -->
-                <div class="profile-tab-panel" id="pTabWishlist">
-                    <div class="wishlist-grid" id="profileWishlistGrid"></div>
-                </div>
-
-                <!-- Tab 6: GSTIN & business info (account settings) -->
-                <div class="profile-tab-panel" id="pTabGst">
-                    <div class="gst-state gst-state--neutral" id="gstState">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        <span id="gstStateText">Retail buyer — no GSTIN on file.</span>
-                    </div>
-
-                    <div class="buyer-type-picker">
-                        <label class="buyer-type-opt">
-                            <input type="radio" name="buyerType" value="retail" id="buyerTypeRetail" onchange="renderGstState()">
-                            <span>
-                                <span class="buyer-type-opt__label">Retail Buyer</span>
-                                <span class="buyer-type-opt__note">Home owner or individual. Supply on a plain cash bill.</span>
-                            </span>
-                        </label>
-                        <label class="buyer-type-opt">
-                            <input type="radio" name="buyerType" value="contractor" id="buyerTypeContractor" onchange="renderGstState()">
-                            <span>
-                                <span class="buyer-type-opt__label">Contractor / GST Business</span>
-                                <span class="buyer-type-opt__note">Builders &amp; dealers taking input tax credit on the invoice.</span>
-                            </span>
-                        </label>
-                    </div>
-
-                    <div class="auth-field">
-                        <label class="co-form-label" for="editBusinessName">Business / Firm Name</label>
-                        <input type="text" class="co-input" id="editBusinessName" placeholder="e.g. Singh Construction Co.">
-                    </div>
-                    <div class="auth-field">
-                        <label class="co-form-label" for="editGstin">GSTIN</label>
-                        <input type="text" class="co-input input-mono input-upper" id="editGstin" maxlength="15" placeholder="09AAACG1234A1Z5" oninput="renderGstState()">
-                    </div>
-                    <div class="auth-field">
-                        <label class="co-form-label" for="editPan">PAN (optional)</label>
-                        <input type="text" class="co-input input-mono input-upper" id="editPan" maxlength="10" placeholder="AAACG1234A">
-                    </div>
-
-                    <button type="button" class="btn btn-primary btn-full" onclick="saveBuyerProfileType()">Save Business Info</button>
-
-                    <p class="gst-note"><strong>What the tick means:</strong> the number is checked on this device against the Indian GSTIN structure (state code, 5 letters, 4 digits, check digit, entity, Z, checksum). It is not a government verification — the yard confirms the registration on the GST portal before a tax invoice with CGST/SGST or IGST is issued.</p>
-                    <p class="gst-note">With a GST business on file, invoices print your firm name and GSTIN, and inter-state loads are billed as IGST instead of CGST + SGST.</p>
-                </div>
-            </div>
+            <button type="button" class="profile__back-top" id="profileBackTopBtn" onclick="scrollProfileTop()" data-i18n-aria-label="profile.backTop" aria-label="Back to top" hidden><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
         </div>
     </div>

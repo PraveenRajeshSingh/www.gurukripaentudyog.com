@@ -153,12 +153,12 @@ function copyOrderId(id) {
     if (!text) return;
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(() => {
-            if (typeof showToast === 'function') showToast('Order ID copied: ' + text, 'success');
+            if (typeof showToast === 'function') showToast(t('profile.order.copied', { id: text }), 'success');
         }).catch(() => {
-            if (typeof showToast === 'function') showToast('Order ID: ' + text, 'info');
+            if (typeof showToast === 'function') showToast(text, 'info');
         });
     } else if (typeof showToast === 'function') {
-        showToast('Order ID: ' + text, 'info');
+        showToast(text, 'info');
     }
 }
 
@@ -184,7 +184,37 @@ function _computeOrderAmount(o) {
 function retryOrderStatus(orderId) {
     _orderTimedOut.delete(orderId);
     renderOrderHistory();
-    if (typeof showToast === 'function') showToast('Refreshing status for ' + orderId + '…', 'info');
+    if (typeof showToast === 'function') showToast(t('profile.order.retrying', { id: orderId }), 'info');
+}
+
+let _orderFilter = 'all';
+
+function setOrderFilter(filter) {
+    _orderFilter = ['all', 'active', 'delivered'].includes(filter) ? filter : 'all';
+    document.querySelectorAll('[data-order-filter]').forEach(button => {
+        const active = button.dataset.orderFilter === _orderFilter;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    renderOrderHistory();
+}
+
+function orderMatchesFilter(order, filter) {
+    const status = String(order?.status || '');
+    if (filter === 'delivered') return /deliver/i.test(status);
+    if (filter === 'active') return !/deliver|cancel/i.test(status);
+    return true;
+}
+
+function orderStatusLabel(status, unavailable) {
+    if (unavailable) return t('profile.order.status.unavailable');
+    const value = String(status || '').trim();
+    if (/^loading$/i.test(value)) return t('profile.order.status.checking');
+    if (/deliver/i.test(value)) return t('profile.order.status.delivered');
+    if (/cancel/i.test(value)) return t('profile.order.status.cancelled');
+    if (/out for delivery|dispatch|shipped/i.test(value)) return t('profile.order.status.dispatched');
+    if (/process|pending|confirm|placed|preparing/i.test(value)) return t('profile.order.status.processing');
+    return value || t('profile.order.status.processing');
 }
 
 function renderOrdersSkeleton(count = 2) {
@@ -208,48 +238,61 @@ function renderOrderHistory() {
     const container = document.getElementById('orderHistoryList');
     if (!container) return;
     const IV = _ERPInv();
-    // Show only this customer's own invoices when the ERP is available.
     const myInvoices = IV ? IV.invoicesForCustomer(user || {}) : [];
     const myIds = {}; myInvoices.forEach(iv => { myIds[iv.id] = iv; });
     const link = (typeof getSafeStorage === 'function') ? getSafeStorage('gb_erp_inv_link', {}) : {};
     const invByOrder = {};
     Object.keys(link).forEach(oid => { const iv = myIds[link[oid]]; if (iv) invByOrder[oid] = iv; });
 
-    if (!orders || !orders.length) {
+    const rows = (Array.isArray(orders) ? orders : []).filter(order => orderMatchesFilter(order, _orderFilter));
+    if (!rows.length) {
+        const hasOrders = Array.isArray(orders) && orders.length > 0;
+        const title = hasOrders
+            ? (_orderFilter === 'active' ? t('profile.order.emptyActive') : t('profile.order.emptyDelivered'))
+            : t('profile.order.empty');
+        const desc = hasOrders
+            ? t('profile.order.emptyFilterText')
+            : t('profile.order.emptyText');
         container.innerHTML = `
             <div class="empty-state order-empty">
                 <div class="empty-state__illus" aria-hidden="true">${_invPackageSVG}</div>
-                <h3 class="empty-state__title">No orders yet</h3>
-                <p class="empty-state__desc">Browse our Grade-A bricks and request a trolley quote or place an order.</p>
-                <button type="button" class="btn btn-primary btn-sm" onclick="closeProfile();document.getElementById('products')?.scrollIntoView({behavior:'smooth'})">Browse bricks</button>
+                <h3 class="empty-state__title">${sanitizeHTML(title)}</h3>
+                <p class="empty-state__desc">${sanitizeHTML(desc)}</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="${hasOrders ? "setOrderFilter('all')" : "closeProfile();document.getElementById('products')?.scrollIntoView({behavior:'smooth'})"}">${sanitizeHTML(hasOrders ? t('profile.orders.all') : t('profile.order.browse'))}</button>
             </div>`;
         return;
     }
-    container.innerHTML = orders.map(o => {
+
+    container.innerHTML = rows.map(o => {
         const oid = String(o.id || 'GBI-0000');
         const safeId = sanitizeHTML(oid);
+        const jsId = sanitizeHTML(JSON.stringify(oid));
         const shortId = sanitizeHTML(_shortOrderId(oid));
         const inv = invByOrder[o.id];
         const invBtn = inv
-            ? `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openInvoicePdf('${sanitizeHTML(inv.number)}','Order ${safeId}')">${_invDocSVG} GST Invoice</button>`
-            : `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openGstInvoice('${safeId}')">${_invDocSVG} GST Invoice</button>`;
+            ? `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openInvoicePdf(${sanitizeHTML(JSON.stringify(inv.number))},${sanitizeHTML(JSON.stringify('Order ' + oid))})">${_invDocSVG} ${sanitizeHTML(t('profile.order.invoice'))}</button>`
+            : `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openGstInvoice(${jsId})">${_invDocSVG} ${sanitizeHTML(t('profile.order.invoice'))}</button>`;
 
         const amountVal = _computeOrderAmount(o);
         const amountHTML = amountVal > 0
             ? `<span class="order-amount">${formatINR(amountVal)}</span>`
-            : `<span class="order-amount order-amount--pending">Pending quote</span>`;
+            : `<span class="order-amount order-amount--pending">${sanitizeHTML(t('profile.order.pendingQuote'))}</span>`;
 
         const rawStatus = String(o.status || 'Processing');
         const isLoadingStatus = /^loading$/i.test(rawStatus.trim());
-        let statusLabel = rawStatus;
+        if (!isLoadingStatus && _orderLoadingTimers.has(oid)) {
+            clearTimeout(_orderLoadingTimers.get(oid));
+            _orderLoadingTimers.delete(oid);
+            _orderTimedOut.delete(oid);
+        }
+        const unavailable = isLoadingStatus && _orderTimedOut.has(oid);
+        const statusLabel = orderStatusLabel(rawStatus, unavailable);
         let statusCls = /deliver/i.test(rawStatus) ? 'delivered' : (/cancel/i.test(rawStatus) ? 'cancelled' : 'processing');
         let retryHTML = '';
-
         if (isLoadingStatus) {
-            if (_orderTimedOut.has(oid)) {
-                statusLabel = 'Status unavailable';
+            if (unavailable) {
                 statusCls = 'unavailable';
-                retryHTML = `<button type="button" class="order-retry-btn" onclick="retryOrderStatus('${safeId}')">Retry</button>`;
+                retryHTML = `<button type="button" class="order-retry-btn" onclick="retryOrderStatus(${jsId})">${sanitizeHTML(t('profile.order.retry'))}</button>`;
             } else {
                 statusCls = 'pending';
                 if (!_orderLoadingTimers.has(oid)) {
@@ -264,36 +307,23 @@ function renderOrderHistory() {
         }
 
         const itemCount = Number(o.itemsCount || (Array.isArray(o.items) ? o.items.length : 1) || 1);
-        const dateStr = sanitizeHTML(o.date || 'Recent');
+        const dateStr = sanitizeHTML(o.date || t('profile.order.recent'));
+        const itemLabel = itemCount === 1 ? t('profile.order.item') : t('profile.order.items', { n: itemCount });
+        const copyLabel = t('profile.order.copyLabel', { id: oid });
 
         return `
         <article class="order-card" data-order-id="${safeId}">
             <div class="order-card__row1">
                 <div class="order-card__id-group">
-                    <span class="order-id" title="${safeId}">
-                        <span class="order-id__full">${safeId}</span>
-                        <span class="order-id__short" aria-hidden="true">${shortId}</span>
-                    </span>
-                    <button type="button" class="order-copy-btn" onclick="copyOrderId('${safeId}')" aria-label="Copy order ID ${safeId}" title="Copy order ID">Copy</button>
+                    <span class="order-id" title="${safeId}"><span class="order-id__full">${safeId}</span><span class="order-id__short" aria-hidden="true">${shortId}</span></span>
+                    <button type="button" class="order-copy-btn" onclick="copyOrderId(${jsId})" aria-label="${sanitizeHTML(copyLabel)}" title="${sanitizeHTML(t('profile.order.copy'))}">${sanitizeHTML(t('profile.order.copy'))}</button>
                 </div>
-                <div class="order-card__status-wrap">
-                    <span class="order-status ${statusCls}">${sanitizeHTML(statusLabel)}</span>
-                    ${retryHTML}
-                </div>
+                <div class="order-card__status-wrap"><span class="order-status ${statusCls}">${sanitizeHTML(statusLabel)}</span>${retryHTML}</div>
             </div>
-            <div class="order-card__row2">
-                <span class="order-date">${dateStr}</span>
-                <span aria-hidden="true">•</span>
-                <span>${itemCount} ${itemCount === 1 ? 'item' : 'items'}</span>
-                <span aria-hidden="true">•</span>
-                ${amountHTML}
-            </div>
+            <div class="order-card__row2"><span class="order-date">${dateStr}</span><span aria-hidden="true">•</span><span>${sanitizeHTML(itemLabel)}</span><span aria-hidden="true">•</span>${amountHTML}</div>
             <div class="order-card__row3">
-                <div class="order-card__actions">
-                    <button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openTrackerModal('${safeId}')">${_invTruckSVG} Track Delivery</button>
-                    ${invBtn}
-                </div>
-                <button type="button" class="btn btn-primary btn-sm btn-full order-card__reorder" onclick="reorderTrolley('${safeId}')">${_invReorderSVG} Re-Order Trolley</button>
+                <div class="order-card__actions"><button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openTrackerModal(${jsId})">${_invTruckSVG} ${sanitizeHTML(t('profile.order.track'))}</button>${invBtn}</div>
+                <button type="button" class="btn btn-primary btn-sm btn-full order-card__reorder" onclick="reorderTrolley(${jsId})">${_invReorderSVG} ${sanitizeHTML(t('profile.order.reorder'))}</button>
             </div>
         </article>`;
     }).join('');

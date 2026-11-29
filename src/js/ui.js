@@ -208,29 +208,123 @@ function closeNotificationCenter() {
 // ══════════════════════════════════════════
 // MOBILE DRAWER
 // ══════════════════════════════════════════
-function toggleDrawer() {
-    const d = document.getElementById('mobileDrawer');
-    const o = document.getElementById('drawerOverlay');
-    const t = document.getElementById('navToggle');
-    if (!d || !o || !t) return;
-    const isOpen = d.classList.toggle('open');
+var _drawerHistoryOpen = false;
+var _drawerIgnorePop = false;
+var _drawerAfterClose = null;
+
+function pushDrawerHistory() {
+    const historyApi = window.history;
+    if (!historyApi?.pushState || !window.location) return;
     try {
-        o.classList.toggle('open', isOpen);
-        t.classList.toggle('open', isOpen);
-        document.body.classList.toggle('drawer-open', isOpen);
-        t.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        t.setAttribute('aria-label', isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu');
-        d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-        if (isOpen) d.removeAttribute('inert');
-        else d.setAttribute('inert', '');
-        if (isOpen) {
-            setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
-        }
-    } finally {
-        if (isOpen) overlayLock();
-        else overlayUnlock();
+        historyApi.pushState(Object.assign({}, historyApi.state || {}, { gbDrawerOpen: true }), '', window.location.href);
+        _drawerHistoryOpen = true;
+    } catch (_) { /* history is optional in embedded webviews */ }
+}
+
+function runDrawerAfterClose() {
+    const callback = _drawerAfterClose;
+    _drawerAfterClose = null;
+    if (typeof callback === 'function') callback();
+}
+
+function closeDrawerThen(callback) {
+    const drawer = document.getElementById('mobileDrawer');
+    if (!drawer?.classList.contains('open')) {
+        if (typeof callback === 'function') callback();
+        return;
+    }
+    _drawerAfterClose = callback;
+    toggleDrawer();
+}
+
+function closeDrawerAndNavigate(sectionId, link) {
+    closeDrawerThen(function () {
+        if (link) setActiveNav(link);
+        scrollToSection(sectionId);
+    });
+}
+
+function handleDrawerPopstate() {
+    if (_drawerIgnorePop) {
+        _drawerIgnorePop = false;
+        runDrawerAfterClose();
+        return;
+    }
+    const drawer = document.getElementById('mobileDrawer');
+    if (drawer?.classList.contains('open') && !window.history?.state?.gbDrawerOpen) {
+        toggleDrawer({ fromHistory: true });
     }
 }
+
+function toggleDrawer(options = {}) {
+    const d = document.getElementById('mobileDrawer');
+    const o = document.getElementById('drawerOverlay');
+    const trigger = document.getElementById('navToggle');
+    if (!d || !o || !trigger) return;
+    const settings = typeof options === 'boolean' ? { open: options } : (options || {});
+    const isOpen = typeof settings.open === 'boolean' ? settings.open : !d.classList.contains('open');
+    if (isOpen === d.classList.contains('open')) return;
+
+    d.classList.toggle('open', isOpen);
+    try {
+        o.classList.toggle('open', isOpen);
+        trigger.classList.toggle('open', isOpen);
+        document.body.classList.toggle('drawer-open', isOpen);
+        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        trigger.setAttribute('aria-label', isOpen ? t('nav.closeMenu') : t('nav.openMenu'));
+        d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (isOpen) {
+            _drawerAfterClose = null;
+            d.removeAttribute('inert');
+            overlayLock();
+            pushDrawerHistory();
+            setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
+        } else {
+            d.setAttribute('inert', '');
+            overlayUnlock();
+            if (_drawerHistoryOpen) {
+                _drawerHistoryOpen = false;
+                if (!settings.fromHistory && window.history?.state?.gbDrawerOpen && typeof window.history.back === 'function') {
+                    _drawerIgnorePop = true;
+                    try { window.history.back(); } catch (_) { _drawerIgnorePop = false; runDrawerAfterClose(); }
+                } else {
+                    runDrawerAfterClose();
+                }
+            } else {
+                runDrawerAfterClose();
+            }
+        }
+    } finally {
+        o.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    }
+}
+
+function refreshDrawerLanguage() {
+    const drawer = document.getElementById('mobileDrawer');
+    if (drawer && typeof applyTranslations === 'function') applyTranslations(drawer);
+
+    const name = document.getElementById('drawerUserName');
+    const subtitle = document.getElementById('drawerUserSub');
+    const signedIn = typeof user !== 'undefined' && Boolean(user);
+    if (name) name.textContent = signedIn ? (user.name || t('drawer.guestName')) : t('drawer.guestName');
+    if (subtitle) subtitle.textContent = t(signedIn ? 'drawer.signedInSubtitle' : 'drawer.guestSubtitle');
+
+    const trigger = document.getElementById('navToggle');
+    if (trigger) {
+        const open = drawer?.classList.contains('open');
+        trigger.setAttribute('aria-label', t(open ? 'nav.closeMenu' : 'nav.openMenu'));
+    }
+
+    const themeButton = document.getElementById('drawerThemeBtn');
+    if (themeButton) {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeButton.textContent = t(dark ? 'drawer.themeDark' : 'drawer.themeLight');
+        themeButton.setAttribute('aria-label', t(dark ? 'drawer.switchLight' : 'drawer.switchDark'));
+        themeButton.setAttribute('title', t(dark ? 'drawer.switchLight' : 'drawer.switchDark'));
+    }
+}
+
+window.addEventListener('popstate', handleDrawerPopstate);
 
 // ══════════════════════════════════════════
 // USER DROPDOWN (portaled fixed popup — avoids sticky-nav clipping)
@@ -493,54 +587,94 @@ function toggleFab(forceState) {
 // ══════════════════════════════════════════
 // Translation helper — use for all dynamic strings (toasts, buttons, errors).
 // Falls back to English when a key is missing in the active language.
-function t(key, vars) {
-    let val = ((typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS[currentLang]) || {})[key];
-    if (val === undefined) val = ((typeof TRANSLATIONS !== 'undefined' && TRANSLATIONS.en) || {})[key];
-    if (val === undefined) return key;
+function translationValue(key, vars) {
+    if (typeof TRANSLATIONS === 'undefined') return null;
+    const active = TRANSLATIONS[currentLang];
+    const english = TRANSLATIONS.en;
+    let val;
+    if (active && Object.prototype.hasOwnProperty.call(active, key)) val = active[key];
+    else if (english && Object.prototype.hasOwnProperty.call(english, key)) val = english[key];
+    else return null;
+    if (val === undefined || val === null) return null;
+    val = String(val);
     if (vars) {
         Object.keys(vars).forEach(k => {
-            val = val.split('{' + k + '}').join(vars[k]);
+            val = val.split('{' + k + '}').join(vars[k] == null ? '' : String(vars[k]));
         });
     }
     return val;
 }
 
+function t(key, vars) {
+    const val = translationValue(key, vars);
+    return val === null ? key : val;
+}
+
+function translationVars(el) {
+    const raw = el.getAttribute('data-i18n-vars');
+    if (!raw) return null;
+    try {
+        const vars = JSON.parse(raw);
+        return vars && typeof vars === 'object' ? vars : null;
+    } catch (_) {
+        return null;
+    }
+}
+
 /**
- * Translate every [data-i18n] node inside `root` (defaults to the document).
- * Scoped so dynamically built surfaces - the profile hub, cart drawer, product
- * modal - can re-localise themselves after they are re-rendered without paying
- * for a full-document pass.
+ * Translate text, placeholders, titles and accessible names inside `root`.
+ * Scoped so dynamically built surfaces can re-localise themselves without
+ * paying for a full-document pass. Plain strings use textContent so translation
+ * never destroys an icon; the few dictionary values containing intentional
+ * markup retain their existing rich-text behaviour.
  */
 function applyTranslations(root) {
     const scope = root && root.querySelectorAll ? root : document;
-    const dict = TRANSLATIONS[currentLang] || {};
-    scope.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = dict[key];
-        if (!val) return;
+    const selector = '[data-i18n],[data-i18n-aria-label],[data-i18n-title]';
+    const nodes = [];
+    if (scope.matches?.(selector)) nodes.push(scope);
+    scope.querySelectorAll?.(selector).forEach(el => nodes.push(el));
 
-        const tag = el.tagName.toUpperCase();
-        if (tag === 'INPUT' || tag === 'TEXTAREA') {
-            if (el.type !== 'submit' && el.type !== 'button') {
-                el.placeholder = val;
+    nodes.forEach(el => {
+        const vars = translationVars(el);
+        const key = el.getAttribute('data-i18n');
+        if (key) {
+            const val = translationValue(key, vars);
+            if (val !== null) {
+                const tag = (el.tagName || '').toUpperCase();
+                if (tag === 'INPUT' || tag === 'TEXTAREA') {
+                    if (el.type !== 'submit' && el.type !== 'button') el.placeholder = val;
+                } else if (tag === 'OPTION') {
+                    el.textContent = val;
+                } else if (/<[^>]+>/.test(val)) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
             }
-        } else if (tag === 'OPTION') {
-            el.textContent = val;
-        } else if (tag === 'BUTTON' && el.type === 'submit') {
-            el.innerHTML = val;
-        } else {
-            el.innerHTML = val;
+        }
+
+        const ariaKey = el.getAttribute('data-i18n-aria-label');
+        if (ariaKey) {
+            const val = translationValue(ariaKey, vars);
+            if (val !== null) el.setAttribute('aria-label', val);
+        }
+        const titleKey = el.getAttribute('data-i18n-title');
+        if (titleKey) {
+            const val = translationValue(titleKey, vars);
+            if (val !== null) el.setAttribute('title', val);
         }
     });
 }
 
-function setLang(lang) {
-    // Guard: only 'en' or 'hi'
+function setLang(lang, options = {}) {
+    // Guard: only 'en' or 'hi'. Bootstrap can suppress the toast and defer
+    // rendering to its own isolated init step.
     if (lang !== 'en' && lang !== 'hi') lang = 'en';
+    const settings = typeof options === 'boolean' ? { silent: options } : (options || {});
     currentLang = lang;
-    localStorage.setItem('gb_lang', lang);
+    try { localStorage.setItem('gb_lang', lang); } catch (_) { /* storage is optional */ }
 
-    // Update language toggle button active states
     const langEn = document.getElementById('langEn');
     const langHi = document.getElementById('langHi');
     langEn?.classList.toggle('active', lang === 'en');
@@ -548,30 +682,32 @@ function setLang(lang) {
     langEn?.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     langHi?.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
 
-    // Mobile drawer language label stays in sync with desktop
     const drawerLang = document.getElementById('drawerLangLabel');
-    if (drawerLang) {
-        drawerLang.textContent = lang === 'hi' ? 'English / हिंदी' : 'हिंदी / EN';
-    }
+    if (drawerLang) drawerLang.textContent = lang === 'hi' ? 'English / हिंदी' : 'हिंदी / EN';
 
-    // Update html lang attribute for accessibility
     document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
-
-    // Localize document title (used by browser tab, Android TWA & iOS home-screen context)
-    const docTitle = (TRANSLATIONS[lang] || {})['doc.title'] || (TRANSLATIONS.en || {})['doc.title'];
-    if (docTitle) document.title = docTitle;
-
-    // Apply translations to all [data-i18n] elements
+    const docTitle = translationValue('doc.title');
+    if (docTitle !== null) document.title = docTitle;
     applyTranslations(document);
 
-    // Re-render dynamic vendors section if present
-    if (typeof renderVendors === 'function') renderVendors();
+    if (settings.render !== false) {
+        if (typeof renderProducts === 'function') renderProducts();
+        if (typeof refreshProductDetailLanguage === 'function') refreshProductDetailLanguage();
+        if (typeof renderVendors === 'function') renderVendors();
+    }
 
-    // Refresh dynamic cart labels (item count, delivery progress) in new language
     if (typeof updateCartUI === 'function') updateCartUI();
 
-    // Toast language notification
-    showToast(lang === 'hi' ? t('toast.langChangedHi') : t('toast.langChanged'));
+    const profileModal = document.getElementById('profileModal');
+    if (profileModal?.classList.contains('open')) {
+        if (typeof refreshProfileLanguage === 'function') refreshProfileLanguage();
+        else if (typeof translateProfileModal === 'function') translateProfileModal();
+    }
+    if (window.SavedSites && typeof SavedSites.renderAll === 'function') SavedSites.renderAll();
+
+    refreshDrawerLanguage();
+
+    if (!settings.silent) showToast(lang === 'hi' ? t('toast.langChangedHi') : t('toast.langChanged'));
 }
 
 // ══════════════════════════════════════════
@@ -581,9 +717,30 @@ function setLang(lang) {
 // ══════════════════════════════════════════
 var __overlayCount = 0;
 var __overlayFocus = [];
+var __overlayScrollY = 0;
+var __overlayBodyStyle = null;
 function overlayLock() {
     __overlayFocus.push(document.activeElement);
-    if (__overlayCount === 0) document.body.classList.add('overlay-open');
+    if (__overlayCount === 0) {
+        document.body.classList.add('overlay-open');
+        // Fixed positioning prevents iOS Safari from scrolling the page behind
+        // a dialog. The exact offset is restored when the last layer closes.
+        __overlayScrollY = window.scrollY || window.pageYOffset || 0;
+        const body = document.body;
+        const gutter = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        __overlayBodyStyle = {
+            position: body.style.position, top: body.style.top, left: body.style.left,
+            right: body.style.right, width: body.style.width,
+            overflow: body.style.overflow, paddingRight: body.style.paddingRight
+        };
+        body.style.position = 'fixed';
+        body.style.top = -__overlayScrollY + 'px';
+        body.style.left = '0';
+        body.style.right = '0';
+        body.style.width = '100%';
+        body.style.overflow = 'hidden';
+        if (gutter) body.style.paddingRight = gutter + 'px';
+    }
     __overlayCount++;
     // Move keyboard / screen-reader focus into the dialog that just opened.
     // Fields that want the caret (pincode, search) focus themselves after.
@@ -596,14 +753,28 @@ function overlayLock() {
     }, 40);
 }
 function overlayUnlock() {
+    if (__overlayCount === 0) return;
     const prev = __overlayFocus.pop();
-    __overlayCount = Math.max(0, __overlayCount - 1);
+    __overlayCount--;
     if (__overlayCount === 0) {
         document.body.classList.remove('overlay-open');
-        // Return focus to the element that opened the overlay (§6 a11y).
-        if (prev && document.contains(prev) && typeof prev.focus === 'function') {
-            try { prev.focus(); } catch (_e) {}
+        if (__overlayBodyStyle) {
+            const body = document.body;
+            body.style.position = __overlayBodyStyle.position;
+            body.style.top = __overlayBodyStyle.top;
+            body.style.left = __overlayBodyStyle.left;
+            body.style.right = __overlayBodyStyle.right;
+            body.style.width = __overlayBodyStyle.width;
+            body.style.overflow = __overlayBodyStyle.overflow;
+            body.style.paddingRight = __overlayBodyStyle.paddingRight;
+            __overlayBodyStyle = null;
         }
+        // Return focus without letting the browser scroll away from the saved
+        // page offset, then restore that offset exactly.
+        if (prev && document.contains(prev) && typeof prev.focus === 'function') {
+            try { prev.focus({ preventScroll: true }); } catch (_e) {}
+        }
+        window.scrollTo(0, __overlayScrollY);
     }
 }
 
@@ -633,7 +804,8 @@ const OVERLAY_STACK = [
 ];
 
 function activeOverlay() {
-    for (const pair of OVERLAY_STACK) {
+    for (let index = OVERLAY_STACK.length - 1; index >= 0; index--) {
+        const pair = OVERLAY_STACK[index];
         const el = document.getElementById(pair[0]);
         if (el && el.classList.contains('open')) return pair;
     }
@@ -675,7 +847,8 @@ document.addEventListener('keydown', e => {
     } else if (e.key === 'Tab') {
         const ov = activeOverlayEl();
         if (!ov) return;
-        const items = Array.prototype.slice.call(ov.querySelectorAll(OVERLAY_FOCUSABLE));
+        const items = Array.prototype.slice.call(ov.querySelectorAll(OVERLAY_FOCUSABLE))
+            .filter(item => item.getClientRects?.().length && !item.closest?.('[inert]'));
         if (!items.length) return;
         const first = items[0], last = items[items.length - 1];
         if (!ov.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }

@@ -1,43 +1,48 @@
     <!-- ━━━━━━━━━━━━━━━━━ MOBILE DRAWER (RIGHT-SIDE) ━━━━━━━━━━━━━━━━━ -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()" aria-hidden="true"></div>
-    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu" aria-hidden="true" inert>
+    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
         <div class="drawer-head">
-            <div class="nav-brand">
-                <div class="nav-logo-mark">
-                    <img src="src/assets/images/logo-new.svg" alt="Gurukripa Logo" width="36" height="36">
+            <div class="drawer-head__brand">
+                <div class="nav-brand">
+                    <div class="nav-logo-mark">
+                        <img src="src/assets/images/logo-new.svg" alt="" width="36" height="36">
+                    </div>
+                    <div class="nav-brand-text">
+                        <span id="drawerTitle">गुरुकृपा</span>
+                        <small>Bricks Industry</small>
+                    </div>
                 </div>
-                <div class="nav-brand-text">
-                    गुरुकृपा
-                    <small>Bricks Industry</small>
-                </div>
+                <span class="drawer-head__eyebrow" data-i18n="drawer.eyebrow">Factory direct · Jaunpur</span>
             </div>
-            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close Navigation Menu">
+            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close menu" data-i18n-aria-label="nav.closeMenu">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
 
         <!-- 1. User Card -->
         <div class="drawer-user-card" id="drawerUserCard">
-            <div class="drawer-user-row" onclick="toggleDrawer();handleMobileProfile()">
-                <div class="drawer-user-avatar" id="drawerUserAvatar">G</div>
-                <div class="drawer-user-meta">
+            <button type="button" class="drawer-user-row" onclick="handleDrawerProfile()">
+                <span class="drawer-user-avatar" id="drawerUserAvatar">G</span>
+                <span class="drawer-user-meta">
                     <strong id="drawerUserName">Guest Builder</strong>
                     <span id="drawerUserSub">Sign in for saved estimates &amp; orders</span>
-                </div>
-            </div>
+                </span>
+                <svg class="drawer-user-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
             <div class="drawer-auth" id="drawerAuthBtns">
-                <button type="button" class="btn btn-primary btn-full" onclick="openAuth('register');toggleDrawer()" data-i18n="auth.signUp">Sign Up — Free</button>
-                <button type="button" class="btn btn-outline btn-full" onclick="openAuth('login');toggleDrawer()" data-i18n="auth.signIn">Sign In</button>
+                <button type="button" class="btn btn-primary btn-full" onclick="closeDrawerThen(function(){openAuth('register');})" data-i18n="drawer.signUp">Sign Up — Free</button>
+                <button type="button" class="btn btn-outline btn-full" onclick="closeDrawerThen(function(){openAuth('login');})" data-i18n="drawer.signIn">Sign In</button>
             </div>
         </div>
 
         <!-- 2. Primary Gradient Navigation Links -->
-        <nav class="drawer-links" aria-label="Drawer Navigation">
-            <a href="#home" class="drawer-link drawer-primary-btn active" style="--stagger-i:0" aria-current="page" onclick="toggleDrawer();setActiveNav(this)">
+        <nav class="drawer-links" aria-label="Drawer Navigation" data-i18n-aria-label="drawer.navigation">
+            <p class="drawer-section-title" data-i18n="drawer.explore">Explore</p>
+            <a href="#home" class="drawer-link drawer-primary-btn active" style="--stagger-i:0" aria-current="page" onclick="event.preventDefault();closeDrawerAndNavigate('home', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span data-i18n="nav.home">Home</span>
             </a>
-            <a href="#products" class="drawer-link drawer-primary-btn" style="--stagger-i:1" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#products" class="drawer-link drawer-primary-btn" style="--stagger-i:1" onclick="event.preventDefault();closeDrawerAndNavigate('products', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
                 <span data-i18n="nav.products">Products</span>
             </a>
@@ -50,80 +55,105 @@
                     <svg class="drawer-acc-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
                 <div class="drawer-acc-panel" id="drawerCatPanel" hidden>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('shiv-eent');toggleDrawer()">Grade-A / Shiv Eent</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('awwal');toggleDrawer()">Awwal Bricks</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('laal-peti');toggleDrawer()">Laal Peti Bricks</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('machine-made');toggleDrawer()">Wirecut / Machine-Made</a>
-                    <a href="#categories" class="drawer-acc-item" onclick="toggleDrawer()">All Categories</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('shiv-eent');})" data-i18n="catalog.category.shivEent">Shiv Eent</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('awwal');})" data-i18n="catalog.category.awwal">Awwal</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('laal-peti');})" data-i18n="catalog.category.laalPeti">Laal Peti</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('machine-made');})" data-i18n="catalog.category.machineMade">Machine Made</a>
+                    <a href="#categories" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerAndNavigate('categories', this)" data-i18n="drawer.allCategories">All Categories</a>
                 </div>
             </div>
 
-            <a href="#calculator" class="drawer-link drawer-primary-btn" style="--stagger-i:3" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#calculator" class="drawer-link drawer-primary-btn" style="--stagger-i:3" onclick="event.preventDefault();closeDrawerAndNavigate('calculator', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
                 <span data-i18n="drawer.estimator">Brick Calculator</span>
             </a>
-            <a href="#about" class="drawer-link drawer-primary-btn" style="--stagger-i:4" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#about" class="drawer-link drawer-primary-btn" style="--stagger-i:4" onclick="event.preventDefault();closeDrawerAndNavigate('about', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span data-i18n="nav.about">About</span>
             </a>
-            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="event.preventDefault();closeDrawerAndNavigate('contact', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span data-i18n="nav.contact">Contact</span>
             </a>
 
             <!-- 3. Secondary Rows with Count Chips -->
             <div class="drawer-secondary" style="--stagger-i:6">
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openWishlistDrawer()">
-                    <span>Wishlist</span>
+                <p class="drawer-section-title" data-i18n="drawer.account">Your account</p>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openWishlistDrawer();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span data-i18n="drawer.wishlist">Wishlist</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerWishCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openNotificationCenter()">
-                    <span>Notifications</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openNotificationCenter();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span data-i18n="drawer.notifications">Notifications</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerAlertCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();if(typeof openProfileTab==='function'){openProfileTab('orders');}else{handleMobileProfile();}">
-                    <span>My Orders</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){if(typeof openProfileTab==='function'){openProfileTab('orders');}else{handleMobileProfile();}})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        <span data-i18n="drawer.myOrders">My Orders</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerOrdersCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openTrackerModal()">
-                    <span>Enquiries &amp; Live Tracker</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openCart();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span data-i18n="drawer.enquiries">Enquiries</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerEnquiryCount" hidden>0</span>
                 </button>
-                <a href="#calculator" class="drawer-sec-row" onclick="toggleDrawer()">
-                    <span>Saved Estimates</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openTrackerModal();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                        <span data-i18n="drawer.trackDelivery">Track Delivery</span>
+                    </span>
+                </button>
+                <a href="#calculator" class="drawer-sec-row" onclick="event.preventDefault();closeDrawerAndNavigate('calculator', this)">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                        <span data-i18n="drawer.savedEstimates">Saved Estimates</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerEstimatesCount" hidden>0</span>
                 </a>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openBulkQuoteModal()">
-                    <span data-i18n="nav.getQuote">Get a Quote</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openBulkQuoteModal();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                        <span data-i18n="nav.getQuote">Get a Quote</span>
+                    </span>
                 </button>
             </div>
         </nav>
 
         <!-- 4. Quick Contact Block -->
         <div class="drawer-quick-contact" style="--stagger-i:7">
-            <div class="drawer-qc-title">Quick Contact</div>
+            <div class="drawer-qc-title" data-i18n="drawer.quickContact">Quick Contact</div>
             <div class="drawer-contact">
-                <a href="tel:+919198923230" class="drawer-call" aria-label="Call Kiln directly">Call</a>
-                <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="drawer-wa" aria-label="Chat on WhatsApp">WhatsApp</a>
-                <a href="mailto:info@gurukripaentudyog.com" class="drawer-email" aria-label="Email info@gurukripaentudyog.com">Email</a>
+                <a href="tel:+919198923230" class="drawer-call" aria-label="Call the kiln directly" data-i18n-aria-label="drawer.callAria" data-i18n="drawer.call">Call</a>
+                <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="drawer-wa" aria-label="Chat on WhatsApp" data-i18n-aria-label="drawer.whatsappAria" data-i18n="drawer.whatsapp">WhatsApp</a>
+                <a href="mailto:info@gurukripaentudyog.com" class="drawer-email" aria-label="Email Gurukripa Bricks Industry" data-i18n-aria-label="drawer.emailAria" data-i18n="drawer.email">Email</a>
             </div>
             <div class="drawer-qc-meta">
                 <span data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                <button type="button" class="drawer-ops-link" onclick="toggleDrawer();openAdminPortal()" data-i18n="topbar.ops">Operations Portal</button>
+                <button type="button" class="drawer-ops-link" onclick="closeDrawerThen(function(){openAdminPortal();})" data-i18n="topbar.ops">Operations Portal</button>
             </div>
         </div>
 
         <!-- 5. Language, Theme Toggle, Install App -->
         <div class="drawer-settings">
-            <div class="drawer-lang-group" role="group" aria-label="Language">
+            <div class="drawer-lang-group" role="group" aria-label="Language" data-i18n-aria-label="drawer.language">
                 <button type="button" class="lang-btn active" onclick="setLang('en')" id="drawerLangEn" aria-pressed="true">EN</button>
                 <button type="button" class="lang-btn" onclick="setLang('hi')" id="drawerLangHi" aria-pressed="false">HI</button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm drawer-theme-btn" id="drawerThemeBtn" aria-label="Toggle dark or light theme">Theme: Auto</button>
-            <button type="button" class="btn btn-primary btn-sm drawer-install-btn" id="drawerInstallBtn" hidden>Install app</button>
+            <button type="button" class="btn btn-outline btn-sm drawer-theme-btn" id="drawerThemeBtn" aria-label="Switch color theme">Theme: Light</button>
+            <button type="button" class="btn btn-primary btn-sm drawer-install-btn" id="drawerInstallBtn" hidden data-i18n="drawer.installApp">Install app</button>
         </div>
 
         <div class="drawer-legal">
-            <button type="button" class="footer-legal-link" onclick="toggleDrawer();openLegalModal('privacy')">Terms &amp; Privacy Policies</button>
+            <button type="button" class="footer-legal-link" onclick="closeDrawerThen(function(){openLegalModal('privacy');})" data-i18n="drawer.legal">Terms &amp; Privacy Policies</button>
         </div>
     </aside>

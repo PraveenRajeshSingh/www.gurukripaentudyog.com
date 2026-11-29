@@ -41,7 +41,8 @@ function safeRun(label, fn) {
 // Main Bootstrap & Initialization
 document.addEventListener('DOMContentLoaded', () => {
     const steps = {
-        'renderProducts': () => renderProducts('all'),
+        'setLang': () => setLang(currentLang, { silent: true, render: false }),
+        'renderProducts': () => renderProducts(),
         'updateCartUI': () => updateCartUI(),
         'updateWishlistBadges': () => { if (typeof updateWishlistBadges === 'function') updateWishlistBadges(); },
         'updateAuthUI': () => updateAuthUI(),
@@ -51,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'initScrollReveal': () => initScrollReveal(),
         'initTouchSwipe': () => initTouchSwipe(),
         'prefillUserInCheckout': () => prefillUserInCheckout(),
-        'setLang': () => setLang(currentLang),
         'initGoogleSignIn': () => initGoogleSignIn(),
         'initAlerts': () => { if (window.PushNotifications) PushNotifications.init(); },
         'checkOrderStatus': () => { if (window.PushNotifications) PushNotifications.checkOrderStatusChanges(); },
