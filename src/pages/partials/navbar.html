@@ -5,10 +5,6 @@
     <header class="nav" role="banner">
         <div class="container">
             <div class="nav-inner">
-                <!-- Brand identity. The href alone does the work: html has
-                     scroll-behavior:smooth and every section carries a
-                     scroll-margin-top for the sticky bar, so no JS scroll is
-                     needed - and the hash still lands in history for back/forward. -->
                 <a href="#home" class="nav-brand" onclick="setActiveNav(this)" aria-label="Gurukripa Bricks Industry Home">
                     <div class="nav-logo-mark">
                         <img src="src/assets/images/logo-new.svg" alt="Gurukripa Bricks Logo" width="40" height="40">
@@ -19,8 +15,8 @@
                     </div>
                 </a>
 
-                <!-- Desktop Search + Voice Input (ARIA Combobox) -->
-                <div class="nav-search" role="search">
+                <!-- Search + Voice Input (inline on tablet/desktop, expandable bar on phone) -->
+                <div class="nav-search" id="navSearchWrap" role="search">
                     <svg class="nav-search-icon" width="16" height="16" fill="none" stroke="currentColor"
                         stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="11" cy="11" r="8" />
@@ -29,7 +25,6 @@
                     <input type="search" class="nav-search-input" placeholder="Search bricks, prices... (Ctrl+K)" id="navSearch"
                         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions"
                         autocomplete="off" data-i18n="search.placeholder" aria-label="Search brick products, grades, and prices">
-                    <!-- Voice search button -->
                     <button id="voiceSearchBtn" type="button" class="nav-voice-btn"
                         onclick="toggleVoiceSearch()"
                         aria-label="Voice search"
@@ -41,25 +36,40 @@
                             <line x1="8" y1="23" x2="16" y2="23"/>
                         </svg>
                     </button>
+                    <button id="mobileSearchClose" type="button" class="nav-search-close" aria-label="Close search" title="Close search">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
                     <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
                 </div>
 
                 <!-- Primary Desktop Navigation -->
-                <nav class="nav-links" aria-label="Primary Navigation">
-                    <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="true" data-i18n="nav.home">Home</a>
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
-                    <a href="#categories" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.categories">Categories</a>
-                    <a href="#about" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
+                    <a href="#categories" class="nav-link nav-link--collapsible" onclick="setActiveNav(this)" data-i18n="nav.categories">Categories</a>
+                    <a href="#about" class="nav-link nav-link--collapsible" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
+                    <div class="nav-more" id="navMoreWrap">
+                        <button type="button" class="nav-link nav-more-btn" id="navMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="navMoreMenu">
+                            <span data-i18n="nav.more">More</span>
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="nav-more-menu" id="navMoreMenu" role="menu" hidden>
+                            <a href="#categories" class="nav-more-item" role="menuitem" data-i18n="nav.categories">Categories</a>
+                            <a href="#about" class="nav-more-item" role="menuitem" data-i18n="nav.about">About</a>
+                            <a href="#calculator" class="nav-more-item" role="menuitem" data-i18n="drawer.estimator">Brick Calculator</a>
+                        </div>
+                    </div>
                     <button type="button" class="btn btn-primary btn-sm nav-quote-btn" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get a Quote</button>
                 </nav>
 
-                <!-- Actions: Search (mobile), Alerts, Cart, Wishlist, Auth / Account, Mobile Toggle -->
+                <!-- Actions -->
                 <div class="nav-actions">
                     <button type="button" class="nav-icon-btn nav-search-toggle" id="mobileSearchToggle" aria-expanded="false" aria-controls="navSearch" aria-label="Search bricks" title="Search">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                     </button>
-                    <!-- Order status & rate drop alerts -->
+
+                    <!-- Order status & rate drop alerts (desktop only; moved to drawer on mobile/tablet) -->
                     <button type="button" class="nav-icon-btn nav-alert-btn" onclick="openNotificationCenter()" aria-label="Order and rate alerts" title="Order &amp; Rate Alerts">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -68,8 +78,8 @@
                         <span class="nav-badge alert-nav-badge" id="alertBadgeNav" hidden>0</span>
                     </button>
 
-                    <!-- Shopping Cart -->
-                    <button type="button" class="nav-icon-btn" onclick="openCart()" aria-label="Shopping Cart" title="Shopping Cart">
+                    <!-- Shopping Cart / Enquiry Bag -->
+                    <button type="button" class="nav-icon-btn nav-cart-btn" onclick="openCart()" aria-label="Enquiry bag and cart" title="Enquiry Bag">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
                             viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
@@ -79,8 +89,8 @@
                         <span class="nav-badge cart-badge-off" id="cartBadgeNav">0</span>
                     </button>
 
-                    <!-- Wishlist -->
-                    <button type="button" class="nav-icon-btn" onclick="openWishlistDrawer()" aria-label="Wishlist" title="My Wishlist">
+                    <!-- Wishlist (desktop only; moved to drawer on mobile/tablet) -->
+                    <button type="button" class="nav-icon-btn nav-wishlist-btn" onclick="openWishlistDrawer()" aria-label="Wishlist" title="My Wishlist">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                         </svg>
@@ -89,8 +99,8 @@
 
                     <!-- Auth State: Logged Out -->
                     <div class="nav-auth" id="navAuthBtns">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="openAuth('login')" data-i18n="auth.signIn">Sign In</button>
-                        <button type="button" class="btn btn-primary btn-sm" onclick="openAuth('register')" data-i18n="auth.signUp">Sign Up</button>
+                        <button type="button" class="btn btn-outline btn-sm nav-signin-btn" onclick="openAuth('login')" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" class="btn btn-primary btn-sm nav-signup-btn" onclick="openAuth('register')" data-i18n="auth.signUp">Sign Up</button>
                     </div>
 
                     <!-- Auth State: Logged In User Dropdown -->
@@ -98,7 +108,7 @@
                         <button type="button" class="user-btn" onclick="toggleUserDropdown()" id="userMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="userDropdown" aria-label="Account Menu">
                             <div class="user-avatar-sm" id="navAvatar"><span id="navAvatarInitial">P</span></div>
                             <span class="user-btn-name" id="navUserName">User</span>
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                            <svg class="user-btn-caret" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M6 9l6 6 6-6" />
                             </svg>
@@ -113,4 +123,14 @@
                 </div>
             </div>
         </div>
+        <noscript>
+            <nav class="noscript-nav" aria-label="Basic Navigation">
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </noscript>
     </header>

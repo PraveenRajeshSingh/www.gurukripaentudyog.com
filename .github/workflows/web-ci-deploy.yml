@@ -28,18 +28,27 @@ jobs:
           cache: 'npm'
 
       - name: Install Monorepo Dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          fi
 
       - name: Build Shared API Contracts
         run: npm run build:contracts
 
       - name: Test Shared API Contracts
+        env:
+          TZ: UTC
         run: npm run test:contracts
 
       - name: Test Web Routes & Components
+        env:
+          TZ: UTC
         run: npm run test:web
 
       - name: Run Legacy Production Regression Suite
+        env:
+          TZ: UTC
         run: npm test
 
       - name: Assemble Legacy Static Site (GitHub Pages artifact source)

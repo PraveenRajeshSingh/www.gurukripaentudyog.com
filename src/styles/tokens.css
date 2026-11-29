@@ -86,18 +86,19 @@
     --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
 
     /* ─── 10. Typography Stacks & Scale ─── */
-    --display: 'Fraunces', Georgia, serif;
-    --body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --fs-h1: clamp(2rem, 4.5vw, 3.25rem);
-    --fs-h2: clamp(1.65rem, 3.2vw, 2.5rem);
-    --fs-h3: clamp(1.2rem, 2vw, 1.45rem);
-    --fs-body: clamp(0.95rem, 1.2vw, 1.05rem);
+    --display: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+    --body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --fs-h1: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+    --fs-h2: clamp(1.5rem, 1.15rem + 1.8vw, 2.5rem);
+    --fs-h3: clamp(1.15rem, 1rem + 0.9vw, 1.45rem);
+    --fs-body: clamp(0.95rem, 0.9rem + 0.35vw, 1.05rem);
     --fs-small: 0.875rem;
     --fs-caption: 0.75rem;
     --lh-tight: 1.2;
-    --lh-body: 1.65;
+    --lh-body: 1.5;
 
     /* ─── 11. Spacing & Layout Scale ─── */
+    --space: clamp(12px, 2vw, 24px);
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -107,6 +108,8 @@
     --space-7: 48px;
     --space-8: 72px;
     --container-max: 1200px;
+    --header-h: 64px;
+    --tabbar-h: 56px;
 
     /* ─── 12. Motion & Transitions ─── */
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -143,30 +146,25 @@
 
     /* ─── 15. Z-Index Scale ───
        Single unified scale:
-       content (1) < sticky header (900) < FABs (910) < dropdowns (1000) < drawers (1010) < modals (1100) < lightbox (1200) < toasts (9999) */
+       content (1) < header (100) < tab bar (110) < FAB (120) < drawer backdrop (200) < drawer (210) < dropdown (250) < modals (300) < lightbox (350) < toasts (400) */
     --z-negative: -1;
     --z-base: 1;
     --z-sticky: 100;
-    --z-fixed: 900;                    /* mobile bottom nav & floating bars */
-    --z-header: 900;                   /* sticky navbar */
-    --z-fab: 910;                      /* unified bottom-right speed-dial FAB */
-    --z-dropdown: 1000;                /* search suggestions & account dropdown */
-    --z-overlay: 1000;                 /* search overlay / dimming */
-    --z-drawer: 1010;                  /* cart, wishlist, mobile drawers */
-    --z-modal: 1100;                   /* dialogs — above header & dropdowns */
-    --z-lightbox: 1200;                /* full-screen image viewer */
-    --z-toast: 9999;                   /* transient notices — always on top */
+    --z-header: 100;                   /* sticky navbar */
+    --z-fixed: 110;                    /* mobile bottom tab bar */
+    --z-fab: 120;                      /* unified bottom-right speed-dial FAB */
+    --z-overlay: 200;                  /* drawer & modal backdrop */
+    --z-drawer: 210;                   /* mobile, cart, wishlist drawers */
+    --z-dropdown: 250;                 /* search suggestions, More popover & account dropdown */
+    --z-modal: 300;                    /* dialogs — above header & drawers */
+    --z-lightbox: 350;                 /* full-screen image viewer */
+    --z-toast: 400;                    /* transient notices — always on top */
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   DARK THEME TOKENS — LEGACY / INACTIVE
-   The product now ships a single LIGHT theme: <html> is pinned to
-   data-theme="light" in head.html + platform.js, so the blocks below
-   can no longer activate on their own. The former
-   @media (prefers-color-scheme: dark) activation was removed here —
-   it was leaking dark colors to dark-OS visitors with no way back.
-   Kept only so a future, deliberate opt-in (Platform.setTheme('dark'))
-   would still find its tokens defined.
+   DARK THEME TOKENS — SYSTEM & EXPLICIT TOGGLE
+   Supports both explicit html[data-theme="dark"] and OS
+   prefers-color-scheme: dark when data-theme is not pinned to light.
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 html[data-theme="dark"] {
     --bg: #151210;
@@ -192,6 +190,34 @@ html[data-theme="dark"] {
     --sh-card: 0 4px 20px rgba(0, 0, 0, 0.45);
     --sh-hover: 0 12px 40px rgba(168, 50, 38, 0.22);
     --focus-ring: 0 0 0 3px rgba(214, 106, 69, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --bg: #151210;
+        --bg-card: #1E1915;
+        --bg-elevated: #241D18;
+        --bg-subtle: #241D18;
+        --bg-muted: #2E2419;
+
+        --ink: #F5EDE6;
+        --ink-2: #CDB49E;
+        --ink-3: #8F7665;
+        --ink-inverse: #1E1915;
+
+        --line: rgba(229, 225, 218, 0.12);
+        --line-mid: rgba(200, 62, 10, 0.30);
+        --line-strong: rgba(200, 62, 10, 0.48);
+
+        --nav-glass: rgba(30, 25, 21, 0.94);
+        --bottom-nav-glass: rgba(21, 18, 16, 0.96);
+
+        --footer-bg: #0F0D0B;
+
+        --sh-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+        --sh-hover: 0 12px 40px rgba(168, 50, 38, 0.22);
+        --focus-ring: 0 0 0 3px rgba(214, 106, 69, 0.45);
+    }
 }
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

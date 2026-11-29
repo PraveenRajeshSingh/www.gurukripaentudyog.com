@@ -214,20 +214,22 @@ function toggleDrawer() {
     const t = document.getElementById('navToggle');
     if (!d || !o || !t) return;
     const isOpen = d.classList.toggle('open');
-    o.classList.toggle('open', isOpen);
-    t.classList.toggle('open', isOpen);
-    t.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    t.setAttribute('aria-label', isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu');
-    // aria-hidden keeps the off-screen panel out of the accessibility tree while
-    // it is closed; visibility:hidden alone does not remove it from the tree.
-    d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-    if (isOpen) d.removeAttribute('inert');
-    else d.setAttribute('inert', '');
-    if (isOpen) {
-        // Land the first Tab press inside the menu instead of behind it.
-        setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
+    try {
+        o.classList.toggle('open', isOpen);
+        t.classList.toggle('open', isOpen);
+        document.body.classList.toggle('drawer-open', isOpen);
+        t.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        t.setAttribute('aria-label', isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu');
+        d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (isOpen) d.removeAttribute('inert');
+        else d.setAttribute('inert', '');
+        if (isOpen) {
+            setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
+        }
+    } finally {
+        if (isOpen) overlayLock();
+        else overlayUnlock();
     }
-    isOpen ? overlayLock() : overlayUnlock();
 }
 
 // ══════════════════════════════════════════

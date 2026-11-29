@@ -508,6 +508,7 @@
     }
 
     function initTabBar() {
+        if (window.__gbUnifiedScrollHandled) return;
         const nav = document.querySelector('.mobile-nav');
         if (!nav) return;
         let lastY = window.scrollY;
