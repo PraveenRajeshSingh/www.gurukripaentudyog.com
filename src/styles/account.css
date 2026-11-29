@@ -98,8 +98,8 @@
 .account-popup__close {
     display: inline-flex;
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
@@ -107,6 +107,7 @@
     background: var(--bg-subtle);
     border: 1px solid var(--color-border, var(--line));
     cursor: pointer;
+    margin: -2px -2px 0 0;
     transition: background var(--transition-fast), color var(--transition-fast);
 }
 .account-popup__close:hover {
@@ -383,4 +384,217 @@ body.account-popup-open { overflow: hidden; }
 .hub-tile:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PART A FIXES: Account Dropdown Arrow, Profile Header & Orders Cards
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.user-dropdown.account-popup {
+    z-index: var(--z-dropdown, 1000);
+}
+.account-popup__arrow {
+    position: absolute;
+    top: -6px;
+    left: var(--arrow-left, auto);
+    width: 12px;
+    height: 12px;
+    background: var(--brand-light);
+    border-top: 1px solid var(--color-border, var(--line));
+    border-left: 1px solid var(--color-border, var(--line));
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+.user-dropdown.account-popup.is-sheet .account-popup__arrow,
+.user-dropdown.account-popup.is-open-up .account-popup__arrow {
+    display: none;
+}
+.account-popup__sheet {
+    max-height: var(--account-popup-max-h, calc(100dvh - 72px - 16px));
+}
+.account-popup__nav {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Profile modal header: compact, non-sticky banner; sticky title bar & tabs */
+.profile-modal-box .profile-header {
+    position: static !important;
+    padding: 12px 16px 16px !important;
+}
+.profile-title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.profile-title-bar__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+.profile-modal-box .profile-close-btn {
+    position: static !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+}
+.profile-header-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+.profile-header-edit {
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+}
+.profile-header-edit:hover { background: rgba(255, 255, 255, 0.3); }
+@media (max-width: 640px) {
+    .profile-avatar-large {
+        width: 56px !important;
+        height: 56px !important;
+        font-size: 1.25rem !important;
+    }
+}
+
+/* Sticky tab bar with safe top clearance so first card is never covered */
+.profile-modal-box .profile-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--line);
+}
+.profile-modal-box .profile-tab-panel {
+    padding-top: 16px;
+    scroll-margin-top: 56px;
+}
+
+/* Orders tab: structured 3-row cards (360px safe) */
+#orderHistoryList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.order-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md, 12px);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--sh-sm);
+}
+.order-card__row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.order-card__id-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.order-card .order-id {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.order-id__short { display: none; }
+@media (max-width: 420px) {
+    .order-id__full { display: none; }
+    .order-id__short { display: inline; }
+}
+.order-copy-btn {
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    min-height: 28px;
+    cursor: pointer;
+}
+.order-copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+.order-card__status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.order-status.unavailable {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+.order-retry-btn {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brand);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.order-card__row2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+}
+.order-card .order-amount {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.order-card .order-amount--pending {
+    color: var(--burnt-orange, #c2410c);
+    font-weight: 600;
+}
+.order-card__row3 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+}
+.order-card__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.order-card__btn {
+    min-height: 40px;
+    font-size: 0.78rem;
+    justify-content: center;
+}
+.order-card__reorder {
+    min-height: 42px;
+    font-size: 0.84rem;
+    background: var(--success, #198754);
+    border-color: var(--success, #198754);
+    color: #fff;
+    justify-content: center;
 }

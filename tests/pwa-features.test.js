@@ -513,7 +513,7 @@ describe('Mobile bottom navigation', () => {
 describe('iOS static PWA integration', () => {
     test('service worker version invalidates old caches and precaches the iOS assets', () => {
         const sw = read('sw.js');
-        assert.ok(sw.includes("const CACHE_VERSION = '4.5.1'"));
+        assert.ok(sw.includes("const CACHE_VERSION = '4.6.0'"));
         assert.ok(sw.includes("'./src/styles/ios-ui.css'"));
         assert.ok(sw.includes("'./src/js/ios-ui.js'"));
         assert.ok(sw.includes('caches.delete(key)'));

@@ -9,8 +9,8 @@
 // the button explains that instead of pretending to listen.
 //
 // The transcript is written into #navSearch and an `input` event is
-// dispatched, so the existing live product filter in main.js does the
-// matching. No second search implementation.
+// dispatched, so SearchEngine handles matching and suggestion updates.
+// No second search implementation.
 // ══════════════════════════════════════════════════════════════════
 
 const VoiceSearch = (function () {

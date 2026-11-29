@@ -274,11 +274,14 @@ function positionAccountPopup() {
     }
 
     const btn = document.getElementById('userMenuBtn');
+    const headerEl = document.querySelector('header.nav');
+    const headerH = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 72;
     const margin = 12;
     const gap = 8;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const width = Math.min(340, vw - margin * 2);
+    const maxAllowedH = Math.max(240, vh - headerH - 16);
     const wasOpen = dd.classList.contains('open');
 
     // Keep layout measurable without flashing when already open.
@@ -290,9 +293,9 @@ function positionAccountPopup() {
     dd.style.width = width + 'px';
     dd.style.left = '0';
     dd.style.top = '0';
-    const panelH = Math.min(dd.scrollHeight || 480, vh - margin * 2);
-    dd.style.maxHeight = panelH + 'px';
-    dd.style.setProperty('--account-popup-max-h', panelH + 'px');
+    const panelH = Math.min(dd.scrollHeight || 480, maxAllowedH);
+    dd.style.maxHeight = maxAllowedH + 'px';
+    dd.style.setProperty('--account-popup-max-h', maxAllowedH + 'px');
 
     let top;
     let left;
@@ -305,9 +308,15 @@ function positionAccountPopup() {
             ? Math.max(margin, r.top - gap - panelH)
             : Math.min(r.bottom + gap, vh - margin - Math.min(panelH, spaceBelow + gap));
         left = Math.min(Math.max(margin, r.right - width), vw - width - margin);
+        const btnCenter = r.left + r.width / 2;
+        const arrowLeft = Math.max(20, Math.min(width - 28, Math.round(btnCenter - left - 6)));
+        dd.style.setProperty('--arrow-left', arrowLeft + 'px');
+        dd.classList.toggle('is-open-up', openUp);
     } else {
-        top = margin;
+        top = headerH + gap;
         left = vw - width - margin;
+        dd.style.setProperty('--arrow-left', (width - 36) + 'px');
+        dd.classList.remove('is-open-up');
     }
 
     dd.style.top = Math.round(top) + 'px';
@@ -331,6 +340,7 @@ function syncAccountPopupChrome(open) {
         backdrop.style.background = sheet ? '' : 'transparent';
     }
     document.body.classList.toggle('account-popup-open', !!open && sheet);
+    document.body.classList.toggle('account-dropdown-open', !!open);
 }
 
 function openUserDropdown() {
@@ -413,20 +423,68 @@ window.addEventListener('scroll', requestAccountPopupUpdate, { passive: true });
 window.addEventListener('hashchange', () => closeUserDropdown());
 
 // ══════════════════════════════════════════
-// FAB (Floating Action Button)
+// FAB (Unified Speed-Dial Stack)
 // ══════════════════════════════════════════
-function toggleFab() {
+function toggleFab(forceState) {
+    const wrap = document.getElementById('fabWrap');
     const btn = document.getElementById('fabMainBtn');
     const actions = document.getElementById('fabActions');
     if (!btn || !actions) return;
-    const isOpen = btn.classList.toggle('open');
+    const isOpen = typeof forceState === 'boolean' ? forceState : !btn.classList.contains('open');
+    btn.classList.toggle('open', isOpen);
     actions.classList.toggle('open', isOpen);
-    // The glyph swap lives in CSS (.fab-main-btn.open .fab-icon-close), so the
-    // button keeps a stable accessible name instead of being read as "question
-    // mark" / "cross mark" emoji.
+    if (wrap) wrap.classList.toggle('is-open', isOpen);
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    btn.setAttribute('aria-label', isOpen ? 'Close support menu' : 'Support options');
+    btn.setAttribute('aria-label', isOpen ? 'Close support menu' : 'Quick contact and help');
+    if (isOpen) {
+        const tip = document.getElementById('fabWaTooltip');
+        if (tip) tip.classList.remove('is-visible');
+    }
 }
+
+(function initFabStack() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    // Close speed-dial on outside click
+    document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('fabWrap');
+        const btn = document.getElementById('fabMainBtn');
+        if (!wrap || !btn || !btn.classList.contains('open')) return;
+        if (!wrap.contains(e.target)) toggleFab(false);
+    });
+
+    // Show "Order on WhatsApp" tooltip once per session for 4s
+    window.addEventListener('load', () => {
+        try {
+            if (sessionStorage.getItem('gb_wa_tip_shown')) return;
+            sessionStorage.setItem('gb_wa_tip_shown', '1');
+            const tip = document.getElementById('fabWaTooltip');
+            if (!tip) return;
+            setTimeout(() => {
+                if (document.body.classList.contains('overlay-open') || document.body.classList.contains('account-dropdown-open')) return;
+                tip.classList.add('is-visible');
+                setTimeout(() => tip.classList.remove('is-visible'), 4000);
+            }, 1200);
+        } catch (_) { /* ignore storage errors */ }
+    }, { once: true });
+
+    // Passive, rAF-throttled scroll listener: show Back-to-top inside stack after 400px
+    let fabScrollRaf = 0;
+    window.addEventListener('scroll', () => {
+        if (fabScrollRaf) return;
+        fabScrollRaf = window.requestAnimationFrame(() => {
+            fabScrollRaf = 0;
+            const y = window.scrollY || window.pageYOffset || 0;
+            const topWrap = document.getElementById('scrollTopWrap');
+            const topBtn = document.getElementById('scrollTopBtn');
+            const show = y > 400;
+            if (topWrap) topWrap.hidden = !show;
+            if (topBtn) topBtn.classList.toggle('visible', show);
+            // Also compact sticky header on scroll > 40px
+            const header = document.querySelector('header.nav');
+            if (header) header.classList.toggle('is-compact', y > 40);
+        });
+    }, { passive: true });
+})();
 
 // ══════════════════════════════════════════
 // LANGUAGE TRANSLATION SYSTEM (Comprehensive)
@@ -622,11 +680,9 @@ document.addEventListener('keydown', e => {
         else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        const searchInput = document.getElementById('navSearch');
-        if (searchInput) {
+        if (window.SearchEngine && typeof window.SearchEngine.focusSearchInput === 'function') {
             e.preventDefault();
-            searchInput.focus();
-            searchInput.select();
+            window.SearchEngine.focusSearchInput();
         }
     }
 });

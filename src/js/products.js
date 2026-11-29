@@ -2,6 +2,20 @@
 // PRODUCTS & RENDER
 // ══════════════════════════════════════════
 
+const BRICK_PLACEHOLDER_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">' +
+    '<rect width="320" height="240" fill="#f6f1ea"/>' +
+    '<rect x="36" y="54" width="112" height="44" rx="6" fill="#9a2a1a"/>' +
+    '<rect x="160" y="54" width="124" height="44" rx="6" fill="#c2410c"/>' +
+    '<rect x="64" y="106" width="124" height="44" rx="6" fill="#b4341e"/>' +
+    '<rect x="200" y="106" width="84" height="44" rx="6" fill="#9a2a1a"/>' +
+    '<rect x="36" y="158" width="112" height="44" rx="6" fill="#c2410c"/>' +
+    '<rect x="160" y="158" width="124" height="44" rx="6" fill="#9a2a1a"/>' +
+    '<text x="160" y="226" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#5e524b">Gurukripa Clay Bricks</text>' +
+    '</svg>'
+);
+if (typeof window !== 'undefined') window.BRICK_PLACEHOLDER_SVG = BRICK_PLACEHOLDER_SVG;
+
 // SVG helpers for product cards
 const _starSVG = (filled) => filled
     ? `<svg width="13" height="13" fill="#F5A623" stroke="#F5A623" stroke-width="1" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
@@ -32,6 +46,12 @@ function waOrderURL(name, qty) {
 // Trolley price data keyed by category
 const TROLLEY_PRICES = { 'awwal': 28200, 'laal-peti': 25000 };
 
+// Search is another catalog filter. Keep its results in the same render path as
+// category, price and sort so clearing or changing one control cannot resurrect
+// products excluded by another.
+let currentSearchQuery = '';
+let currentSearchResults = null;
+
 // Category display labels
 const CAT_LABELS = {
     'shiv-eent': 'Shiv Eent',
@@ -59,7 +79,7 @@ function renderProductCard(p) {
     return `
     <article class="product-card industrial-card fade-in" data-category="${sanitizeHTML(p.category)}" data-product-id="${p.id}">
       <div class="product-card-media">
-        <img class="product-card-img" src="${p.img}" alt="${name}" loading="lazy" decoding="async" width="320" height="240">
+        <img class="product-card-img" src="${p.img}" alt="${name}" loading="lazy" decoding="async" width="320" height="240" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;">
         <!-- Badges and the wishlist control share one flow row, so the heart
              can never land on top of a badge, the image caption or the price. -->
         <div class="card-media-bar">
@@ -118,17 +138,30 @@ function renderProductCard(p) {
     </article>`;
 }
 
+function getPriceLimit() {
+    const range = document.getElementById('filterPriceRange');
+    const max = parseFloat(range?.value);
+    return Number.isFinite(max) ? max : Infinity;
+}
+
+function sortProductList(list, sortBy) {
+    const sorted = [...list];
+    switch (sortBy) {
+        case 'price-asc':    sorted.sort((a, b) => a.price - b.price); break;
+        case 'price-desc':   sorted.sort((a, b) => b.price - a.price); break;
+        case 'name-asc':     sorted.sort((a, b) => a.name.localeCompare(b.name)); break;
+        case 'rating-desc':  sorted.sort((a, b) => b.rating - a.rating); break;
+    }
+    return sorted;
+}
+
 function handlePriceRangeFilter(val) {
+    const range = document.getElementById('filterPriceRange');
+    if (range) range.value = val;
+    const max = getPriceLimit();
     const label = document.getElementById('currentMaxPriceLabel');
-    if (label) label.textContent = `Up to ₹${parseFloat(val).toFixed(2)}`;
-    const grid = document.getElementById('productsGrid');
-    if (!grid) return;
-    const max = parseFloat(val);
-    const filtered = PRODUCTS.filter(p => p.price <= max && (currentFilter === 'all' || p.category === currentFilter));
-    grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
-    grid.setAttribute('aria-busy', 'false');
-    const countEl = document.getElementById('productsCount');
-    if (countEl) countEl.textContent = `Showing ${filtered.length} products (under ₹${max.toFixed(2)})`;
+    if (label) label.textContent = `Up to ₹${max.toFixed(2)}`;
+    renderProducts();
 }
 
 function toggleCategoryFilter(cat, checkbox) {
@@ -152,14 +185,111 @@ function filterProducts(cat, btn) {
     document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function renderProducts(filter) {
+function renderProductsSkeleton(count = 6) {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
-    const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+    grid.setAttribute('aria-busy', 'true');
+    grid.innerHTML = Array.from({ length: count }, () => `
+        <div class="product-card skeleton-card" aria-hidden="true">
+            <div class="skeleton-box skeleton-media"></div>
+            <div class="product-card-body">
+                <div class="skeleton-box skeleton-line skeleton-line--sm"></div>
+                <div class="skeleton-box skeleton-line skeleton-line--lg"></div>
+                <div class="skeleton-box skeleton-line"></div>
+                <div class="skeleton-box skeleton-line skeleton-line--md"></div>
+                <div class="skeleton-box skeleton-btn"></div>
+            </div>
+        </div>`).join('');
+}
+
+function renderEmptyProductsHTML(msg) {
+    return `
+        <div class="empty-state products-empty" style="grid-column:1/-1">
+            <div class="empty-state__illus" aria-hidden="true">
+                <svg width="72" height="56" viewBox="0 0 72 56" fill="none">
+                    <rect x="4" y="6" width="28" height="12" rx="3" fill="#9a2a1a" opacity=".85"/>
+                    <rect x="36" y="6" width="32" height="12" rx="3" fill="#c2410c" opacity=".85"/>
+                    <rect x="14" y="22" width="32" height="12" rx="3" fill="#f59e0b" opacity=".85"/>
+                    <rect x="50" y="22" width="18" height="12" rx="3" fill="#9a2a1a" opacity=".7"/>
+                    <rect x="4" y="38" width="28" height="12" rx="3" fill="#c2410c" opacity=".65"/>
+                    <rect x="36" y="38" width="32" height="12" rx="3" fill="#9a2a1a" opacity=".65"/>
+                </svg>
+            </div>
+            <h3 class="empty-state__title">${sanitizeHTML(msg || 'No bricks match these filters')}</h3>
+            <p class="empty-state__desc">Try clearing a category or increasing the maximum price per brick.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetProductFilters()">Show All Bricks</button>
+        </div>`;
+}
+
+function resetPriceFilter() {
+    const range = document.getElementById('filterPriceRange');
+    if (range) range.value = range.max || '15';
+    const label = document.getElementById('currentMaxPriceLabel');
+    if (label) label.textContent = 'Up to ₹15.00';
+    renderProducts();
+}
+
+function clearProductSearch() {
+    currentSearchQuery = '';
+    currentSearchResults = null;
+    const input = document.getElementById('navSearch');
+    if (input) input.value = '';
+    renderProducts();
+}
+
+function resetProductFilters() {
+    currentSearchQuery = '';
+    currentSearchResults = null;
+    const input = document.getElementById('navSearch');
+    if (input) input.value = '';
+    resetPriceFilter();
+    filterProducts('all', document.querySelector('.products-filters .filter-btn'));
+}
+
+function renderActiveFilterChips() {
+    const host = document.getElementById('activeFilterChips');
+    if (!host) return;
+    const chips = [];
+    if (currentFilter && currentFilter !== 'all') {
+        chips.push(`<button type="button" class="active-filter-chip" onclick="filterProducts('all', document.querySelector('.products-filters .filter-btn'))">Category: ${sanitizeHTML(CAT_LABELS[currentFilter] || currentFilter)} <span aria-hidden="true">✕</span></button>`);
+    }
+    const range = document.getElementById('filterPriceRange');
+    if (range && parseFloat(range.value) < parseFloat(range.max || '15')) {
+        chips.push(`<button type="button" class="active-filter-chip" onclick="resetPriceFilter()">Max ₹${parseFloat(range.value).toFixed(2)}/pc <span aria-hidden="true">✕</span></button>`);
+    }
+    if (currentSearchQuery) {
+        chips.push(`<button type="button" class="active-filter-chip" onclick="clearProductSearch()">Search: ${sanitizeHTML(currentSearchQuery)} <span aria-hidden="true">✕</span></button>`);
+    }
+    host.innerHTML = chips.join('');
+    host.hidden = chips.length === 0;
+}
+
+function renderProducts(filter, options = {}) {
+    const grid = document.getElementById('productsGrid');
+    if (!grid) return;
+    if (typeof filter === 'string') currentFilter = filter;
+    if (Object.prototype.hasOwnProperty.call(options, 'query')) {
+        currentSearchQuery = String(options.query || '').trim();
+        currentSearchResults = currentSearchQuery && Array.isArray(options.products)
+            ? options.products.slice()
+            : null;
+    }
+
+    const source = currentSearchQuery ? (currentSearchResults || []) : PRODUCTS;
+    const maxPrice = getPriceLimit();
+    let filtered = source.filter(p =>
+        p.price <= maxPrice && (currentFilter === 'all' || p.category === currentFilter)
+    );
+    const sortBy = options.sortBy || document.getElementById('productsSort')?.value || 'default';
+    filtered = sortProductList(filtered, sortBy);
+
     const count = document.getElementById('productsCount');
+    renderActiveFilterChips();
     if (!filtered.length) {
-        const emptyMsg = typeof t === 'function' ? t('products.empty') : 'No products found in this category.';
-        grid.innerHTML = `<div class="products-empty" style="grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-3)">${emptyMsg}</div>`;
+        const emptyMsg = currentSearchQuery
+            ? `No bricks matching "${currentSearchQuery}"`
+            : (typeof t === 'function' ? t('products.empty') : 'No products found in this category.');
+        grid.innerHTML = renderEmptyProductsHTML(emptyMsg);
         grid.setAttribute('aria-busy', 'false');
         if (count) count.textContent = '0 products';
         return;
@@ -170,19 +300,9 @@ function renderProducts(filter) {
 }
 
 function sortProducts(sortBy) {
-    const grid = document.getElementById('productsGrid');
-    if (!grid) return;
-    let filtered = currentFilter === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p => p.category === currentFilter);
-    switch(sortBy) {
-        case 'price-asc':    filtered.sort((a,b) => a.price - b.price); break;
-        case 'price-desc':   filtered.sort((a,b) => b.price - a.price); break;
-        case 'name-asc':     filtered.sort((a,b) => a.name.localeCompare(b.name)); break;
-        case 'rating-desc':  filtered.sort((a,b) => b.rating - a.rating); break;
-    }
-    grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
-    grid.setAttribute('aria-busy', 'false');
-    const count = document.getElementById('productsCount');
-    if (count) count.textContent = filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
+    const sortEl = document.getElementById('productsSort');
+    if (sortEl) sortEl.value = sortBy;
+    renderProducts();
 }
 
 function triggerCartBounce(btn) {
@@ -244,7 +364,7 @@ function openProductDetail(id) {
         <div class="pd-layout">
             <div>
                 <div class="pd-gallery" aria-label="${sanitizeHTML(p.name)} image gallery">
-                    ${gallery.map((src, i) => `<figure><img src="${src}" alt="${sanitizeHTML(p.name)} view ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async"><figcaption>${i ? 'Material and yard detail' : 'Selected brick grade'}</figcaption></figure>`).join('')}
+                    ${gallery.map((src, i) => `<figure><img src="${src}" alt="${sanitizeHTML(p.name)} view ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"><figcaption>${i ? 'Material and yard detail' : 'Selected brick grade'}</figcaption></figure>`).join('')}
                 </div>
                 <div class="pd-section-title">Specifications</div>
                 <div class="pd-spec-wrap">

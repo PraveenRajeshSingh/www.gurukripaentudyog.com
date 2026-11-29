@@ -137,6 +137,73 @@ function markOrderDelivered(orderId) {
 }
 
 // ── Customer order history (scoped to the signed-in user) ────────
+const _orderLoadingTimers = new Map();
+const _orderTimedOut = new Set();
+
+function _shortOrderId(id) {
+    const s = String(id || 'GBI-0000');
+    if (s.length <= 12) return s;
+    const prefix = s.slice(0, 4);
+    const tail = s.slice(-4);
+    return prefix + '…' + tail;
+}
+
+function copyOrderId(id) {
+    const text = String(id || '');
+    if (!text) return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+            if (typeof showToast === 'function') showToast('Order ID copied: ' + text, 'success');
+        }).catch(() => {
+            if (typeof showToast === 'function') showToast('Order ID: ' + text, 'info');
+        });
+    } else if (typeof showToast === 'function') {
+        showToast('Order ID: ' + text, 'info');
+    }
+}
+
+function _computeOrderAmount(o) {
+    if (!o) return 0;
+    const direct = Number(o.total || o.amount || o.grandTotal || 0);
+    if (direct > 0) return direct;
+    if (Array.isArray(o.items) && o.items.length) {
+        const sum = o.items.reduce((acc, it) => {
+            const qty = Number(it.qty || it.quantity || 0);
+            const rate = Number(it.price || it.unitPrice || it.rate || 0);
+            return acc + (qty * rate);
+        }, 0);
+        if (sum > 0) return sum;
+    }
+    if (o.qty && o.unitRate) {
+        const calc = Number(o.qty) * Number(o.unitRate);
+        if (calc > 0) return calc;
+    }
+    return 0;
+}
+
+function retryOrderStatus(orderId) {
+    _orderTimedOut.delete(orderId);
+    renderOrderHistory();
+    if (typeof showToast === 'function') showToast('Refreshing status for ' + orderId + '…', 'info');
+}
+
+function renderOrdersSkeleton(count = 2) {
+    const container = document.getElementById('orderHistoryList');
+    if (!container) return;
+    container.innerHTML = Array.from({ length: count }, () => `
+        <div class="order-card skeleton-card" aria-hidden="true">
+            <div class="order-card__row1">
+                <span class="skeleton-box skeleton-line skeleton-line--sm"></span>
+                <span class="skeleton-box skeleton-pill"></span>
+            </div>
+            <div class="skeleton-box skeleton-line skeleton-line--md"></div>
+            <div class="order-card__actions">
+                <span class="skeleton-box skeleton-btn"></span>
+                <span class="skeleton-box skeleton-btn"></span>
+            </div>
+        </div>`).join('');
+}
+
 function renderOrderHistory() {
     const container = document.getElementById('orderHistoryList');
     if (!container) return;
@@ -150,33 +217,85 @@ function renderOrderHistory() {
 
     if (!orders || !orders.length) {
         container.innerHTML = `
-            <div class="order-empty">
-                <div style="margin-bottom:8px;display:flex;justify-content:center">${_invPackageSVG}</div>
-                <p>No past orders found.</p>
-                <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="closeProfile();openCart()">Start Shopping</button>
+            <div class="empty-state order-empty">
+                <div class="empty-state__illus" aria-hidden="true">${_invPackageSVG}</div>
+                <h3 class="empty-state__title">No orders yet</h3>
+                <p class="empty-state__desc">Browse our Grade-A bricks and request a trolley quote or place an order.</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="closeProfile();document.getElementById('products')?.scrollIntoView({behavior:'smooth'})">Browse bricks</button>
             </div>`;
         return;
     }
     container.innerHTML = orders.map(o => {
+        const oid = String(o.id || 'GBI-0000');
+        const safeId = sanitizeHTML(oid);
+        const shortId = sanitizeHTML(_shortOrderId(oid));
         const inv = invByOrder[o.id];
         const invBtn = inv
-            ? `<button class="btn btn-outline btn-sm" style="font-size:.76rem" onclick="openInvoicePdf('${sanitizeHTML(inv.number)}','Order ${sanitizeHTML(o.id)}')">${_invDocSVG} Invoice PDF</button>`
-            : `<button class="btn btn-outline btn-sm" style="font-size:.76rem" onclick="openGstInvoice('${sanitizeHTML(o.id)}')">${_invDocSVG} GST Invoice</button>`;
+            ? `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openInvoicePdf('${sanitizeHTML(inv.number)}','Order ${safeId}')">${_invDocSVG} GST Invoice</button>`
+            : `<button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openGstInvoice('${safeId}')">${_invDocSVG} GST Invoice</button>`;
+
+        const amountVal = _computeOrderAmount(o);
+        const amountHTML = amountVal > 0
+            ? `<span class="order-amount">${formatINR(amountVal)}</span>`
+            : `<span class="order-amount order-amount--pending">Pending quote</span>`;
+
+        const rawStatus = String(o.status || 'Processing');
+        const isLoadingStatus = /^loading$/i.test(rawStatus.trim());
+        let statusLabel = rawStatus;
+        let statusCls = /deliver/i.test(rawStatus) ? 'delivered' : (/cancel/i.test(rawStatus) ? 'cancelled' : 'processing');
+        let retryHTML = '';
+
+        if (isLoadingStatus) {
+            if (_orderTimedOut.has(oid)) {
+                statusLabel = 'Status unavailable';
+                statusCls = 'unavailable';
+                retryHTML = `<button type="button" class="order-retry-btn" onclick="retryOrderStatus('${safeId}')">Retry</button>`;
+            } else {
+                statusCls = 'pending';
+                if (!_orderLoadingTimers.has(oid)) {
+                    const timer = setTimeout(() => {
+                        _orderLoadingTimers.delete(oid);
+                        _orderTimedOut.add(oid);
+                        renderOrderHistory();
+                    }, 5000);
+                    _orderLoadingTimers.set(oid, timer);
+                }
+            }
+        }
+
+        const itemCount = Number(o.itemsCount || (Array.isArray(o.items) ? o.items.length : 1) || 1);
+        const dateStr = sanitizeHTML(o.date || 'Recent');
+
         return `
-        <div class="order-item">
-            <div class="order-icon">${_invBrickSVG}</div>
-            <div class="order-info">
-                <div class="order-id">${sanitizeHTML(o.id)}</div>
-                <div class="order-date">${sanitizeHTML(o.date)} · ${o.itemsCount || 1} item(s)</div>
+        <article class="order-card" data-order-id="${safeId}">
+            <div class="order-card__row1">
+                <div class="order-card__id-group">
+                    <span class="order-id" title="${safeId}">
+                        <span class="order-id__full">${safeId}</span>
+                        <span class="order-id__short" aria-hidden="true">${shortId}</span>
+                    </span>
+                    <button type="button" class="order-copy-btn" onclick="copyOrderId('${safeId}')" aria-label="Copy order ID ${safeId}" title="Copy order ID">Copy</button>
+                </div>
+                <div class="order-card__status-wrap">
+                    <span class="order-status ${statusCls}">${sanitizeHTML(statusLabel)}</span>
+                    ${retryHTML}
+                </div>
             </div>
-            <span class="order-status ${o.status === 'Delivered' ? 'delivered' : 'processing'}">${sanitizeHTML(o.status || 'Processing')}</span>
-            <div class="order-amount">${formatINR(o.total)}</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-                <button class="btn btn-outline btn-sm" style="font-size:.76rem" onclick="openTrackerModal('${o.id}')">${_invTruckSVG} Track Delivery</button>
-                ${invBtn}
-                <button class="btn btn-primary btn-sm" style="font-size:.76rem;background:#16a34a" onclick="reorderTrolley('${o.id}')">${_invReorderSVG} Re-Order Trolley</button>
+            <div class="order-card__row2">
+                <span class="order-date">${dateStr}</span>
+                <span aria-hidden="true">•</span>
+                <span>${itemCount} ${itemCount === 1 ? 'item' : 'items'}</span>
+                <span aria-hidden="true">•</span>
+                ${amountHTML}
             </div>
-        </div>`;
+            <div class="order-card__row3">
+                <div class="order-card__actions">
+                    <button type="button" class="btn btn-outline btn-sm order-card__btn" onclick="openTrackerModal('${safeId}')">${_invTruckSVG} Track Delivery</button>
+                    ${invBtn}
+                </div>
+                <button type="button" class="btn btn-primary btn-sm btn-full order-card__reorder" onclick="reorderTrolley('${safeId}')">${_invReorderSVG} Re-Order Trolley</button>
+            </div>
+        </article>`;
     }).join('');
 }
 

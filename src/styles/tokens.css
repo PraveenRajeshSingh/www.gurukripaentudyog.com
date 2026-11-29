@@ -7,28 +7,35 @@
 
 :root {
     /* ─── 1. Brand Palette ─── */
-    /* Canonical brand hex = theme-color / apps/web / Capacitor shells */
-    --brand: #A83226;                   /* Deep brick red — primary CTAs */
-    --brand-dark: #7F241C;              /* Hover / active states */
-    --brand-light: #F6E8E5;             /* Soft brand backgrounds */
-    --brand-amber: #D66A45;             /* Warm terracotta accent */
-    --brand-secondary: #252525;         /* Charcoal supporting accent */
-    --brand-glow: rgba(168, 50, 38, 0.15);
-    --brand-glow-strong: rgba(168, 50, 38, 0.30);
+    /* Canonical brand tokens + industrial clay palette */
+    --brick-red: #9a2a1a;
+    --burnt-orange: #c2410c;
+    --kiln-amber: #f59e0b;
+    --clay-cream: #f6f1ea;
+    --charcoal: #1f1a17;
+
+    --brand: var(--brick-red);         /* Deep brick red — primary CTAs (contrast > 6.5:1 on white) */
+    --brand-dark: #7a1f12;              /* Hover / active states */
+    --brand-light: #f6e8e5;             /* Soft brand backgrounds */
+    --brand-amber: var(--burnt-orange); /* Warm burnt-orange accent */
+    --brand-kiln: var(--kiln-amber);    /* Kiln amber highlight */
+    --brand-secondary: var(--charcoal); /* Charcoal supporting accent */
+    --brand-glow: rgba(154, 42, 26, 0.14);
+    --brand-glow-strong: rgba(154, 42, 26, 0.28);
 
     /* ─── 2. Surface & Backgrounds (Light Default) ─── */
-    --bg: #F8F7F4;                      /* Main page background */
+    --bg: var(--clay-cream);            /* Main page background */
     --bg-card: #FFFFFF;                 /* Cards, dialogs, forms */
     --bg-elevated: #FFFFFF;             /* Floating modal / sheet */
-    --bg-subtle: #F1EEE8;               /* Alternating content sections */
-    --bg-muted: #E8E4DD;                /* Input / pill neutral */
-    --nav-glass: rgba(248, 247, 244, 0.94);
-    --bottom-nav-glass: rgba(248, 247, 244, 0.96);
+    --bg-subtle: #EFE7DC;               /* Alternating content sections */
+    --bg-muted: #E6DDD0;                /* Input / pill neutral */
+    --nav-glass: rgba(246, 241, 234, 0.94);
+    --bottom-nav-glass: rgba(246, 241, 234, 0.96);
 
     /* ─── 3. Typography & Contrast (WCAG AA >= 4.5:1) ─── */
-    --ink: #252525;                     /* Headlines / high emphasis */
-    --ink-2: #3F3F46;                   /* Primary body text */
-    --ink-3: #6B7280;                   /* Helper / secondary text */
+    --ink: var(--charcoal);             /* Headlines / high emphasis */
+    --ink-2: #3A312C;                   /* Primary body text (>= 10:1 on cream) */
+    --ink-3: #5E524B;                   /* Helper / secondary text (>= 5.8:1 on cream) */
     --ink-inverse: #FFFFFF;             /* Text on brand/dark surfaces */
 
     /* ─── 4. Borders & Dividers ─── */
@@ -135,18 +142,18 @@
     --sar: env(safe-area-inset-right, 0px);
 
     /* ─── 15. Z-Index Scale ───
-       The sticky navbar is z:900. Every popup surface (search overlay,
-       drawers, modals, lightbox) MUST stack above it; transient toasts
-       stack above everything. Values below were mis-scaled, which caused
-       modals/drawers to render *behind* the header. */
+       Single unified scale:
+       content (1) < sticky header (900) < FABs (910) < dropdowns (1000) < drawers (1010) < modals (1100) < lightbox (1200) < toasts (9999) */
     --z-negative: -1;
     --z-base: 1;
     --z-sticky: 100;
     --z-fixed: 900;                    /* mobile bottom nav & floating bars */
     --z-header: 900;                   /* sticky navbar */
+    --z-fab: 910;                      /* unified bottom-right speed-dial FAB */
+    --z-dropdown: 1000;                /* search suggestions & account dropdown */
     --z-overlay: 1000;                 /* search overlay / dimming */
     --z-drawer: 1010;                  /* cart, wishlist, mobile drawers */
-    --z-modal: 1100;                   /* dialogs — above header */
+    --z-modal: 1100;                   /* dialogs — above header & dropdowns */
     --z-lightbox: 1200;                /* full-screen image viewer */
     --z-toast: 9999;                   /* transient notices — always on top */
 }

@@ -8,9 +8,12 @@
         <div class="modal-box modal-box--lg profile-modal-box">
             <!-- Compact header card: who is buying + what proof is on file -->
             <div class="profile-header">
-                <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" aria-label="Close profile">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
+                <div class="profile-title-bar">
+                    <span class="profile-title-bar__label">My Account</span>
+                    <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" aria-label="Close profile">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
                 <div class="profile-header-inner">
                     <div class="profile-avatar-large" id="profileAvatarLg" aria-hidden="true">
                         <span id="profileAvatarLetter">U</span>
@@ -18,13 +21,15 @@
                     <div class="profile-header-info">
                         <div class="profile-header-name" id="profileHeaderName">User</div>
                         <div class="profile-header-email" id="profileHeaderEmail">user@email.com</div>
-                        <!-- Customer type + verification state, rendered by renderAccountHub() -->
-                        <span class="profile-header-badge" id="profileBuyerBadge">
-                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <span id="profileBuyerBadgeText">Retail Buyer</span>
-                        </span>
+                        <div class="profile-header-meta-row">
+                            <!-- Customer type + verification state, rendered by renderAccountHub() -->
+                            <span class="profile-header-badge" id="profileBuyerBadge">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <span id="profileBuyerBadgeText">Retail Buyer</span>
+                            </span>
+                            <button type="button" class="profile-header-edit" onclick="switchProfileTab('info');switchToEditProfile()">Edit Profile</button>
+                        </div>
                     </div>
-                    <button type="button" class="profile-header-edit" onclick="switchProfileTab('info');switchToEditProfile()">Edit</button>
                 </div>
             </div>
 

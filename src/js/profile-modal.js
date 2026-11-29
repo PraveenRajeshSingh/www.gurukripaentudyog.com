@@ -407,7 +407,7 @@ function renderWishlistInProfile() {
     }
     container.innerHTML = items.map(item => `
         <div class="wishlist-item">
-            <img class="wishlist-item-img" src="${item.img}" alt="${sanitizeHTML(item.name)}" loading="lazy" width="56" height="56">
+            <img class="wishlist-item-img" src="${item.img}" alt="${sanitizeHTML(item.name)}" loading="lazy" width="56" height="56" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG||'';">
             <div class="wishlist-item-body">
                 <div class="wishlist-item-name line-clamp-1">${sanitizeHTML(item.name)}</div>
                 <div class="wishlist-item-price">${formatINR(item.price)} / ${sanitizeHTML(item.unit || 'pc')}</div>

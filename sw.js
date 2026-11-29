@@ -1,4 +1,4 @@
-const CACHE_VERSION = '4.5.1';
+const CACHE_VERSION = '4.6.0';
 const VERSION = CACHE_VERSION;
 const CACHE_NAME = `gurukripa-cache-v${VERSION}`;
 
@@ -8,6 +8,7 @@ const ASSETS_TO_PRECACHE = [
     './index.html',
     './manifest.json',
     './sw.js',
+    './privacy.html',
     './robots.txt',
     './sitemap.xml',
     './404.html',
@@ -16,6 +17,7 @@ const ASSETS_TO_PRECACHE = [
     './src/js/ios-ui.js',
     './src/js/estimatorPreview.js',
     './src/js/calculator.js',
+    './src/js/search-engine.js',
     './src/js/products.js',
     './src/js/offline-store.js',
 ];

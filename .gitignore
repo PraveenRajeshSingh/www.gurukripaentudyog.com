@@ -13,8 +13,9 @@ flutter_app/.env
 # Generated web bundle for native packaging (rebuilt by `npm run www`)
 www/
 
-# Local tooling/runtime artifacts (Vercel login/logs)
+# Local tooling/runtime artifacts (Vercel login/logs, browser audits)
 .vercel-tmp/
+scratch/
 *.log
 
 # Capacitor / native build artifacts (keep the android/ and ios/ project source)
