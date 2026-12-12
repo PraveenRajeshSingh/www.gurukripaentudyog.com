@@ -1,10 +1,17 @@
     <!-- ━━━━━━━━━━━━━━━━━ PRODUCTS CATALOG SECTION ━━━━━━━━━━━━━━━━━ -->
     <section class="sec products-sec" id="products">
         <div class="container">
-            <div class="text-center products-intro">
-                <span class="sec-tag" data-i18n="products.tag">Verified Quality</span>
-                <h2 class="sec-title" data-i18n="products.title">Our Products</h2>
-                <p class="sec-sub" data-i18n="products.desc">Grade-A bricks tested for strength, uniformity and weather resistance</p>
+            <div class="catalog-head">
+                <div class="catalog-head-copy">
+                    <span class="sec-tag" data-i18n="products.tag">Verified Quality</span>
+                    <h2 class="sec-title" data-i18n="products.title">Our Products</h2>
+                    <p class="sec-sub" data-i18n="products.desc">Grade-A bricks tested for strength, uniformity and weather resistance</p>
+                </div>
+                <div class="catalog-head-facts" aria-label="Catalog at a glance">
+                    <div class="catalog-fact"><strong>8</strong><span data-i18n="products.factGrades">Brick grades</span></div>
+                    <div class="catalog-fact"><strong>4,000</strong><span data-i18n="products.factTrolley">Pcs per trolley</span></div>
+                    <div class="catalog-fact"><strong data-i18n="products.factSameDay">Same-day</strong><span data-i18n="products.factDispatch">Local dispatch</span></div>
+                </div>
             </div>
 
             <!-- The category rail is the only category control shared by every view. -->
@@ -115,10 +122,19 @@
                             <span class="products-count" id="productsCount" aria-live="polite">8 products</span>
                         </div>
                         <div class="products-toolbar-right">
-                            <div class="catalog-density" role="group" aria-label="View" data-i18n-aria-label="catalog.view">
-                                <button type="button" data-density="compact" class="active" onclick="setCatalogDensity('compact')" aria-pressed="true" title="Compact" data-i18n-title="catalog.density.compact"><span aria-hidden="true">▦</span><span class="sr-only" data-i18n="catalog.density.compact">Compact</span></button>
-                                <button type="button" data-density="comfortable" onclick="setCatalogDensity('comfortable')" aria-pressed="false" title="Comfortable" data-i18n-title="catalog.density.comfortable"><span aria-hidden="true">▤</span><span class="sr-only" data-i18n="catalog.density.comfortable">Comfortable</span></button>
-                                <button type="button" data-density="list" onclick="setCatalogDensity('list')" aria-pressed="false" title="List" data-i18n-title="catalog.density.list"><span aria-hidden="true">☷</span><span class="sr-only" data-i18n="catalog.density.list">List</span></button>
+                            <div class="catalog-view">
+                                <span class="catalog-view-label" data-i18n="catalog.view">View</span>
+                                <div class="catalog-density" role="group" aria-label="Product view">
+                                    <button type="button" data-density="compact" class="active" onclick="setCatalogDensity('compact')" aria-pressed="true" title="Grid view" data-i18n-title="catalog.view.grid">
+                                        <span class="view-icon" aria-hidden="true">▦</span><span class="view-label" data-i18n="catalog.view.grid">Grid</span>
+                                    </button>
+                                    <button type="button" data-density="comfortable" onclick="setCatalogDensity('comfortable')" aria-pressed="false" title="Large cards" data-i18n-title="catalog.view.large">
+                                        <span class="view-icon" aria-hidden="true">▤</span><span class="view-label" data-i18n="catalog.view.large">Large</span>
+                                    </button>
+                                    <button type="button" data-density="list" onclick="setCatalogDensity('list')" aria-pressed="false" title="List view" data-i18n-title="catalog.view.list">
+                                        <span class="view-icon" aria-hidden="true">☷</span><span class="view-label" data-i18n="catalog.view.list">List</span>
+                                    </button>
+                                </div>
                             </div>
                             <select class="products-sort" id="productsSort" onchange="sortProducts(this.value)" aria-label="Sort products" data-i18n-aria-label="catalog.sort">
                                 <option value="default" data-i18n="catalog.sort.default">Best selling</option>

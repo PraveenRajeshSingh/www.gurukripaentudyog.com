@@ -55,11 +55,11 @@
                     <svg class="drawer-acc-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
                 <div class="drawer-acc-panel" id="drawerCatPanel" hidden>
-                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('shiv-eent');})" data-i18n="catalog.category.shivEent">Shiv Eent</a>
-                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('awwal');})" data-i18n="catalog.category.awwal">Awwal</a>
-                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('laal-peti');})" data-i18n="catalog.category.laalPeti">Laal Peti</a>
-                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('machine-made');})" data-i18n="catalog.category.machineMade">Machine Made</a>
-                    <a href="#categories" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerAndNavigate('categories', this)" data-i18n="drawer.allCategories">All Categories</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('shiv-eent');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.shivEent">Shiv Eent</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('awwal');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.awwal">Awwal</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('laal-peti');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.laalPeti">Laal Peti</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('machine-made');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.machineMade">Machine Made</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerAndNavigate('products', this)" data-i18n="drawer.allCategories">All Categories</a>
                 </div>
             </div>
 

@@ -24,6 +24,7 @@ const OfflineStore = (function () {
 
     let dbPromise = null;
     let fallback = false;
+    let localIdSeq = 0;
 
     // ── IndexedDB bootstrap ──────────────────────────────────────
     function hasIDB() {
@@ -94,7 +95,14 @@ const OfflineStore = (function () {
         return open().then((db) => {
             if (!db) {
                 const rows = lsRead(name);
-                if (row.id == null) row.id = 'ls_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                if (row.id == null) {
+                    // Date.now() alone collides when several saves land in the same
+                    // millisecond (bulk import, fast double tap), and a collision
+                    // silently overwrites a stored estimate. Mix in a per-session
+                    // counter plus entropy so ids stay unique.
+                    localIdSeq += 1;
+                    row.id = 'ls_' + Date.now() + '_' + localIdSeq + '_' + Math.random().toString(36).slice(2, 8);
+                }
                 const at = rows.findIndex((r) => String(r.id) === String(row.id));
                 if (at >= 0) rows[at] = row; else rows.push(row);
                 lsWrite(name, rows);

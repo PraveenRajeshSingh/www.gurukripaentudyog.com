@@ -247,7 +247,7 @@ function renderProductCard(product, index = 0) {
           <button type="button" class="product-image-button" data-action="quick-view" data-product-id="${product.id}" aria-label="${sanitizeHTML(catalogText('catalog.quickView', 'Quick view'))}: ${name}">
             <picture class="product-card-picture is-loading">
               <source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px">
-              <img class="product-card-img" src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px" alt="${sanitizeHTML(imageAlt)}" width="640" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''}>
+              <img class="product-card-img" src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px" alt="${sanitizeHTML(imageAlt)}" width="640" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''} onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;">
             </picture>
           </button>
           <span class="product-pill-badge product-card-badge">${sanitizeHTML(badge)}</span>
@@ -756,6 +756,24 @@ function loadMoreProducts() {
 }
 
 function renderProducts(filter, options = {}) {
+    try {
+        return renderProductsSafe(filter, options);
+    } catch (err) {
+        // A bad product record or a broken image URL must never blank the page.
+        if (typeof console !== 'undefined' && console.error) console.error('[catalog] render failed:', err);
+        const grid = document.getElementById('productsGrid');
+        if (grid) {
+            grid.setAttribute('aria-busy', 'false');
+            grid.innerHTML = renderEmptyProductsHTML(catalogText('catalog.emptyTitle', 'No bricks match these filters'));
+        }
+        if (typeof showToast === 'function') {
+            showToast(catalogText('catalog.renderError', 'Catalog could not update. Please refresh.'), 'error');
+        }
+        return false;
+    }
+}
+
+function renderProductsSafe(filter, options = {}) {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
     ensureCatalogState();
@@ -880,8 +898,11 @@ function syncFilterSheetMode() {
     sb.setAttribute?.('role', mobile ? 'dialog' : 'complementary');
     if (mobile) sb.setAttribute?.('aria-modal', 'true');
     else sb.removeAttribute?.('aria-modal');
-    sb.setAttribute?.('aria-hidden', String(!open));
-    if ('inert' in sb) sb.inert = !open;
+    // The sidebar is only a modal sheet on phones. On desktop it is a normal
+    // sticky column, so it must stay exposed even when no sheet is "open".
+    const hidden = mobile && !open;
+    sb.setAttribute?.('aria-hidden', String(hidden));
+    if ('inert' in sb) sb.inert = hidden;
     const bd = document.getElementById('filterSheetBackdrop');
     if (!mobile) {
         sb.classList.remove('open');

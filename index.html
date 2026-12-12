@@ -178,6 +178,9 @@
     <link rel="stylesheet" href="src/styles/responsive-nav.css">
     <!-- Loaded last: redesigned catalog, profile and navigation component geometry. -->
     <link rel="stylesheet" href="src/styles/redesign.css">
+    <!-- App V2: final full-page storefront layer (nav, hero, catalog, editorial,
+         tools, trust, contact, sheets). Owns the visual design end-to-end. -->
+    <link rel="stylesheet" href="src/styles/app-v2.css">
 </head>
 
 <body>
@@ -274,7 +277,7 @@
                 <nav class="nav-links" aria-label="Primary">
                     <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
-                    <a href="#categories" class="nav-link nav-link--collapsible" onclick="setActiveNav(this)" data-i18n="nav.categories">Categories</a>
+                    <a href="#products" class="nav-link nav-link--collapsible" onclick="setActiveNav(this)" data-i18n="nav.categories">Categories</a>
                     <a href="#about" class="nav-link nav-link--collapsible" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
                     <div class="nav-more" id="navMoreWrap">
@@ -283,7 +286,7 @@
                             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                         </button>
                         <div class="nav-more-menu" id="navMoreMenu" role="menu" hidden>
-                            <a href="#categories" class="nav-more-item" role="menuitem" data-i18n="nav.categories">Categories</a>
+                            <a href="#products" class="nav-more-item" role="menuitem" data-i18n="nav.categories">Categories</a>
                             <a href="#about" class="nav-more-item" role="menuitem" data-i18n="nav.about">About</a>
                             <a href="#calculator" class="nav-more-item" role="menuitem" data-i18n="drawer.estimator">Brick Calculator</a>
                         </div>
@@ -488,8 +491,13 @@
                     </div>
 
                     <!-- Mobile Navigation Hamburger -->
-                    <button type="button" class="nav-toggle" onclick="toggleDrawer()" id="navToggle" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
-                        <span></span><span></span><span></span>
+                    <button type="button" class="nav-toggle" onclick="toggleDrawer()" id="navToggle"
+                            aria-label="Open menu" data-i18n-aria-label="nav.openMenu"
+                            aria-expanded="false" aria-controls="mobileDrawer">
+                        <span class="nav-toggle__icon" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </span>
+                        <span class="nav-toggle__dot" id="navToggleDot" aria-hidden="true" hidden></span>
                     </button>
                 </div>
             </div>
@@ -498,7 +506,6 @@
             <nav class="noscript-nav" aria-label="Basic Navigation">
                 <a href="#home">Home</a>
                 <a href="#products">Products</a>
-                <a href="#categories">Categories</a>
                 <a href="#calculator">Calculator</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
@@ -508,44 +515,49 @@
 
     <!-- ━━━━━━━━━━━━━━━━━ MOBILE DRAWER (RIGHT-SIDE) ━━━━━━━━━━━━━━━━━ -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()" aria-hidden="true"></div>
-    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu" aria-hidden="true" inert>
+    <aside class="drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
         <div class="drawer-head">
-            <div class="nav-brand">
-                <div class="nav-logo-mark">
-                    <img src="src/assets/images/logo-new.svg" alt="Gurukripa Logo" width="36" height="36">
+            <div class="drawer-head__brand">
+                <div class="nav-brand">
+                    <div class="nav-logo-mark">
+                        <img src="src/assets/images/logo-new.svg" alt="" width="36" height="36">
+                    </div>
+                    <div class="nav-brand-text">
+                        <span id="drawerTitle">गुरुकृपा</span>
+                        <small>Bricks Industry</small>
+                    </div>
                 </div>
-                <div class="nav-brand-text">
-                    गुरुकृपा
-                    <small>Bricks Industry</small>
-                </div>
+                <span class="drawer-head__eyebrow" data-i18n="drawer.eyebrow">Factory direct · Jaunpur</span>
             </div>
-            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close Navigation Menu">
+            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close menu" data-i18n-aria-label="nav.closeMenu">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
 
         <!-- 1. User Card -->
         <div class="drawer-user-card" id="drawerUserCard">
-            <div class="drawer-user-row" onclick="toggleDrawer();handleMobileProfile()">
-                <div class="drawer-user-avatar" id="drawerUserAvatar">G</div>
-                <div class="drawer-user-meta">
+            <button type="button" class="drawer-user-row" onclick="handleDrawerProfile()">
+                <span class="drawer-user-avatar" id="drawerUserAvatar">G</span>
+                <span class="drawer-user-meta">
                     <strong id="drawerUserName">Guest Builder</strong>
                     <span id="drawerUserSub">Sign in for saved estimates &amp; orders</span>
-                </div>
-            </div>
+                </span>
+                <svg class="drawer-user-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
             <div class="drawer-auth" id="drawerAuthBtns">
-                <button type="button" class="btn btn-primary btn-full" onclick="openAuth('register');toggleDrawer()" data-i18n="auth.signUp">Sign Up — Free</button>
-                <button type="button" class="btn btn-outline btn-full" onclick="openAuth('login');toggleDrawer()" data-i18n="auth.signIn">Sign In</button>
+                <button type="button" class="btn btn-primary btn-full" onclick="closeDrawerThen(function(){openAuth('register');})" data-i18n="drawer.signUp">Sign Up — Free</button>
+                <button type="button" class="btn btn-outline btn-full" onclick="closeDrawerThen(function(){openAuth('login');})" data-i18n="drawer.signIn">Sign In</button>
             </div>
         </div>
 
         <!-- 2. Primary Gradient Navigation Links -->
-        <nav class="drawer-links" aria-label="Drawer Navigation">
-            <a href="#home" class="drawer-link drawer-primary-btn active" style="--stagger-i:0" aria-current="page" onclick="toggleDrawer();setActiveNav(this)">
+        <nav class="drawer-links" aria-label="Drawer Navigation" data-i18n-aria-label="drawer.navigation">
+            <p class="drawer-section-title" data-i18n="drawer.explore">Explore</p>
+            <a href="#home" class="drawer-link drawer-primary-btn active" style="--stagger-i:0" aria-current="page" onclick="event.preventDefault();closeDrawerAndNavigate('home', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span data-i18n="nav.home">Home</span>
             </a>
-            <a href="#products" class="drawer-link drawer-primary-btn" style="--stagger-i:1" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#products" class="drawer-link drawer-primary-btn" style="--stagger-i:1" onclick="event.preventDefault();closeDrawerAndNavigate('products', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
                 <span data-i18n="nav.products">Products</span>
             </a>
@@ -558,81 +570,106 @@
                     <svg class="drawer-acc-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
                 <div class="drawer-acc-panel" id="drawerCatPanel" hidden>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('shiv-eent');toggleDrawer()">Grade-A / Shiv Eent</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('awwal');toggleDrawer()">Awwal Bricks</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('laal-peti');toggleDrawer()">Laal Peti Bricks</a>
-                    <a href="#products" class="drawer-acc-item" onclick="if(typeof filterProducts==='function')filterProducts('machine-made');toggleDrawer()">Wirecut / Machine-Made</a>
-                    <a href="#categories" class="drawer-acc-item" onclick="toggleDrawer()">All Categories</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('shiv-eent');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.shivEent">Shiv Eent</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('awwal');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.awwal">Awwal</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('laal-peti');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.laalPeti">Laal Peti</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerThen(function(){if(typeof filterProducts==='function')filterProducts('machine-made');if(typeof scrollToSection==='function')scrollToSection('products');})" data-i18n="catalog.category.machineMade">Machine Made</a>
+                    <a href="#products" class="drawer-acc-item" onclick="event.preventDefault();closeDrawerAndNavigate('products', this)" data-i18n="drawer.allCategories">All Categories</a>
                 </div>
             </div>
 
-            <a href="#calculator" class="drawer-link drawer-primary-btn" style="--stagger-i:3" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#calculator" class="drawer-link drawer-primary-btn" style="--stagger-i:3" onclick="event.preventDefault();closeDrawerAndNavigate('calculator', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
                 <span data-i18n="drawer.estimator">Brick Calculator</span>
             </a>
-            <a href="#about" class="drawer-link drawer-primary-btn" style="--stagger-i:4" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#about" class="drawer-link drawer-primary-btn" style="--stagger-i:4" onclick="event.preventDefault();closeDrawerAndNavigate('about', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span data-i18n="nav.about">About</span>
             </a>
-            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="toggleDrawer();setActiveNav(this)">
+            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="event.preventDefault();closeDrawerAndNavigate('contact', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span data-i18n="nav.contact">Contact</span>
             </a>
 
             <!-- 3. Secondary Rows with Count Chips -->
             <div class="drawer-secondary" style="--stagger-i:6">
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openWishlistDrawer()">
-                    <span>Wishlist</span>
+                <p class="drawer-section-title" data-i18n="drawer.account">Your account</p>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openWishlistDrawer();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span data-i18n="drawer.wishlist">Wishlist</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerWishCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openNotificationCenter()">
-                    <span>Notifications</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openNotificationCenter();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span data-i18n="drawer.notifications">Notifications</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerAlertCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();if(typeof openProfileTab==='function'){openProfileTab('orders');}else{handleMobileProfile();}">
-                    <span>My Orders</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){if(typeof openProfileTab==='function'){openProfileTab('orders');}else{handleMobileProfile();}})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        <span data-i18n="drawer.myOrders">My Orders</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerOrdersCount" hidden>0</span>
                 </button>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openTrackerModal()">
-                    <span>Enquiries &amp; Live Tracker</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openCart();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span data-i18n="drawer.enquiries">Enquiries</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerEnquiryCount" hidden>0</span>
                 </button>
-                <a href="#calculator" class="drawer-sec-row" onclick="toggleDrawer()">
-                    <span>Saved Estimates</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openTrackerModal();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                        <span data-i18n="drawer.trackDelivery">Track Delivery</span>
+                    </span>
+                </button>
+                <a href="#calculator" class="drawer-sec-row" onclick="event.preventDefault();closeDrawerAndNavigate('calculator', this)">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                        <span data-i18n="drawer.savedEstimates">Saved Estimates</span>
+                    </span>
                     <span class="drawer-link__count" id="drawerEstimatesCount" hidden>0</span>
                 </a>
-                <button type="button" class="drawer-sec-row" onclick="toggleDrawer();openBulkQuoteModal()">
-                    <span data-i18n="nav.getQuote">Get a Quote</span>
+                <button type="button" class="drawer-sec-row" onclick="closeDrawerThen(function(){openBulkQuoteModal();})">
+                    <span class="drawer-sec-row__label">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                        <span data-i18n="nav.getQuote">Get a Quote</span>
+                    </span>
                 </button>
             </div>
         </nav>
 
         <!-- 4. Quick Contact Block -->
         <div class="drawer-quick-contact" style="--stagger-i:7">
-            <div class="drawer-qc-title">Quick Contact</div>
+            <div class="drawer-qc-title" data-i18n="drawer.quickContact">Quick Contact</div>
             <div class="drawer-contact">
-                <a href="tel:+919198923230" class="drawer-call" aria-label="Call Kiln directly">Call</a>
-                <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="drawer-wa" aria-label="Chat on WhatsApp">WhatsApp</a>
-                <a href="mailto:info@gurukripaentudyog.com" class="drawer-email" aria-label="Email info@gurukripaentudyog.com">Email</a>
+                <a href="tel:+919198923230" class="drawer-call" aria-label="Call the kiln directly" data-i18n-aria-label="drawer.callAria" data-i18n="drawer.call">Call</a>
+                <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="drawer-wa" aria-label="Chat on WhatsApp" data-i18n-aria-label="drawer.whatsappAria" data-i18n="drawer.whatsapp">WhatsApp</a>
+                <a href="mailto:info@gurukripaentudyog.com" class="drawer-email" aria-label="Email Gurukripa Bricks Industry" data-i18n-aria-label="drawer.emailAria" data-i18n="drawer.email">Email</a>
             </div>
             <div class="drawer-qc-meta">
                 <span data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                <button type="button" class="drawer-ops-link" onclick="toggleDrawer();openAdminPortal()" data-i18n="topbar.ops">Operations Portal</button>
+                <button type="button" class="drawer-ops-link" onclick="closeDrawerThen(function(){openAdminPortal();})" data-i18n="topbar.ops">Operations Portal</button>
             </div>
         </div>
 
         <!-- 5. Language, Theme Toggle, Install App -->
         <div class="drawer-settings">
-            <div class="drawer-lang-group" role="group" aria-label="Language">
+            <div class="drawer-lang-group" role="group" aria-label="Language" data-i18n-aria-label="drawer.language">
                 <button type="button" class="lang-btn active" onclick="setLang('en')" id="drawerLangEn" aria-pressed="true">EN</button>
                 <button type="button" class="lang-btn" onclick="setLang('hi')" id="drawerLangHi" aria-pressed="false">HI</button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm drawer-theme-btn" id="drawerThemeBtn" aria-label="Toggle dark or light theme">Theme: Auto</button>
-            <button type="button" class="btn btn-primary btn-sm drawer-install-btn" id="drawerInstallBtn" hidden>Install app</button>
+            <button type="button" class="btn btn-outline btn-sm drawer-theme-btn" id="drawerThemeBtn" aria-label="Switch color theme">Theme: Light</button>
+            <button type="button" class="btn btn-primary btn-sm drawer-install-btn" id="drawerInstallBtn" hidden data-i18n="drawer.installApp">Install app</button>
         </div>
 
         <div class="drawer-legal">
-            <button type="button" class="footer-legal-link" onclick="toggleDrawer();openLegalModal('privacy')">Terms &amp; Privacy Policies</button>
+            <button type="button" class="footer-legal-link" onclick="closeDrawerThen(function(){openLegalModal('privacy');})" data-i18n="drawer.legal">Terms &amp; Privacy Policies</button>
         </div>
     </aside>
 
@@ -737,253 +774,20 @@
         </div>
     </div>
 
-    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-         iOS EXPERIENCE — editorial home, bento, and clay-to-brick story
-         Static markup only: all motion is progressive enhancement.
-         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-    <section class="sec ios-editorial" id="home-editorial" aria-labelledby="iosJournalTitle">
-        <div class="container">
-            <header class="ios-mag-head">
-                <div>
-                    <span class="ios-kicker">The Gurukripa Journal · Issue 01</span>
-                    <h2 id="iosJournalTitle">Built from earth.<br><em>Made to last.</em></h2>
-                </div>
-                <p>Stories, specifications, and practical guidance from our Jaunpur kiln.</p>
-            </header>
-
-            <div class="ios-mag-grid">
-                <article class="ios-lead ios-reveal">
-                    <figure class="ios-caption-block">
-                        <img src="src/assets/images/hero-banner.png" alt="Kiln-fired red clay bricks ready at Gurukripa" width="1024" height="1024" loading="lazy" decoding="async">
-                        <figcaption>Grade-A bricks after the final kiln cycle · Jalalpur, Jaunpur</figcaption>
-                    </figure>
-                    <span class="ios-card-label">Lead story · Our craft</span>
-                    <h3>The patient work behind every strong wall</h3>
-                    <p class="ios-dropcap">Good masonry begins long before the first brick is laid. At Gurukripa, local clay is mixed, moulded, dried, and fired with the same care we have practised since 1998. The result is a brick with consistent dimensions, a clean face, and the density to stand up to monsoon after monsoon.</p>
-                    <p>This is not a story about shortcuts. It is about knowing the material, respecting the fire, and giving every order the attention a builder would give their own home.</p>
-                    <a class="ios-text-link" href="#about">Read our story <span aria-hidden="true">→</span></a>
-                </article>
-
-                <blockquote class="ios-pullquote ios-reveal">
-                    <span aria-hidden="true">“</span>
-                    <p>A wall is only as honest as the brick inside it.</p>
-                    <cite>Gurukripa kiln philosophy</cite>
-                </blockquote>
-
-                <article class="ios-story-card ios-reveal">
-                    <figure class="ios-caption-block">
-                        <img src="src/assets/images/gurukripaEnt1.png" alt="Production and moulding area at Gurukripa Bricks" width="600" height="400" loading="lazy" decoding="async">
-                        <figcaption>Moulding yard · uniform size, batch after batch</figcaption>
-                    </figure>
-                    <span class="ios-card-label">Inside the kiln</span>
-                    <h3>Why double firing matters</h3>
-                    <p>A controlled second firing improves density and reduces moisture absorption, helping bricks hold their edge and colour through heavy use.</p>
-                    <a class="ios-text-link" href="#clay-story">Follow the process <span aria-hidden="true">→</span></a>
-                </article>
-
-                <article class="ios-guide-card ios-reveal">
-                    <span class="ios-card-label">Brick guide · 4 min read</span>
-                    <h3>Choose the right grade for the job</h3>
-                    <p>Load-bearing wall, exposed finish, or boundary? Start with strength and exposure, then compare the per-piece and trolley rates.</p>
-                    <ul class="ios-guide-list">
-                        <li><strong>Grade-A / Shiv Eent</strong><span>Structural and exposed work</span></li>
-                        <li><strong>Awwal</strong><span>Heavy-duty load-bearing walls</span></li>
-                        <li><strong>Laal Peti</strong><span>Everyday residential masonry</span></li>
-                    </ul>
-                    <a class="ios-text-link" href="#products">Compare brick grades <span aria-hidden="true">→</span></a>
-                </article>
-
-                <aside class="ios-facts ios-reveal" aria-label="Brick facts">
-                    <span class="ios-card-label">Brick facts</span>
-                    <h3>Small facts.<br>Strong foundations.</h3>
-                    <dl>
-                        <div><dt>Founded</dt><dd>1998</dd></div>
-                        <div><dt>Standard size</dt><dd>230 × 110 × 70 mm</dd></div>
-                        <div><dt>Trolley load</dt><dd>4,000 bricks</dd></div>
-                        <div><dt>Core coverage</dt><dd>Jaunpur &amp; Varanasi</dd></div>
-                    </dl>
-                    <button type="button" class="ios-gradient-btn" onclick="GBiOS.openOrder()">Plan an order</button>
-                </aside>
-            </div>
-
-            <div class="ios-grades" aria-label="Brick grades">
-                <span class="ios-grades__label">Brick grades</span>
-                <div class="ios-hscroll ios-grade-row">
-                    <button type="button" onclick="filterProducts('shiv-eent',this)"><strong>Grade-A</strong><span>₹12 / pc</span></button>
-                    <button type="button" onclick="filterProducts('awwal',this)"><strong>Awwal</strong><span>₹7.05 / pc</span></button>
-                    <button type="button" onclick="filterProducts('laal-peti',this)"><strong>Laal Peti</strong><span>₹6.25 / pc</span></button>
-                    <button type="button" onclick="filterProducts('machine-made',this)"><strong>Wirecut</strong><span>₹11 / pc</span></button>
-                    <button type="button" onclick="filterProducts('standard',this)"><strong>Standard</strong><span>₹8 / pc</span></button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sec ios-bento-sec" id="why-gurukripa" aria-labelledby="iosWhyTitle">
-        <div class="container">
-            <header class="ios-section-head">
-                <span class="ios-kicker">Why Gurukripa</span>
-                <h2 id="iosWhyTitle">Four reasons builders<br><em>come back.</em></h2>
-            </header>
-            <div class="ios-bento">
-                <article class="ios-bento-tile ios-bento-tile--quality ios-reveal">
-                    <span class="ios-bento-no">01</span>
-                    <div>
-                        <h3>Quality you can inspect</h3>
-                        <p>Uniform dimensions, clean edges, and Grade-A firing checks before dispatch.</p>
-                    </div>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 15.4 6.8 18.2l1-5.8L3.5 8.2l5.9-.9z"/></svg>
-                </article>
-                <article class="ios-bento-tile ios-reveal">
-                    <span class="ios-bento-no">02</span>
-                    <h3>Same-day dispatch</h3>
-                    <p>Morning orders move quickly from the Newada yard to sites across the core district.</p>
-                </article>
-                <article class="ios-bento-tile ios-reveal">
-                    <span class="ios-bento-no">03</span>
-                    <h3>Direct kiln pricing</h3>
-                    <p>Clear per-piece and 4,000-brick trolley rates, without dealer guesswork.</p>
-                </article>
-                <article class="ios-bento-tile ios-bento-tile--capacity ios-reveal">
-                    <span class="ios-bento-no">04</span>
-                    <div>
-                        <h3>Capacity for real projects</h3>
-                        <p>From a home boundary wall to commercial loads, plan quantity with the built-in estimator.</p>
-                        <a href="#calculator" class="ios-text-link">Open calculator <span aria-hidden="true">→</span></a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="ios-story" id="clay-story" aria-labelledby="iosStoryTitle">
-        <div class="container ios-story-layout">
-            <header class="ios-story-intro">
-                <span class="ios-kicker">From clay to brick</span>
-                <h2 id="iosStoryTitle">Five stages.<br><em>One honest material.</em></h2>
-                <p>Scroll through the process. Each stage changes the view from our yard.</p>
-            </header>
-            <div class="ios-story-visual">
-                <div class="ios-story-scene is-active" data-scene="01">
-                    <img src="src/assets/images/gurukripaEnt.jpg" alt="Clay being prepared at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
-                    <div class="ios-story-visual__shade"></div>
-                    <div class="ios-story-visual__copy"><span>Stage 01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p></div>
-                </div>
-                <div class="ios-story-scene" data-scene="02">
-                    <img src="src/assets/images/gurukripaEnt1.png" alt="Brick moulding at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
-                    <div class="ios-story-visual__shade"></div>
-                    <div class="ios-story-visual__copy"><span>Stage 02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p></div>
-                </div>
-                <div class="ios-story-scene" data-scene="03">
-                    <img src="src/assets/images/newbricks_2.png" alt="Green bricks drying in rows" width="600" height="400" loading="lazy" decoding="async">
-                    <div class="ios-story-visual__shade"></div>
-                    <div class="ios-story-visual__copy"><span>Stage 03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p></div>
-                </div>
-                <div class="ios-story-scene" data-scene="04">
-                    <img src="src/assets/images/gurukripaEnt2.png" alt="Kiln firing at Gurukripa" width="600" height="400" loading="lazy" decoding="async">
-                    <div class="ios-story-visual__shade"></div>
-                    <div class="ios-story-visual__copy"><span>Stage 04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p></div>
-                </div>
-                <div class="ios-story-scene" data-scene="05">
-                    <img src="src/assets/images/trolley_brick.png" alt="Bricks ready for dispatch" width="600" height="400" loading="lazy" decoding="async">
-                    <div class="ios-story-visual__shade"></div>
-                    <div class="ios-story-visual__copy"><span>Stage 05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p></div>
-                </div>
-            </div>
-            <div class="ios-story-steps">
-                <article class="ios-story-step is-active" data-stage="01" data-title="Mix" data-image="src/assets/images/gurukripaEnt.jpg" data-text="Clay and water are blended into a workable, even body.">
-                    <span>01</span><h3>Mix</h3><p>Clay and water are blended into a workable, even body.</p>
-                </article>
-                <article class="ios-story-step" data-stage="02" data-title="Mould" data-image="src/assets/images/gurukripaEnt1.png" data-text="The mixture is pressed into consistent shapes before drying.">
-                    <span>02</span><h3>Mould</h3><p>The mixture is pressed into consistent shapes before drying.</p>
-                </article>
-                <article class="ios-story-step" data-stage="03" data-title="Dry" data-image="src/assets/images/newbricks_2.png" data-text="Green bricks rest in arranged rows so moisture leaves slowly.">
-                    <span>03</span><h3>Dry</h3><p>Green bricks rest in arranged rows so moisture leaves slowly.</p>
-                </article>
-                <article class="ios-story-step" data-stage="04" data-title="Fire" data-image="src/assets/images/gurukripaEnt2.png" data-text="Kiln heat transforms the dried clay into dense, durable brick.">
-                    <span>04</span><h3>Fire</h3><p>Kiln heat transforms the dried clay into dense, durable brick.</p>
-                </article>
-                <article class="ios-story-step" data-stage="05" data-title="Deliver" data-image="src/assets/images/trolley_brick.png" data-text="Sorted, counted, and dispatched for your site.">
-                    <span>05</span><h3>Deliver</h3><p>Sorted, counted, and dispatched for your site.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ━━━━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━━━━ -->
-    <section class="sec" id="categories">
-        <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="categories.tag">Premium Categories</span>
-                <h2 class="sec-title" data-i18n="categories.title">Explore Our Range</h2>
-                <p class="sec-sub" data-i18n="categories.desc">Choose from our wide range of premium quality bricks engineered for strength</p>
-            </div>
-            <div class="ios-hscroll ios-category-chips" aria-label="Filter products by category">
-                <button type="button" onclick="filterProducts('all',this)">All bricks</button>
-                <button type="button" onclick="filterProducts('shiv-eent',this)">Grade-A</button>
-                <button type="button" onclick="filterProducts('awwal',this)">Awwal</button>
-                <button type="button" onclick="filterProducts('laal-peti',this)">Laal Peti</button>
-                <button type="button" onclick="filterProducts('premium',this)">Premium</button>
-                <button type="button" onclick="filterProducts('machine-made',this)">Wirecut</button>
-                <button type="button" onclick="filterProducts('standard',this)">Standard</button>
-            </div>
-            <div class="categories-grid">
-                <div class="cat-card" onclick="filterProducts('shiv-eent')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_3.png" alt="Shiv Eent Grade-A Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">⭐</div>
-                        <div class="cat-card-title">Shiv Eent <small
-                                style="font-family:var(--body);font-size:.75rem;opacity:.8">(Grade-A)</small></div>
-                        <div class="cat-card-sub">Ultra-Premium Quality</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('premium')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_2.png" alt="Premium Red Clay Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">🔥</div>
-                        <div class="cat-card-title">Premium Red Bricks</div>
-                        <div class="cat-card-sub">Double-Fired Durability</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('standard')">
-                    <img class="cat-card-img" src="src/assets/images/redbrick1.jpg" alt="Standard Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">🏗️</div>
-                        <div class="cat-card-title">Standard Bricks</div>
-                        <div class="cat-card-sub">Best Value Choice</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('machine-made')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_1.png" alt="Machine Made Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">⚙️</div>
-                        <div class="cat-card-title">Machine Made</div>
-                        <div class="cat-card-sub">Precision Shape & Size</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ━━━━━━━━━━━━━━━━━ PRODUCTS CATALOG SECTION ━━━━━━━━━━━━━━━━━ -->
     <section class="sec products-sec" id="products">
         <div class="container">
-            <div class="text-center products-intro">
-                <span class="sec-tag" data-i18n="products.tag">Verified Quality</span>
-                <h2 class="sec-title" data-i18n="products.title">Our Products</h2>
-                <p class="sec-sub" data-i18n="products.desc">Grade-A bricks tested for strength, uniformity and weather resistance</p>
+            <div class="catalog-head">
+                <div class="catalog-head-copy">
+                    <span class="sec-tag" data-i18n="products.tag">Verified Quality</span>
+                    <h2 class="sec-title" data-i18n="products.title">Our Products</h2>
+                    <p class="sec-sub" data-i18n="products.desc">Grade-A bricks tested for strength, uniformity and weather resistance</p>
+                </div>
+                <div class="catalog-head-facts" aria-label="Catalog at a glance">
+                    <div class="catalog-fact"><strong>8</strong><span data-i18n="products.factGrades">Brick grades</span></div>
+                    <div class="catalog-fact"><strong>4,000</strong><span data-i18n="products.factTrolley">Pcs per trolley</span></div>
+                    <div class="catalog-fact"><strong data-i18n="products.factSameDay">Same-day</strong><span data-i18n="products.factDispatch">Local dispatch</span></div>
+                </div>
             </div>
 
             <!-- The category rail is the only category control shared by every view. -->
@@ -1094,10 +898,19 @@
                             <span class="products-count" id="productsCount" aria-live="polite">8 products</span>
                         </div>
                         <div class="products-toolbar-right">
-                            <div class="catalog-density" role="group" aria-label="View" data-i18n-aria-label="catalog.view">
-                                <button type="button" data-density="compact" class="active" onclick="setCatalogDensity('compact')" aria-pressed="true" title="Compact" data-i18n-title="catalog.density.compact"><span aria-hidden="true">▦</span><span class="sr-only" data-i18n="catalog.density.compact">Compact</span></button>
-                                <button type="button" data-density="comfortable" onclick="setCatalogDensity('comfortable')" aria-pressed="false" title="Comfortable" data-i18n-title="catalog.density.comfortable"><span aria-hidden="true">▤</span><span class="sr-only" data-i18n="catalog.density.comfortable">Comfortable</span></button>
-                                <button type="button" data-density="list" onclick="setCatalogDensity('list')" aria-pressed="false" title="List" data-i18n-title="catalog.density.list"><span aria-hidden="true">☷</span><span class="sr-only" data-i18n="catalog.density.list">List</span></button>
+                            <div class="catalog-view">
+                                <span class="catalog-view-label" data-i18n="catalog.view">View</span>
+                                <div class="catalog-density" role="group" aria-label="Product view">
+                                    <button type="button" data-density="compact" class="active" onclick="setCatalogDensity('compact')" aria-pressed="true" title="Grid view" data-i18n-title="catalog.view.grid">
+                                        <span class="view-icon" aria-hidden="true">▦</span><span class="view-label" data-i18n="catalog.view.grid">Grid</span>
+                                    </button>
+                                    <button type="button" data-density="comfortable" onclick="setCatalogDensity('comfortable')" aria-pressed="false" title="Large cards" data-i18n-title="catalog.view.large">
+                                        <span class="view-icon" aria-hidden="true">▤</span><span class="view-label" data-i18n="catalog.view.large">Large</span>
+                                    </button>
+                                    <button type="button" data-density="list" onclick="setCatalogDensity('list')" aria-pressed="false" title="List view" data-i18n-title="catalog.view.list">
+                                        <span class="view-icon" aria-hidden="true">☷</span><span class="view-label" data-i18n="catalog.view.list">List</span>
+                                    </button>
+                                </div>
                             </div>
                             <select class="products-sort" id="productsSort" onchange="sortProducts(this.value)" aria-label="Sort products" data-i18n-aria-label="catalog.sort">
                                 <option value="default" data-i18n="catalog.sort.default">Best selling</option>
@@ -1142,6 +955,68 @@
         </div>
 
         <div class="filter-sheet-backdrop" id="filterSheetBackdrop" onclick="toggleFilterSheet(false)"></div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━ WHY GURUKRIPA ━━━━━━━━━━━━━━━━━ -->
+    <section class="sec why-sec" id="why-gurukripa">
+        <div class="container">
+            <div class="why-layout">
+                <header class="why-intro">
+                    <span class="sec-tag" data-i18n="why.tag">Why Gurukripa</span>
+                    <h2 class="sec-title" data-i18n="why.title">A kiln you can<br><em>build on.</em></h2>
+                    <p class="sec-sub" data-i18n="why.desc">No dealers, no guesswork. Order straight from the Newada kiln and get the same grade, the same size, and the same rate on every load.</p>
+                    <a class="why-link" href="#about">
+                        <span data-i18n="why.link">Meet the kiln</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </header>
+
+                <div class="why-grid">
+                    <article class="why-card">
+                        <span class="why-num" aria-hidden="true">01</span>
+                        <div class="why-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 15.4 6.8 18.2l1-5.8L3.5 8.2l5.9-.9z"/></svg>
+                        </div>
+                        <h3 data-i18n="why.card1Title">Inspected before dispatch</h3>
+                        <p data-i18n="why.card1Desc">Uniform dimensions, clean edges and a Grade-A firing check on every batch.</p>
+                    </article>
+
+                    <article class="why-card">
+                        <span class="why-num" aria-hidden="true">02</span>
+                        <div class="why-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="14" height="11" rx="1.5"/><path d="M15 10h4l4 4v3h-8"/><circle cx="5.5" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/></svg>
+                        </div>
+                        <h3 data-i18n="why.card2Title">Same-day local dispatch</h3>
+                        <p data-i18n="why.card2Desc">Morning orders leave the yard the same day across Jaunpur district.</p>
+                    </article>
+
+                    <article class="why-card">
+                        <span class="why-num" aria-hidden="true">03</span>
+                        <div class="why-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <h3 data-i18n="why.card3Title">Direct kiln pricing</h3>
+                        <p data-i18n="why.card3Desc">Clear per-piece and 4,000-brick trolley rates, with bulk slabs published up front.</p>
+                    </article>
+
+                    <article class="why-card">
+                        <span class="why-num" aria-hidden="true">04</span>
+                        <div class="why-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l6-4 6 4v13"/><path d="M15 21V11l6 3v7"/><line x1="1" y1="21" x2="23" y2="21"/></svg>
+                        </div>
+                        <h3 data-i18n="why.card4Title">Capacity for real projects</h3>
+                        <p data-i18n="why.card4Desc">From a boundary wall to a commercial slab, plan quantity with the built-in estimator.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="why-stats" role="list" aria-label="Gurukripa at a glance">
+                <div class="why-stat" role="listitem"><strong>1998</strong><span data-i18n="why.stat1">Founded in Jaunpur</span></div>
+                <div class="why-stat" role="listitem"><strong>4,000</strong><span data-i18n="why.stat2">Bricks per trolley</span></div>
+                <div class="why-stat" role="listitem"><strong>10,000+</strong><span data-i18n="why.stat3">Loads delivered</span></div>
+                <div class="why-stat" role="listitem"><strong>4.8/5</strong><span data-i18n="why.stat4">Customer rating</span></div>
+            </div>
+        </div>
     </section>
 
     <!-- ━━━━━━━━━━━━━━━━━ SMART CONSTRUCTION STUDIO — 3-in-1 ESTIMATOR ━━━━━━━━━━━━━━━━━ -->
@@ -1472,11 +1347,13 @@
     <!-- ━━━━━━━━━━━━━━━━━ FACTORY GALLERY ━━━━━━━━━━━━━━━━━ -->
     <section class="gallery-sec" id="gallery">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag gallery-sec-tag" data-i18n="about.gallery.tag">Our Factory</span>
-                <h2 class="sec-title" style="color:#fff" data-i18n="about.gallery.title">Inside Gurukripa Bricks</h2>
-                <p class="sec-sub" style="color:rgba(255,255,255,.65)" data-i18n="about.gallery.desc">A look inside our manufacturing facility in Jaunpur, UP</p>
-            </div>
+            <header class="sec-head">
+                <div>
+                    <span class="sec-tag gallery-sec-tag" data-i18n="about.gallery.tag">Our Factory</span>
+                    <h2 class="sec-title" style="color:#fff" data-i18n="about.gallery.title">Inside Gurukripa Bricks</h2>
+                    <p class="sec-sub" style="color:rgba(255,255,255,.65)" data-i18n="about.gallery.desc">A look inside our manufacturing facility in Jaunpur, UP</p>
+                </div>
+            </header>
             <div class="gallery-grid">
                 <div class="gallery-item"
                     onclick="lbOpen('src/assets/images/gurukripaEnt.jpg','Gurukripa Bricks — Main Factory View, Jaunpur')">
@@ -1526,11 +1403,13 @@
     <!-- ━━━━━━━━━━━━━━━━━ REVIEWS ━━━━━━━━━━━━━━━━━ -->
     <section class="sec reviews-sec" id="reviews">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="reviews.tag">Customer Love</span>
-                <h2 class="sec-title" data-i18n="reviews.title">What Our Customers Say</h2>
-                <p class="sec-sub" data-i18n="reviews.desc">10,000+ happy builders across Jaunpur, Varanasi & UP</p>
-            </div>
+            <header class="sec-head">
+                <div>
+                    <span class="sec-tag" data-i18n="reviews.tag">Customer Love</span>
+                    <h2 class="sec-title" data-i18n="reviews.title">What Our Customers Say</h2>
+                    <p class="sec-sub" data-i18n="reviews.desc">10,000+ happy builders across Jaunpur, Varanasi & UP</p>
+                </div>
+            </header>
             <div class="reviews-grid ios-testimonials" aria-label="Customer testimonials">
                 <div class="review-card">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
@@ -1585,82 +1464,16 @@
         </div>
     </section>
 
-    <!-- ━━━━━━━━━━━━━━━━━ CTA BANNER ━━━━━━━━━━━━━━━━━ -->
-    <div class="cta-banner">
-        <div class="container">
-            <div class="cta-content">
-                <h2 data-i18n="cta.title">Order Premium Bricks Today —<br>Fast Delivery in Jaunpur!</h2>
-                <p data-i18n="cta.subtitle">Order today and build with confidence</p>
-                <div class="cta-btns">
-                    <a href="tel:+919198923230" class="cta-call" data-i18n="cta.call">Call Now: +91 91989 23230</a>
-                    <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="cta-wa" data-i18n="cta.wa">WhatsApp Us</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ━━━━━━━━━━━━━━━━━ ESSENTIAL DELIVERY COVERAGE & SERVICE AREAS ━━━━━━━━━━━━━━━━━ -->
-    <section class="sec sec-alt" id="cities">
-        <div class="container">
-            <div class="text-center cities-intro">
-                <span class="sec-tag" data-i18n="cities.tag">Delivery Coverage</span>
-                <h2 class="sec-title" data-i18n="cities.title">Direct Bhatta Delivery Network</h2>
-                <p class="sec-sub" data-i18n="cities.desc">Delivering premium bricks across Jaunpur, Varanasi &amp; UP — same-day within Jaunpur district</p>
-            </div>
-
-            <!-- Key Delivery Logistics Cards -->
-            <div class="cities-logistics">
-                <div class="cities-logistics-card">
-                    <div class="cities-logistics-icon" aria-hidden="true">🚛</div>
-                    <div>
-                        <div class="cities-logistics-title">Same-Day Local Dispatch</div>
-                        <div class="cities-logistics-desc">For orders placed before 12:00 PM across Jaunpur district sites.</div>
-                    </div>
-                </div>
-
-                <div class="cities-logistics-card">
-                    <div class="cities-logistics-icon" aria-hidden="true">🚜</div>
-                    <div>
-                        <div class="cities-logistics-title">Narrow Lane Mini-Trolleys</div>
-                        <div class="cities-logistics-desc">Custom vehicles for tight village roads and residential colonies.</div>
-                    </div>
-                </div>
-
-                <div class="cities-logistics-card">
-                    <div class="cities-logistics-icon" aria-hidden="true">👷</div>
-                    <div>
-                        <div class="cities-logistics-title">Site Unloading Services</div>
-                        <div class="cities-logistics-desc">Optional Gurukripa trained laborers for stacking at your site.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Major Cities Chips -->
-            <div class="cities-grid">
-                <div class="city-chip"><span class="city-chip-dot"></span>Jaunpur City</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Jalalpur</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Trilochan</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Varanasi</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Kerakat</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Badlapur</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Machhalishahar</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Mariahu</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Shahganj</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Mughalsarai</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Sultanpur</div>
-                <div class="city-chip"><span class="city-chip-dot"></span>Azamgarh</div>
-            </div>
-        </div>
-    </section>
-
     <!-- ━━━━━━━━━━━━━━━━━ FAQ ━━━━━━━━━━━━━━━━━ -->
     <section class="sec" id="faq">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="faq.tag">FAQ</span>
-                <h2 class="sec-title" data-i18n="faq.title">Frequently Asked Questions</h2>
-                <p class="sec-sub" data-i18n="faq.desc">Everything you need to know about Gurukripa Bricks</p>
-            </div>
+            <header class="sec-head">
+                <div>
+                    <span class="sec-tag" data-i18n="faq.tag">FAQ</span>
+                    <h2 class="sec-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+                    <p class="sec-sub" data-i18n="faq.desc">Everything you need to know about Gurukripa Bricks</p>
+                </div>
+            </header>
             <!-- Quick FAQ Category Filter Tags -->
             <div class="faq-jump" role="navigation" aria-label="FAQ shortcuts">
                 <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.getElementById('faq')?.scrollIntoView({behavior:'smooth'})">All Questions</button>
@@ -1732,11 +1545,13 @@
     <!-- ━━━━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━━━━ -->
     <section class="sec" id="contact">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="contact.tag">Get In Touch</span>
-                <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
-                <p class="sec-sub" data-i18n="contact.desc">We respond within the hour — or just call us directly</p>
-            </div>
+            <header class="sec-head">
+                <div>
+                    <span class="sec-tag" data-i18n="contact.tag">Get In Touch</span>
+                    <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
+                    <p class="sec-sub" data-i18n="contact.desc">We respond within the hour — or just call us directly</p>
+                </div>
+            </header>
             <div class="contact-grid">
                 <div class="contact-info">
                     <div class="contact-item">
@@ -1813,23 +1628,26 @@
                             <div class="form-group">
                                 <label class="form-label" for="cName" data-i18n="contact.formName">Full Name *</label>
                                 <input type="text" id="cName" name="name" class="form-input"
-                                    placeholder="Your full name" required data-i18n="contact.phName">
+                                    placeholder="Your full name" required autocomplete="name" aria-describedby="cNameErr" data-i18n="contact.phName">
+                                <p class="form-error" id="cNameErr" role="alert"></p>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="cEmail" data-i18n="contact.formEmail">Email *</label>
                                 <input type="email" id="cEmail" name="email" class="form-input"
-                                    placeholder="your@email.com" required data-i18n="contact.phEmail">
+                                    placeholder="your@email.com" required autocomplete="email" aria-describedby="cEmailErr" data-i18n="contact.phEmail">
+                                <p class="form-error" id="cEmailErr" role="alert"></p>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" for="cPhone" data-i18n="contact.formPhone">Phone *</label>
                                 <input type="tel" id="cPhone" name="phone" class="form-input"
-                                    placeholder="+91 98765 43210" required data-i18n="contact.phPhone">
+                                    placeholder="+91 98765 43210" required inputmode="tel" autocomplete="tel" aria-describedby="cPhoneErr" data-i18n="contact.phPhone">
+                                <p class="form-error" id="cPhoneErr" role="alert"></p>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="cSubject" data-i18n="contact.formSubject">Subject *</label>
-                                <select id="cSubject" name="subject" class="form-select" required>
+                                <select id="cSubject" name="subject" class="form-select" required aria-describedby="cSubjectErr">
                                     <option value="" data-i18n="contact.subjectSelect">Select subject</option>
                                     <option value="general" data-i18n="contact.subjectGeneral">General Inquiry</option>
                                     <option value="products" data-i18n="contact.subjectProducts">Product Information</option>
@@ -1837,17 +1655,42 @@
                                     <option value="quote" data-i18n="contact.subjectQuote">Get a Quote</option>
                                     <option value="complaint" data-i18n="contact.subjectComplaint">Complaint</option>
                                 </select>
+                                <p class="form-error" id="cSubjectErr" role="alert"></p>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="cMessage" data-i18n="contact.formMessage">Message *</label>
                             <textarea id="cMessage" name="message" class="form-textarea"
-                                placeholder="Describe your inquiry in detail..." required data-i18n="contact.phMessage"></textarea>
+                                placeholder="Describe your inquiry in detail..." required aria-describedby="cMessageErr" data-i18n="contact.phMessage"></textarea>
+                            <p class="form-error" id="cMessageErr" role="alert"></p>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn" data-i18n="contact.sendBtn">
                             Send Message
                         </button>
                     </form>
+                </div>
+            </div>
+
+            <div class="contact-coverage">
+                <div class="contact-coverage-copy">
+                    <span class="sec-tag" data-i18n="cities.tag">Delivery Coverage</span>
+                    <h3 class="contact-coverage-title" data-i18n="cities.title">Direct Bhatta Delivery Network</h3>
+                    <p class="contact-coverage-desc" data-i18n="cities.desc">Delivering premium bricks across Jaunpur, Varanasi &amp; UP — same-day within Jaunpur district</p>
+                </div>
+                <div class="contact-coverage-body">
+                    <div class="contact-coverage-chips" aria-label="Service areas">
+                        <span class="city-chip"><span class="city-chip-dot"></span>Jaunpur City</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Jalalpur</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Trilochan</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Varanasi</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Kerakat</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Badlapur</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Machhalishahar</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Mariahu</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Shahganj</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Mughalsarai</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm contact-coverage-btn" onclick="openPincodeModal('Bricks')" data-i18n="contact.checkPincode">Check delivery pincode</button>
                 </div>
             </div>
         </div>
@@ -2115,205 +1958,253 @@
 
     <!-- ━━━━━━━━━━━━━━━━━ AUTH MODAL ━━━━━━━━━━━━━━━━━ -->
     <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-label="Login or register" onclick="handleAuthOverlayClick(event)">
-        <div class="modal-box modal-box--md" id="authModalBox">
-            <div class="auth-modal-brand">
-                <div class="auth-brand-icon"><svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="16" y1="7" x2="16" y2="17"/></svg></div>
-            </div>
-            <div class="modal-head modal-head-tight">
-                <div>
-                    <div class="modal-badge" id="authBadge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-                    <div class="modal-title" id="authTitle">Sign In</div>
-                    <div class="modal-subtitle" id="authSubtitle">Welcome back!</div>
-                </div>
-                <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close sign in">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <!-- Rate Limit Lockout Warning -->
-                <div class="auth-lockout" id="authLockoutAlert" role="alert">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+        <div class="modal-box modal-box--md auth-shell" id="authModalBox">
+            <!-- Editorial brand rail (desktop only) -->
+            <aside class="auth-aside" aria-hidden="true">
+                <div class="auth-aside__brand">
+                    <span class="auth-aside__logo">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <rect x="2" y="7" width="20" height="10" rx="1.5"/>
+                            <line x1="8" y1="7" x2="8" y2="17"/>
+                            <line x1="16" y1="7" x2="16" y2="17"/>
+                        </svg>
+                    </span>
+                    <span class="auth-aside__wordmark">Gurukripa<em>Bricks</em></span>
                 </div>
 
-                <!-- Tabs.
-                     Plain buttons with aria-current rather than role="tab": the
-                     inactive panel is removed from the a11y tree by `hidden`, so
-                     every panel is reachable with Tab and no tabpanel/aria-selected
-                     contract has to be maintained by hand. Matches the profile hub. -->
-                <div class="auth-tabs" role="group" aria-label="Sign in or create an account">
-                    <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" aria-controls="loginPanel" aria-current="true" data-i18n="auth.signIn">Sign In</button>
-                    <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" aria-controls="registerPanel" data-i18n="auth.signUp">Sign Up</button>
-                </div>
-                <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
-
-                <!-- Login Panel -->
-                <div id="loginPanel" class="auth-panel">
-                    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
-                        <div class="auth-field">
-                            <label class="auth-label" for="loginEmail">Email Address</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                                <input type="email" id="loginEmail" name="email" class="auth-input"
-                                    placeholder="your@email.com" required autocomplete="email">
-                                <span class="auth-error-msg" id="loginEmailErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label class="auth-label" for="loginPassword">Password</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
-                                    placeholder="Enter password" required autocomplete="current-password">
-                                <button type="button" class="auth-pw-toggle"
-                                    onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                <span class="auth-error-msg" id="loginPasswordErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-options">
-                            <label class="auth-check"><input type="checkbox" id="rememberMe" checked> <span data-i18n="auth.remember">Remember me</span></label>
-                            <button type="button" class="auth-forgot" onclick="handleForgotPw()" data-i18n="auth.forgot">Forgot password?</button>
-                        </div>
-                        <button type="submit" class="auth-submit" id="loginSubmitBtn">
-                            <span data-i18n="auth.submitLogin">Sign In to Account</span>
-                            <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </button>
-                        <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
-                        <div id="googleGsiBtn" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
-                        <div class="auth-social-btns">
-                            <button type="button" class="auth-social-btn" id="googleCustomBtn"
-                                onclick="handleGoogleSignIn()">
-                                <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
-                                    <path
-                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-                                        fill="#4285F4" />
-                                    <path
-                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                                        fill="#34A853" />
-                                    <path
-                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                                        fill="#FBBC05" />
-                                    <path
-                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                                        fill="#EA4335" />
-                                </svg>
-                                Google
-                            </button>
-                        </div>
-                        <p class="auth-switch">Don't have an account?
-                            <button type="button" class="auth-switch-link" onclick="switchAuthTab('register')">Sign Up</button>
-                        </p>
-                    </form>
+                <div class="auth-aside__copy">
+                    <span class="auth-aside__tag">Since 1998 · Jalalpur, Jaunpur</span>
+                    <h2>Bricks, straight from the kiln floor.</h2>
+                    <p>Yard-direct red clay bricks, graded and weighed before they leave the bhatta. Track trolleys, invoices and site deliveries in one account.</p>
                 </div>
 
-                <!-- Register Panel -->
-                <div id="registerPanel" class="auth-panel" hidden>
-                    <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
-                        <div class="auth-row">
+                <ul class="auth-aside__list">
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Yard-direct rates — no dealer margin
+                    </li>
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        GST invoice with every trolley
+                    </li>
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Free delivery within 10 km
+                    </li>
+                </ul>
+
+                <div class="auth-aside__stats">
+                    <div><strong>4,000</strong><span>per trolley</span></div>
+                    <div><strong>12</strong><span>trolley fleet</span></div>
+                    <div><strong>24h</strong><span>district run</span></div>
+                </div>
+
+                <p class="auth-aside__foot">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+                    Yard office · +91 91989 23230
+                </p>
+            </aside>
+
+            <div class="auth-main">
+                <header class="modal-head auth-main__head">
+                    <div class="auth-main__identity">
+                        <span class="modal-badge" id="authBadge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                        <div class="auth-main__heading">
+                            <span class="auth-main__kick">Customer account</span>
+                            <div class="modal-title" id="authTitle">Sign In</div>
+                            <div class="modal-subtitle" id="authSubtitle">Welcome back!</div>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close sign in">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </header>
+
+                <div class="modal-body auth-main__body">
+                    <!-- Rate Limit Lockout Warning -->
+                    <div class="auth-lockout" id="authLockoutAlert" role="alert">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+                    </div>
+
+                    <!-- Tabs.
+                         Plain buttons with aria-current rather than role="tab": the
+                         inactive panel is removed from the a11y tree by `hidden`, so
+                         every panel is reachable with Tab and no tabpanel/aria-selected
+                         contract has to be maintained by hand. Matches the profile hub. -->
+                    <div class="auth-tabs" role="group" aria-label="Sign in or create an account">
+                        <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" aria-controls="loginPanel" aria-current="true" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" aria-controls="registerPanel" data-i18n="auth.signUp">Sign Up</button>
+                    </div>
+                    <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
+
+                    <!-- Login Panel -->
+                    <div id="loginPanel" class="auth-panel">
+                        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
                             <div class="auth-field">
-                                <label class="auth-label" for="regName">Full Name</label>
+                                <label class="auth-label" for="loginEmail">Email Address</label>
                                 <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                                    <input type="text" id="regName" name="name" class="auth-input"
-                                        placeholder="Your full name" required autocomplete="name">
-                                    <span class="auth-error-msg" id="regNameErr"></span>
+                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                                    <input type="email" id="loginEmail" name="email" class="auth-input"
+                                        placeholder="your@email.com" required autocomplete="email">
+                                    <span class="auth-error-msg" id="loginEmailErr"></span>
                                 </div>
                             </div>
                             <div class="auth-field">
-                                <label class="auth-label" for="regMobile">Mobile</label>
-                                <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
-                                    <input type="tel" id="regMobile" name="mobile" class="auth-input"
-                                        placeholder="10-digit number" pattern="[0-9]{10}" required inputmode="numeric"
-                                        autocomplete="tel">
-                                    <span class="auth-error-msg" id="regMobileErr"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label class="auth-label" for="regEmail">Email Address</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                                <input type="email" id="regEmail" name="email" class="auth-input"
-                                    placeholder="your@email.com" required autocomplete="email">
-                                <span class="auth-error-msg" id="regEmailErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-row">
-                            <div class="auth-field">
-                                <label class="auth-label" for="regPassword">Password</label>
+                                <label class="auth-label" for="loginPassword">Password</label>
                                 <div class="auth-input-wrap">
                                     <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                    <input type="password" id="regPassword" name="password" class="auth-input auth-input-pw"
-                                        placeholder="Min 6 characters" required autocomplete="new-password"
-                                        oninput="checkPwStrength(this.value)">
+                                    <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
+                                        placeholder="Enter password" required autocomplete="current-password">
                                     <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                    <span class="auth-error-msg" id="regPasswordErr"></span>
-                                    <div class="pw-strength">
-                                        <div class="pw-strength-bar">
-                                            <div class="pw-strength-fill" id="pwStrengthFill"
-                                                style="width:0%;background:var(--brand)"></div>
-                                        </div>
-                                        <div class="pw-strength-text" id="pwStrengthText"></div>
+                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                    <span class="auth-error-msg" id="loginPasswordErr"></span>
+                                </div>
+                            </div>
+                            <div class="auth-options">
+                                <label class="auth-check"><input type="checkbox" id="rememberMe" checked> <span data-i18n="auth.remember">Remember me</span></label>
+                                <button type="button" class="auth-forgot" onclick="handleForgotPw()" data-i18n="auth.forgot">Forgot password?</button>
+                            </div>
+                            <button type="submit" class="auth-submit" id="loginSubmitBtn">
+                                <span data-i18n="auth.submitLogin">Sign In to Account</span>
+                                <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                            <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
+                            <div id="googleGsiBtn" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
+                            <div class="auth-social-btns">
+                                <button type="button" class="auth-social-btn" id="googleCustomBtn"
+                                    onclick="handleGoogleSignIn()">
+                                    <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+                                        <path
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                            fill="#EA4335" />
+                                    </svg>
+                                    Google
+                                </button>
+                            </div>
+                            <p class="auth-switch">Don't have an account?
+                                <button type="button" class="auth-switch-link" onclick="switchAuthTab('register')">Sign Up</button>
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Register Panel -->
+                    <div id="registerPanel" class="auth-panel" hidden>
+                        <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regName">Full Name</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                                        <input type="text" id="regName" name="name" class="auth-input"
+                                            placeholder="Your full name" required autocomplete="name">
+                                        <span class="auth-error-msg" id="regNameErr"></span>
+                                    </div>
+                                </div>
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regMobile">Mobile</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
+                                        <input type="tel" id="regMobile" name="mobile" class="auth-input"
+                                            placeholder="10-digit number" pattern="[0-9]{10}" required inputmode="numeric"
+                                            autocomplete="tel">
+                                        <span class="auth-error-msg" id="regMobileErr"></span>
                                     </div>
                                 </div>
                             </div>
                             <div class="auth-field">
-                                <label class="auth-label" for="regConfirm">Confirm Password</label>
+                                <label class="auth-label" for="regEmail">Email Address</label>
                                 <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                    <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
-                                        placeholder="Repeat password" required autocomplete="new-password">
-                                    <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                    <span class="auth-error-msg" id="regConfirmErr"></span>
+                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                                    <input type="email" id="regEmail" name="email" class="auth-input"
+                                        placeholder="your@email.com" required autocomplete="email">
+                                    <span class="auth-error-msg" id="regEmailErr"></span>
                                 </div>
                             </div>
-                        </div>
-                        <label class="auth-check auth-terms-check">
-                            <input type="checkbox" id="regTerms">
-                            <span data-i18n="auth.iAgree">I agree to the</span>
-                            <button type="button" class="auth-inline-link" onclick="openLegalModal('terms')" data-i18n="auth.terms">Terms</button>
-                            <span>&amp;</span>
-                            <button type="button" class="auth-inline-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
-                        </label>
-                        <div class="auth-error-msg auth-terms-err" id="regTermsErr"></div>
-                        <button type="submit" class="auth-submit" id="registerSubmitBtn">
-                            <span data-i18n="auth.submitRegister">Create Account</span>
-                            <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </button>
-                        <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
-                        <div id="googleGsiBtnReg" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
-                        <div class="auth-social-btns">
-                            <button type="button" class="auth-social-btn" id="googleCustomBtnReg"
-                                onclick="handleGoogleSignIn()">
-                                <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
-                                    <path
-                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-                                        fill="#4285F4" />
-                                    <path
-                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                                        fill="#34A853" />
-                                    <path
-                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                                        fill="#FBBC05" />
-                                    <path
-                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                                        fill="#EA4335" />
-                                </svg>
-                                Google
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regPassword">Password</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                                        <input type="password" id="regPassword" name="password" class="auth-input auth-input-pw"
+                                            placeholder="Min 6 characters" required autocomplete="new-password"
+                                            oninput="checkPwStrength(this.value)">
+                                        <button type="button" class="auth-pw-toggle"
+                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        <span class="auth-error-msg" id="regPasswordErr"></span>
+                                        <div class="pw-strength">
+                                            <div class="pw-strength-bar">
+                                                <div class="pw-strength-fill" id="pwStrengthFill"
+                                                    style="width:0%;background:var(--brand)"></div>
+                                            </div>
+                                            <div class="pw-strength-text" id="pwStrengthText"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regConfirm">Confirm Password</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                                        <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
+                                            placeholder="Repeat password" required autocomplete="new-password">
+                                        <button type="button" class="auth-pw-toggle"
+                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        <span class="auth-error-msg" id="regConfirmErr"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="auth-check auth-terms-check">
+                                <input type="checkbox" id="regTerms">
+                                <span data-i18n="auth.iAgree">I agree to the</span>
+                                <button type="button" class="auth-inline-link" onclick="openLegalModal('terms')" data-i18n="auth.terms">Terms</button>
+                                <span>&amp;</span>
+                                <button type="button" class="auth-inline-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
+                            </label>
+                            <div class="auth-error-msg auth-terms-err" id="regTermsErr"></div>
+                            <button type="submit" class="auth-submit" id="registerSubmitBtn">
+                                <span data-i18n="auth.submitRegister">Create Account</span>
+                                <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </button>
-                        </div>
-                        <p class="auth-switch">Already have an account?
-                            <button type="button" class="auth-switch-link" onclick="switchAuthTab('login')">Sign In</button>
-                        </p>
-                    </form>
+                            <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
+                            <div id="googleGsiBtnReg" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
+                            <div class="auth-social-btns">
+                                <button type="button" class="auth-social-btn" id="googleCustomBtnReg"
+                                    onclick="handleGoogleSignIn()">
+                                    <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+                                        <path
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                            fill="#EA4335" />
+                                    </svg>
+                                    Google
+                                </button>
+                            </div>
+                            <p class="auth-switch">Already have an account?
+                                <button type="button" class="auth-switch-link" onclick="switchAuthTab('login')">Sign In</button>
+                            </p>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
 
     <!-- ━━━━━━━━━━━━━━━━━━━ ACCOUNT HUB — PROFILE MODAL ━━━━━━━━━━━━━━━━━
          Fixed header and tab rail are siblings of the single scrolling body.

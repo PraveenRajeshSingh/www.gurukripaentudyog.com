@@ -82,11 +82,29 @@ function toggleFaq(btn) {
 // send happened. It validates the enquiry, then hands the details to the kiln's
 // real, always-working channel (WhatsApp) and tells the user the truth. Mirrors
 // the honest handoff used by the estimator, cart and pincode checker.
+function setContactFieldError(fieldId, errorId, message) {
+    const field = document.getElementById(fieldId);
+    const error = document.getElementById(errorId);
+    if (field) {
+        field.classList.toggle('is-invalid', !!message);
+        field.setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+    if (error) error.textContent = message || '';
+}
+
+function clearContactErrors() {
+    setContactFieldError('cName', 'cNameErr', '');
+    setContactFieldError('cEmail', 'cEmailErr', '');
+    setContactFieldError('cPhone', 'cPhoneErr', '');
+    setContactFieldError('cSubject', 'cSubjectErr', '');
+    setContactFieldError('cMessage', 'cMessageErr', '');
+}
+
 function handleContactSubmit(e) {
-    e.preventDefault();
-    const form = e.target;
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const form = (e && e.target) || document.getElementById('contactForm');
     const btn = document.getElementById('contactSubmitBtn');
-    if (!btn) return;
+    if (!form || !btn) return;
 
     const val = (id) => {
         const el = document.getElementById(id);
@@ -100,14 +118,26 @@ function handleContactSubmit(e) {
         ? subjectEl.selectedOptions[0].text : val('cSubject')) || 'General Inquiry';
     const message = val('cMessage');
 
+    clearContactErrors();
+
     // Validation mirrors the visible required fields (see enquiry form rules).
     const problems = [];
-    if (name.length < 2) problems.push('your full name');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problems.push('a valid email address');
-    if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, '').slice(-10))) problems.push('a valid 10-digit mobile number');
-    if (message.length < 5) problems.push('a short message');
+    let firstInvalid = null;
+    const fail = (fieldId, errorId, text, problem) => {
+        setContactFieldError(fieldId, errorId, text);
+        problems.push(problem);
+        if (!firstInvalid) firstInvalid = document.getElementById(fieldId);
+    };
+
+    if (name.length < 2) fail('cName', 'cNameErr', t('contact.errName'), 'your full name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail('cEmail', 'cEmailErr', t('contact.errEmail'), 'a valid email address');
+    if (!/^[6-9]\d{9}$/.test(phone.replace(/\D/g, '').slice(-10))) fail('cPhone', 'cPhoneErr', t('contact.errPhone'), 'a valid 10-digit mobile number');
+    if (!subjectEl || !subjectEl.value) fail('cSubject', 'cSubjectErr', t('contact.errSubject'), 'a subject');
+    if (message.length < 5) fail('cMessage', 'cMessageErr', t('contact.errMessage'), 'a short message');
+
     if (problems.length) {
         showToast(t('contact.provideFields', { fields: problems.join(', ') }), 'error');
+        if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus({ preventScroll: false });
         return;
     }
 
@@ -120,18 +150,21 @@ function handleContactSubmit(e) {
         'Message: ' + message
     );
 
+    const originalLabel = btn.textContent;
     btn.disabled = true;
     btn.textContent = t('contact.opening');
     try {
         window.open('https://wa.me/919198923230?text=' + text, '_blank', 'noopener');
         showToast(t('contact.handedOff'), 'success');
         form.reset();
+        clearContactErrors();
     } catch (err) {
         // Pop-up blocked or WebView cannot open externally: be honest, offer mailto.
         showToast(t('contact.handoffFailed'), 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = originalLabel || t('contact.sendBtn');
     }
-    btn.disabled = false;
-    btn.textContent = t('contact.sendBtn');
 }
 
 // Newsletter: there is no mailing backend on the static site, so instead of a

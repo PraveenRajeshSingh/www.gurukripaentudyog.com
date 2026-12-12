@@ -1,201 +1,249 @@
     <!-- ━━━━━━━━━━━━━━━━━ AUTH MODAL ━━━━━━━━━━━━━━━━━ -->
     <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-label="Login or register" onclick="handleAuthOverlayClick(event)">
-        <div class="modal-box modal-box--md" id="authModalBox">
-            <div class="auth-modal-brand">
-                <div class="auth-brand-icon"><svg width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1.5"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="16" y1="7" x2="16" y2="17"/></svg></div>
-            </div>
-            <div class="modal-head modal-head-tight">
-                <div>
-                    <div class="modal-badge" id="authBadge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-                    <div class="modal-title" id="authTitle">Sign In</div>
-                    <div class="modal-subtitle" id="authSubtitle">Welcome back!</div>
-                </div>
-                <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close sign in">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <!-- Rate Limit Lockout Warning -->
-                <div class="auth-lockout" id="authLockoutAlert" role="alert">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+        <div class="modal-box modal-box--md auth-shell" id="authModalBox">
+            <!-- Editorial brand rail (desktop only) -->
+            <aside class="auth-aside" aria-hidden="true">
+                <div class="auth-aside__brand">
+                    <span class="auth-aside__logo">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <rect x="2" y="7" width="20" height="10" rx="1.5"/>
+                            <line x1="8" y1="7" x2="8" y2="17"/>
+                            <line x1="16" y1="7" x2="16" y2="17"/>
+                        </svg>
+                    </span>
+                    <span class="auth-aside__wordmark">Gurukripa<em>Bricks</em></span>
                 </div>
 
-                <!-- Tabs.
-                     Plain buttons with aria-current rather than role="tab": the
-                     inactive panel is removed from the a11y tree by `hidden`, so
-                     every panel is reachable with Tab and no tabpanel/aria-selected
-                     contract has to be maintained by hand. Matches the profile hub. -->
-                <div class="auth-tabs" role="group" aria-label="Sign in or create an account">
-                    <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" aria-controls="loginPanel" aria-current="true" data-i18n="auth.signIn">Sign In</button>
-                    <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" aria-controls="registerPanel" data-i18n="auth.signUp">Sign Up</button>
-                </div>
-                <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
-
-                <!-- Login Panel -->
-                <div id="loginPanel" class="auth-panel">
-                    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
-                        <div class="auth-field">
-                            <label class="auth-label" for="loginEmail">Email Address</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                                <input type="email" id="loginEmail" name="email" class="auth-input"
-                                    placeholder="your@email.com" required autocomplete="email">
-                                <span class="auth-error-msg" id="loginEmailErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label class="auth-label" for="loginPassword">Password</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
-                                    placeholder="Enter password" required autocomplete="current-password">
-                                <button type="button" class="auth-pw-toggle"
-                                    onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                <span class="auth-error-msg" id="loginPasswordErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-options">
-                            <label class="auth-check"><input type="checkbox" id="rememberMe" checked> <span data-i18n="auth.remember">Remember me</span></label>
-                            <button type="button" class="auth-forgot" onclick="handleForgotPw()" data-i18n="auth.forgot">Forgot password?</button>
-                        </div>
-                        <button type="submit" class="auth-submit" id="loginSubmitBtn">
-                            <span data-i18n="auth.submitLogin">Sign In to Account</span>
-                            <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </button>
-                        <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
-                        <div id="googleGsiBtn" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
-                        <div class="auth-social-btns">
-                            <button type="button" class="auth-social-btn" id="googleCustomBtn"
-                                onclick="handleGoogleSignIn()">
-                                <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
-                                    <path
-                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-                                        fill="#4285F4" />
-                                    <path
-                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                                        fill="#34A853" />
-                                    <path
-                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                                        fill="#FBBC05" />
-                                    <path
-                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                                        fill="#EA4335" />
-                                </svg>
-                                Google
-                            </button>
-                        </div>
-                        <p class="auth-switch">Don't have an account?
-                            <button type="button" class="auth-switch-link" onclick="switchAuthTab('register')">Sign Up</button>
-                        </p>
-                    </form>
+                <div class="auth-aside__copy">
+                    <span class="auth-aside__tag">Since 1998 · Jalalpur, Jaunpur</span>
+                    <h2>Bricks, straight from the kiln floor.</h2>
+                    <p>Yard-direct red clay bricks, graded and weighed before they leave the bhatta. Track trolleys, invoices and site deliveries in one account.</p>
                 </div>
 
-                <!-- Register Panel -->
-                <div id="registerPanel" class="auth-panel" hidden>
-                    <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
-                        <div class="auth-row">
+                <ul class="auth-aside__list">
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Yard-direct rates — no dealer margin
+                    </li>
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        GST invoice with every trolley
+                    </li>
+                    <li>
+                        <span class="auth-aside__check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        Free delivery within 10 km
+                    </li>
+                </ul>
+
+                <div class="auth-aside__stats">
+                    <div><strong>4,000</strong><span>per trolley</span></div>
+                    <div><strong>12</strong><span>trolley fleet</span></div>
+                    <div><strong>24h</strong><span>district run</span></div>
+                </div>
+
+                <p class="auth-aside__foot">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+                    Yard office · +91 91989 23230
+                </p>
+            </aside>
+
+            <div class="auth-main">
+                <header class="modal-head auth-main__head">
+                    <div class="auth-main__identity">
+                        <span class="modal-badge" id="authBadge"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                        <div class="auth-main__heading">
+                            <span class="auth-main__kick">Customer account</span>
+                            <div class="modal-title" id="authTitle">Sign In</div>
+                            <div class="modal-subtitle" id="authSubtitle">Welcome back!</div>
+                        </div>
+                    </div>
+                    <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close sign in">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </header>
+
+                <div class="modal-body auth-main__body">
+                    <!-- Rate Limit Lockout Warning -->
+                    <div class="auth-lockout" id="authLockoutAlert" role="alert">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+                    </div>
+
+                    <!-- Tabs.
+                         Plain buttons with aria-current rather than role="tab": the
+                         inactive panel is removed from the a11y tree by `hidden`, so
+                         every panel is reachable with Tab and no tabpanel/aria-selected
+                         contract has to be maintained by hand. Matches the profile hub. -->
+                    <div class="auth-tabs" role="group" aria-label="Sign in or create an account">
+                        <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" aria-controls="loginPanel" aria-current="true" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" aria-controls="registerPanel" data-i18n="auth.signUp">Sign Up</button>
+                    </div>
+                    <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
+
+                    <!-- Login Panel -->
+                    <div id="loginPanel" class="auth-panel">
+                        <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
                             <div class="auth-field">
-                                <label class="auth-label" for="regName">Full Name</label>
+                                <label class="auth-label" for="loginEmail">Email Address</label>
                                 <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                                    <input type="text" id="regName" name="name" class="auth-input"
-                                        placeholder="Your full name" required autocomplete="name">
-                                    <span class="auth-error-msg" id="regNameErr"></span>
+                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                                    <input type="email" id="loginEmail" name="email" class="auth-input"
+                                        placeholder="your@email.com" required autocomplete="email">
+                                    <span class="auth-error-msg" id="loginEmailErr"></span>
                                 </div>
                             </div>
                             <div class="auth-field">
-                                <label class="auth-label" for="regMobile">Mobile</label>
-                                <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
-                                    <input type="tel" id="regMobile" name="mobile" class="auth-input"
-                                        placeholder="10-digit number" pattern="[0-9]{10}" required inputmode="numeric"
-                                        autocomplete="tel">
-                                    <span class="auth-error-msg" id="regMobileErr"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label class="auth-label" for="regEmail">Email Address</label>
-                            <div class="auth-input-wrap">
-                                <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                                <input type="email" id="regEmail" name="email" class="auth-input"
-                                    placeholder="your@email.com" required autocomplete="email">
-                                <span class="auth-error-msg" id="regEmailErr"></span>
-                            </div>
-                        </div>
-                        <div class="auth-row">
-                            <div class="auth-field">
-                                <label class="auth-label" for="regPassword">Password</label>
+                                <label class="auth-label" for="loginPassword">Password</label>
                                 <div class="auth-input-wrap">
                                     <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                    <input type="password" id="regPassword" name="password" class="auth-input auth-input-pw"
-                                        placeholder="Min 6 characters" required autocomplete="new-password"
-                                        oninput="checkPwStrength(this.value)">
+                                    <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
+                                        placeholder="Enter password" required autocomplete="current-password">
                                     <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                    <span class="auth-error-msg" id="regPasswordErr"></span>
-                                    <div class="pw-strength">
-                                        <div class="pw-strength-bar">
-                                            <div class="pw-strength-fill" id="pwStrengthFill"
-                                                style="width:0%;background:var(--brand)"></div>
-                                        </div>
-                                        <div class="pw-strength-text" id="pwStrengthText"></div>
+                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                    <span class="auth-error-msg" id="loginPasswordErr"></span>
+                                </div>
+                            </div>
+                            <div class="auth-options">
+                                <label class="auth-check"><input type="checkbox" id="rememberMe" checked> <span data-i18n="auth.remember">Remember me</span></label>
+                                <button type="button" class="auth-forgot" onclick="handleForgotPw()" data-i18n="auth.forgot">Forgot password?</button>
+                            </div>
+                            <button type="submit" class="auth-submit" id="loginSubmitBtn">
+                                <span data-i18n="auth.submitLogin">Sign In to Account</span>
+                                <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </button>
+                            <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
+                            <div id="googleGsiBtn" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
+                            <div class="auth-social-btns">
+                                <button type="button" class="auth-social-btn" id="googleCustomBtn"
+                                    onclick="handleGoogleSignIn()">
+                                    <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+                                        <path
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                            fill="#EA4335" />
+                                    </svg>
+                                    Google
+                                </button>
+                            </div>
+                            <p class="auth-switch">Don't have an account?
+                                <button type="button" class="auth-switch-link" onclick="switchAuthTab('register')">Sign Up</button>
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Register Panel -->
+                    <div id="registerPanel" class="auth-panel" hidden>
+                        <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regName">Full Name</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                                        <input type="text" id="regName" name="name" class="auth-input"
+                                            placeholder="Your full name" required autocomplete="name">
+                                        <span class="auth-error-msg" id="regNameErr"></span>
+                                    </div>
+                                </div>
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regMobile">Mobile</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
+                                        <input type="tel" id="regMobile" name="mobile" class="auth-input"
+                                            placeholder="10-digit number" pattern="[0-9]{10}" required inputmode="numeric"
+                                            autocomplete="tel">
+                                        <span class="auth-error-msg" id="regMobileErr"></span>
                                     </div>
                                 </div>
                             </div>
                             <div class="auth-field">
-                                <label class="auth-label" for="regConfirm">Confirm Password</label>
+                                <label class="auth-label" for="regEmail">Email Address</label>
                                 <div class="auth-input-wrap">
-                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                                    <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
-                                        placeholder="Repeat password" required autocomplete="new-password">
-                                    <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                    <span class="auth-error-msg" id="regConfirmErr"></span>
+                                    <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                                    <input type="email" id="regEmail" name="email" class="auth-input"
+                                        placeholder="your@email.com" required autocomplete="email">
+                                    <span class="auth-error-msg" id="regEmailErr"></span>
                                 </div>
                             </div>
-                        </div>
-                        <label class="auth-check auth-terms-check">
-                            <input type="checkbox" id="regTerms">
-                            <span data-i18n="auth.iAgree">I agree to the</span>
-                            <button type="button" class="auth-inline-link" onclick="openLegalModal('terms')" data-i18n="auth.terms">Terms</button>
-                            <span>&amp;</span>
-                            <button type="button" class="auth-inline-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
-                        </label>
-                        <div class="auth-error-msg auth-terms-err" id="regTermsErr"></div>
-                        <button type="submit" class="auth-submit" id="registerSubmitBtn">
-                            <span data-i18n="auth.submitRegister">Create Account</span>
-                            <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                        </button>
-                        <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
-                        <div id="googleGsiBtnReg" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
-                        <div class="auth-social-btns">
-                            <button type="button" class="auth-social-btn" id="googleCustomBtnReg"
-                                onclick="handleGoogleSignIn()">
-                                <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
-                                    <path
-                                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
-                                        fill="#4285F4" />
-                                    <path
-                                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                                        fill="#34A853" />
-                                    <path
-                                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                                        fill="#FBBC05" />
-                                    <path
-                                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                                        fill="#EA4335" />
-                                </svg>
-                                Google
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regPassword">Password</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                                        <input type="password" id="regPassword" name="password" class="auth-input auth-input-pw"
+                                            placeholder="Min 6 characters" required autocomplete="new-password"
+                                            oninput="checkPwStrength(this.value)">
+                                        <button type="button" class="auth-pw-toggle"
+                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        <span class="auth-error-msg" id="regPasswordErr"></span>
+                                        <div class="pw-strength">
+                                            <div class="pw-strength-bar">
+                                                <div class="pw-strength-fill" id="pwStrengthFill"
+                                                    style="width:0%;background:var(--brand)"></div>
+                                            </div>
+                                            <div class="pw-strength-text" id="pwStrengthText"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="auth-field">
+                                    <label class="auth-label" for="regConfirm">Confirm Password</label>
+                                    <div class="auth-input-wrap">
+                                        <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                                        <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
+                                            placeholder="Repeat password" required autocomplete="new-password">
+                                        <button type="button" class="auth-pw-toggle"
+                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        <span class="auth-error-msg" id="regConfirmErr"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="auth-check auth-terms-check">
+                                <input type="checkbox" id="regTerms">
+                                <span data-i18n="auth.iAgree">I agree to the</span>
+                                <button type="button" class="auth-inline-link" onclick="openLegalModal('terms')" data-i18n="auth.terms">Terms</button>
+                                <span>&amp;</span>
+                                <button type="button" class="auth-inline-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
+                            </label>
+                            <div class="auth-error-msg auth-terms-err" id="regTermsErr"></div>
+                            <button type="submit" class="auth-submit" id="registerSubmitBtn">
+                                <span data-i18n="auth.submitRegister">Create Account</span>
+                                <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </button>
-                        </div>
-                        <p class="auth-switch">Already have an account?
-                            <button type="button" class="auth-switch-link" onclick="switchAuthTab('login')">Sign In</button>
-                        </p>
-                    </form>
+                            <div class="auth-divider"><span data-i18n="auth.orContinue">or continue with</span></div>
+                            <div id="googleGsiBtnReg" class="google-gsi-mount" style="display:none;justify-content:center;margin-bottom:10px"></div>
+                            <div class="auth-social-btns">
+                                <button type="button" class="auth-social-btn" id="googleCustomBtnReg"
+                                    onclick="handleGoogleSignIn()">
+                                    <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+                                        <path
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                                            fill="#EA4335" />
+                                    </svg>
+                                    Google
+                                </button>
+                            </div>
+                            <p class="auth-switch">Already have an account?
+                                <button type="button" class="auth-switch-link" onclick="switchAuthTab('login')">Sign In</button>
+                            </p>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-

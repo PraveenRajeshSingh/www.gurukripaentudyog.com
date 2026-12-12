@@ -1,11 +1,13 @@
     <!-- ━━━━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━━━━ -->
     <section class="sec" id="contact">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="contact.tag">Get In Touch</span>
-                <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
-                <p class="sec-sub" data-i18n="contact.desc">We respond within the hour — or just call us directly</p>
-            </div>
+            <header class="sec-head">
+                <div>
+                    <span class="sec-tag" data-i18n="contact.tag">Get In Touch</span>
+                    <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
+                    <p class="sec-sub" data-i18n="contact.desc">We respond within the hour — or just call us directly</p>
+                </div>
+            </header>
             <div class="contact-grid">
                 <div class="contact-info">
                     <div class="contact-item">
@@ -82,23 +84,26 @@
                             <div class="form-group">
                                 <label class="form-label" for="cName" data-i18n="contact.formName">Full Name *</label>
                                 <input type="text" id="cName" name="name" class="form-input"
-                                    placeholder="Your full name" required data-i18n="contact.phName">
+                                    placeholder="Your full name" required autocomplete="name" aria-describedby="cNameErr" data-i18n="contact.phName">
+                                <p class="form-error" id="cNameErr" role="alert"></p>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="cEmail" data-i18n="contact.formEmail">Email *</label>
                                 <input type="email" id="cEmail" name="email" class="form-input"
-                                    placeholder="your@email.com" required data-i18n="contact.phEmail">
+                                    placeholder="your@email.com" required autocomplete="email" aria-describedby="cEmailErr" data-i18n="contact.phEmail">
+                                <p class="form-error" id="cEmailErr" role="alert"></p>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" for="cPhone" data-i18n="contact.formPhone">Phone *</label>
                                 <input type="tel" id="cPhone" name="phone" class="form-input"
-                                    placeholder="+91 98765 43210" required data-i18n="contact.phPhone">
+                                    placeholder="+91 98765 43210" required inputmode="tel" autocomplete="tel" aria-describedby="cPhoneErr" data-i18n="contact.phPhone">
+                                <p class="form-error" id="cPhoneErr" role="alert"></p>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="cSubject" data-i18n="contact.formSubject">Subject *</label>
-                                <select id="cSubject" name="subject" class="form-select" required>
+                                <select id="cSubject" name="subject" class="form-select" required aria-describedby="cSubjectErr">
                                     <option value="" data-i18n="contact.subjectSelect">Select subject</option>
                                     <option value="general" data-i18n="contact.subjectGeneral">General Inquiry</option>
                                     <option value="products" data-i18n="contact.subjectProducts">Product Information</option>
@@ -106,17 +111,42 @@
                                     <option value="quote" data-i18n="contact.subjectQuote">Get a Quote</option>
                                     <option value="complaint" data-i18n="contact.subjectComplaint">Complaint</option>
                                 </select>
+                                <p class="form-error" id="cSubjectErr" role="alert"></p>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="cMessage" data-i18n="contact.formMessage">Message *</label>
                             <textarea id="cMessage" name="message" class="form-textarea"
-                                placeholder="Describe your inquiry in detail..." required data-i18n="contact.phMessage"></textarea>
+                                placeholder="Describe your inquiry in detail..." required aria-describedby="cMessageErr" data-i18n="contact.phMessage"></textarea>
+                            <p class="form-error" id="cMessageErr" role="alert"></p>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn" data-i18n="contact.sendBtn">
                             Send Message
                         </button>
                     </form>
+                </div>
+            </div>
+
+            <div class="contact-coverage">
+                <div class="contact-coverage-copy">
+                    <span class="sec-tag" data-i18n="cities.tag">Delivery Coverage</span>
+                    <h3 class="contact-coverage-title" data-i18n="cities.title">Direct Bhatta Delivery Network</h3>
+                    <p class="contact-coverage-desc" data-i18n="cities.desc">Delivering premium bricks across Jaunpur, Varanasi &amp; UP — same-day within Jaunpur district</p>
+                </div>
+                <div class="contact-coverage-body">
+                    <div class="contact-coverage-chips" aria-label="Service areas">
+                        <span class="city-chip"><span class="city-chip-dot"></span>Jaunpur City</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Jalalpur</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Trilochan</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Varanasi</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Kerakat</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Badlapur</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Machhalishahar</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Mariahu</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Shahganj</span>
+                        <span class="city-chip"><span class="city-chip-dot"></span>Mughalsarai</span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm contact-coverage-btn" onclick="openPincodeModal('Bricks')" data-i18n="contact.checkPincode">Check delivery pincode</button>
                 </div>
             </div>
         </div>
