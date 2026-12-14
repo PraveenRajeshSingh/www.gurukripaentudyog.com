@@ -25,6 +25,13 @@ const BOT_KNOWLEDGE_BASE = {
     contact: "📞 Gurukripa Bhatta — Sales Office\n• Phone: +91 91989 23230\n• WhatsApp: wa.me/919198923230\n• Yard: Newada, Jalalpur, Jaunpur, UP\n• Mon–Sat, 8 AM – 6 PM"
 };
 
+const BOT_KNOWLEDGE_BASE_HI = {
+    rates: "🧱 भट्ठा थोक भाव (प्रति ईंट):\n• शिव ईंट ग्रेड-A: ₹12\n• मशीन वायरकट: ₹11\n• प्रीमियम रेड: ₹10\n• स्टैंडर्ड: ₹8\n• आव्वल: ₹7.05  (₹28,200 / 4,000 ईंट ट्रॉली)\n• लाल पेटी: ₹6.25  (₹25,000 / 4,000 ईंट ट्रॉली)\n\nथोक पर छूट मिलती है — लाइव भाव के लिए मैनेजर से पूछें।",
+    delivery: "🚚 डिलीवरी क्षेत्र:\n• जौनपुर जिला (जलालपुर, त्रिलोचन, केराकत, बदलापुर): दोपहर 12 बजे से पहले ऑर्डर पर उसी दिन।\n• वाराणसी और सुल्तानपुर: 24–48 घंटे में सीधे साइट पर।\n• पूर्वी UP के 15+ शहरों में डिलीवरी।",
+    estimator: "📐 3-इन-1 अनुमानक (नीचे टैब या Estimate सेक्शन) से दीवार, पूरा मकान या बाउंड्री का अनुमान लगाएं — यह आपके माप से ईंट, सीमेंट और रेत निकालता है और अनुमान सीधे WhatsApp पर भेज सकता है।",
+    contact: "📞 गुरुकृपा भट्ठा — सेल्स ऑफिस\n• फोन: +91 91989 23230\n• WhatsApp: wa.me/919198923230\n• यार्ड: नेवादा, जलालपुर, जौनपुर, UP\n• सोम–शनि, सुबह 8 – शाम 6"
+};
+
 const GBChat = {
     history: [],           // [{ role:'user'|'assistant', content }]
     pending: false,        // guards against duplicate submissions
@@ -75,8 +82,33 @@ function restoreChatbot() {
 }
 
 function openWhatsAppBhattaManager() {
-    const text = encodeURIComponent("Namaste Gurukripa Bhatta Manager! I am inquiring about brick availability and wholesale delivery quotes for my construction site.");
+    const u = (typeof user !== 'undefined' && user) ? user : {};
+    const lines = [
+        'Namaste Gurukripa Bhatta Manager! 🙏',
+        'I would like a wholesale brick quotation for my construction site.'
+    ];
+    if (u.name) lines.push(`Name: ${u.name}`);
+    if (u.mobile) lines.push(`Phone: ${u.mobile}`);
+    if (u.businessName) lines.push(`Firm: ${u.businessName}`);
+    if (u.address) lines.push(`Site: ${u.address}`);
+    lines.push('Please share today\'s rate, trolley availability and delivery time.');
+    const text = encodeURIComponent(lines.join('\n'));
     window.open(`https://wa.me/919198923230?text=${text}`, '_blank', 'noopener');
+}
+
+// Reset the conversation but keep the widget open.
+function clearChat() {
+    const container = chatEl('chatMessages');
+    if (!container) return;
+    container.innerHTML = '';
+    const intro = document.createElement('div');
+    intro.className = 'chat-msg bot';
+    intro.setAttribute('data-i18n', 'chat.greeting');
+    intro.textContent = (typeof t === 'function') ? t('chat.greeting') : 'Namaste! How can I help you today?';
+    container.appendChild(intro);
+    GBChat.history = [];
+    GBChat.pending = false;
+    chatEl('chatInput')?.focus({ preventScroll: true });
 }
 
 function sendChat() {
@@ -138,15 +170,21 @@ async function replyFromBackend(msg) {
 // Route a free-text message to a published fact, or offer the WhatsApp handoff.
 function matchKnowledge(msg) {
     const q = msg.toLowerCase();
+    const hi = GBChat.language() === 'hi';
+    const kb = hi ? BOT_KNOWLEDGE_BASE_HI : BOT_KNOWLEDGE_BASE;
     let reply;
-    if (/(price|rate|cost|रेट|कीमत|भाव|₹|₹)/.test(q)) reply = BOT_KNOWLEDGE_BASE.rates;
-    else if (/(deliver|trolley|track|transport|ट्रॉली|पहुंच|डिलीवरी)/.test(q)) reply = BOT_KNOWLEDGE_BASE.delivery;
-    else if (/(wall|calculate|estimate|brick.*(need|quantity)|how many|दीवार|अंदाजा|गणना)/.test(q)) reply = BOT_KNOWLEDGE_BASE.estimator;
-    else if (/(contact|phone|call|manager|address|location|नंबर|संपर्क|फोन|पता)/.test(q)) reply = BOT_KNOWLEDGE_BASE.contact;
-    else reply = "I can help with brick rates & grades, delivery & trolley tracking, and material estimates. Tap a chip below, or WhatsApp our Bhatta manager for a live quote.";
+    if (/(price|rate|cost|रेट|कीमत|भाव|₹|₹)/.test(q)) reply = kb.rates;
+    else if (/(deliver|trolley|track|transport|ट्रॉली|पहुंच|डिलीवरी)/.test(q)) reply = kb.delivery;
+    else if (/(wall|calculate|estimate|brick.*(need|quantity)|how many|दीवार|अंदाजा|गणना)/.test(q)) reply = kb.estimator;
+    else if (/(contact|phone|call|manager|address|location|नंबर|संपर्क|फोन|पता)/.test(q)) reply = kb.contact;
+    else reply = hi
+        ? "मैं ईंट के भाव और ग्रेड, डिलीवरी व ट्रॉली ट्रैकिंग, और सामग्री के अनुमान में मदद कर सकता हूँ। नीचे कोई विषय चुनें, या लाइव भाव के लिए भट्ठा मैनेजर को WhatsApp करें।"
+        : "I can help with brick rates & grades, delivery & trolley tracking, and material estimates. Tap a topic below, or WhatsApp our Bhatta manager for a live quote.";
 
     // Honest note only on the offline helper (no configured assistant).
-    return reply + "\n\n— Automated answers from our published info. For anything specific, tap “Talk to Bhatta Manager”.";
+    return reply + (hi
+        ? "\n\n— हमारी प्रकाशित जानकारी से स्वचालित जवाब। किसी खास जरूरत के लिए “मैनेजर से बात करें” पर टैप करें।"
+        : "\n\n— Automated answers from our published info. For anything specific, tap “Talk to Bhatta Manager”.");
 }
 
 function finishTurn(reply) {

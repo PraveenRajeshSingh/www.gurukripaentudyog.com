@@ -95,15 +95,47 @@ function renderAdminTab(tab) {
         const m = window.DispatchOps ? DispatchOps.metrics(orderList) : null;
         const kiln = window.DispatchOps ? DispatchOps.kiln() : null;
 
+        const billed = k ? Number(k.receivables.collected || 0) + Number(k.receivables.outstanding || 0) : 0;
+        const collectPct = (k && billed > 0)
+            ? Math.min(100, Math.round((Number(k.receivables.collected || 0) / billed) * 100))
+            : 0;
+        const trendRaw = k ? Number(k.sales.changePct) : NaN;
+        const trend = Number.isFinite(trendRaw) ? trendRaw : null;
+
         stage.innerHTML = `
             <div class="ops-head">
                 <div>
-                    <h4 class="ops-head__title">Kiln &amp; Yard Operations Console</h4>
-                    <p class="ops-head__sub">Jalalpur Bhatta Yard · dispatch counts from this device</p>
+                    <h4 class="ops-head__title">Sales &amp; Yard Dashboard</h4>
+                    <p class="ops-head__sub">Jalalpur Bhatta Yard · live figures from this device</p>
                 </div>
                 <div class="ops-head__actions">
                     <button type="button" class="btn btn-primary btn-sm" onclick="logManualOrder()">+ New Manual Order</button>
                     <button type="button" class="btn btn-outline btn-sm" onclick="updateKilnStatus()">Kiln Note</button>
+                </div>
+            </div>
+
+            <!-- Money at a glance, counted from finalized ERP documents -->
+            <div class="dash-hero">
+                <div>
+                    <span class="dash-hero__kicker">Sales this month</span>
+                    ${(trend !== null && k && Number(k.sales.period) > 0) ? `<span class="dash-trend${trend < 0 ? ' dash-trend--down' : ''}">${trend >= 0 ? '▲' : '▼'} ${Math.abs(trend)}% vs last month</span>` : ''}
+                    <strong class="dash-hero__value">${k ? money(k.sales.period) : '—'}</strong>
+                    <p class="dash-hero__sub">${k
+                        ? 'Today ' + money(k.sales.today) + ' · ' + k.orders.count + ' invoices · AOV ' + money(k.orders.aov)
+                        : 'No invoices on this device yet. Issue one from a delivered order to start the ledger.'}</p>
+                    <div class="dash-collect">
+                        <div class="dash-collect__bar"><span style="width:${collectPct}%"></span></div>
+                        <div class="dash-collect__labels">
+                            <span>Collected ${k ? money(k.receivables.collected) : '—'}</span>
+                            <span>Outstanding ${k ? money(k.receivables.outstanding) : '—'}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-side">
+                    <div class="dash-stat"><span>Invoiced orders</span><strong>${k ? k.orders.count : orderList.length}</strong></div>
+                    <div class="dash-stat"><span>Overdue receivables</span><strong>${k ? money(k.receivables.overdue) : '—'}</strong></div>
+                    <div class="dash-stat ${low.length ? 'dash-stat--warn' : ''}"><span>Low-stock SKUs</span><strong>${low.length}</strong></div>
+                    <div class="dash-stat"><span>Open RFQ enquiries</span><strong>${quotes.length}</strong></div>
                 </div>
             </div>
 
@@ -124,18 +156,6 @@ function renderAdminTab(tab) {
             </div>
 
             ${_dispatchBoard(orderList)}
-
-            <!-- Money metrics, counted from finalized ERP documents -->
-            <div class="ops-metrics">
-                ${_opsMetric('brand', 'Sales This Month', k ? money(k.sales.period) : '—',
-                    k ? 'Today ' + money(k.sales.today) + ' · no prior month on this device to compare' : 'Nothing invoiced yet.')}
-                ${_opsMetric('', 'Invoiced Orders', k ? k.orders.count : orderList.length,
-                    k ? 'AOV ' + money(k.orders.aov) : 'Orders recorded locally on this device')}
-                ${_opsMetric('warn', 'Outstanding Receivables', k ? money(k.receivables.outstanding) : '—',
-                    k ? 'Collected ' + money(k.receivables.collected) + ' · Overdue ' + money(k.receivables.overdue) : '')}
-                ${_opsMetric(low.length ? 'warn' : 'ok', 'Low-Stock SKUs', String(low.length),
-                    quotes.length + ' open RFQ enquiries')}
-            </div>
 
             <!-- Recent RFQs -->
             <div class="ops-board">

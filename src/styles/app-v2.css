@@ -6059,3 +6059,513 @@ body .contact-form-wrap .form-error {
 body .contact-form-wrap .form-error:empty {
     display: none;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FINAL UX BATCH — compact footer, dismissible help FAB, catalog switch,
+   chat polish, invoice & dashboard surfaces.
+   Appended last so it wins over earlier layers without more !important noise.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Floating help: dismiss cross + never overlap navigation ────────────── */
+body .fab-wrap {
+    bottom: calc(var(--tabbar-h, 56px) + 18px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body .fab-dismiss {
+    position: absolute;
+    right: -4px;
+    bottom: 42px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(23, 19, 16, .16);
+    border-radius: 50%;
+    background: #fffdfa;
+    color: #6b625a;
+    box-shadow: 0 4px 12px rgba(23, 19, 16, .18);
+    cursor: pointer;
+    transition: background .16s, color .16s, transform .16s;
+}
+
+body .fab-dismiss:hover,
+body .fab-dismiss:focus-visible {
+    background: var(--v2-ink);
+    color: #fff;
+    transform: scale(1.08);
+}
+
+body .fab-dismiss:focus-visible {
+    outline: 2px solid var(--v2-brand);
+    outline-offset: 2px;
+}
+
+body .fab-wrap.is-dismissed {
+    display: none !important;
+}
+
+body .fab-wrap.is-suspended,
+body.gb-chat-open .fab-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(10px);
+}
+
+/* The catalog enquiry dock owns the bottom-right corner while it is visible. */
+body:has(.catalog-enquiry-dock:not([hidden])) .fab-wrap {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 640px) {
+    body .fab-wrap {
+        right: max(12px, env(safe-area-inset-right, 0px));
+        bottom: calc(60px + 14px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body .fab-main-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    body .fab-dismiss {
+        bottom: 38px;
+        right: -2px;
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* ── Catalog layout switch: icon + label segmented control ─────────────── */
+body .products-toolbar .catalog-density {
+    gap: 3px;
+    height: 40px;
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--v2-bg-2);
+}
+
+body .products-toolbar .catalog-density button {
+    height: 32px;
+    padding: 0 13px;
+    border-radius: 9px;
+    color: var(--v2-muted);
+}
+
+body .products-toolbar .catalog-density button + button {
+    position: relative;
+}
+
+body .products-toolbar .catalog-density .view-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 0;
+    line-height: 0;
+}
+
+body .products-toolbar .catalog-density .view-icon svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
+
+body .products-toolbar .catalog-density button.active {
+    background: var(--v2-brand);
+    color: #fff;
+    box-shadow: 0 6px 14px -8px rgba(168, 52, 31, .8);
+}
+
+body .products-toolbar .catalog-density button:focus-visible {
+    outline: 2px solid var(--v2-brand);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    body .products-toolbar .catalog-density button {
+        width: 38px;
+        padding: 0;
+    }
+
+    body .products-toolbar .catalog-density .view-label {
+        display: none;
+    }
+}
+
+/* ── Kiln Assistant: tidy header actions and touch targets ─────────────── */
+body .chatbot-head-min {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: .9rem;
+}
+
+body .chatbot-head-min svg,
+body .chatbot-head-close svg {
+    display: block;
+}
+
+body .chatbot-head-close {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+body .chatbot-chips {
+    gap: 7px;
+    padding: 0 14px 10px;
+}
+
+body .chat-chip {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: .74rem;
+    line-height: 1.2;
+}
+
+body .chat-msg {
+    word-break: break-word;
+    white-space: pre-line;
+}
+
+body .chat-msg.bot {
+    background: #f6f1ea;
+    border: 1px solid rgba(23, 19, 16, .06);
+}
+
+body .chatbot-input-row {
+    gap: 8px;
+}
+
+body .chatbot-send {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+/* ── Compact footer ────────────────────────────────────────────────────── */
+body .footer {
+    padding: clamp(34px, 4.6vw, 58px) 0 0;
+}
+
+body .footer-grid {
+    grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, .72fr)) minmax(0, 1.15fr);
+    gap: clamp(20px, 2.8vw, 40px);
+}
+
+body .footer-brand-title {
+    align-items: flex-start;
+    font-size: 1.14rem;
+}
+
+body .footer-brand-name {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    line-height: 1.2;
+}
+
+body .footer-brand-name small {
+    color: #8f8378;
+    font-family: var(--body);
+    font-size: .56rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+body .footer-brand-desc {
+    max-width: 35ch;
+    margin-top: 12px;
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+body .footer-social {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+body .footer-compliance-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+body .footer-col-title {
+    margin-bottom: 12px;
+}
+
+body .footer-links {
+    gap: 7px;
+}
+
+body .footer-link-more {
+    color: var(--v2-brand) !important;
+    font-weight: 700;
+}
+
+body .footer-col-contact .footer-contacts {
+    display: grid;
+    gap: 7px;
+    margin-top: 0;
+}
+
+body .footer-col-contact .footer-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body .footer-col-contact .footer-contact-icon {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: #8f8378;
+}
+
+body .footer-col-contact .footer-contact-row a,
+body .footer-col-contact .footer-contact-row span:last-child {
+    line-height: 1.45;
+}
+
+body .footer-newsletter {
+    margin-top: 14px;
+}
+
+body .footer-payments {
+    margin-top: 22px;
+}
+
+body .footer-divider {
+    margin-top: 18px;
+}
+
+body .footer-bottom {
+    padding: 14px 0 max(18px, env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 980px) {
+    body .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 30px;
+    }
+
+    body .footer-col-brand,
+    body .footer-col-contact {
+        grid-column: 1 / -1;
+    }
+
+    body .footer-col-contact .footer-contacts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 22px;
+    }
+
+    body .footer-newsletter {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 620px) {
+    body .footer {
+        padding-top: 30px;
+    }
+
+    body .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 26px;
+    }
+
+    body .footer-col-brand,
+    body .footer-col-contact {
+        grid-column: 1 / -1;
+    }
+
+    body .footer-brand-desc {
+        max-width: 44ch;
+    }
+
+    body .footer-col-contact .footer-contacts {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    body .footer-newsletter {
+        max-width: none;
+    }
+
+    body .footer-payments {
+        justify-content: flex-start;
+        margin-top: 18px;
+    }
+
+    body .footer-divider {
+        margin-top: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    body .footer-grid {
+        gap: 20px;
+    }
+}
+
+/* ── Legacy cash memo: warmer, invoice-like paper ─────────────────────── */
+body .gst-invoice-paper {
+    padding: clamp(18px, 4vw, 30px) !important;
+    background: #fffdfa;
+}
+
+body .gst-invoice-paper .gst-header {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+body .gst-invoice-paper .gst-table th {
+    background: #f4ede4;
+    color: #2b2119;
+    border-color: #e7ded4;
+}
+
+body .gst-invoice-paper .gst-table td {
+    border-color: #eee6dc;
+}
+
+/* ── Sales & yard dashboard hero ──────────────────────────────────────── */
+body .dash-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: clamp(18px, 2.6vw, 26px);
+    border: 1px solid var(--v2-line);
+    border-radius: 18px;
+    background:
+        radial-gradient(80% 120% at 100% 0%, rgba(168, 52, 31, .1), transparent 60%),
+        #fffdfa;
+    box-shadow: 0 22px 50px -34px rgba(23, 19, 16, .45);
+}
+
+body .dash-hero__kicker {
+    display: inline-block;
+    color: var(--v2-muted);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+body .dash-hero__value {
+    display: block;
+    margin: 6px 0 2px;
+    color: var(--v2-brand);
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+}
+
+body .dash-hero__sub {
+    margin: 0;
+    color: var(--v2-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+body .dash-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, .1);
+    color: #15803d;
+    font-size: .62rem;
+    font-weight: 800;
+}
+
+body .dash-trend--down {
+    background: rgba(198, 40, 40, .1);
+    color: #c62828;
+}
+
+body .dash-collect {
+    margin-top: 16px;
+}
+
+body .dash-collect__bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #efe7dd;
+    overflow: hidden;
+}
+
+body .dash-collect__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--v2-brand), #d97706);
+}
+
+body .dash-collect__labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 7px;
+    color: var(--v2-muted);
+    font-size: .68rem;
+}
+
+body .dash-side {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+body .dash-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--v2-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .7);
+    color: var(--v2-muted);
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+body .dash-stat strong {
+    color: var(--v2-ink);
+    font-size: .86rem;
+    font-weight: 800;
+}
+
+body .dash-stat--warn strong {
+    color: #b45309;
+}
+
+@media (max-width: 720px) {
+    body .dash-hero {
+        grid-template-columns: 1fr;
+    }
+
+    body .dash-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    body .dash-side {
+        grid-template-columns: 1fr;
+    }
+}

@@ -46,9 +46,9 @@
                 <div class="calc-offline-strip">
                     <span class="calc-offline-badge">
                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13"/><polyline points="6 9 12 15 18 9"/><path d="M4 21h16"/></svg>
-                        <span id="calcOfflineState">Estimator runs offline · rates are stored on this device</span>
+                        <span id="calcOfflineState" data-i18n="calculator.offlineState">Estimator runs offline · rates are stored on this device</span>
                     </span>
-                    <button type="button" class="calc-offline-btn" onclick="PushNotifications.downloadRateCard()">Refresh offline rates</button>
+                    <button type="button" class="calc-offline-btn" onclick="PushNotifications.downloadRateCard()" data-i18n="calculator.refreshRates">Refresh offline rates</button>
                 </div>
 
                 <!-- Studio grid: inputs (left) + results (right) -->
@@ -59,8 +59,8 @@
                             <label class="studio-unit" for="calcUnit">
                                 <span data-i18n="calculator.unit">Measure in</span>
                                 <select class="studio-unit__sel" id="calcUnit" onchange="onCalcUnitChange()">
-                                    <option value="ft" selected>Feet (ft)</option>
-                                    <option value="m">Metres (m)</option>
+                                    <option value="ft" selected data-i18n="calculator.unitFt">Feet (ft)</option>
+                                    <option value="m" data-i18n="calculator.unitM">Metres (m)</option>
                                 </select>
                                 <button type="button" class="ios-info-btn" data-ios-popover="Changing units updates the input labels. Press Calculate Estimate to convert and recalculate the quantities." aria-label="About measurement units">i</button>
                             </label>
@@ -201,6 +201,7 @@
                             <div class="calc-pin-checker__row">
                                 <label class="sr-only" for="pincodeInput">6-digit delivery pincode</label>
                                 <input type="tel" id="pincodeInput" class="calc-input" maxlength="6" placeholder="Enter 6-digit pincode"
+                                    data-i18n="calculator.pinPh"
                                     inputmode="numeric" autocomplete="postal-code"
                                     onkeydown="if(event.key==='Enter'){event.preventDefault();runEstimatorPincodeCheck()}">
                                 <button type="button" id="pincodeCheckBtn" class="btn btn-outline btn-sm" onclick="runEstimatorPincodeCheck()" data-i18n="calculator.pinBtn">Check</button>
@@ -212,7 +213,7 @@
                         <div class="calc-saved-head">
                             <span data-i18n="calculator.savedHead">Saved estimates (this device)</span>
                             <div class="calc-saved-actions">
-                                <button type="button" class="calc-saved-open" onclick="GBiOS.openSavedEstimates()">View all</button>
+                                <button type="button" class="calc-saved-open" onclick="GBiOS.openSavedEstimates()" data-i18n="calculator.viewAll">View all</button>
                                 <button type="button" class="calc-saved-clear" onclick="clearSavedEstimates()" data-i18n="calculator.savedClear">Clear</button>
                             </div>
                         </div>
@@ -222,23 +223,6 @@
                     </aside>
                 </div>
             </div>
-
-            <section class="ios-wall-designer" id="wall-designer" aria-labelledby="iosDesignerTitle">
-                <div class="ios-wall-designer__intro">
-                    <span class="ios-kicker">Wall Designer</span>
-                    <h3 id="iosDesignerTitle">See the running bond before you order.</h3>
-                    <p>Adjust the wall and opening area. The canvas redraws only after input settles.</p>
-                </div>
-                <div class="ios-wall-designer__controls">
-                    <label for="designerLength">Length (ft)<input type="number" id="designerLength" min="0.1" step="0.5" value="20" inputmode="decimal"></label>
-                    <label for="designerHeight">Height (ft)<input type="number" id="designerHeight" min="0.1" step="0.5" value="10" inputmode="decimal"></label>
-                    <label for="designerOpenings">Openings (sq ft)<input type="number" id="designerOpenings" min="0" step="1" value="0" inputmode="decimal"></label>
-                </div>
-                <div class="ios-wall-designer__stage">
-                    <canvas id="wallDesignerCanvas" width="960" height="480" role="img" aria-label="Wall designer brick-pattern preview"></canvas>
-                    <output id="designerStatus" aria-live="polite">20 ft × 10 ft · no openings</output>
-                </div>
-            </section>
 
             <!-- Saved construction sites / quick re-order -->
             <div class="studio-sites">
@@ -253,7 +237,7 @@
                     </button>
                 </div>
                 <div id="saveSitePanel" class="hidden studio-save-panel">
-                    <input type="text" id="siteNameInput" class="studio-input" placeholder='Site name e.g. "Jalalpur Site #2"' style="flex:1;min-width:200px" maxlength="40">
+                    <input type="text" id="siteNameInput" class="studio-input" placeholder='Site name, e.g. "Jalalpur Site #2"' data-i18n="calculator.sitePh" style="flex:1;min-width:200px" maxlength="40">
                     <button type="button" class="btn btn-primary" onclick="saveConstructionSite()" data-i18n="calculator.saveSiteBtn">Save site</button>
                 </div>
                 <div id="savedSitesContainer"></div>

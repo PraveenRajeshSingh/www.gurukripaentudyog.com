@@ -6,12 +6,12 @@
                 <div>
                     <span class="co-sheet__kick">
                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                        Direct Kiln Dispatch · Jalalpur Yard
+                        <span data-i18n="checkout.kick">Direct Kiln Dispatch · Jalalpur Yard</span>
                     </span>
                     <div class="co-sheet__title" id="coSheetTitle" data-i18n="checkout.title">Checkout &amp; Order Summary</div>
                     <div class="co-sheet__sub" data-i18n="checkout.sub">The yard confirms the loading slot after the order reaches it.</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeCheckout()" aria-label="Close Checkout">
+                <button type="button" class="modal-close-btn" onclick="closeCheckout()" aria-label="Close Checkout" data-i18n-aria-label="checkout.close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -49,32 +49,32 @@
 
                         <!-- Saved construction sites → one tap fills the address block -->
                         <div id="coSavedSites" class="hidden" style="margin-bottom:12px">
-                            <div class="hub-section-title">Deliver to a saved site</div>
+                            <div class="hub-section-title" data-i18n="checkout.savedSite">Deliver to a saved site</div>
                             <div id="coSiteChips"></div>
                         </div>
 
                         <div class="auth-row">
                             <div class="auth-field">
-                                <label class="co-form-label" for="coName">Full Name <span class="co-required">*</span></label>
-                                <input type="text" id="coName" class="co-input" placeholder="Enter recipient full name" required>
+                                <label class="co-form-label" for="coName"><span data-i18n="checkout.fullName">Full Name</span> <span class="co-required">*</span></label>
+                                <input type="text" id="coName" class="co-input" placeholder="Enter recipient full name" data-i18n="checkout.namePh" required>
                             </div>
                             <div class="auth-field">
-                                <label class="co-form-label" for="coPhone">Phone Number <span class="co-required">*</span></label>
-                                <input type="tel" id="coPhone" class="co-input" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                                <label class="co-form-label" for="coPhone"><span data-i18n="checkout.phone">Phone Number</span> <span class="co-required">*</span></label>
+                                <input type="tel" id="coPhone" class="co-input" placeholder="10-digit mobile number" data-i18n="checkout.phonePh" required pattern="[0-9]{10}">
                             </div>
                         </div>
                         <div class="auth-field" style="margin-top:10px">
-                            <label class="co-form-label" for="coAddress">Delivery Site Address <span class="co-required">*</span></label>
-                            <textarea id="coAddress" class="co-input" style="height:70px;resize:none" placeholder="Village / Area, Landmark, Road, District" required></textarea>
+                            <label class="co-form-label" for="coAddress"><span data-i18n="checkout.address">Delivery Site Address</span> <span class="co-required">*</span></label>
+                            <textarea id="coAddress" class="co-input" style="height:70px;resize:none" placeholder="Village / Area, Landmark, Road, District" data-i18n="checkout.addressPh" required></textarea>
                         </div>
                         <div class="auth-row" style="margin-top:10px">
                             <div class="auth-field">
-                                <label class="co-form-label" for="coCity">City / District <span class="co-required">*</span></label>
+                                <label class="co-form-label" for="coCity"><span data-i18n="checkout.city">City / District</span> <span class="co-required">*</span></label>
                                 <input type="text" id="coCity" class="co-input" value="Jaunpur" required oninput="handleCheckoutAddressCheck()">
                             </div>
                             <div class="auth-field">
-                                <label class="co-form-label" for="coPincode">Delivery Pincode</label>
-                                <input type="text" id="coPincode" class="co-input" inputmode="numeric" maxlength="6" placeholder="e.g. Jalalpur 222001" oninput="handleCheckoutAddressCheck()">
+                                <label class="co-form-label" for="coPincode" data-i18n="checkout.pincode">Delivery Pincode</label>
+                                <input type="text" id="coPincode" class="co-input" inputmode="numeric" maxlength="6" placeholder="e.g. Jalalpur 222001" data-i18n="checkout.pincodePh" oninput="handleCheckoutAddressCheck()">
                             </div>
                         </div>
                         <div id="serviceabilityBadge" style="display:none;font-size:0.75rem;padding:6px 10px;border-radius:6px;margin-top:8px"></div>
@@ -82,72 +82,72 @@
                         <div class="co-site-photo" style="margin-top:12px">
                             <button type="button" class="co-photo-btn" onclick="SiteInspection.captureForCheckout()">
                                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                                <span>Add site inspection photo (optional)</span>
+                                <span data-i18n="checkout.addPhoto">Add site inspection photo (optional)</span>
                             </button>
                             <div id="coSitePhotoPreview" class="site-photo-preview" style="display:none"></div>
                         </div>
                         <div class="auth-row" style="margin-top:10px">
                             <div class="auth-field">
-                                <label class="co-form-label" for="coRoadAccess">Road &amp; Site Accessibility</label>
+                                <label class="co-form-label" for="coRoadAccess" data-i18n="checkout.roadAccess">Road &amp; Site Accessibility</label>
                                 <select id="coRoadAccess" class="co-input">
-                                    <option value="wide">Wide Main Road (Standard Truck / Trolley)</option>
-                                    <option value="narrow">Narrow Village Lane (Mini Trolley Required)</option>
+                                    <option value="wide" data-i18n="checkout.roadWide">Wide Main Road (Standard Truck / Trolley)</option>
+                                    <option value="narrow" data-i18n="checkout.roadNarrow">Narrow Village Lane (Mini Trolley Required)</option>
                                 </select>
                             </div>
                             <div class="auth-field">
-                                <label class="co-form-label" for="coLaborService">Unloading Laborer Service</label>
+                                <label class="co-form-label" for="coLaborService" data-i18n="checkout.unloading">Unloading Laborer Service</label>
                                 <select id="coLaborService" class="co-input" onchange="buildCheckoutSummary()">
-                                    <option value="0">Self-Unloading at Site (₹0)</option>
-                                    <option value="500">Gurukripa Unloader Team (+₹500/trolley)</option>
+                                    <option value="0" data-i18n="checkout.unloadSelf">Self-Unloading at Site (₹0)</option>
+                                    <option value="500" data-i18n="checkout.unloadTeam">Gurukripa Unloader Team (+₹500/trolley)</option>
                                 </select>
                             </div>
                         </div>
                         <div class="checkout-order-summary" id="checkoutSummary" style="margin-top:14px"></div>
                         <!-- Save this delivery point as a named site (address book) -->
-                        <button type="button" class="btn btn-outline btn-full" onclick="toggleCheckoutSaveSite()" style="margin-top:12px;min-height:40px;font-size:.8rem">
+                        <button type="button" class="btn btn-outline btn-full" onclick="toggleCheckoutSaveSite()" style="margin-top:12px;min-height:40px;font-size:.8rem" data-i18n="checkout.saveSiteBtn">
                             Save this site for next order
                         </button>
                         <div class="hidden" id="saveSitePanelCheckout" style="margin-top:10px">
-                            <label class="co-form-label" for="siteNameInputCheckout">Site Nickname</label>
-                            <input type="text" class="co-input" id="siteNameInputCheckout" placeholder="e.g. Jalalpur Site #2" maxlength="40">
-                            <button type="button" class="btn btn-primary btn-full" onclick="saveConstructionSite()" style="margin-top:8px;min-height:40px">Save to My Sites</button>
-                            <p class="gst-note" style="margin-top:6px">Keeps this nickname with its own pincode and road access, so the next order to the same plot needs one tap.</p>
+                            <label class="co-form-label" for="siteNameInputCheckout" data-i18n="checkout.siteNickname">Site Nickname</label>
+                            <input type="text" class="co-input" id="siteNameInputCheckout" placeholder="e.g. Jalalpur Site #2" data-i18n="checkout.siteNamePh" maxlength="40">
+                            <button type="button" class="btn btn-primary btn-full" onclick="saveConstructionSite()" style="margin-top:8px;min-height:40px" data-i18n="checkout.saveSiteTo">Save to My Sites</button>
+                            <p class="gst-note" style="margin-top:6px" data-i18n="checkout.saveSiteNote">Keeps this nickname with its own pincode and road access, so the next order to the same plot needs one tap.</p>
                         </div>
                     </form>
                 </div>
 
                 <!-- Step 2: Payment Options & Panels -->
                 <div class="step-panel" id="checkoutStep2">
-                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px">Select Payment Method:</div>
+                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Select Payment Method:</div>
                     <div class="payment-methods-grid">
                         <div class="pay-method selected" data-method="cod" onclick="selectPayMethod(this)">
                             <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-                            <span>Cash on Delivery</span>
+                            <span data-i18n="checkout.cod">Cash on Delivery</span>
                         </div>
                         <div class="pay-method" data-method="upi" onclick="selectPayMethod(this)">
                             <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            <span>UPI (manual)</span>
+                            <span data-i18n="checkout.upiManual">UPI (manual)</span>
                         </div>
                         <div class="pay-method" data-method="card" onclick="selectPayMethod(this)">
                             <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-                            <span>Card (unavailable)</span>
+                            <span data-i18n="checkout.cardUnavailable">Card (unavailable)</span>
                         </div>
                     </div>
 
                     <!-- Panel 1: UPI Sub-Panel -->
                     <div class="payment-panel" id="panelUpi">
                         <div class="upi-qr-box">
-                            <div style="font-size:.78rem;color:var(--ink-3);margin-bottom:8px">Scan with GPay, PhonePe, Paytm or Any UPI App</div>
+                            <div style="font-size:.78rem;color:var(--ink-3);margin-bottom:8px" data-i18n="checkout.scanUpi">Scan with GPay, PhonePe, Paytm or Any UPI App</div>
                             <div class="upi-qr-placeholder upi-qr-placeholder--notice" role="status">
                                 <div class="upi-qr-logo"><svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></div>
-                                <p class="upi-unavailable-msg">UPI QR checkout is not connected on this website. Copy the ID only if the yard has confirmed it, or confirm the order on WhatsApp / COD.</p>
+                                <p class="upi-unavailable-msg" data-i18n="checkout.upiUnavailable">UPI QR checkout is not connected on this website. Copy the ID only if the yard has confirmed it, or confirm the order on WhatsApp / COD.</p>
                             </div>
-                            <div style="font-size:.76rem;color:var(--ink-2);font-weight:600;margin-bottom:8px">UPI ID (confirm with yard before paying)</div>
+                            <div style="font-size:.76rem;color:var(--ink-2);font-weight:600;margin-bottom:8px" data-i18n="checkout.upiIdLabel">UPI ID (confirm with yard before paying)</div>
                             <div class="upi-id-row">
                                 <input type="text" class="upi-id-input" id="officialUpiId" value="gurukripa@upi" readonly aria-describedby="upiPayNote">
-                                <button class="upi-copy-btn" type="button" onclick="copyUpiId()">Copy ID</button>
+                                <button class="upi-copy-btn" type="button" onclick="copyUpiId()" data-i18n="checkout.copyId">Copy ID</button>
                             </div>
-                            <p id="upiPayNote" style="font-size:.72rem;color:var(--ink-3);margin-top:8px">Copying the ID does not complete payment on this site.</p>
+                            <p id="upiPayNote" style="font-size:.72rem;color:var(--ink-3);margin-top:8px" data-i18n="checkout.copyNote">Copying the ID does not complete payment on this site.</p>
                         </div>
                     </div>
 
@@ -159,26 +159,26 @@
                             <div class="card-number-display" id="cardNumDisp">•••• •••• •••• ••••</div>
                             <div class="card-bottom">
                                 <div>
-                                    <div class="card-holder-display">CARD HOLDER</div>
-                                    <div class="card-holder-name" id="cardNameDisp">YOUR NAME</div>
+                                    <div class="card-holder-display" data-i18n="checkout.cardHolder">CARD HOLDER</div>
+                                    <div class="card-holder-name" id="cardNameDisp" data-i18n="checkout.yourName">YOUR NAME</div>
                                 </div>
                                 <div class="card-expiry-display">
-                                    <div class="card-expiry-label">EXPIRES</div>
+                                    <div class="card-expiry-label" data-i18n="checkout.expires">EXPIRES</div>
                                     <div class="card-expiry-val" id="cardExpDisp">MM/YY</div>
                                 </div>
                             </div>
                         </div>
                         <div class="auth-field">
-                            <label class="co-form-label">Card Number</label>
+                            <label class="co-form-label" data-i18n="checkout.cardNumber">Card Number</label>
                             <input type="text" class="co-input" id="cardNumInput" placeholder="4532 •••• •••• 8890" maxlength="19" oninput="syncCardVisual()">
                         </div>
                         <div class="card-form-row" style="margin-top:10px">
                             <div class="auth-field">
-                                <label class="co-form-label">Expiration Date</label>
+                                <label class="co-form-label" data-i18n="checkout.expiry">Expiration Date</label>
                                 <input type="text" class="co-input" id="cardExpInput" placeholder="MM/YY" maxlength="5" oninput="syncCardVisual()">
                             </div>
                             <div class="auth-field">
-                                <label class="co-form-label">CVV / CVC</label>
+                                <label class="co-form-label" data-i18n="checkout.cvv">CVV / CVC</label>
                                 <input type="password" class="co-input" placeholder="•••" maxlength="4">
                             </div>
                         </div>
@@ -190,30 +190,30 @@
                             <div class="cod-icon-row">
                                 <div class="cod-icon"><svg width="26" height="26" fill="none" stroke="var(--brand)" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div>
                                 <div>
-                                    <div class="cod-title">Cash on Delivery Available</div>
-                                    <div class="cod-sub">Pay in cash directly to truck driver upon inspection.</div>
+                                    <div class="cod-title" data-i18n="checkout.codTitle">Cash on Delivery Available</div>
+                                    <div class="cod-sub" data-i18n="checkout.codSub">Pay in cash directly to truck driver upon inspection.</div>
                                 </div>
                             </div>
                             <div class="cod-timeline">
                                 <div class="cod-tl-item">
                                     <div class="cod-tl-dot">1</div>
                                     <div class="cod-tl-text">
-                                        <strong>Instant Phone Confirmation</strong>
-                                        <span>Our Bhatta manager calls you within 15 minutes</span>
+                                        <strong data-i18n="checkout.step1">Instant Phone Confirmation</strong>
+                                        <span data-i18n="checkout.step1Sub">Our Bhatta manager calls you within 15 minutes</span>
                                     </div>
                                 </div>
                                 <div class="cod-tl-item">
                                     <div class="cod-tl-dot">2</div>
                                     <div class="cod-tl-text">
-                                        <strong>Dispatch from Jaunpur Bhatta</strong>
-                                        <span>Loaded on tractor-trolley or truck</span>
+                                        <strong data-i18n="checkout.step2">Dispatch from Jaunpur Bhatta</strong>
+                                        <span data-i18n="checkout.step2Sub">Loaded on tractor-trolley or truck</span>
                                     </div>
                                 </div>
                                 <div class="cod-tl-item">
                                     <div class="cod-tl-dot">3</div>
                                     <div class="cod-tl-text">
-                                        <strong>Unload & Pay at Site</strong>
-                                        <span>Verify brick count & quality before payment</span>
+                                        <strong data-i18n="checkout.step3">Unload &amp; Pay at Site</strong>
+                                        <span data-i18n="checkout.step3Sub">Verify brick count &amp; quality before payment</span>
                                     </div>
                                 </div>
                             </div>
@@ -227,13 +227,13 @@
                             <div class="processing-dot"></div>
                             <div class="processing-dot"></div>
                         </div>
-                        <div class="processing-title">Recording order…</div>
-                        <div class="processing-sub">Saving your order token. No online payment is charged on this site.</div>
+                        <div class="processing-title" data-i18n="checkout.recording">Recording order…</div>
+                        <div class="processing-sub" data-i18n="checkout.recordingSub">Saving your order token. No online payment is charged on this site.</div>
                     </div>
 
                     <div class="checkout-order-summary" id="checkoutSummary2" style="margin-top:14px"></div>
                     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap" id="checkoutPayBtns">
-                        <button type="button" class="btn btn-ghost" onclick="backToDetails()" style="flex:1">← Back to details</button>
+                        <button type="button" class="btn btn-ghost" onclick="backToDetails()" style="flex:1" data-i18n="checkout.backDetails">← Back to details</button>
                     </div>
                 </div>
 

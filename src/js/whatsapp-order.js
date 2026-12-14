@@ -90,6 +90,9 @@ const WhatsAppOrder = (function () {
         const items = Array.isArray(o.items) ? o.items : [];
         const lines = [];
 
+        lines.push('Namaste Gurukripa team 🙏');
+        lines.push('Please confirm this order and share the dispatch slot.');
+        lines.push('');
         lines.push(`*NEW BRICK ORDER — ${BRAND}*`);
         if (o.ref) lines.push(`Order ref: *${o.ref}*`);
         lines.push(`Placed: ${dateLabel(o.createdAt)}`);
@@ -120,7 +123,7 @@ const WhatsAppOrder = (function () {
         const d = o.delivery || {};
         if (d.name || d.address || d.pincode) {
             lines.push('');
-            lines.push('*DELIVERY*');
+            lines.push('*DELIVERY DETAILS*');
             if (d.name) lines.push(`Buyer: ${d.name}`);
             if (d.phone) lines.push(`Phone: ${d.phone}`);
             if (d.address) lines.push(`Site: ${d.address}`);
@@ -151,6 +154,9 @@ const WhatsAppOrder = (function () {
 
         lines.push('');
         lines.push('Please confirm rate, trolley availability and the dispatch slot from the Jalalpur yard.');
+        lines.push(`Reply on this chat with ref ${o.ref || '(new order)'} — our manager will confirm within the hour.`);
+        lines.push('');
+        lines.push(`— ${BRAND} · +91 91989 23230`);
         return lines.join('\n');
     }
 

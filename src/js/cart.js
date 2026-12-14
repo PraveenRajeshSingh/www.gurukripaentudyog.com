@@ -64,13 +64,13 @@ function updateCartUI() {
     if (tPctEl) tPctEl.textContent = `${total.toLocaleString('en-IN')} / 4,000 (${trolleyPct}%)`;
     if (tLadder) {
         if (total === 0) {
-            tLadder.innerHTML = 'Add 4,000 bricks to complete 1 full trolley load &amp; unlock 5% bulk discount.';
+            tLadder.innerHTML = t('cart.ladderEmpty');
         } else if (total < trolleyCap) {
             const need = trolleyCap - total;
-            tLadder.innerHTML = `Add <strong>${need.toLocaleString('en-IN')} more bricks</strong> to unlock <strong>5% bulk trolley discount</strong>!`;
+            tLadder.innerHTML = t('cart.ladderMore', { n: need.toLocaleString('en-IN') });
         } else {
             const trolleys = (total / trolleyCap).toFixed(1);
-            tLadder.innerHTML = `<span style="color:#16a34a;font-weight:700">🎉 Full Trolley Load (${trolleys} Trolleys) · 5% Bulk Discount Unlocked!</span>`;
+            tLadder.innerHTML = t('cart.ladderDone', { n: trolleys + ' ' + t('cart.trolleys') });
         }
     }
     updateEnquiryDock();

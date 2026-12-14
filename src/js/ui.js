@@ -531,15 +531,43 @@ function toggleFab(forceState) {
     actions.classList.toggle('open', isOpen);
     if (wrap) wrap.classList.toggle('is-open', isOpen);
     btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    btn.setAttribute('aria-label', isOpen ? 'Close support menu' : 'Quick contact and help');
+    btn.setAttribute('aria-label', isOpen ? t('fab.closeMenu') : t('fab.help'));
     if (isOpen) {
         const tip = document.getElementById('fabWaTooltip');
         if (tip) tip.classList.remove('is-visible');
     }
 }
 
+// Let a visitor permanently hide the floating help button for this session.
+// It reappears after a reload, so support stays reachable without nagging.
+function dismissFab() {
+    const wrap = document.getElementById('fabWrap');
+    if (wrap) {
+        wrap.classList.remove('is-open');
+        wrap.classList.add('is-dismissed');
+    }
+    document.getElementById('fabMainBtn')?.classList.remove('open');
+    document.getElementById('fabActions')?.classList.remove('open');
+    try { sessionStorage.setItem('gb_fab_dismissed', '1'); } catch (_) { /* optional */ }
+}
+
+function restoreFab() {
+    const wrap = document.getElementById('fabWrap');
+    if (!wrap) return;
+    wrap.classList.remove('is-dismissed');
+    try { sessionStorage.removeItem('gb_fab_dismissed'); } catch (_) { /* optional */ }
+}
+
 (function initFabStack() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    // Respect a previous dismissal inside this browsing session.
+    try {
+        if (sessionStorage.getItem('gb_fab_dismissed') === '1') {
+            document.getElementById('fabWrap')?.classList.add('is-dismissed');
+        }
+    } catch (_) { /* optional */ }
+
     // Close speed-dial on outside click
     document.addEventListener('click', (e) => {
         const wrap = document.getElementById('fabWrap');
@@ -547,6 +575,26 @@ function toggleFab(forceState) {
         if (!wrap || !btn || !btn.classList.contains('open')) return;
         if (!wrap.contains(e.target)) toggleFab(false);
     });
+
+    // Escape closes the speed-dial before anything else.
+    document.addEventListener('keydown', (e) => {
+        const btn = document.getElementById('fabMainBtn');
+        if (e.key === 'Escape' && btn && btn.classList.contains('open')) {
+            toggleFab(false);
+            btn.focus({ preventScroll: true });
+        }
+    });
+
+    // Never float over an open sheet, modal or the chat window.
+    const overlayObserver = new MutationObserver(() => {
+        const busy = document.body.classList.contains('overlay-open')
+            || document.body.classList.contains('gb-chat-open')
+            || document.body.classList.contains('drawer-open');
+        const wrap = document.getElementById('fabWrap');
+        if (wrap) wrap.classList.toggle('is-suspended', busy);
+        if (busy) toggleFab(false);
+    });
+    overlayObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     // Show "Order on WhatsApp" tooltip once per session for 4s
     window.addEventListener('load', () => {
@@ -557,6 +605,7 @@ function toggleFab(forceState) {
             if (!tip) return;
             setTimeout(() => {
                 if (document.body.classList.contains('overlay-open') || document.body.classList.contains('account-dropdown-open')) return;
+                if (document.getElementById('fabWrap')?.classList.contains('is-dismissed')) return;
                 tip.classList.add('is-visible');
                 setTimeout(() => tip.classList.remove('is-visible'), 4000);
             }, 1200);

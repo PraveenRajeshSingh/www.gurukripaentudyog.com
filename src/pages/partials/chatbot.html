@@ -4,30 +4,35 @@
             <div class="chatbot-head">
                 <div class="chatbot-avatar" aria-hidden="true">🧱</div>
                 <div class="chatbot-info">
-                    <h4>Kiln Assistant</h4>
-                    <p>Automated helper · हिंदी &amp; English</p>
+                    <h4 data-i18n="chat.title">Kiln Assistant</h4>
+                    <p data-i18n="chat.sub">Automated helper · Hindi &amp; English</p>
                 </div>
+                <button type="button" class="chatbot-head-min" onclick="clearChat()" aria-label="Clear chat" title="Clear chat" data-i18n-aria-label="chat.clear" data-i18n-title="chat.clear">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                </button>
                 <button type="button" class="chatbot-head-min" onclick="minimizeChatbot()" aria-label="Minimize chat" title="Minimize">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg>
                 </button>
                 <button type="button" class="chatbot-head-close" onclick="toggleChatbot(false)" aria-label="Close chat" title="Close">✕</button>
             </div>
             <div class="chatbot-messages" id="chatMessages" role="log" aria-live="polite">
-                <div class="chat-msg bot">Namaste! 🙏 I'm the Gurukripa Kiln helper. I can share brick rates, delivery &amp; tracking info, and help you estimate material. Tap a topic below, or ask in Hindi / English.</div>
+                <div class="chat-msg bot" data-i18n="chat.greeting">Namaste! 🙏 I am the Gurukripa Kiln helper. I can share brick rates, delivery and tracking info, and help you estimate material. Tap a topic below, or type your question in Hindi or English.</div>
             </div>
             <!-- Quick Action Chips -->
             <div class="chatbot-chips">
-                <button type="button" class="chat-chip" onclick="sendChatChip('Brick prices')">🧱 Brick Prices</button>
-                <button type="button" class="chat-chip" onclick="sendChatChip('Delivery &amp; trolley tracking')">🚚 Delivery</button>
-                <button type="button" class="chat-chip" onclick="sendChatChip('Calculate wall bricks')">📐 Estimate</button>
-                <button type="button" class="chat-chip chat-chip--wa" onclick="openWhatsAppBhattaManager()">💬 Talk to Manager</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Brick prices')" data-i18n="chat.chipPrices">🧱 Brick Prices</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Delivery &amp; trolley tracking')" data-i18n="chat.chipDelivery">🚚 Delivery</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Calculate wall bricks')" data-i18n="chat.chipEstimate">📐 Estimate</button>
+                <button type="button" class="chat-chip chat-chip--wa" onclick="openWhatsAppBhattaManager()" data-i18n="chat.chipManager">💬 Talk to Manager</button>
             </div>
             <div class="chatbot-input-row">
                 <label class="sr-only" for="chatInput">Message the Kiln Assistant</label>
-                <input type="text" class="chatbot-input" id="chatInput" placeholder="Ask in Hindi or English…"
-                    autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}">
-                <button type="button" class="chatbot-send" id="chatSendBtn" onclick="sendChat()" aria-label="Send message">➤</button>
+                <input type="text" class="chatbot-input" id="chatInput" placeholder="Type your question…"
+                    autocomplete="off" data-i18n="chat.placeholder" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}">
+                <button type="button" class="chatbot-send" id="chatSendBtn" onclick="sendChat()" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
             </div>
-            <p class="chatbot-disclaimer">Automated answers from our published information — not a live chat agent. A Bhatta Manager replies on WhatsApp.</p>
+            <p class="chatbot-disclaimer" data-i18n="chat.disclaimer">Automated answers from our published information — not a live chat agent. A Bhatta Manager replies on WhatsApp.</p>
         </div>
     </div>
