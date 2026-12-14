@@ -8,16 +8,7 @@
                     <p class="sec-sub" data-i18n="faq.desc">Everything you need to know about Gurukripa Bricks</p>
                 </div>
             </header>
-            <!-- Quick FAQ Category Filter Tags -->
-            <div class="faq-jump" role="navigation" aria-label="FAQ shortcuts">
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.getElementById('faq')?.scrollIntoView({behavior:'smooth'})"><span data-i18n="faq.jumpAll">All Questions</span></button>
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.querySelectorAll('.faq-item')[0]?.scrollIntoView({behavior:'smooth',block:'nearest'})"><span data-i18n="faq.jumpPricing">Pricing &amp; Rates</span></button>
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.querySelectorAll('.faq-item')[1]?.scrollIntoView({behavior:'smooth',block:'nearest'})"><span data-i18n="faq.jumpDelivery">Delivery</span></button>
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.querySelectorAll('.faq-item')[2]?.scrollIntoView({behavior:'smooth',block:'nearest'})"><span data-i18n="faq.jumpSmall">Small Orders</span></button>
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.querySelectorAll('.faq-item')[3]?.scrollIntoView({behavior:'smooth',block:'nearest'})"><span data-i18n="faq.jumpPayment">Payment</span></button>
-                <button type="button" class="btn btn-outline btn-sm faq-jump-btn" onclick="document.querySelectorAll('.faq-item')[4]?.scrollIntoView({behavior:'smooth',block:'nearest'})"><span data-i18n="faq.jumpQuality">Quality</span></button>
-            </div>
-
+            <!-- FAQ accordion -->
             <div class="faq-list">
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
