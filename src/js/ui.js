@@ -833,6 +833,7 @@ const OVERLAY_STACK = [
     ['lb',               () => typeof lbClose             === 'function' && lbClose()],
     ['catalogSidebar',   () => typeof toggleFilterSheet   === 'function' && toggleFilterSheet(false)],
     ['legalModal',       () => typeof closeLegalModal     === 'function' && closeLegalModal()],
+    ['compareModal',     () => typeof closeCompareModal   === 'function' && closeCompareModal()],
     ['bulkQuoteModal',   () => typeof closeBulkQuoteModal === 'function' && closeBulkQuoteModal()],
     ['checkoutModal',    () => typeof closeCheckout       === 'function' && closeCheckout()],
     ['adminPortalModal', () => typeof closeAdminPortal    === 'function' && closeAdminPortal()],
