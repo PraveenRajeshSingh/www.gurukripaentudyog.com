@@ -53,6 +53,10 @@
                                 <option value="newest" data-i18n="catalog.sort.newest">Newest</option>
                                 <option value="rating-desc" data-i18n="catalog.sort.rating">Top rated</option>
                             </select>
+                            <button type="button" class="btn btn-outline btn-sm catalog-compare-btn" id="catalogCompareBtn" onclick="openCompareModal()" aria-haspopup="dialog">
+                                <span data-i18n="catalog.compare">Compare</span>
+                                <span class="catalog-compare-count" id="catalogCompareCount">0</span>
+                            </button>
                         </div>
                     </div>
 
@@ -92,6 +96,15 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
                 <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
             </div>
+            <section class="catalog-recent" id="recentlyViewedSection" aria-labelledby="recentlyViewedTitle" hidden>
+                <div class="catalog-recent__head">
+                    <div>
+                        <span class="sec-tag" data-i18n="catalog.recentTag">Continue browsing</span>
+                        <h3 class="catalog-recent__title" id="recentlyViewedTitle" data-i18n="catalog.recentTitle">Recently viewed products</h3>
+                    </div>
+                </div>
+                <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
+            </section>
             <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
         </div>
 

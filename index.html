@@ -42,8 +42,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Gurukripa Bricks">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#9a2a1a" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#7a1f12" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#173B67" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#102C4E" media="(prefers-color-scheme: dark)">
     <link rel="manifest" href="manifest.json">
 
     <!-- Google Sign-In: paste your Web OAuth Client ID (ends with .apps.googleusercontent.com) to activate. Leave empty to keep dormant. -->
@@ -153,9 +153,9 @@
     <!-- Critical Header & Layout CSS (prevents CLS before external CSS loads) -->
     <style>
       :root { --header-h: 64px; --tabbar-h: 56px; }
-      body { margin: 0; overflow-x: clip; background: #f6f1ea; color: #3a312c; }
+      body { margin: 0; overflow-x: clip; background: #F4F7FA; color: #202B3C; }
       .topbar { min-height: 36px; background: #1f1a17; color: #fff; }
-      header.nav { position: sticky; top: 0; z-index: 100; min-height: var(--header-h); background: rgba(246, 241, 234, 0.94); }
+      header.nav { position: sticky; top: 0; z-index: 100; min-height: var(--header-h); background: rgba(255,255,255,0.96); }
       .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 8px; }
       @media (min-width: 900px) { :root { --tabbar-h: 0px; } .mobile-nav { display: none; } }
     </style>
@@ -712,6 +712,7 @@
                 <div class="hero-cta">
                     <a href="#products" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Explore Products</a>
                     <a href="#calculator" class="btn btn-outline btn-lg" data-i18n="hero.cta2">Calculate Quantity</a>
+                    <button type="button" class="btn btn-outline btn-lg hero-cta-quote" onclick="openBulkQuoteModal()" data-i18n="hero.cta3">Get Quick Quote</button>
                 </div>
 
                 <div class="hero-trustline" aria-label="Quality highlights">
@@ -778,6 +779,10 @@
                                 <option value="newest" data-i18n="catalog.sort.newest">Newest</option>
                                 <option value="rating-desc" data-i18n="catalog.sort.rating">Top rated</option>
                             </select>
+                            <button type="button" class="btn btn-outline btn-sm catalog-compare-btn" id="catalogCompareBtn" onclick="openCompareModal()" aria-haspopup="dialog">
+                                <span data-i18n="catalog.compare">Compare</span>
+                                <span class="catalog-compare-count" id="catalogCompareCount">0</span>
+                            </button>
                         </div>
                     </div>
 
@@ -817,6 +822,15 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
                 <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
             </div>
+            <section class="catalog-recent" id="recentlyViewedSection" aria-labelledby="recentlyViewedTitle" hidden>
+                <div class="catalog-recent__head">
+                    <div>
+                        <span class="sec-tag" data-i18n="catalog.recentTag">Continue browsing</span>
+                        <h3 class="catalog-recent__title" id="recentlyViewedTitle" data-i18n="catalog.recentTitle">Recently viewed products</h3>
+                    </div>
+                </div>
+                <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
+            </section>
             <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
         </div>
 
@@ -1339,10 +1353,13 @@
                     <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
                     <p class="sec-sub" data-i18n="contact.desc">Call, WhatsApp, or send your requirement. We respond quickly.</p>
                 </div>
-                <a class="btn btn-primary contact-head__cta" href="tel:+919198923230">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-                    <span>+91 91989 23230</span>
-                </a>
+                <div class="contact-head__actions">
+                    <button type="button" class="btn btn-outline contact-head__cta" onclick="openBulkQuoteModal()" data-i18n="contact.quickQuote">Quick Quote</button>
+                    <a class="btn btn-primary contact-head__cta" href="tel:+919198923230">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <span>+91 91989 23230</span>
+                    </a>
+                </div>
             </header>
             <div class="contact-grid">
                 <div class="contact-left">
@@ -2590,10 +2607,10 @@
                 <div class="pd-footer-actions">
                     <button type="button" class="ios-gradient-btn" onclick="addPdToCart()" data-i18n="catalog.quick.addCart">Add to cart</button>
                     <button type="button" class="btn btn-outline" onclick="addPdToEnquiry()" data-i18n="catalog.quick.addEnquiry">Add to enquiry</button>
+                    <button type="button" class="btn btn-outline pd-share-btn" id="pdShareAction" onclick="shareCurrentProduct()" data-i18n="catalog.quick.share">Share</button>
                     <a class="pd-footer-wa" id="pdWhatsappAction" href="https://wa.me/919198923230" target="_blank" rel="noopener" aria-label="Order on WhatsApp" data-i18n-aria-label="catalog.whatsapp">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
                     </a>
-                    <button type="button" class="pd-more-btn" data-open-product-actions aria-label="More product actions" data-i18n-aria-label="catalog.quick.more" aria-haspopup="dialog">•••</button>
                 </div>
             </footer>
         </div>

@@ -271,6 +271,7 @@ function renderProductCard(product, index = 0) {
             ${outOfStock
                 ? `<a class="product-wa-btn product-notify-btn" href="${waOrderURL(productName(product), product.minOrder || 100)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(catalogText('catalog.notify', 'Notify on WhatsApp'))}">${_waSVG}</a>`
                 : `<a class="product-wa-btn" href="${waOrderURL(productName(product), 1000)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(whatsappLabel)}" title="${sanitizeHTML(whatsappLabel)}">${_waSVG}</a>`}
+                    <button type="button" class="product-compare-btn ${isCompared(product.id)?'active':''}" data-compare-id="${product.id}" aria-pressed="${isCompared(product.id)?'true':'false'}" aria-label="${sanitizeHTML(catalogText('catalog.compareToggle','Compare {name}',{name:productName(product)}))}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H5a2 2 0 00-2 2v5m11-7h5a2 2 0 012 2v5M3 14v5a2 2 0 002 2h5m4 0h5a2 2 0 002-2v-5"/></svg></button>
           </div>
         </div>
       </article>
@@ -777,6 +778,8 @@ function renderProductsSafe(filter, options = {}) {
     const grid = document.getElementById('productsGrid');
     if (!grid) return;
     ensureCatalogState();
+    updateCompareCount();
+    renderRecentlyViewed();
     if (typeof filter === 'string') {
         catalogState.categories = filter === 'all' ? [] : (CATEGORY_DEFS.some(item => item.id === filter) ? [filter] : []);
         currentFilter = catalogState.categories.length ? catalogState.categories[0] : 'all';
@@ -1240,7 +1243,133 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
+const COMPARE_KEY = 'gb_compare_products';
+const RECENT_KEY = 'gb_recent_products';
+
+function getCompareIds() {
+    try { const v = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]'); return Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : []; }
+    catch (_) { return []; }
+}
+function saveCompareIds(ids) { try { localStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0,4))); } catch (_) {} }
+function isCompared(id) { return getCompareIds().includes(Number(id)); }
+function updateCompareCount() {
+    const n = getCompareIds().length;
+    const el = document.getElementById('catalogCompareCount');
+    const btn = document.getElementById('catalogCompareBtn');
+    if (el) el.textContent = String(n);
+    if (btn) { btn.disabled = n < 2; btn.setAttribute('aria-label', catalogText('catalog.compareCount', 'Compare ({n})', { n })); }
+}
+function toggleCompare(id) {
+    id = Number(id);
+    let ids = getCompareIds();
+    if (ids.includes(id)) ids = ids.filter(x => x !== id);
+    else {
+        if (ids.length >= 4) { showToast(catalogText('catalog.compareMax', 'You can compare up to 4 products.'), 'warning'); return; }
+        ids.push(id);
+    }
+    saveCompareIds(ids);
+    updateCompareCount();
+    document.querySelectorAll('[data-compare-id="' + id + '"]').forEach(btn => {
+        const active = ids.includes(id);
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+function openCompareModal() {
+    const ids = getCompareIds();
+    const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+    if (items.length < 2) { showToast(catalogText('catalog.compareNeed', 'Select at least 2 products to compare.'), 'warning'); return; }
+    let modal = document.getElementById('compareModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'compareModal';
+        modal.className = 'modal-overlay';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'compareModalTitle');
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeCompareModal(); });
+        document.body.appendChild(modal);
+    }
+    const rows = [
+        [catalogText('catalog.quick.selectedGrade','Grade'), (p) => productGrade(p)],
+        [catalogText('catalog.quick.size','Size'), (p) => p.size || '9 x 4.5 x 3 in'],
+        ['Price / pc', (p) => '₹' + formatRupee(p.price)],
+        [catalogText('catalog.perThousandUnit','per 1,000 pcs'), (p) => '₹' + formatRupee(perThousand(p.price))],
+        [catalogText('catalog.quick.stock','Stock'), (p) => stockLabel(p)],
+        [catalogText('catalog.quick.delivery','Delivery'), (p) => p.dispatch === 'same-day' ? catalogText('catalog.dispatch.sameDay','Same day') : catalogText('catalog.dispatch.scheduled','Scheduled')],
+        ['Rating', (p) => (p.rating || '-') + ' / 5']
+    ];
+    modal.innerHTML = '<div class="modal-box compare-modal-box"><div class="modal-header"><div><span class="sec-tag">' + sanitizeHTML(catalogText('catalog.compareTag','Product comparison')) + '</span><h3 id="compareModalTitle">' + sanitizeHTML(catalogText('catalog.compareTitle','Compare bricks')) + '</h3></div><button type="button" class="close-btn" onclick="closeCompareModal()" aria-label="Close">&times;</button></div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>' + sanitizeHTML(catalogText('catalog.compareFeature','Feature')) + '</th>' + items.map(p => '<th><div class="compare-product-head"><strong>' + sanitizeHTML(productName(p)) + '</strong><button type="button" class="compare-remove" data-compare-remove="' + p.id + '">' + sanitizeHTML(catalogText('catalog.remove','Remove')) + '</button></div></th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr><td>' + sanitizeHTML(r[0]) + '</td>' + items.map(p => '<td>' + sanitizeHTML(String(r[1](p))) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><div class="compare-modal-actions">' + items.map(p => '<button type="button" class="btn btn-outline btn-sm" onclick="closeCompareModal();openProductDetail(' + p.id + ')">' + sanitizeHTML(catalogText('catalog.quickView','Quick view')) + ': ' + sanitizeHTML(productName(p)) + '</button>').join('') + '</div></div>';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    overlayLock();
+    modal.querySelector('.close-btn')?.focus?.({preventScroll:true});
+}
+function closeCompareModal() {
+    const modal = document.getElementById('compareModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    overlayUnlock();
+}
+
+function getRecentIds() {
+    try { const v = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : []; }
+    catch (_) { return []; }
+}
+function saveRecentIds(ids) { try { localStorage.setItem(RECENT_KEY, JSON.stringify(ids.slice(0,8))); } catch (_) {} }
+function trackRecentProduct(id) {
+    id = Number(id);
+    if (!id) return;
+    const ids = getRecentIds().filter(x => x !== id);
+    ids.unshift(id);
+    saveRecentIds(ids);
+    renderRecentlyViewed();
+}
+function renderRecentlyViewed() {
+    const section = document.getElementById('recentlyViewedSection');
+    const grid = document.getElementById('recentlyViewedGrid');
+    if (!section || !grid) return;
+    const ids = getRecentIds().slice(0,4);
+    const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+    if (items.length < 1) { section.hidden = true; grid.innerHTML = ''; return; }
+    section.hidden = false;
+    grid.innerHTML = items.map(p => '<button type="button" class="recent-product-card" data-action="quick-view" data-product-id="' + p.id + '"><img src="' + sanitizeHTML(p.img || '') + '" alt="' + sanitizeHTML(productName(p)) + '" loading="lazy" width="96" height="72" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"><span class="recent-product-name">' + sanitizeHTML(productName(p)) + '</span><span class="recent-product-price">₹' + formatRupee(p.price) + '</span></button>').join('');
+}
+
+async function shareCurrentProduct() {
+    const p = selectedPdProduct();
+    if (!p) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('product', String(p.id));
+    url.hash = 'products';
+    const shareUrl = url.toString();
+    const title = productName(p) + ' - Gurukripa Bricks';
+    const text = productName(p) + ' (Rs ' + formatRupee(p.price) + ' / pc).';
+    try {
+        if (navigator.share) { await navigator.share({ title, text, url: shareUrl }); return; }
+    } catch (_) { /* user cancelled or unsupported */ }
+    try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast(catalogText('catalog.shareCopied', 'Product link copied.'), 'success');
+    } catch (_) {
+        window.prompt(catalogText('catalog.shareCopy', 'Copy product link:'), shareUrl);
+    }
+}
+
+function applyProductDeepLink() {
+    try {
+        const url = new URL(window.location.href);
+        const id = Number(url.searchParams.get('product'));
+        if (id) { const p = PRODUCTS.find(x => x.id === id); if (p) { openProductDetail(id); trackRecentProduct(id); } }
+    } catch (_) {}
+}
+
 document.addEventListener('click', (event) => {
+    const compareBtn = event.target.closest?.('[data-compare-id]');
+    if (compareBtn) { event.preventDefault(); event.stopPropagation(); toggleCompare(compareBtn.dataset.compareId); return; }
+    const removeCompare = event.target.closest?.('[data-compare-remove]');
+    if (removeCompare) { toggleCompare(removeCompare.dataset.compareRemove); openCompareModal(); return; }
     const grade = event.target.closest?.('.pd-grade-option');
     if (grade) { updatePdGrade(grade); return; }
     const dot = event.target.closest?.('[data-gallery-dot]');
@@ -1248,7 +1377,7 @@ document.addEventListener('click', (event) => {
     const action = event.target.closest?.('[data-action]');
     if (!action) return;
     const id = Number(action.dataset.productId);
-    if (action.dataset.action === 'quick-view') openProductDetail(id);
+    if (action.dataset.action === 'quick-view') { openProductDetail(id); trackRecentProduct(id); }
     if (action.dataset.action === 'add-cart') handleAddToCart(action, id);
 });
 
@@ -1315,3 +1444,15 @@ function toggleWishlist(id, btn) {
     }
     showToast(wasAdded ? t('wishlist.added') : t('wishlist.removed'), wasAdded ? 'success' : '');
 }
+
+
+// Deep-link / compare / recently viewed init
+window.openCompareModal = openCompareModal;
+window.closeCompareModal = closeCompareModal;
+window.shareCurrentProduct = shareCurrentProduct;
+window.trackRecentProduct = trackRecentProduct;
+window.applyProductDeepLink = applyProductDeepLink;
+
+document.addEventListener('DOMContentLoaded', function(){
+    try { updateCompareCount(); renderRecentlyViewed(); applyProductDeepLink(); } catch (_) {}
+});

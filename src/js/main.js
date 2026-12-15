@@ -183,19 +183,61 @@ function handleNewsletter(e) {
 }
 
 // Bulk RFQ Modal Handlers
-function openBulkQuoteModal() {
+function openBulkQuoteModal(prefill) {
     const modal = document.getElementById('bulkQuoteModal');
-    if (modal) {
-        modal.classList.add('open');
-        overlayLock();
+    if (!modal) return;
+    if (prefill && typeof prefill === 'object') {
+        const setVal = (id, value) => {
+            const el = document.getElementById(id);
+            if (!el || value === undefined || value === null || value === '') return;
+            el.value = String(value);
+        };
+        setVal('rfqProduct', prefill.product);
+        setVal('rfqQty', prefill.qty);
+        setVal('rfqSite', prefill.site);
+        setVal('rfqName', prefill.name);
+        setVal('rfqPhone', prefill.phone);
+        setVal('rfqCompany', prefill.company);
+        setVal('rfqGstin', prefill.gstin);
+        if (prefill.roadAccess) setVal('rfqRoad', prefill.roadAccess);
+        if (prefill.unloadingReq) setVal('rfqUnload', prefill.unloadingReq);
+        const note = document.getElementById('rfqContextNote');
+        if (note) {
+            if (prefill.context) { note.hidden = false; note.textContent = String(prefill.context); }
+            else { note.hidden = true; note.textContent = ''; }
+        }
     }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    overlayLock();
+    const first = modal.querySelector('#rfqName, input, select, textarea, button');
+    if (first && typeof first.focus === 'function') first.focus({ preventScroll: true });
+}
+
+function openBulkQuoteForCurrentProduct() {
+    const p = typeof selectedPdProduct === 'function' ? selectedPdProduct() : null;
+    const qty = typeof readPdQty === 'function' ? readPdQty() : '';
+    const grade = (typeof productGrade === 'function' && p) ? productGrade(p) : (p && p.name) || '';
+    const profile = (typeof getSafeStorage === 'function') ? getSafeStorage('gb_user', null) : null;
+    const prefill = {
+        product: p ? p.category : '',
+        qty: qty || (p && p.minOrder) || 4000,
+        name: profile && profile.name || '',
+        phone: profile && profile.phone || '',
+        context: p ? ('Selected product: ' + (typeof productName === 'function' ? productName(p) : p.name) + (grade ? ' (' + grade + ')' : '') + '. Final rate/availability is confirmed by the yard on call/WhatsApp.') : ''
+    };
+    if (typeof closeProductModal === 'function') closeProductModal();
+    openBulkQuoteModal(prefill);
 }
 
 function closeBulkQuoteModal() {
     const modal = document.getElementById('bulkQuoteModal');
     if (modal) {
         modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
         overlayUnlock();
+        const note = document.getElementById('rfqContextNote');
+        if (note) { note.hidden = true; note.textContent = ''; }
     }
 }
 

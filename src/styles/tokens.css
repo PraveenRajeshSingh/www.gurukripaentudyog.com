@@ -6,98 +6,117 @@
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 :root {
-    /* ─── 1. Brand Palette ─── */
-    /* Canonical brand tokens + industrial clay palette */
-    --brick-red: #9a2a1a;
-    --burnt-orange: #c2410c;
-    --kiln-amber: #f59e0b;
-    --clay-cream: #f6f1ea;
-    --charcoal: #1f1a17;
-
-    --brand: var(--brick-red);         /* Deep brick red — primary CTAs (contrast > 6.5:1 on white) */
-    --brand-dark: #7a1f12;              /* Hover / active states */
-    --brand-light: #f6e8e5;             /* Soft brand backgrounds */
-    --brand-amber: var(--burnt-orange); /* Warm burnt-orange accent */
-    --brand-kiln: var(--kiln-amber);    /* Kiln amber highlight */
-    --brand-secondary: var(--charcoal); /* Charcoal supporting accent */
-    --brand-glow: rgba(154, 42, 26, 0.14);
-    --brand-glow-strong: rgba(154, 42, 26, 0.28);
-
-    /* ─── 2. Surface & Backgrounds (Light Default) ─── */
-    --bg: var(--clay-cream);            /* Main page background */
-    --bg-card: #FFFFFF;                 /* Cards, dialogs, forms */
-    --bg-elevated: #FFFFFF;             /* Floating modal / sheet */
-    --bg-subtle: #EFE7DC;               /* Alternating content sections */
-    --bg-muted: #E6DDD0;                /* Input / pill neutral */
-    --nav-glass: rgba(246, 241, 234, 0.94);
-    --bottom-nav-glass: rgba(246, 241, 234, 0.96);
-
-    /* ─── 3. Typography & Contrast (WCAG AA >= 4.5:1) ─── */
-    --ink: var(--charcoal);             /* Headlines / high emphasis */
-    --ink-2: #3A312C;                   /* Primary body text (>= 10:1 on cream) */
-    --ink-3: #5E524B;                   /* Helper / secondary text (>= 5.8:1 on cream) */
-    --ink-inverse: #FFFFFF;             /* Text on brand/dark surfaces */
-
-    /* ─── 4. Borders & Dividers ─── */
-    --line: #E5E1DC;                    /* Card borders / dividers */
-    --line-mid: rgba(168, 50, 38, 0.18);
-    --line-strong: rgba(168, 50, 38, 0.35);
-
-    /* ─── 5. Semantic Feedback States ─── */
+    /* -----------------------------------------------------------------------
+       1. Brand Palette / Design System (Gurukripa Udyog - professional)
+       Requested palette mapped onto existing token names for compatibility.
+       ----------------------------------------------------------------------- */
+    --primary-color: #173B67;
+    --secondary-color: #245B91;
+    --accent-color: #E6A23C;
+    --background-color: #FFFFFF;
+    --section-background: #F4F7FA;
+    --text-primary: #202B3C;
+    --text-secondary: #64748B;
+    --border-color: #E2E8F0;
+    --footer-background: #10243D;
+    --footer-text: #DCE5EF;
     --success: #198754;
+    --error: #DC3545;
+    --border-radius-sm: 6px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 18px;
+    --shadow-sm: 0 2px 8px rgba(15, 35, 60, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 35, 60, 0.09);
+    --shadow-lg: 0 16px 40px rgba(15, 35, 60, 0.12);
+    --container-width: 1200px;
+
+    /* Legacy-compatible brand tokens */
+    --brick-red: var(--primary-color);
+    --burnt-orange: #2F6AA3;
+    --kiln-amber: var(--accent-color);
+    --clay-cream: #F7FAFC;
+    --charcoal: #172033;
+
+    --brand: var(--primary-color);
+    --brand-dark: #102C4E;
+    --brand-light: #EAF2FA;
+    --brand-amber: var(--accent-color);
+    --brand-kiln: #F0B24E;
+    --brand-secondary: var(--secondary-color);
+    --brand-glow: rgba(23, 59, 103, 0.10);
+    --brand-glow-strong: rgba(23, 59, 103, 0.20);
+
+    /* 2. Surfaces */
+    --bg: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: var(--section-background);
+    --bg-muted: #EDF2F7;
+    --nav-glass: rgba(255, 255, 255, 0.96);
+    --bottom-nav-glass: rgba(255, 255, 255, 0.97);
+
+    /* 3. Typography */
+    --ink: var(--text-primary);
+    --ink-2: #334155;
+    --ink-3: var(--text-secondary);
+    --ink-inverse: #FFFFFF;
+
+    /* 4. Borders */
+    --line: var(--border-color);
+    --line-mid: #CBD8E6;
+    --line-strong: #9FB3C9;
+
+    /* 5. Semantic */
     --success-bg: rgba(25, 135, 84, 0.10);
     --success-border: rgba(25, 135, 84, 0.25);
-
-    --warning: #E6A23C;
+    --warning: #D97706;
     --warning-bg: rgba(230, 162, 60, 0.12);
     --warning-border: rgba(230, 162, 60, 0.28);
-
-    --danger: #DC3545;
+    --danger: var(--error);
     --danger-bg: rgba(220, 53, 69, 0.10);
     --danger-border: rgba(220, 53, 69, 0.25);
+    --info: #2563EB;
+    --info-bg: rgba(37, 99, 235, 0.10);
+    --info-border: rgba(37, 99, 235, 0.22);
 
-    --info: #0369a1;
-    --info-bg: rgba(3, 105, 161, 0.10);
-    --info-border: rgba(3, 105, 161, 0.25);
+    /* 6. Footer */
+    --footer-bg: var(--footer-background);
 
-    /* ─── 6. Footer ─── */
-    --footer-bg: #252525;               /* Footer / dark sections */
-
-    /* ─── 7. Interactive States & Accessibility ─── */
-    --focus-ring: 0 0 0 3px rgba(168, 50, 38, 0.35);
+    /* 7. Interactive */
+    --focus-ring: 0 0 0 3px rgba(36, 91, 145, 0.20);
     --focus-ring-offset: 2px;
     --disabled-opacity: 0.55;
-    --btn-primary-hover: #8F2A20;
-    --btn-primary-active: #7F241C;
+    --btn-primary-hover: #12345A;
+    --btn-primary-active: #0E2A48;
 
-    /* ─── 8. Radii Scale ─── */
+    /* 8. Radii */
     --r-xs: 4px;
-    --r-sm: 8px;
-    --r-md: 12px;
-    --r-lg: 18px;
-    --r-xl: 24px;
-    --radius-pill: 50px;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --r-xl: 20px;
+    --radius-pill: 999px;
 
-    /* ─── 9. Shadows & Elevation ─── */
-    --sh-sm: 0 1px 3px rgba(37, 37, 37, 0.06);
-    --sh-card: 0 2px 16px rgba(37, 37, 37, 0.07);
-    --sh-hover: 0 10px 40px rgba(168, 50, 38, 0.14);
-    --sh-modal: 0 32px 80px rgba(0, 0, 0, 0.22);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    /* 9. Shadows */
+    --sh-sm: var(--shadow-sm);
+    --sh-card: var(--shadow-md);
+    --sh-hover: 0 14px 34px rgba(15, 35, 60, 0.14);
+    --sh-modal: 0 24px 70px rgba(15, 35, 60, 0.22);
+    --glass-shadow: 0 8px 28px rgba(15, 35, 60, 0.12);
 
-    /* ─── 10. Typography Stacks & Scale ─── */
-    --display: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+    /* 10. Typography */
+    --display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --fs-h1: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
-    --fs-h2: clamp(1.5rem, 1.15rem + 1.8vw, 2.5rem);
-    --fs-h3: clamp(1.15rem, 1rem + 0.9vw, 1.45rem);
-    --fs-body: clamp(0.95rem, 0.9rem + 0.35vw, 1.05rem);
+    --fs-h1: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+    --fs-h2: clamp(1.65rem, 1.2rem + 1.6vw, 2.75rem);
+    --fs-h3: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+    --fs-body: clamp(0.96rem, 0.92rem + 0.25vw, 1.05rem);
     --fs-small: 0.875rem;
     --fs-caption: 0.75rem;
-    --lh-tight: 1.2;
-    --lh-body: 1.5;
+    --lh-tight: 1.18;
+    --lh-body: 1.65;
 
-    /* ─── 11. Spacing & Layout Scale ─── */
+    /* 11. Spacing */
     --space: clamp(12px, 2vw, 24px);
     --space-1: 4px;
     --space-2: 8px;
@@ -107,65 +126,58 @@
     --space-6: 32px;
     --space-7: 48px;
     --space-8: 72px;
-    --container-max: 1200px;
-    --header-h: 64px;
+    --container-max: var(--container-width);
+    --header-h: 72px;
     --tabbar-h: 56px;
 
-    /* ─── 12. Motion & Transitions ─── */
+    /* 12. Motion */
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
     --t: 0.22s;
     --t-fast: 0.15s;
     --transition-fast: 180ms ease;
     --transition-normal: 280ms ease;
 
-    /* ─── 12b. Semantic aliases (account UI + shared components) ─── */
+    /* 12b. Semantic aliases */
     --color-primary: var(--brand);
-    --color-primary-hover: #87271F;
+    --color-primary-hover: var(--btn-primary-hover);
     --color-secondary: var(--brand-secondary);
-    --color-accent: var(--brand-amber);
+    --color-accent: var(--accent-color);
     --color-background: var(--bg);
     --color-surface: var(--bg-card);
     --color-text: var(--ink);
     --color-muted: var(--ink-3);
     --color-border: var(--line);
-    --radius-small: 6px;
-    --radius-medium: var(--r-md);
-    --radius-large: var(--r-lg);
-    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.07);
-    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.18);
+    --radius-small: var(--border-radius-sm);
+    --radius-medium: var(--border-radius-md);
+    --radius-large: var(--border-radius-lg);
+    --shadow-card: var(--shadow-md);
+    --shadow-modal: var(--sh-modal);
 
-    /* ─── 13. Glassmorphism Tokens ─── */
-    --glass-bg: rgba(255, 255, 255, 0.15);
-    --glass-border: rgba(255, 255, 255, 0.25);
+    /* 13. Glass */
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(226, 232, 240, 0.9);
 
-    /* ─── 14. Safe Area Insets (iOS notch, Android navigation bar) ─── */
+    /* 14. Safe areas */
     --sat: env(safe-area-inset-top, 0px);
     --sab: env(safe-area-inset-bottom, 0px);
     --sal: env(safe-area-inset-left, 0px);
     --sar: env(safe-area-inset-right, 0px);
 
-    /* ─── 15. Z-Index Scale ───
-       Single unified scale:
-       content (1) < header (100) < tab bar (110) < FAB (120) < drawer backdrop (200) < drawer (210) < dropdown (250) < modals (300) < lightbox (350) < toasts (400) */
+    /* 15. Z-index */
     --z-negative: -1;
     --z-base: 1;
     --z-sticky: 100;
-    --z-header: 100;                   /* sticky navbar */
-    --z-fixed: 110;                    /* mobile bottom tab bar */
-    --z-fab: 120;                      /* unified bottom-right speed-dial FAB */
-    --z-overlay: 200;                  /* drawer & modal backdrop */
-    --z-drawer: 210;                   /* mobile, cart, wishlist drawers */
-    --z-dropdown: 250;                 /* search suggestions, More popover & account dropdown */
-    --z-modal: 300;                    /* dialogs — above header & drawers */
-    --z-lightbox: 350;                 /* full-screen image viewer */
-    --z-toast: 400;                    /* transient notices — always on top */
+    --z-header: 100;
+    --z-fixed: 110;
+    --z-fab: 120;
+    --z-overlay: 200;
+    --z-drawer: 210;
+    --z-dropdown: 250;
+    --z-modal: 300;
+    --z-lightbox: 350;
+    --z-toast: 400;
 }
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   DARK THEME TOKENS — SYSTEM & EXPLICIT TOGGLE
-   Supports both explicit html[data-theme="dark"] and OS
-   prefers-color-scheme: dark when data-theme is not pinned to light.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 html[data-theme="dark"] {
     --bg: #151210;
     --bg-card: #1E1915;
