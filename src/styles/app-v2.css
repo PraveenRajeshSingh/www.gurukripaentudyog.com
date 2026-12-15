@@ -7594,3 +7594,129 @@ body:has(.modal-overlay.open) .mobile-nav { z-index: 900 !important; }
 @media (max-width: 899px) {
   body .gallery-head { flex-direction: column; align-items: flex-start; }
 }
+
+/* --------------------------------------------------------------------------
+   HOME V7 - page overlap fixes (drawer/modal/sheets)
+   -------------------------------------------------------------------------- */
+
+/* Drawer: restore single positioning model (left sheet) and prevent overlap */
+body .drawer-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(20,17,16,.42) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility .22s ease;
+    z-index: 1200 !important;
+}
+body .drawer-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+body .drawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: 0 !important;
+    width: min(340px, 88vw) !important;
+    max-width: 340px !important;
+    height: 100dvh !important;
+    transform: translateX(-106%) !important;
+    transition: transform .26s cubic-bezier(.22,1,.36,1), visibility .26s ease !important;
+    visibility: hidden;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 1210 !important;
+}
+body .drawer.open {
+    transform: translateX(0) !important;
+    visibility: visible;
+}
+body.drawer-open { overflow: hidden; }
+
+/* Modal overlays: only cover page when open */
+body .modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1300 !important;
+}
+body .modal-overlay.open { display: flex !important; }
+body .modal-overlay .modal-box {
+    margin: auto;
+    max-width: min(100%, 860px);
+    max-height: calc(100dvh - 28px);
+    overflow: auto;
+    position: relative;
+}
+body.modal-open { overflow: hidden !important; }
+
+/* Cart/wishlist drawers stay above page but below modals */
+body .cart-overlay, body .wishlist-overlay { z-index: 1215 !important; }
+body .cart-drawer, body .wishlist-drawer { z-index: 1220 !important; }
+
+/* Product filter sheet (if present) should not overlap header/modals wrongly */
+#filterSheetBackdrop.filter-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1190 !important;
+}
+#catalogSidebar.mobile-sheet-open, #catalogSidebar.open {
+    z-index: 1195 !important;
+}
+
+/* Floating elements */
+body .mobile-nav { z-index: 1000 !important; }
+body .fab-wrap { z-index: 1050 !important; }
+.gb-chat-wrap { z-index: 1100 !important; }
+#lightbox.lightbox { z-index: 1400 !important; }
+
+/* When overlays are open, prevent background UI from overlapping */
+body.drawer-open .catalog-enquiry-dock,
+body.modal-open .catalog-enquiry-dock,
+body:has(.modal-overlay.open) .catalog-enquiry-dock,
+body:has(.drawer-overlay.open) .catalog-enquiry-dock {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+body:has(.modal-overlay.open) .fab-wrap,
+body:has(.modal-overlay.open) .gb-chat-wrap {
+    pointer-events: none !important;
+}
+
+/* Layout overlap guards */
+main, section, footer, header { min-width: 0; }
+.products-grid > * { min-width: 0; }
+.contact-grid > *, .studio-grid > *, .about-grid > *, .footer-grid > * { min-width: 0; }
+.hero-img img, .gallery-item img, .about-img-wrap img { display: block; width: 100%; }
+body .hero-copy, body .hero-content { overflow: visible; }
+body .gallery-item { isolation: isolate; }
+body .gallery-cap { z-index: 2; }
+
+/* HOME V7.1 - drawer side/radius consistency (left drawer) */
+body .drawer {
+    border-left: 0 !important;
+    border-right: 1px solid #e8ddd0 !important;
+    border-radius: 0 24px 24px 0 !important;
+}
+body .drawer-head { border-radius: 0 24px 0 0; }
+@media (max-width: 420px) {
+  body .drawer { width: min(86vw, 320px) !important; }
+}
+/* extra overlap guards */
+body .ios-location-btn, body .nav-icon-btn, body .social-btn { flex-shrink: 0; }
+body .footer-brand-title { display: flex; align-items: center; gap: 12px; }
+body .footer-brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+body .footer-brand-name small { margin-top: 4px; }
+.hero-trustline__item { min-width: 0; }
+.hero-trustline__item span { overflow-wrap: anywhere; }
+.contact-map-frame, iframe { max-width: 100%; }
+body .catalog-enquiry-dock { max-width: calc(100vw - 20px); }
