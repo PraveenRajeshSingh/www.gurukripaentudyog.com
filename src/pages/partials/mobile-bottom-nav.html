@@ -1,10 +1,7 @@
-    <!-- ━━━━━━━━━━━━━━━━━ MOBILE BOTTOM NAVIGATION BAR ━━━━━━━━━━━━━━━━━ -->
-    <!-- Five flat, native-style destinations. Everything secondary (wishlist,
-         account, alerts, language) lives in the slide-in drawer so the bar
-         never grows past five targets on a narrow phone. -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <!-- Five flat destinations. Secondary actions live in the drawer. -->
     <nav class="mobile-nav" aria-label="Bottom tabs">
         <div class="mobile-nav-inner">
-            <!-- 1. Home -->
             <a href="#home" class="mn-item active" aria-current="true" onclick="setMNActive(this);mnFeedback()" aria-label="Home">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -16,7 +13,6 @@
                 <span class="mn-label" data-i18n="mobile.home">Home</span>
             </a>
 
-            <!-- 2. Products -->
             <a href="#products" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Product catalog">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -30,7 +26,6 @@
                 <span class="mn-label" data-i18n="mobile.products">Products</span>
             </a>
 
-            <!-- 3. Calculator -->
             <a href="#calculator" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Brick calculator">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -44,7 +39,6 @@
                 <span class="mn-label" data-i18n="mobile.calc">Calculator</span>
             </a>
 
-            <!-- 4. Contact -->
             <a href="#contact" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Contact and locations">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -55,7 +49,6 @@
                 <span class="mn-label" data-i18n="mobile.contact">Contact</span>
             </a>
 
-            <!-- 5. Account (single, consistent profile entry — Track lives in the drawer) -->
             <button type="button" class="mn-item" onclick="handleMobileProfile();mnFeedback()" aria-label="My account and profile">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">

@@ -897,6 +897,12 @@
                         <h2 class="studio-title" data-i18n="calculator.title">3-in-1 Building Material &amp; Cost Estimator</h2>
                         <p class="studio-sub" data-i18n="calculator.sub">Plan your construction, estimate building materials and understand project costs with one simple tool.</p>
                     </div>
+                    <div class="studio-head__meta" aria-label="Estimator highlights">
+                        <span class="studio-meta-pill">Free estimate</span>
+                        <span class="studio-meta-pill">Wall / Room / House</span>
+                        <span class="studio-meta-pill">WhatsApp quote</span>
+                    </div>
+                    </div>
                 </header>
 
                 <!-- Segmented mode tabs -->
@@ -1048,7 +1054,10 @@
 
                     <!-- RESULTS COLUMN -->
                     <aside class="studio-panel" id="calcResult" aria-live="polite">
-                        <div class="studio-panel__title" data-i18n="calculator.resultTitle">Estimate summary</div>
+                        <div class="studio-panel__head">
+                <div class="studio-panel__title" data-i18n="calculator.resultTitle">Estimate summary</div>
+                <p class="studio-panel__sub" data-i18n="calculator.resultSub">Your material and cost estimate will appear here.</p>
+            </div>
                         <div id="calcResultsBody">
                             <!-- Empty state / results injected by calculator.js -->
                         </div>
@@ -1305,87 +1314,91 @@
         </div>
     </section>
 
-    <!-- ━━━━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━━━━ -->
+    <!-- CONTACT -->
     <section class="sec" id="contact">
         <div class="container">
-            <header class="sec-head">
+            <header class="sec-head contact-head">
                 <div>
                     <span class="sec-tag" data-i18n="contact.tag">Get In Touch</span>
                     <h2 class="sec-title" data-i18n="contact.title">Contact Us</h2>
-                    <p class="sec-sub" data-i18n="contact.desc">We respond within the hour — or just call us directly</p>
+                    <p class="sec-sub" data-i18n="contact.desc">Call, WhatsApp, or send your requirement. We respond quickly.</p>
                 </div>
+                <a class="btn btn-primary contact-head__cta" href="tel:+919198923230">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    <span>+91 91989 23230</span>
+                </a>
             </header>
             <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-                        <div>
-                            <div class="contact-item-label" data-i18n="contact.labelPhone">Phone</div>
-                            <div class="contact-item-value"><a href="tel:+919198923230">+91 91989 23230</a></div>
+                <div class="contact-left">
+                    <div class="contact-info">
+                        <a class="contact-item contact-item--link" href="tel:+919198923230">
+                            <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+                            <div>
+                                <div class="contact-item-label" data-i18n="contact.labelPhone">Phone</div>
+                                <div class="contact-item-value">+91 91989 23230</div>
+                            </div>
+                        </a>
+                        <a class="contact-item contact-item--link" href="https://wa.me/919198923230?text=Namaste%21%20I%20have%20an%20enquiry%20about%20Gurukripa%20bricks." target="_blank" rel="noopener">
+                            <div class="contact-item-icon contact-item-icon--wa"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg></div>
+                            <div>
+                                <div class="contact-item-label">WhatsApp</div>
+                                <div class="contact-item-value" data-i18n="contact.whatsapp">Chat on WhatsApp</div>
+                            </div>
+                        </a>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                            <div>
+                                <div class="contact-item-label" data-i18n="contact.labelAddress">Address</div>
+                                <div class="contact-item-value" data-i18n="contact.address">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) - 222001</div>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                            <div>
+                                <div class="contact-item-label" data-i18n="contact.labelHours">Working Hours</div>
+                                <div class="contact-item-value">Mon - Sat | 8:00 AM - 6:00 PM</div>
+                            </div>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                        <div>
-                            <div class="contact-item-label" data-i18n="contact.labelEmail">Email</div>
-                            <div class="contact-item-value"><a
-                                    href="mailto:info@gurukripaentudyog.com">info@gurukripaentudyog.com</a></div>
+
+                    <div class="contact-map-card">
+                        <div class="contact-map-card__head">
+                            <div>
+                                <div class="contact-map-info__title" id="contactMapTitle">Kiln &amp; Dispatch Yard</div>
+                                <div class="contact-map-info__addr" id="contactMapAddress">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) - 222001</div>
+                            </div>
+                            <div class="contact-map-info__coords" id="contactMapCoords">25.6041? N, 82.7939? E</div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                        <div>
-                            <div class="contact-item-label" data-i18n="contact.labelAddress">Address</div>
-                            <div class="contact-item-value" data-i18n="contact.address">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                        <div>
-                            <div class="contact-item-label" data-i18n="contact.labelHours">Working Hours</div>
-                            <div class="contact-item-value">Mon – Sat &nbsp;|&nbsp; 8:00 AM – 6:00 PM</div>
-                        </div>
-                    </div>
-                    <a href="https://wa.me/919198923230?text=Namaste%21%20I%20have%20an%20enquiry%20about%20Gurukripa%20bricks." target="_blank" rel="noopener" class="btn btn-primary btn-full"
-                        style="gap:8px">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
-                        <span data-i18n="contact.whatsapp">Chat on WhatsApp</span>
-                    </a>
-                </div>
-                <!-- Google Maps — Guru Kripa Eant Udyog, Newada, Jalalpur (verified Place) -->
-                <div class="contact-map-card">
-                    <div class="ios-map-layout">
                         <div class="ios-location-list" id="iosLocationList" aria-label="Gurukripa locations">
                             <div class="ios-skeleton ios-skeleton--location"></div>
                             <div class="ios-skeleton ios-skeleton--location"></div>
                             <div class="ios-skeleton ios-skeleton--location"></div>
                         </div>
-                        <div class="contact-map-info" id="contactMapInfo" aria-live="polite">
-                            <div class="contact-map-info__title" id="contactMapTitle">Kiln &amp; Dispatch Yard</div>
-                            <div class="contact-map-info__addr" id="contactMapAddress">Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001</div>
-                            <div class="contact-map-info__coords" id="contactMapCoords">25.6041° N, 82.7939° E</div>
-                            <p class="contact-map-note" data-i18n="contact.mapNote">Visit the kiln for live rates, stock confirmation, and dispatch planning.</p>
+                        <p class="contact-map-note" data-i18n="contact.mapNote">Visit the kiln for live rates, stock confirmation, and dispatch planning.</p>
+                        <div class="contact-map-wrap">
+                            <div class="contact-map-loading" id="contactMapLoading" aria-hidden="true" data-i18n="contact.loadingMap">Loading map...</div>
+                            <iframe class="contact-map-frame" id="contactMapFrame"
+                                data-src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
+                                width="100%" height="280" allowfullscreen
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="Gurukripa Bricks Industry - Newada, Jalalpur, Jaunpur">
+                            </iframe>
+                            <noscript>
+                                <p class="contact-map-noscript"><span data-i18n="contact.mapNoJs">Map requires JavaScript.</span> <a href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener" data-i18n="contact.openDirections">Open directions</a>.</p>
+                            </noscript>
                         </div>
-                    </div>
-                    <div class="contact-map-wrap">
-                        <div class="contact-map-loading" id="contactMapLoading" aria-hidden="true" data-i18n="contact.loadingMap">Loading map…</div>
-                        <iframe class="contact-map-frame" id="contactMapFrame"
-                            data-src="https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed"
-                            width="100%" height="280" allowfullscreen
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                            title="Gurukripa Bricks Industry — Newada, Jalalpur, Jaunpur">
-                        </iframe>
-                        <noscript>
-                            <p class="contact-map-noscript"><span data-i18n="contact.mapNoJs">Map requires JavaScript.</span> <a href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener" data-i18n="contact.openDirections">Open directions</a>.</p>
-                        </noscript>
-                    </div>
-                    <div class="contact-map-actions">
-                        <a class="btn btn-primary btn-sm" id="contactDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener" data-i18n="contact.getDirections">Get Directions</a>
-                        <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf" target="_blank" rel="noopener" data-i18n="contact.openMaps">Open in Google Maps</a>
+                        <div class="contact-map-actions">
+                            <a class="btn btn-primary btn-sm" id="contactDirectionsLink" href="https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421" target="_blank" rel="noopener" data-i18n="contact.getDirections">Get Directions</a>
+                            <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf" target="_blank" rel="noopener" data-i18n="contact.openMaps">Open in Google Maps</a>
+                        </div>
                     </div>
                 </div>
 
                 <div class="contact-form-wrap">
+                    <div class="contact-form-head">
+                        <h3 data-i18n="contact.formTitle">Send an enquiry</h3>
+                        <p data-i18n="contact.formSub">Share your requirement and we will guide you with the right brick and quantity.</p>
+                    </div>
                     <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate>
                         <div class="form-row">
                             <div class="form-group">
@@ -1395,18 +1408,18 @@
                                 <p class="form-error" id="cNameErr" role="alert"></p>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="cEmail" data-i18n="contact.formEmail">Email *</label>
-                                <input type="email" id="cEmail" name="email" class="form-input"
-                                    placeholder="your@email.com" required autocomplete="email" aria-describedby="cEmailErr" data-i18n="contact.phEmail">
-                                <p class="form-error" id="cEmailErr" role="alert"></p>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
                                 <label class="form-label" for="cPhone" data-i18n="contact.formPhone">Phone *</label>
                                 <input type="tel" id="cPhone" name="phone" class="form-input"
                                     placeholder="+91 98765 43210" required inputmode="tel" autocomplete="tel" aria-describedby="cPhoneErr" data-i18n="contact.phPhone">
                                 <p class="form-error" id="cPhoneErr" role="alert"></p>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="cEmail" data-i18n="contact.formEmail">Email *</label>
+                                <input type="email" id="cEmail" name="email" class="form-input"
+                                    placeholder="your@email.com" required autocomplete="email" aria-describedby="cEmailErr" data-i18n="contact.phEmail">
+                                <p class="form-error" id="cEmailErr" role="alert"></p>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="cSubject" data-i18n="contact.formSubject">Subject *</label>
@@ -1424,7 +1437,7 @@
                         <div class="form-group">
                             <label class="form-label" for="cMessage" data-i18n="contact.formMessage">Message *</label>
                             <textarea id="cMessage" name="message" class="form-textarea"
-                                placeholder="Describe your inquiry in detail..." required aria-describedby="cMessageErr" data-i18n="contact.phMessage"></textarea>
+                                placeholder="Tell us quantity, location, and brick type..." required aria-describedby="cMessageErr" data-i18n="contact.phMessage"></textarea>
                             <p class="form-error" id="cMessageErr" role="alert"></p>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn" data-i18n="contact.sendBtn">
@@ -3083,13 +3096,10 @@
         </button>
     </div>
 
-    <!-- ━━━━━━━━━━━━━━━━━ MOBILE BOTTOM NAVIGATION BAR ━━━━━━━━━━━━━━━━━ -->
-    <!-- Five flat, native-style destinations. Everything secondary (wishlist,
-         account, alerts, language) lives in the slide-in drawer so the bar
-         never grows past five targets on a narrow phone. -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <!-- Five flat destinations. Secondary actions live in the drawer. -->
     <nav class="mobile-nav" aria-label="Bottom tabs">
         <div class="mobile-nav-inner">
-            <!-- 1. Home -->
             <a href="#home" class="mn-item active" aria-current="true" onclick="setMNActive(this);mnFeedback()" aria-label="Home">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -3101,7 +3111,6 @@
                 <span class="mn-label" data-i18n="mobile.home">Home</span>
             </a>
 
-            <!-- 2. Products -->
             <a href="#products" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Product catalog">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -3115,7 +3124,6 @@
                 <span class="mn-label" data-i18n="mobile.products">Products</span>
             </a>
 
-            <!-- 3. Calculator -->
             <a href="#calculator" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Brick calculator">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -3129,7 +3137,6 @@
                 <span class="mn-label" data-i18n="mobile.calc">Calculator</span>
             </a>
 
-            <!-- 4. Contact -->
             <a href="#contact" class="mn-item" onclick="setMNActive(this);mnFeedback()" aria-label="Contact and locations">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
@@ -3140,7 +3147,6 @@
                 <span class="mn-label" data-i18n="mobile.contact">Contact</span>
             </a>
 
-            <!-- 5. Account (single, consistent profile entry — Track lives in the drawer) -->
             <button type="button" class="mn-item" onclick="handleMobileProfile();mnFeedback()" aria-label="My account and profile">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap">
