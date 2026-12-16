@@ -52,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'initScrollReveal': () => initScrollReveal(),
         'initFactoryGallery': () => initFactoryGallery(),
         'initContactSection': () => initContactSection(),
+        'initCalcStudioUI': () => initCalcStudioUI(),
         'initTouchSwipe': () => initTouchSwipe(),
         'prefillUserInCheckout': () => prefillUserInCheckout(),
         'initGoogleSignIn': () => initGoogleSignIn(),

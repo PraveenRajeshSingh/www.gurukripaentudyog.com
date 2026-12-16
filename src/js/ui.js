@@ -1247,6 +1247,152 @@ function initContactSection() {
     setInterval(refreshStatus, 60000);
 }
 
+/* Smart Construction Studio UI: live summary, presets, dynamic status (non-breaking) */
+function initCalcStudioUI() {
+    const section = document.getElementById('calculator');
+    if (!section || section.dataset.calcUiReady === 'true') return;
+    section.dataset.calcUiReady = 'true';
+
+    const $ = (id) => document.getElementById(id);
+    const modeLabels = { wall: 'Wall / Brick', house: 'Full Building', boundary: 'Boundary Wall' };
+    const modeBadge = { wall: 'Wall estimate', house: 'Building estimate', boundary: 'Boundary estimate' };
+    const getMode = () => (typeof currentCalcTab !== 'undefined' && currentCalcTab) ? currentCalcTab : 'wall';
+    const getUnit = () => ($('calcUnit') && $('calcUnit').value) === 'm' ? 'm' : 'ft';
+    const fmtRate = (v) => {
+        const n = Number(v);
+        return Number.isFinite(n) && n > 0 ? ('?' + (Math.round(n * 100) / 100) + ' / pc') : '?';
+    };
+    const setStatus = (text, state) => {
+        const el = $('calcLiveStatus');
+        if (!el) return;
+        el.textContent = text;
+        el.dataset.state = state || 'ready';
+    };
+    const updateSummary = () => {
+        const mode = getMode();
+        const unit = getUnit();
+        const areaUnit = unit === 'm' ? 'sq m' : 'sq ft';
+        const badge = $('calcLiveModeBadge');
+        const modeEl = $('calcLiveMode');
+        const sizeEl = $('calcLiveSize');
+        const rateEl = $('calcLiveRate');
+        if (badge) badge.textContent = modeBadge[mode] || modeBadge.wall;
+        if (modeEl) modeEl.textContent = modeLabels[mode] || modeLabels.wall;
+
+        let size = '?';
+        let rate = '?';
+        if (mode === 'house') {
+            const area = $('houseArea')?.value || '0';
+            const floors = $('houseFloors')?.value || '1';
+            size = area + ' ' + areaUnit + ' ? ' + floors + ' floor' + (String(floors) === '1' ? '' : 's');
+            rate = fmtRate($('houseRate')?.value);
+        } else if (mode === 'boundary') {
+            const len = $('boundaryLength')?.value || '0';
+            const ht = $('boundaryHeight')?.value || '0';
+            size = len + ' ? ' + ht + ' ' + unit;
+            rate = fmtRate(typeof BOUNDARY_RATE !== 'undefined' ? BOUNDARY_RATE : 7.05);
+        } else {
+            const len = $('calcLength')?.value || '0';
+            const ht = $('calcHeight')?.value || '0';
+            const th = $('calcThickness')?.value || '9';
+            size = len + ' ? ' + ht + ' ' + unit + ' ? ' + th + '" thick';
+            rate = fmtRate($('calcRate')?.value);
+        }
+        if (sizeEl) sizeEl.textContent = size;
+        if (rateEl) rateEl.textContent = rate;
+    };
+
+    const syncAfterModeChange = () => {
+        updateSummary();
+        // renderEmpty() is called by switchCalcTab; keep status aligned.
+        setStatus('Ready to calculate', 'ready');
+        // Show preview for wall/boundary default dimensions by doing a silent non-saving calc.
+        const mode = getMode();
+        if ((mode === 'wall' || mode === 'boundary') && typeof runEstimate === 'function') {
+            window.requestAnimationFrame(() => {
+                try { runEstimate(false); setStatus('Live preview updated', 'live'); } catch (_) { /* no-op */ }
+            });
+        }
+    };
+
+    // Quick presets (set values only; user can adjust then calculate)
+    const presets = {
+        'room-wall': () => { if (typeof switchCalcTab === 'function') switchCalcTab('wall'); setValSafe('calcLength', 12); setValSafe('calcHeight', 10); setValSafe('calcThickness', '9'); setValSafe('calcOpenings', 0); },
+        'small-room': () => { if (typeof switchCalcTab === 'function') switchCalcTab('wall'); setValSafe('calcLength', 40); setValSafe('calcHeight', 10); setValSafe('calcThickness', '9'); setValSafe('calcOpenings', 25); },
+        'house-1000': () => { if (typeof switchCalcTab === 'function') switchCalcTab('house'); setValSafe('houseArea', 1000); setValSafe('houseFloors', '2'); setValSafe('houseBrickRate', '7.05'); setValSafe('houseRate', 7.05); },
+        'boundary-150': () => { if (typeof switchCalcTab === 'function') switchCalcTab('boundary'); setValSafe('boundaryLength', 150); setValSafe('boundaryHeight', 6); }
+    };
+    function setValSafe(id, val) { const el = $(id); if (el) el.value = String(val); }
+
+    section.querySelectorAll('[data-calc-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const key = btn.dataset.calcPreset;
+            if (presets[key]) presets[key]();
+            section.querySelectorAll('[data-calc-preset]').forEach(b => b.classList.toggle('is-active', b === btn));
+            updateSummary();
+            setStatus('Preset applied - adjust values or calculate', 'ready');
+            if (typeof onCalcUnitChange === 'function') onCalcUnitChange();
+        });
+    });
+
+    // Live summary updates on input changes (no auto-recalc of stored result)
+    section.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('input', () => { updateSummary(); if (el.id !== 'pincodeInput') setStatus('Values updated', 'editing'); });
+        el.addEventListener('change', () => { updateSummary(); if (el.id !== 'pincodeInput') setStatus('Values updated', 'editing'); });
+    });
+
+    // Wrap key calculator actions to keep status dynamic without changing their logic
+    if (typeof window.runEstimate === 'function' && !window.__calcUiRunEstimateWrapped) {
+        const orig = window.runEstimate;
+        window.runEstimate = function(save = true) {
+            const before = (typeof lastEstimateResult !== 'undefined') ? lastEstimateResult : null;
+            const ret = orig.apply(this, arguments);
+            const after = (typeof lastEstimateResult !== 'undefined') ? lastEstimateResult : null;
+            updateSummary();
+            if (after && after !== before) {
+                setStatus(save ? 'Estimate calculated' : 'Live preview updated', 'done');
+            } else if (!after) {
+                setStatus('Check highlighted inputs', 'error');
+            }
+            return ret;
+        };
+        window.__calcUiRunEstimateWrapped = true;
+    }
+    if (typeof window.switchCalcTab === 'function' && !window.__calcUiSwitchWrapped) {
+        const origSwitch = window.switchCalcTab;
+        window.switchCalcTab = function(tab) {
+            const ret = origSwitch.apply(this, arguments);
+            syncAfterModeChange();
+            return ret;
+        };
+        window.__calcUiSwitchWrapped = true;
+    }
+    if (typeof window.resetCalc === 'function' && !window.__calcUiResetWrapped) {
+        const origReset = window.resetCalc;
+        window.resetCalc = function() {
+            // resetCalc shows a confirmation dialog in some environments; only update status when it actually resets.
+            const hadResult = (typeof lastEstimateResult !== 'undefined') ? lastEstimateResult : null;
+            const ret = origReset.apply(this, arguments);
+            // Defer check: if confirmed, renderEmpty() clears lastEstimateResult and empties results.
+            setTimeout(() => {
+                updateSummary();
+                const res = (typeof lastEstimateResult !== 'undefined') ? lastEstimateResult : null;
+                const body = document.getElementById('calcResultsBody');
+                const empty = !!(body && body.querySelector('.studio-empty'));
+                if (!res && empty && hadResult !== null) setStatus('Defaults restored', 'ready');
+                else if (!res && empty) setStatus('Ready to calculate', 'ready');
+            }, 0);
+            return ret;
+        };
+        window.__calcUiResetWrapped = true;
+    }
+
+    // Initial state
+    updateSummary();
+    setStatus('Ready to calculate', 'ready');
+    syncAfterModeChange();
+}
+
 /* Factory gallery: dynamic featured image + thumbs + autoplay */
 function initFactoryGallery() {
     const root = document.querySelector('[data-factory-gallery]');

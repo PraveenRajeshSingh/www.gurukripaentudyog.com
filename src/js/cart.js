@@ -18,7 +18,7 @@ function addToCart(id, qty = 1) {
 
 // Bounce animation on cart badges (nav + bottom nav) after adding items
 function bounceCartBadges() {
-    ['cartBadgeNav', 'mobileCartBadge'].forEach(id => {
+    ['cartBadgeNav', 'mobileCartBadge', 'mn-cart-badge'].forEach(id => {
         const badge = document.getElementById(id);
         if (!badge) return;
         badge.classList.remove('bounce');
@@ -47,7 +47,7 @@ function updateCartUI() {
     const total = cart.reduce((s, i) => s + i.qty, 0);
     const navBadge = document.getElementById('cartBadgeNav');
     if (navBadge) navBadge.textContent = total;
-    const mb = document.getElementById('mobileCartBadge');
+    const mb = document.getElementById('mobileCartBadge') || document.getElementById('mn-cart-badge');
     if (mb) mb.textContent = total;
     // An empty cart shows no pill at all — a permanent "0" reads as a glitch.
     [navBadge, mb].forEach(b => { if (b) b.classList.toggle('cart-badge-off', total === 0); });

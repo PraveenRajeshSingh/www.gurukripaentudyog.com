@@ -7,71 +7,71 @@
 
 :root {
     /* -----------------------------------------------------------------------
-       1. Brand Palette / Design System (Gurukripa Udyog - professional)
+       1. Brand Palette / Design System (Gurukripa Ent Udyog - industrial)
        Requested palette mapped onto existing token names for compatibility.
        ----------------------------------------------------------------------- */
-    --primary-color: #173B67;
-    --secondary-color: #245B91;
-    --accent-color: #E6A23C;
+    --primary-color: #142B45;
+    --secondary-color: #1E3A5C;
+    --accent-color: #F07827;
     --background-color: #FFFFFF;
-    --section-background: #F4F7FA;
-    --text-primary: #202B3C;
-    --text-secondary: #64748B;
-    --border-color: #E2E8F0;
-    --footer-background: #10243D;
+    --section-background: #F4F6F8;
+    --text-primary: #263442;
+    --text-secondary: #5B6775;
+    --border-color: #DCE3EA;
+    --footer-background: #102235;
     --footer-text: #DCE5EF;
     --success: #198754;
     --error: #DC3545;
     --border-radius-sm: 6px;
-    --border-radius-md: 12px;
-    --border-radius-lg: 18px;
-    --shadow-sm: 0 2px 8px rgba(15, 35, 60, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 35, 60, 0.09);
-    --shadow-lg: 0 16px 40px rgba(15, 35, 60, 0.12);
+    --border-radius-md: 10px;
+    --border-radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(20, 43, 69, 0.06);
+    --shadow-md: 0 10px 28px rgba(20, 43, 69, 0.10);
+    --shadow-lg: 0 18px 44px rgba(20, 43, 69, 0.14);
     --container-width: 1200px;
 
     /* Legacy-compatible brand tokens */
     --brick-red: var(--primary-color);
-    --burnt-orange: #2F6AA3;
+    --burnt-orange: #355D84;
     --kiln-amber: var(--accent-color);
-    --clay-cream: #F7FAFC;
-    --charcoal: #172033;
+    --clay-cream: #F7F9FB;
+    --charcoal: #172433;
 
     --brand: var(--primary-color);
-    --brand-dark: #102C4E;
-    --brand-light: #EAF2FA;
+    --brand-dark: #0D1E31;
+    --brand-light: #EDF2F7;
     --brand-amber: var(--accent-color);
-    --brand-kiln: #F0B24E;
+    --brand-kiln: #F59A55;
     --brand-secondary: var(--secondary-color);
-    --brand-glow: rgba(23, 59, 103, 0.10);
-    --brand-glow-strong: rgba(23, 59, 103, 0.20);
+    --brand-glow: rgba(20, 43, 69, 0.10);
+    --brand-glow-strong: rgba(20, 43, 69, 0.18);
 
     /* 2. Surfaces */
     --bg: #FFFFFF;
     --bg-card: #FFFFFF;
     --bg-elevated: #FFFFFF;
     --bg-subtle: var(--section-background);
-    --bg-muted: #EDF2F7;
+    --bg-muted: #EDF1F5;
     --nav-glass: rgba(255, 255, 255, 0.96);
     --bottom-nav-glass: rgba(255, 255, 255, 0.97);
 
     /* 3. Typography */
     --ink: var(--text-primary);
-    --ink-2: #334155;
+    --ink-2: #3A4856;
     --ink-3: var(--text-secondary);
     --ink-inverse: #FFFFFF;
 
     /* 4. Borders */
     --line: var(--border-color);
-    --line-mid: #CBD8E6;
-    --line-strong: #9FB3C9;
+    --line-mid: #C8D5E1;
+    --line-strong: #9AAABB;
 
     /* 5. Semantic */
     --success-bg: rgba(25, 135, 84, 0.10);
     --success-border: rgba(25, 135, 84, 0.25);
     --warning: #D97706;
-    --warning-bg: rgba(230, 162, 60, 0.12);
-    --warning-border: rgba(230, 162, 60, 0.28);
+    --warning-bg: rgba(240, 120, 39, 0.10);
+    --warning-border: rgba(240, 120, 39, 0.26);
     --danger: var(--error);
     --danger-bg: rgba(220, 53, 69, 0.10);
     --danger-border: rgba(220, 53, 69, 0.25);
@@ -83,11 +83,11 @@
     --footer-bg: var(--footer-background);
 
     /* 7. Interactive */
-    --focus-ring: 0 0 0 3px rgba(36, 91, 145, 0.20);
+    --focus-ring: 0 0 0 3px rgba(240, 120, 39, 0.22);
     --focus-ring-offset: 2px;
     --disabled-opacity: 0.55;
-    --btn-primary-hover: #12345A;
-    --btn-primary-active: #0E2A48;
+    --btn-primary-hover: #DB6A18;
+    --btn-primary-active: #BE5A12;
 
     /* 8. Radii */
     --r-xs: 4px;
@@ -100,13 +100,13 @@
     /* 9. Shadows */
     --sh-sm: var(--shadow-sm);
     --sh-card: var(--shadow-md);
-    --sh-hover: 0 14px 34px rgba(15, 35, 60, 0.14);
-    --sh-modal: 0 24px 70px rgba(15, 35, 60, 0.22);
-    --glass-shadow: 0 8px 28px rgba(15, 35, 60, 0.12);
+    --sh-hover: 0 14px 34px rgba(20, 43, 69, 0.14);
+    --sh-modal: 0 24px 70px rgba(20, 43, 69, 0.22);
+    --glass-shadow: 0 8px 28px rgba(20, 43, 69, 0.12);
 
     /* 10. Typography */
-    --display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --body: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --display: 'Manrope', 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --body: 'Inter', 'Manrope', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --fs-h1: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
     --fs-h2: clamp(1.65rem, 1.2rem + 1.6vw, 2.75rem);
     --fs-h3: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
@@ -154,8 +154,8 @@
     --shadow-modal: var(--sh-modal);
 
     /* 13. Glass */
-    --glass-bg: rgba(255, 255, 255, 0.82);
-    --glass-border: rgba(226, 232, 240, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.86);
+    --glass-border: rgba(220, 227, 234, 0.9);
 
     /* 14. Safe areas */
     --sat: env(safe-area-inset-top, 0px);
