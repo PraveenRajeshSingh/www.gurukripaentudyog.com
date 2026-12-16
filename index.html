@@ -2428,7 +2428,7 @@
     </div>
 
 ﻿    <!-- ━━━━━━━━━━━━━━━━━ BULK QUOTATION & B2B RFQ MODAL ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay" id="bulkQuoteModal" role="dialog" aria-modal="true" aria-labelledby="rfqTitle" onclick="if(event.target===this)closeBulkQuoteModal()">
+    <div class="modal-overlay" id="bulkQuoteModal" role="dialog" aria-modal="true" aria-labelledby="rfqTitle" aria-hidden="true" onclick="if(event.target===this)closeBulkQuoteModal()">
         <div class="modal-box modal-box--lg">
             <div class="modal-head">
                 <div>
@@ -2450,7 +2450,7 @@
                         </div>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                    <div class="rfq-grid">
                         <div>
                             <label class="co-form-label" for="rfqName"><span data-i18n="bulk.name">Full Name / Contact Person</span> *</label>
                             <input type="text" id="rfqName" class="co-input" placeholder="e.g. Rajesh Singh" data-i18n="bulk.namePh" required>
@@ -2461,7 +2461,7 @@
                         </div>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                    <div class="rfq-grid">
                         <div>
                             <label class="co-form-label" for="rfqCompany" data-i18n="bulk.company">Company / Project Name</label>
                             <input type="text" id="rfqCompany" class="co-input" placeholder="e.g. Highway Enclave Site" data-i18n="bulk.companyPh">
@@ -2472,7 +2472,7 @@
                         </div>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px">
+                    <div class="rfq-grid rfq-grid--wide">
                         <div>
                             <label class="co-form-label" for="rfqProduct" data-i18n="bulk.product">Select Brick Grade *</label>
                             <select id="rfqProduct" class="co-input" required>
@@ -2494,7 +2494,7 @@
                         <textarea id="rfqSite" class="co-input" style="height:60px;resize:none" placeholder="Site location, Landmark, PIN Code" data-i18n="bulk.sitePh" required></textarea>
                     </div>
 
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+                    <div class="rfq-grid">
                         <div>
                             <label class="co-form-label" for="rfqRoad" data-i18n="bulk.road">Site Road Access</label>
                             <select id="rfqRoad" class="co-input">

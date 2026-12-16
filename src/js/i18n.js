@@ -860,7 +860,7 @@ const TRANSLATIONS = {
         'catalog.quick.delivery': 'डिलीवरी अनुमान', 'catalog.quick.pincode': '6 अंकों का पिनकोड',
         'catalog.quick.checkDelivery': 'जाँचें', 'catalog.quick.deliveryUnknown': 'डिलीवरी जाँचने के लिए सही पिनकोड दर्ज करें।',
         'catalog.quick.deliveryFree': 'मुफ़्त डिलीवरी', 'catalog.quick.deliveryCharge': 'अनुमानित भाड़ा',
-        'catalog.quick.addEnquiry': 'पूछताछ में जोड़ें', 'catalog.quick.addCart': 'कार्ट में जोड़ें',
+        'catalog.quick.addEnquiry': 'पूछताछ में जोड़ें', 'catalog.quick.bulkQuote': '???? ???', 'catalog.quick.addCart': 'कार्ट में जोड़ें',
         'catalog.quick.decrease': 'मात्रा घटाएँ', 'catalog.quick.increase': 'मात्रा बढ़ाएँ',
         'catalog.quick.gallery': '{name} की तस्वीरें', 'catalog.quick.more': 'अधिक उत्पाद विकल्प',
         'catalog.toast.added': 'पूछताछ में जुड़ गया', 'catalog.toast.wishlist': 'विशलिस्ट में सहेजा गया',

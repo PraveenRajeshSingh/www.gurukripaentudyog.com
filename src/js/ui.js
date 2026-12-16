@@ -859,6 +859,14 @@ function activeOverlay() {
         const el = document.getElementById(pair[0]);
         if (el && el.classList.contains('open')) return pair;
     }
+    const dynamic = Array.from(document.querySelectorAll('.modal-overlay.open, .cart-drawer.open, .wishlist-drawer.open, .drawer.open')).pop();
+    if (dynamic && dynamic.id) {
+        return [dynamic.id, () => {
+            const closeBtn = dynamic.querySelector('[data-close-overlay], .modal-close-btn, .cart-close, .wishlist-close, .drawer-close, .close-btn');
+            if (closeBtn) closeBtn.click();
+            else { dynamic.classList.remove('open'); dynamic.setAttribute('aria-hidden','true'); if (typeof overlayUnlock === 'function') overlayUnlock(); }
+        }];
+    }
     return null;
 }
 function activeOverlayEl() {
