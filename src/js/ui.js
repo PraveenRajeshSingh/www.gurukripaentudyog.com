@@ -976,6 +976,409 @@ function lbClose(e) {
 // ══════════════════════════════════════════
 // SCROLL REVEAL (Intersection Observer)
 // ══════════════════════════════════════════
+
+/* Contact section: dynamic channels, status, map lazy-load, topic prefill */
+function initContactSection() {
+    const root = document.querySelector('[data-contact-root]') || document.getElementById('contact');
+    if (!root || root.dataset.contactReady === 'true') return;
+    root.dataset.contactReady = 'true';
+
+    const channels = Array.from(root.querySelectorAll('[data-contact-channel]'));
+    const labelEl = document.getElementById('contactActionLabel');
+    const valueEl = document.getElementById('contactActionValue');
+    const noteEl = document.getElementById('contactActionNote');
+    const primary = document.getElementById('contactPrimaryAction');
+    const copyBtn = document.getElementById('contactCopyAction');
+    const formNote = document.getElementById('contactFormNoteText');
+    const statusPill = document.getElementById('contactStatusPill');
+    const statusText = root.querySelector('[data-contact-status-text]');
+    const subjectEl = document.getElementById('cSubject');
+    const messageEl = document.getElementById('cMessage');
+    const topicBtns = Array.from(root.querySelectorAll('[data-contact-topic]'));
+    const mapFrame = document.getElementById('contactMapFrame');
+    const mapLoading = document.getElementById('contactMapLoading');
+    const dirLink = document.getElementById('contactDirectionsLink');
+    const mapsLink = document.getElementById('contactOpenMapsLink');
+    const mapTitle = document.getElementById('contactMapTitle');
+    const mapAddr = document.getElementById('contactMapAddress');
+    const mapCoords = document.getElementById('contactMapCoords');
+    const locationCards = Array.from(root.querySelectorAll('[data-map-lat][data-map-lng]'));
+
+    const phoneDisplay = '+91 91989 23230';
+    const phoneTel = '+919198923230';
+    const waNumber = '919198923230';
+    const email = 'info@gurukripaentudyog.com';
+    const address = 'Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) - 222001';
+
+    const getLang = () => {
+        const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : (document.documentElement.lang || 'en');
+        return String(lang).toLowerCase().startsWith('hi') ? 'hi' : 'en';
+    };
+    const copy = () => {
+        const hi = getLang() === 'hi';
+        return {
+            open: hi ? '??? ???? ??' : 'Open now',
+            closed: hi ? '??? ??? ??' : 'Closed now',
+            opensAt: hi ? '???-???, ???? 8:00 ??? ????? ??' : 'Opens Mon-Sat, 8:00 AM',
+            openNowNote: hi ? '??? ??? ?? WhatsApp ?????' : 'Call or WhatsApp now for a quick response.',
+            closedNote: hi ? '??? ????? ?????, ?? ???? ????? ??? ?? ???? ??????' : 'Send a message now and we will reply during business hours.',
+            whatsapp: 'WhatsApp',
+            call: hi ? '??? ???' : 'Phone call',
+            visit: hi ? '????? ?????' : 'Kiln visit',
+            waNote: hi ? '??????, ??? ?????? ?? ??????? ????? ????? - ???? ??? ???????' : 'Share quantity, brick type and delivery location for a fast quote.',
+            callNote: hi ? '????? ????? ?? ??????? ?? ??? ??? ?????' : 'Call for urgent orders, availability, or dispatch.',
+            visitNote: hi ? '?????, ???? ??? ?? ??????? ???????? ?? ??? ????? ?? ????' : 'Visit the kiln for stock confirmation, live rates, and dispatch planning.',
+            chat: hi ? 'WhatsApp ?? ??? ????' : 'Chat on WhatsApp',
+            callBtn: hi ? '??? ??? ????' : 'Call now',
+            directions: hi ? '?????? ????' : 'Get directions',
+            copyNumber: hi ? '???? ???? ????' : 'Copy number',
+            copyAddress: hi ? '??? ???? ????' : 'Copy address',
+            copied: hi ? '???? ?? ???' : 'Copied',
+            copyFail: hi ? '???? ???? ?? ???' : 'Could not copy',
+            topicHint: hi ? '???: ????? ????? ???? ?? ??? ???? ??????' : 'Tip: select a quick topic to prefill your message.',
+            topics: {
+                quote: hi ? '???? ??? ??? ??? ?????? ??????: ____ | ??? ??????: ____ | ??????? ?????: ____' : 'I need a brick rate quote. Quantity: ____ | Brick type: ____ | Delivery location: ____',
+                bulk: hi ? '???? ???? ????? ??? ?????? ??????: ____ | ??? ??????: ____ | ???? ?????: ____' : 'I need a bulk order quote. Quantity: ____ | Brick type: ____ | Site location: ____',
+                delivery: hi ? '???? ??????? ????????/????? ????? ??? ??????? ?????: ____ | ??????: ____' : 'I want to know delivery availability and charges. Delivery location: ____ | Quantity: ____',
+                product: hi ? '???? ?????? ??????? ?????? ??? ??????/?????: ____ | ?????: ____' : 'I need product details. Brick type/grade: ____ | Usage: ____'
+            }
+        };
+    };
+
+    const businessOpen = () => {
+        const now = new Date();
+        const day = now.getDay(); // 0 Sun ... 6 Sat
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const open = 8 * 60;
+        const close = 18 * 60;
+        return day >= 1 && day <= 6 && mins >= open && mins < close;
+    };
+
+    const refreshStatus = () => {
+        if (!statusPill || !statusText) return;
+        const t = copy();
+        const isOpen = businessOpen();
+        statusPill.classList.toggle('is-open', isOpen);
+        statusPill.classList.toggle('is-closed', !isOpen);
+        statusText.textContent = isOpen ? (t.open + ' ? ' + t.openNowNote) : (t.closed + ' ? ' + t.closedNote);
+    };
+
+    let activeChannel = 'whatsapp';
+    let activeTopic = 'quote';
+
+    const waLink = () => {
+        const t = copy();
+        const topicText = (t.topics[activeTopic] || t.topics.quote || '').trim();
+        const text = encodeURIComponent('Namaste! I have an enquiry about Gurukripa bricks.\n' + topicText);
+        return 'https://wa.me/' + waNumber + '?text=' + text;
+    };
+
+    const setChannel = (name) => {
+        activeChannel = name;
+        const t = copy();
+        channels.forEach((btn) => {
+            const active = btn.dataset.contactChannel === name;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.tabIndex = active ? 0 : -1;
+        });
+        if (!primary || !labelEl || !valueEl || !noteEl || !copyBtn) return;
+
+        if (name === 'call') {
+            labelEl.textContent = t.call;
+            valueEl.textContent = phoneDisplay;
+            noteEl.textContent = t.callNote;
+            primary.href = 'tel:' + phoneTel;
+            primary.removeAttribute('target');
+            primary.removeAttribute('rel');
+            primary.textContent = t.callBtn;
+            copyBtn.dataset.copyValue = phoneDisplay;
+            copyBtn.textContent = t.copyNumber;
+            copyBtn.style.display = '';
+        } else if (name === 'visit') {
+            labelEl.textContent = t.visit;
+            valueEl.textContent = address;
+            noteEl.textContent = t.visitNote;
+            primary.href = dirLink ? dirLink.href : 'https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421';
+            primary.target = '_blank';
+            primary.rel = 'noopener';
+            primary.textContent = t.directions;
+            copyBtn.dataset.copyValue = address;
+            copyBtn.textContent = t.copyAddress;
+            copyBtn.style.display = '';
+        } else {
+            labelEl.textContent = t.whatsapp;
+            valueEl.textContent = phoneDisplay;
+            noteEl.textContent = t.waNote;
+            primary.href = waLink();
+            primary.target = '_blank';
+            primary.rel = 'noopener';
+            primary.textContent = t.chat;
+            copyBtn.dataset.copyValue = phoneDisplay;
+            copyBtn.textContent = t.copyNumber;
+            copyBtn.style.display = '';
+        }
+    };
+
+    const applyTopic = (topic, userInitiated) => {
+        activeTopic = topic;
+        const t = copy();
+        topicBtns.forEach((btn) => {
+            const active = btn.dataset.contactTopic === topic;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        const btn = topicBtns.find((b) => b.dataset.contactTopic === topic) || topicBtns[0];
+        if (btn) {
+            if (subjectEl && btn.dataset.subject) subjectEl.value = btn.dataset.subject;
+            if (messageEl && typeof btn.dataset.message === 'string') {
+                const current = messageEl.value.trim();
+                const known = new Set(Object.values(copy().topics).map(v => v.trim()));
+                // also allow other language values
+                ['I need a brick rate quote. Quantity: ____ | Brick type: ____ | Delivery location: ____','I need a bulk order quote. Quantity: ____ | Brick type: ____ | Site location: ____','I want to know delivery availability and charges. Delivery location: ____ | Quantity: ____','I need product details. Brick type/grade: ____ | Usage: ____','???? ??? ??? ??? ?????? ??????: ____ | ??? ??????: ____ | ??????? ?????: ____','???? ???? ????? ??? ?????? ??????: ____ | ??? ??????: ____ | ???? ?????: ____','???? ??????? ????????/????? ????? ??? ??????? ?????: ____ | ??????: ____','???? ?????? ??????? ?????? ??? ??????/?????: ____ | ?????: ____'].forEach(v=>known.add(v));
+                if (!current || known.has(current)) messageEl.value = t.topics[topic] || btn.dataset.message;
+            }
+            if (formNote) formNote.textContent = (t.topicHint);
+        }
+        if (activeChannel === 'whatsapp') setChannel('whatsapp');
+        if (userInitiated && messageEl) {
+            messageEl.focus({ preventScroll: true });
+        }
+    };
+
+    channels.forEach((btn) => {
+        btn.addEventListener('click', () => setChannel(btn.dataset.contactChannel || 'whatsapp'));
+        btn.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            e.preventDefault();
+            const idx = channels.indexOf(btn);
+            const next = e.key === 'ArrowDown' ? channels[(idx + 1) % channels.length] : channels[(idx - 1 + channels.length) % channels.length];
+            next.focus();
+            next.click();
+        });
+    });
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const text = copyBtn.dataset.copyValue || phoneDisplay;
+            const t = copy();
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(t.copied + ': ' + text, 'success');
+            } catch (_) {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); showToast(t.copied + ': ' + text, 'success'); }
+                catch (err) { showToast(t.copyFail, 'error'); }
+                document.body.removeChild(ta);
+            }
+        });
+    }
+
+    topicBtns.forEach((btn) => btn.addEventListener('click', () => applyTopic(btn.dataset.contactTopic || 'quote', true)));
+
+    // Map lazy load + location switching
+    const loadMap = (src) => {
+        if (!mapFrame) return;
+        const next = src || mapFrame.dataset.src;
+        if (!next) return;
+        if (mapFrame.getAttribute('src') !== next) {
+            if (mapLoading) mapLoading.style.display = 'flex';
+            mapFrame.addEventListener('load', () => { if (mapLoading) mapLoading.style.display = 'none'; }, { once: true });
+            mapFrame.setAttribute('src', next);
+        } else if (mapLoading) {
+            mapLoading.style.display = 'none';
+        }
+    };
+
+    const setLocation = (card) => {
+        if (!card) return;
+        locationCards.forEach((c) => c.classList.toggle('is-active', c === card));
+        const lat = card.dataset.mapLat;
+        const lng = card.dataset.mapLng;
+        const title = card.dataset.mapTitle || 'Gurukripa Bricks';
+        const addr = card.dataset.mapAddress || address;
+        const place = card.dataset.mapPlace || 'Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur';
+        if (mapTitle) mapTitle.textContent = title;
+        if (mapAddr) mapAddr.textContent = addr;
+        if (mapCoords) mapCoords.textContent = Number(lat).toFixed(4) + '? N, ' + Number(lng).toFixed(4) + '? E';
+        const embed = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=16&output=embed';
+        const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(lat + ',' + lng);
+        const open = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lat + ',' + lng);
+        if (mapFrame) mapFrame.dataset.src = embed;
+        if (dirLink) dirLink.href = dir;
+        if (mapsLink) mapsLink.href = open;
+        loadMap(embed);
+        if (activeChannel === 'visit') setChannel('visit');
+    };
+
+    locationCards.forEach((card) => card.addEventListener('click', () => setLocation(card)));
+
+    // Lazy-load map when contact section is near viewport
+    if (mapFrame) {
+        const triggerLoad = () => loadMap(mapFrame.dataset.src);
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) { triggerLoad(); io.disconnect(); }
+                });
+            }, { rootMargin: '200px 0px' });
+            io.observe(root);
+        } else {
+            triggerLoad();
+        }
+    }
+
+    document.addEventListener('languageChanged', () => {
+        refreshStatus();
+        setChannel(activeChannel);
+        applyTopic(activeTopic, false);
+    });
+
+    refreshStatus();
+    setChannel(activeChannel);
+    applyTopic(activeTopic, false);
+    if (locationCards.length) {
+        // mark first active without forcing iframe reload twice (already lazy)
+        locationCards.forEach((c, i) => c.classList.toggle('is-active', i === 0));
+    }
+    // Refresh open/closed status periodically
+    setInterval(refreshStatus, 60000);
+}
+
+/* Factory gallery: dynamic featured image + thumbs + autoplay */
+function initFactoryGallery() {
+    const root = document.querySelector('[data-factory-gallery]');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+
+    const items = Array.from(root.querySelectorAll('[data-gallery-item]'));
+    const main = root.querySelector('[data-gallery-main]');
+    const caption = root.querySelector('[data-gallery-caption]');
+    const current = root.querySelector('[data-gallery-current]');
+    const total = root.querySelector('[data-gallery-total]');
+    const progress = root.querySelector('[data-gallery-progress]');
+    const openBtn = root.querySelector('[data-gallery-open]');
+    const prevBtn = root.querySelector('[data-gallery-prev]');
+    const nextBtn = root.querySelector('[data-gallery-next]');
+    const toggleBtn = root.querySelector('[data-gallery-toggle]');
+    if (!items.length || !main) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = Math.max(0, items.findIndex((btn) => btn.classList.contains('is-active')));
+    let timer = null;
+    let paused = !!reduceMotion;
+    let hoverPaused = false;
+    const duration = 4200;
+
+    const copy = () => {
+        const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : (document.documentElement.lang || 'en');
+        const hi = String(lang).toLowerCase().startsWith('hi');
+        return {
+            pause: hi ? '?????' : 'Pause',
+            play: hi ? '?????' : 'Play',
+            view: hi ? '???? ?????' : 'View photo',
+            open: hi ? '???????? ???? ?????' : 'Open factory photo'
+        };
+    };
+
+    const captionFor = (btn) => {
+        const key = btn.dataset.captionKey;
+        if (key && typeof i18n !== 'undefined' && i18n[currentLang] && i18n[currentLang][key]) return i18n[currentLang][key];
+        if (key && typeof i18n !== 'undefined' && i18n.en && i18n.en[key]) return i18n.en[key];
+        return btn.dataset.caption || '';
+    };
+
+    const syncToggle = () => {
+        if (!toggleBtn) return;
+        const t = copy();
+        toggleBtn.textContent = paused ? t.play : t.pause;
+        toggleBtn.setAttribute('aria-pressed', paused ? 'false' : 'true');
+        toggleBtn.setAttribute('aria-label', paused ? (t.play + ' slideshow') : (t.pause + ' slideshow'));
+    };
+
+    const setProgress = (pct) => { if (progress) progress.style.width = pct + '%'; };
+
+    const render = (next, animate) => {
+        index = (next + items.length) % items.length;
+        const btn = items[index];
+        items.forEach((item, i) => {
+            const active = i === index;
+            item.classList.toggle('is-active', active);
+            item.setAttribute('aria-current', active ? 'true' : 'false');
+            item.tabIndex = active ? 0 : -1;
+        });
+        const src = btn.dataset.src || '';
+        const alt = btn.dataset.alt || captionFor(btn);
+        const text = captionFor(btn);
+        if (main.getAttribute('src') !== src) {
+            if (animate) {
+                openBtn && openBtn.classList.add('is-changing');
+                const swap = () => {
+                    main.src = src;
+                    main.alt = alt;
+                    openBtn && openBtn.classList.remove('is-changing');
+                };
+                // quick fade swap
+                setTimeout(swap, 90);
+            } else {
+                main.src = src;
+                main.alt = alt;
+            }
+        } else {
+            main.alt = alt;
+        }
+        if (caption) caption.textContent = text;
+        if (current) current.textContent = String(index + 1);
+        if (total) total.textContent = String(items.length);
+        if (openBtn) openBtn.setAttribute('aria-label', copy().open + ': ' + text);
+        setProgress(((index + 1) / items.length) * 100);
+    };
+
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const start = () => {
+        stop();
+        if (paused || hoverPaused || reduceMotion || items.length < 2) return;
+        timer = setInterval(() => render(index + 1, true), duration);
+    };
+
+    const go = (next, userInitiated) => {
+        render(next, true);
+        if (userInitiated && !reduceMotion) { paused = false; syncToggle(); }
+        start();
+    };
+
+    prevBtn && prevBtn.addEventListener('click', () => { paused = true; syncToggle(); render(index - 1, true); start(); });
+    nextBtn && nextBtn.addEventListener('click', () => { paused = true; syncToggle(); render(index + 1, true); start(); });
+    toggleBtn && toggleBtn.addEventListener('click', () => { paused = !paused; syncToggle(); start(); });
+
+    items.forEach((btn) => {
+        btn.addEventListener('click', () => { paused = true; syncToggle(); render(Number(btn.dataset.index || 0), true); start(); });
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); const n = items[(index + 1) % items.length]; n.focus(); n.click(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); const n = items[(index - 1 + items.length) % items.length]; n.focus(); n.click(); }
+        });
+    });
+
+    openBtn && openBtn.addEventListener('click', () => {
+        const btn = items[index];
+        const src = btn.dataset.full || btn.dataset.src || main.getAttribute('src') || '';
+        if (typeof lbOpen === 'function') lbOpen(src, captionFor(btn));
+    });
+
+    root.addEventListener('mouseenter', () => { hoverPaused = true; stop(); });
+    root.addEventListener('mouseleave', () => { hoverPaused = false; start(); });
+    root.addEventListener('focusin', () => { hoverPaused = true; stop(); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) { hoverPaused = false; start(); } });
+
+    document.addEventListener('languageChanged', () => { render(index, false); syncToggle(); });
+
+    syncToggle();
+    render(index, false);
+    start();
+}
+
 function initScrollReveal() {
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
