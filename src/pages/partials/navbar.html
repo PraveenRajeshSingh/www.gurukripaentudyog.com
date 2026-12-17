@@ -2,7 +2,17 @@
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
     <!-- ━━━━━━━━━━━━━━━━━ GLOBAL WEB HEADER & NAVBAR ━━━━━━━━━━━━━━━━━ -->
-    <header class="nav" role="banner">
+    <header class="nav nav-v3" role="banner">
+        <div class="nav-utility">
+            <div class="container nav-utility__inner">
+                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply ? Jaunpur, UP</span></p>
+                <div class="nav-utility__actions">
+                    <a href="tel:+919198923230" class="nav-utility__link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>+91 91989 23230</a>
+                    <span class="nav-utility__sep" aria-hidden="true"></span>
+                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon?Sat | 8:00 AM ? 6:00 PM</span>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <div class="nav-inner">
                 <a href="#home" class="nav-brand" onclick="setActiveNav(this)" aria-label="Gurukripa Ent Udyog Home">
@@ -10,8 +20,8 @@
                         <img src="src/assets/images/logo-new.svg" alt="Gurukripa Ent Udyog logo" width="40" height="40">
                     </div>
                     <div class="nav-brand-text">
-                        Gurukripa Ent Udyog
-                        <small>Brick Manufacturing &amp; Supply</small>
+                        <span class="nav-brand-name">Gurukripa <em>Ent Udyog</em></span>
+                        <small data-i18n="brand.tagline">Premium brick manufacturing & supply</small>
                     </div>
                 </a>
 
@@ -45,8 +55,10 @@
                 <!-- Primary Desktop Navigation -->
                 <nav class="nav-links" aria-label="Primary">
                     <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
+                    <a href="#about" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
                     <a href="#about" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
+                    <a href="#quality-process" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.quality">Quality</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
                     <div class="nav-more" id="navMoreWrap">
                         <button type="button" class="nav-link nav-more-btn" id="navMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="navMoreMenu">
