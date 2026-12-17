@@ -1526,17 +1526,71 @@ function initFactoryGallery() {
 }
 
 function initScrollReveal() {
+    document.documentElement.classList.add('js-reveal');
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const selectors = [
+        '.sec-head',
+        '.catalog-head',
+        '.hero-copy > *',
+        '.hero-metrics .hero-metric',
+        '.products-filters',
+        '.products-toolbar',
+        '.product-card',
+        '.why-card',
+        '.why-stat',
+        '.about-img-wrap',
+        '.about-copy > *',
+        '.factory-feature',
+        '.factory-thumb',
+        '.review-card',
+        '.faq-item',
+        '.contact-panel-card',
+        '.contact-map-card',
+        '.contact-form-wrap',
+        '.footer-col'
+    ];
+
+    const nodes = [];
+    const seen = new Set();
+    selectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => {
+            if (seen.has(el)) return;
+            seen.add(el);
+            nodes.push(el);
+        });
+    });
+
+    if (!nodes.length) return;
+
+    nodes.forEach((el, idx) => {
+        if (el.classList.contains('hero-copy') || el.dataset.revealReady === '1') return;
+        el.dataset.revealReady = '1';
+        // Stagger siblings lightly for a dynamic but calm feel.
+        const parentKey = el.parentElement ? (el.parentElement.id || el.parentElement.className || 'p') : 'p';
+        if (!el.style.getPropertyValue('--reveal-delay')) {
+            const bucket = (idx % 6) * 40;
+            el.style.setProperty('--reveal-delay', bucket + 'ms');
+        }
+        // Preserve existing behavior for sections/cards that relied on fade-in class.
+        if (!el.classList.contains('sec')) el.classList.add('reveal-item');
+        if (parentKey && !el.dataset.revealParent) el.dataset.revealParent = String(parentKey).slice(0, 24);
+    });
+
+    if (reduce || typeof IntersectionObserver === 'undefined') {
+        nodes.forEach((el) => { el.classList.add('fade-in', 'is-visible'); });
+        return;
+    }
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
+                entry.target.classList.add('fade-in', 'is-visible');
                 observer.unobserve(entry.target);
             }
         });
-    }, { root: null, rootMargin: '0px', threshold: 0.12 });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
-    document.querySelectorAll('.sec, .cat-card, .product-card, .quality-card, .brick-detail-card, .vendor-card')
-        .forEach(el => revealObserver.observe(el));
+    nodes.forEach(el => revealObserver.observe(el));
 }
 
 // ══════════════════════════════════════════

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * build.js — Assemble root index.html from src/pages/index.src.html + partials.
+ * build.js â€” Assemble root index.html from src/pages/index.src.html + partials.
  *
  * Design goals:
  *   - Zero runtime cost: the served index.html remains a single HTTP response.
@@ -44,9 +44,10 @@ function main() {
     process.exit(1);
   }
   const html = resolveIncludes(TEMPLATE);
-  fs.writeFileSync(OUTPUT, html, 'utf8');
+  fs.writeFileSync(OUTPUT, html.replace(/^\uFEFF/, ''), 'utf8');
   const lineCount = html.split('\n').length;
   console.log(`build.js: wrote ${path.relative(ROOT, OUTPUT)} (${lineCount} lines, ${Buffer.byteLength(html)} bytes)`);
 }
 
 main();
+

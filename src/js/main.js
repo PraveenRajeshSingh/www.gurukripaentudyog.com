@@ -1,8 +1,8 @@
-// ══════════════════════════════════════════
+﻿// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 // MAIN BOOTSTRAP & APPLICATION INITIALIZATION
-// ══════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
-// ── Global error resilience ──────────────────────────────
+// â”€â”€ Global error resilience â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // One unexpected error should never leave a customer staring at a broken,
 // frozen page. We log the technical detail for developers and show a calm,
 // friendly message to the user (rate-limited so it can never spam).
@@ -213,7 +213,8 @@ function openBulkQuoteModal(prefill) {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     overlayLock();
-    const first = modal.querySelector('#rfqName, input, select, textarea, button');
+    rfqStepSet(1);
+    const first = modal.querySelector('[data-rfq-step="1"] input, [data-rfq-step="1"] select, [data-rfq-step="1"] textarea, [data-rfq-step="1"] button');
     if (first && typeof first.focus === 'function') first.focus({ preventScroll: true });
 }
 
@@ -233,6 +234,55 @@ function openBulkQuoteForCurrentProduct() {
     openBulkQuoteModal(prefill);
 }
 
+function rfqStepSet(step) {
+    const modal = document.getElementById('bulkQuoteModal');
+    if (!modal) return;
+    const n = Math.max(1, Math.min(4, Number(step) || 1));
+    modal.querySelectorAll('[data-rfq-step]').forEach(p => p.classList.toggle('is-active', Number(p.dataset.rfqStep) === n));
+    modal.querySelectorAll('[data-rfq-step-indicator]').forEach(i => {
+        const s = Number(i.dataset.rfqStepIndicator);
+        i.classList.toggle('is-active', s === n);
+        i.classList.toggle('is-done', s < n);
+    });
+    if (n === 4 && typeof rfqRenderReview === 'function') rfqRenderReview();
+    const active = modal.querySelector('[data-rfq-step="' + n + '"]');
+    const focus = active && active.querySelector('input,select,textarea,button');
+    if (focus && typeof focus.focus === 'function') focus.focus({ preventScroll: true });
+}
+function rfqStepPrev(step){ rfqStepSet(Math.max(1, (Number(step)||1)-1)); }
+function rfqStepValidate(step) {
+    const modal = document.getElementById('bulkQuoteModal');
+    const panel = modal && modal.querySelector('[data-rfq-step="' + step + '"]');
+    if (!panel) return true;
+    const fields = Array.from(panel.querySelectorAll('input,select,textarea'));
+    for (const el of fields) {
+        const val = (el.value || '').trim();
+        const id = el.id || '';
+        let msg = '';
+        if (['rfqProduct','rfqQty','rfqSite','rfqName','rfqPhone'].includes(id) && !val) msg = 'This field is required.';
+        if (!msg && id === 'rfqPhone' && !/^\d{10}$/.test(val)) msg = 'Enter a valid 10-digit phone number.';
+        if (!msg && id === 'rfqQty' && (!(Number(val) > 0))) msg = 'Enter a valid quantity.';
+        if (msg) { el.setCustomValidity(msg); if (typeof el.reportValidity === 'function') el.reportValidity(); else el.focus(); el.setCustomValidity(''); return false; }
+        if (typeof el.setCustomValidity === 'function') el.setCustomValidity('');
+    }
+    return true;
+}
+function rfqStepNext(step){ if (!rfqStepValidate(step)) return; rfqStepSet((Number(step)||1)+1); }
+function rfqRenderReview() {
+    const box = document.getElementById('rfqReviewBox');
+    if (!box) return;
+    const d = collectBulkQuote();
+    const product = (document.getElementById('rfqProduct')?.selectedOptions?.[0]?.textContent || d.product || '').trim();
+    const rows = [
+        ['Requirement', (d.qty ? formatNum(Number(d.qty)||0) + ' pcs' : '') + (product ? ' / ' + product : '')],
+        ['Site', d.site || '-'],
+        ['Road / Unloading', ((d.roadAccess==='narrow')?'Narrow road':'Wide road') + ' / ' + ((d.unloadingReq==='self')?'Self-unloading':'Bhatta unloading labour')],
+        ['Contact', [d.name, d.phone].filter(Boolean).join(' / ') || '-'],
+        ['Company / GSTIN', [d.company, d.gstin ? String(d.gstin).toUpperCase() : ''].filter(Boolean).join(' / ') || 'Not provided']
+    ];
+    box.innerHTML = rows.map(([k,v]) => '<div class="rfq-review-item"><span>'+sanitizeHTML(k)+'</span><strong>'+sanitizeHTML(v||'-')+'</strong></div>').join('');
+}
+
 function closeBulkQuoteModal() {
     const modal = document.getElementById('bulkQuoteModal');
     if (modal) {
@@ -241,7 +291,42 @@ function closeBulkQuoteModal() {
         overlayUnlock();
         const note = document.getElementById('rfqContextNote');
         if (note) { note.hidden = true; note.textContent = ''; }
+        rfqStepSet(1);
+        const notice = document.getElementById('rfqResultNotice');
+        if (notice) notice.style.display = 'none';
     }
+}
+
+const RFQ_DRAFT_KEY = 'gb_rfq_draft_v1';
+function rfqDraftSave(silent) {
+    try {
+        const payload = collectBulkQuote();
+        payload.savedAt = new Date().toISOString();
+        localStorage.setItem(RFQ_DRAFT_KEY, JSON.stringify(payload));
+        if (!silent) showToast('RFQ draft saved on this device.', 'success');
+    } catch (_) { if (!silent) showToast('Could not save draft on this device.', 'warning'); }
+}
+function rfqDraftLoad() {
+    try {
+        const raw = localStorage.getItem(RFQ_DRAFT_KEY);
+        const d = raw ? JSON.parse(raw) : null;
+        if (!d || typeof d !== 'object') return false;
+        const setVal = (id, value) => { const el = document.getElementById(id); if (el && value !== undefined && value !== null && value !== '') el.value = String(value); };
+        setVal('rfqProduct', d.product); setVal('rfqQty', d.qty); setVal('rfqSite', d.site);
+        setVal('rfqName', d.name); setVal('rfqPhone', d.phone); setVal('rfqCompany', d.company); setVal('rfqGstin', d.gstin);
+        setVal('rfqRoad', d.roadAccess); setVal('rfqUnload', d.unloadingReq);
+        return true;
+    } catch (_) { return false; }
+}
+function rfqDraftClear(silent) {
+    try { localStorage.removeItem(RFQ_DRAFT_KEY); } catch (_) {}
+    if (!silent) showToast('RFQ draft cleared.', 'info');
+}
+function rfqLocalRef() {
+    const d = new Date();
+    const ymd = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    const rnd = Math.random().toString(36).slice(2,6).toUpperCase();
+    return 'GBI-RFQ-' + ymd + '-' + rnd;
 }
 
 function collectBulkQuote() {
@@ -261,14 +346,24 @@ function collectBulkQuote() {
         unloadingReq: val('rfqUnload') || 'driver'
     };
 }
-
 function handleBulkQuoteSubmit(e) {
     e.preventDefault();
+    const payload = collectBulkQuote();
+    const missing = [];
+    if (!payload.name) missing.push('name');
+    if (!/^\d{10}$/.test(payload.phone || '')) missing.push('valid 10-digit phone');
+    if (!payload.qty || !(Number(payload.qty) > 0)) missing.push('quantity');
+    if (!payload.site) missing.push('site address');
+    if (missing.length) {
+        showToast('Please complete: ' + missing.join(', ') + '.', 'warning');
+        if (!payload.qty) rfqStepSet(1);
+        else if (!payload.site) rfqStepSet(2);
+        else rfqStepSet(3);
+        return;
+    }
     const btn = document.getElementById('rfqSubmitBtn');
     const notice = document.getElementById('rfqResultNotice');
     if (btn) btn.disabled = true;
-
-    const payload = collectBulkQuote();
 
     let quote = null;
     try {
@@ -280,24 +375,25 @@ function handleBulkQuoteSubmit(e) {
     }
 
     setTimeout(() => {
+        const ref = (quote && (quote.id || quote.ref)) || rfqLocalRef();
         if (notice) {
             notice.style.display = 'block';
-            notice.innerHTML = `✓ RFQ Generated: <strong>${quote ? quote.id : 'QT-2026-SUBMITTED'}</strong>. Our Jaunpur Bhatta Sales Manager will call ${sanitizeHTML(payload.phone)} within 30 minutes with official rate quote.`;
+            notice.innerHTML = 'RFQ reference: <strong>' + sanitizeHTML(String(ref)) + '</strong>. Our team will confirm rate/availability by call/WhatsApp. (Local reference on this device; server tracking needs backend API.)';
         }
         if (btn) {
             btn.disabled = false;
-            btn.textContent = 'RFQ Successfully Sent ✓';
+            btn.textContent = 'RFQ Submitted';
         }
-        showToast('Bulk Quotation Request Logged!', 'success');
+        showToast('RFQ request captured. Reference: ' + ref, 'success');
+        try { localStorage.removeItem(RFQ_DRAFT_KEY); } catch (_) {}
         setTimeout(() => {
             closeBulkQuoteModal();
             e.target.reset();
             if (notice) notice.style.display = 'none';
-            if (btn) btn.textContent = 'Submit Bulk RFQ Quotation Request →';
-        }, 3000);
-    }, 600);
+            if (btn) btn.textContent = 'Submit Bulk RFQ Quotation Request';
+        }, 2600);
+    }, 500);
 }
-
 // One-tap WhatsApp route for the same form: the enquiry is logged locally first
 // (identical record to the Submit button), then handed to the yard's WhatsApp so
 // a builder on a feature phone can enquire without waiting for a call back.
@@ -310,7 +406,7 @@ function sendBulkQuoteViaWhatsApp() {
         return;
     }
     if (!window.WhatsAppOrder) {
-        showToast('WhatsApp handoff unavailable — use “Submit Bulk RFQ”.', 'warning');
+        showToast('WhatsApp handoff unavailable â€” use â€œSubmit Bulk RFQâ€.', 'warning');
         return;
     }
 
@@ -329,7 +425,7 @@ function sendBulkQuoteViaWhatsApp() {
     const gstin = payload.gstin.toUpperCase();
     const gstOk = gstin && (!window.BuyerProfile || BuyerProfile.validGstin(gstin).ok);
 
-    const lines = ['*BULK RFQ — Gurukripa Bricks Industry*'];
+    const lines = ['*BULK RFQ â€” Gurukripa Bricks Industry*'];
     if (quote && quote.id) lines.push(`Enquiry ref: *${quote.id}*`);
     lines.push(`Name: ${payload.name}`);
     if (payload.company) lines.push(`Firm / Project: ${payload.company}`);
@@ -339,13 +435,13 @@ function sendBulkQuoteViaWhatsApp() {
     lines.push(`Site: ${payload.site}`);
     lines.push(`Road access: ${payload.roadAccess === 'narrow' ? 'Narrow village road (mini trolley)' : 'Wide road (standard trolley)'}`);
     lines.push(`Unloading: ${payload.unloadingReq === 'self' ? 'Self-unloading at site' : 'Bhatta unloading labour required'}`);
-    if (gstOk) lines.push(`GSTIN: ${gstin} — please bill in our firm name.`);
-    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters — kindly check before invoicing.`);
+    if (gstOk) lines.push(`GSTIN: ${gstin} â€” please bill in our firm name.`);
+    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters â€” kindly check before invoicing.`);
     lines.push('');
     lines.push('Please share the latest rate and the next dispatch slot from the Jalalpur yard.');
 
     WhatsAppOrder.openLink(WhatsAppOrder.buildLink(lines.join('\n')));
-    showToast(quote ? 'Enquiry opened in WhatsApp and logged on this device.' : 'Enquiry opened in WhatsApp.', 'success');
+    showToast('Enquiry opened in WhatsApp. Reference: ' + ref, 'success');
 }
 
 // Privacy-friendly local-only MVP metrics counter (no network calls)
@@ -368,3 +464,11 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteForm.addEventListener('submit', () => trackLocalEvent('quote_request_submit'));
     }
 });
+
+
+
+
+
+
+
+

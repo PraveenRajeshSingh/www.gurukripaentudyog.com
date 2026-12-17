@@ -2,7 +2,7 @@
     <div class="chatbot-wrap" id="chatbotWrap" role="dialog" aria-label="Kiln Assistant" aria-hidden="true">
         <div class="chatbot-box" id="chatbotBox">
             <div class="chatbot-head">
-                <div class="chatbot-avatar" aria-hidden="true">🧱</div>
+                <div class="chatbot-avatar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg></div>
                 <div class="chatbot-info">
                     <h4 data-i18n="chat.title">Kiln Assistant</h4>
                     <p data-i18n="chat.sub">Automated helper · Hindi &amp; English</p>
@@ -27,7 +27,7 @@
             </div>
             <div class="chatbot-input-row">
                 <label class="sr-only" for="chatInput">Message the Kiln Assistant</label>
-                <input type="text" class="chatbot-input" id="chatInput" placeholder="Type your question…"
+                <input type="text" class="chatbot-input" id="chatInput" placeholder="Type your question..."
                     autocomplete="off" data-i18n="chat.placeholder" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}">
                 <button type="button" class="chatbot-send" id="chatSendBtn" onclick="sendChat()" aria-label="Send message">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
