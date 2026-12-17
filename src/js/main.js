@@ -259,9 +259,9 @@ function rfqStepValidate(step) {
         const val = (el.value || '').trim();
         const id = el.id || '';
         let msg = '';
-        if (['rfqProduct','rfqQty','rfqSite','rfqName','rfqPhone'].includes(id) && !val) msg = 'This field is required.';
-        if (!msg && id === 'rfqPhone' && !/^\d{10}$/.test(val)) msg = 'Enter a valid 10-digit phone number.';
-        if (!msg && id === 'rfqQty' && (!(Number(val) > 0))) msg = 'Enter a valid quantity.';
+        if (['rfqProduct','rfqQty','rfqSite','rfqName','rfqPhone'].includes(id) && !val) msg = (typeof t==='function' ? t('rfq.required') : 'This field is required.');
+        if (!msg && id === 'rfqPhone' && !/^\d{10}$/.test(val)) msg = (typeof t==='function' ? t('rfq.invalidPhone') : 'Enter a valid 10-digit phone number.');
+        if (!msg && id === 'rfqQty' && (!(Number(val) > 0))) msg = (typeof t==='function' ? t('rfq.invalidQty') : 'Enter a valid quantity.');
         if (msg) { el.setCustomValidity(msg); if (typeof el.reportValidity === 'function') el.reportValidity(); else el.focus(); el.setCustomValidity(''); return false; }
         if (typeof el.setCustomValidity === 'function') el.setCustomValidity('');
     }
@@ -272,13 +272,16 @@ function rfqRenderReview() {
     const box = document.getElementById('rfqReviewBox');
     if (!box) return;
     const d = collectBulkQuote();
+    const tr = (k, fb) => (typeof t==='function' ? t(k) : fb);
     const product = (document.getElementById('rfqProduct')?.selectedOptions?.[0]?.textContent || d.product || '').trim();
+    const road = d.roadAccess === 'narrow' ? tr('rfq.road.narrow','Narrow road') : tr('rfq.road.wide','Wide road');
+    const unload = d.unloadingReq === 'self' ? tr('rfq.unload.self','Self-unloading') : tr('rfq.unload.labour','Bhatta unloading labour');
     const rows = [
-        ['Requirement', (d.qty ? formatNum(Number(d.qty)||0) + ' pcs' : '') + (product ? ' / ' + product : '')],
-        ['Site', d.site || '-'],
-        ['Road / Unloading', ((d.roadAccess==='narrow')?'Narrow road':'Wide road') + ' / ' + ((d.unloadingReq==='self')?'Self-unloading':'Bhatta unloading labour')],
-        ['Contact', [d.name, d.phone].filter(Boolean).join(' / ') || '-'],
-        ['Company / GSTIN', [d.company, d.gstin ? String(d.gstin).toUpperCase() : ''].filter(Boolean).join(' / ') || 'Not provided']
+        [tr('rfq.review.requirement','Requirement'), (d.qty ? formatNum(Number(d.qty)||0) + ' pcs' : '') + (product ? ' / ' + product : '')],
+        [tr('rfq.review.site','Site'), d.site || '-'],
+        [tr('rfq.review.roadUnload','Road / Unloading'), road + ' / ' + unload],
+        [tr('rfq.review.contact','Contact'), [d.name, d.phone].filter(Boolean).join(' / ') || '-'],
+        [tr('rfq.review.companyGstin','Company / GSTIN'), [d.company, d.gstin ? String(d.gstin).toUpperCase() : ''].filter(Boolean).join(' / ') || tr('rfq.review.notProvided','Not provided')]
     ];
     box.innerHTML = rows.map(([k,v]) => '<div class="rfq-review-item"><span>'+sanitizeHTML(k)+'</span><strong>'+sanitizeHTML(v||'-')+'</strong></div>').join('');
 }
@@ -303,8 +306,8 @@ function rfqDraftSave(silent) {
         const payload = collectBulkQuote();
         payload.savedAt = new Date().toISOString();
         localStorage.setItem(RFQ_DRAFT_KEY, JSON.stringify(payload));
-        if (!silent) showToast('RFQ draft saved on this device.', 'success');
-    } catch (_) { if (!silent) showToast('Could not save draft on this device.', 'warning'); }
+        if (!silent) showToast(t('rfq.draftSaved'), 'success');
+    } catch (_) { if (!silent) showToast(t('rfq.draftSaveFail'), 'warning'); }
 }
 function rfqDraftLoad() {
     try {
@@ -320,7 +323,7 @@ function rfqDraftLoad() {
 }
 function rfqDraftClear(silent) {
     try { localStorage.removeItem(RFQ_DRAFT_KEY); } catch (_) {}
-    if (!silent) showToast('RFQ draft cleared.', 'info');
+    if (!silent) showToast(t('rfq.draftCleared'), 'info');
 }
 function rfqLocalRef() {
     const d = new Date();
@@ -355,7 +358,7 @@ function handleBulkQuoteSubmit(e) {
     if (!payload.qty || !(Number(payload.qty) > 0)) missing.push('quantity');
     if (!payload.site) missing.push('site address');
     if (missing.length) {
-        showToast('Please complete: ' + missing.join(', ') + '.', 'warning');
+        showToast(t('rfq.completeFields', { fields: missing.join(', ') }), 'warning');
         if (!payload.qty) rfqStepSet(1);
         else if (!payload.site) rfqStepSet(2);
         else rfqStepSet(3);
@@ -464,6 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
         quoteForm.addEventListener('submit', () => trackLocalEvent('quote_request_submit'));
     }
 });
+
 
 
 

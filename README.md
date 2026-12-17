@@ -1,5 +1,9 @@
-# Gurukripa Bricks Industry (गुरुकृपा ईंट उद्योग)
-### Cross-Platform Production Architecture: Web · Android · iOS
+# Gurukripa Bricks Industry (Gurukripa Ent Udyog)
+### Premium brick manufacturer website - Jaunpur, Uttar Pradesh
+
+> **Active storefront structure:** see [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) for the current source/build layout, naming conventions, and safe edit points.
+
+### Cross-Platform Production Architecture: Web Â· Android Â· iOS
 
 [![Build Status](https://img.shields.io/badge/Build-Passing-15803d.svg)]()
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-C8460A.svg)]()
@@ -13,11 +17,11 @@ This repository is an npm-workspaces **enterprise monorepo**. The active develop
 
 | Path | What it is | Shipped by |
 | --- | --- | --- |
-| `apps/web` | Next.js 14 App Router storefront (Tailwind, Zod, server API proxies) | `.github/workflows/web-ci-deploy.yml` → Vercel production |
-| `apps/android` | Native Kotlin Jetpack Compose app (Material 3, Room, Gradle wrapper included) | `.github/workflows/android-build.yml` → APK/AAB |
+| `apps/web` | Next.js 14 App Router storefront (Tailwind, Zod, server API proxies) | `.github/workflows/web-ci-deploy.yml` â†’ Vercel production |
+| `apps/android` | Native Kotlin Jetpack Compose app (Material 3, Room, Gradle wrapper included) | `.github/workflows/android-build.yml` â†’ APK/AAB |
 | `packages/api-contracts` | Single source of truth: schemas, 5% GST math, 3-in-1 estimator, catalog, brand tokens | Built by every workspace install |
 | `backend` | NestJS multi-tenant platform API + PostgreSQL migrations | Docker / `docker-compose.yml` |
-| `src/`, `www/`, `android/`, `ios/` | **Legacy** static PWA storefront and Capacitor shells — still functional; `www/` is what GitHub Pages currently serves on the live domain | `.github/workflows/deploy.yml` (`npm run www` locally for shells) |
+| `src/`, `www/`, `android/`, `ios/` | **Legacy** static PWA storefront and Capacitor shells â€” still functional; `www/` is what GitHub Pages currently serves on the live domain | `.github/workflows/deploy.yml` (`npm run www` locally for shells) |
 
 Full architecture, math specifications and conventions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Local setup: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Production release: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -37,25 +41,25 @@ Everything below documents the legacy static storefront.
 Gurukripa Bricks Industry is an enterprise client-side e-commerce and manufacturing portal engineered with a **Single Source of Truth** architecture:
 
 ```
-                          ┌──────────────────────────┐
-                          │   Core Source of Truth   │
-                          │     (src/pages, src/js,  │
-                          │         src/styles)      │
-                          └─────────────┬────────────┘
-                                        │
-                                        ▼ (npm run www)
-                          ┌──────────────────────────┐
-                          │    Clean Deploy Bundle   │
-                          │          (./www)         │
-                          └──────┬──────┬──────┬─────┘
-                                 │      │      │
-            ┌────────────────────┘      │      └───────────────────┐
-            ▼                           ▼                          ▼
-    ┌───────────────┐           ┌───────────────┐          ┌───────────────┐
-    │  Web Browser  │           │    Android    │          │      iOS      │
-    │ (GitHub Pages │           │  Native Shell │          │  Native Shell │
-    │ Custom Domain)│           │ (Google Play) │          │  (App Store)  │
-    └───────────────┘           └───────────────┘          └───────────────┘
+                          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                          â”‚   Core Source of Truth   â”‚
+                          â”‚     (src/pages, src/js,  â”‚
+                          â”‚         src/styles)      â”‚
+                          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                        â”‚
+                                        â–¼ (npm run www)
+                          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                          â”‚    Clean Deploy Bundle   â”‚
+                          â”‚          (./www)         â”‚
+                          â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”˜
+                                 â”‚      â”‚      â”‚
+            â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜      â”‚      â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+            â–¼                           â–¼                          â–¼
+    â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”           â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+    â”‚  Web Browser  â”‚           â”‚    Android    â”‚          â”‚      iOS      â”‚
+    â”‚ (GitHub Pages â”‚           â”‚  Native Shell â”‚          â”‚  Native Shell â”‚
+    â”‚ Custom Domain)â”‚           â”‚ (Google Play) â”‚          â”‚  (App Store)  â”‚
+    â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜           â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Why this stack over a complete framework rewrite?
@@ -69,62 +73,62 @@ Gurukripa Bricks Industry is an enterprise client-side e-commerce and manufactur
 
 ```
 www.gurukripaentudyog.com/
-├── .well-known/                # Deep links & domain association
-│   ├── assetlinks.json         # Android App Links (SHA-256 fingerprint)
-│   └── apple-app-site-association # iOS Universal Links (Apple Team ID)
-├── android/                    # Native Android Studio Gradle Project (Capacitor)
-├── ios/                        # Native iOS Xcode Project (Capacitor)
-├── docs/                       # Technical architecture documentation
-│   └── ARCHITECTURE.md
-├── scripts/                    # Deterministic build & staging automation
-│   ├── build.js                # Assembles index.html from partials
-│   └── prepare-www.js          # Stages clean runtime bundle into ./www/
-├── src/                        # Primary source of truth
-│   ├── assets/                 # Brand imagery, icons, logos, and vendor fonts
-│   ├── js/                     # Modular client-side JavaScript (globals preserved)
-│   │   ├── auth-modal.js       # Authentication, validation, and lockout management
-│   │   ├── calculator.js       # 3-in-1 Wall, House & Boundary brick estimator
-│   │   ├── cart.js             # Cart drawer, free-delivery meter, and coupons
-│   │   ├── chatbot.js          # Automated customer inquiry assistant
-│   │   ├── checkout.js         # Multi-step checkout & payment wizard
-│   │   ├── data.js             # Product catalog, coupons, and vendor directory
-│   │   ├── google-auth.js      # Google OAuth 2.0 client bridge
-│   │   ├── i18n.js             # Bilingual EN/HI translation dictionaries
-│   │   ├── invoice.js          # GST Tax invoice generation and re-order logic
-│   │   ├── main.js             # Bootstrap lifecycle and event bindings
-│   │   ├── otp-panel.js        # Mobile OTP authentication modal
-│   │   ├── platform.js         # Cross-platform runtime adapter (Web/Android/iOS)
-│   │   ├── products.js         # Product catalog rendering and filtering
-│   │   ├── profile-modal.js    # User profile, addresses, and order history
-│   │   ├── state.js            # Secure state persistence and XSS sanitization
-│   │   ├── tracker.js          # Real-time bhatta order and trolley delivery tracker
-│   │   └── utils.js            # Indian number grouping and currency formatting
-│   ├── pages/
-│   │   ├── index.src.html      # Main page template with deterministic @include markers
-│   │   └── partials/           # 38 granular UI section partials (< 250 lines each)
-│   ├── styles/                 # Cascade-ordered modular stylesheets
-│   │   ├── tokens.css          # Design tokens, color system, and global reset
-│   │   ├── base.css            # Base typography, layout container, buttons
-│   │   ├── sections.css        # Page sections (hero, features, catalog, bhatta)
-│   │   ├── overlays.css        # Modals, drawers, lightboxes, and popups
-│   │   ├── extras.css          # Calculator, sound tester, and vendor showcase
-│   │   ├── app.css             # Application-level controls and nav styling
-│   │   ├── mobile-fixes.css    # Responsive touch targets, safe areas, and grid rules
-│   │   └── refinements.css     # Micro-interactions, animations, and visual polish
-│   └── types/
-│       └── index.d.ts          # TypeScript domain models and contracts
-├── tests/                      # Automated unit and integration test suite
-│   ├── build.test.js           # Build integrity and line-count constraint validation
-│   ├── calculator.test.js      # Material estimation formula verification
-│   ├── coupons.test.js         # Coupon discount logic and boundary tests
-│   ├── i18n.test.js            # Bilingual key parity and placeholder integrity
-│   ├── pricing.test.js         # Catalog pricing and GST reverse-tax calculations
-│   └── utils.test.js           # Currency formatting, sanitization, and security
-├── capacitor.config.json       # Capacitor cross-platform shell configuration
-├── index.html                  # Assembled production web entry point
-├── manifest.json               # Progressive Web App manifest
-├── package.json                # Project dependencies, scripts, and engine specs
-└── sw.js                       # Offline caching service worker
+â”œâ”€â”€ .well-known/                # Deep links & domain association
+â”‚   â”œâ”€â”€ assetlinks.json         # Android App Links (SHA-256 fingerprint)
+â”‚   â””â”€â”€ apple-app-site-association # iOS Universal Links (Apple Team ID)
+â”œâ”€â”€ android/                    # Native Android Studio Gradle Project (Capacitor)
+â”œâ”€â”€ ios/                        # Native iOS Xcode Project (Capacitor)
+â”œâ”€â”€ docs/                       # Technical architecture documentation
+â”‚   â””â”€â”€ ARCHITECTURE.md
+â”œâ”€â”€ scripts/                    # Deterministic build & staging automation
+â”‚   â”œâ”€â”€ build.js                # Assembles index.html from partials
+â”‚   â””â”€â”€ prepare-www.js          # Stages clean runtime bundle into ./www/
+â”œâ”€â”€ src/                        # Primary source of truth
+â”‚   â”œâ”€â”€ assets/                 # Brand imagery, icons, logos, and vendor fonts
+â”‚   â”œâ”€â”€ js/                     # Modular client-side JavaScript (globals preserved)
+â”‚   â”‚   â”œâ”€â”€ auth-modal.js       # Authentication, validation, and lockout management
+â”‚   â”‚   â”œâ”€â”€ calculator.js       # 3-in-1 Wall, House & Boundary brick estimator
+â”‚   â”‚   â”œâ”€â”€ cart.js             # Cart drawer, free-delivery meter, and coupons
+â”‚   â”‚   â”œâ”€â”€ chatbot.js          # Automated customer inquiry assistant
+â”‚   â”‚   â”œâ”€â”€ checkout.js         # Multi-step checkout & payment wizard
+â”‚   â”‚   â”œâ”€â”€ data.js             # Product catalog, coupons, and vendor directory
+â”‚   â”‚   â”œâ”€â”€ google-auth.js      # Google OAuth 2.0 client bridge
+â”‚   â”‚   â”œâ”€â”€ i18n.js             # Bilingual EN/HI translation dictionaries
+â”‚   â”‚   â”œâ”€â”€ invoice.js          # GST Tax invoice generation and re-order logic
+â”‚   â”‚   â”œâ”€â”€ main.js             # Bootstrap lifecycle and event bindings
+â”‚   â”‚   â”œâ”€â”€ otp-panel.js        # Mobile OTP authentication modal
+â”‚   â”‚   â”œâ”€â”€ platform.js         # Cross-platform runtime adapter (Web/Android/iOS)
+â”‚   â”‚   â”œâ”€â”€ products.js         # Product catalog rendering and filtering
+â”‚   â”‚   â”œâ”€â”€ profile-modal.js    # User profile, addresses, and order history
+â”‚   â”‚   â”œâ”€â”€ state.js            # Secure state persistence and XSS sanitization
+â”‚   â”‚   â”œâ”€â”€ tracker.js          # Real-time bhatta order and trolley delivery tracker
+â”‚   â”‚   â””â”€â”€ utils.js            # Indian number grouping and currency formatting
+â”‚   â”œâ”€â”€ pages/
+â”‚   â”‚   â”œâ”€â”€ index.src.html      # Main page template with deterministic @include markers
+â”‚   â”‚   â””â”€â”€ partials/           # 38 granular UI section partials (< 250 lines each)
+â”‚   â”œâ”€â”€ styles/                 # Cascade-ordered modular stylesheets
+â”‚   â”‚   â”œâ”€â”€ tokens.css          # Design tokens, color system, and global reset
+â”‚   â”‚   â”œâ”€â”€ base.css            # Base typography, layout container, buttons
+â”‚   â”‚   â”œâ”€â”€ sections.css        # Page sections (hero, features, catalog, bhatta)
+â”‚   â”‚   â”œâ”€â”€ overlays.css        # Modals, drawers, lightboxes, and popups
+â”‚   â”‚   â”œâ”€â”€ extras.css          # Calculator, sound tester, and vendor showcase
+â”‚   â”‚   â”œâ”€â”€ app.css             # Application-level controls and nav styling
+â”‚   â”‚   â”œâ”€â”€ mobile-fixes.css    # Responsive touch targets, safe areas, and grid rules
+â”‚   â”‚   â””â”€â”€ refinements.css     # Micro-interactions, animations, and visual polish
+â”‚   â””â”€â”€ types/
+â”‚       â””â”€â”€ index.d.ts          # TypeScript domain models and contracts
+â”œâ”€â”€ tests/                      # Automated unit and integration test suite
+â”‚   â”œâ”€â”€ build.test.js           # Build integrity and line-count constraint validation
+â”‚   â”œâ”€â”€ calculator.test.js      # Material estimation formula verification
+â”‚   â”œâ”€â”€ coupons.test.js         # Coupon discount logic and boundary tests
+â”‚   â”œâ”€â”€ i18n.test.js            # Bilingual key parity and placeholder integrity
+â”‚   â”œâ”€â”€ pricing.test.js         # Catalog pricing and GST reverse-tax calculations
+â”‚   â””â”€â”€ utils.test.js           # Currency formatting, sanitization, and security
+â”œâ”€â”€ capacitor.config.json       # Capacitor cross-platform shell configuration
+â”œâ”€â”€ index.html                  # Assembled production web entry point
+â”œâ”€â”€ manifest.json               # Progressive Web App manifest
+â”œâ”€â”€ package.json                # Project dependencies, scripts, and engine specs
+â””â”€â”€ sw.js                       # Offline caching service worker
 ```
 
 ---
@@ -168,10 +172,10 @@ The navbar is `position: sticky` with a fixed 64px inner height; `html { scroll-
 - `Platform.getPlatform()`: Returns `'android'`, `'ios'`, or `'web'`.
 - `Platform.init()`: Sets platform classes (`is-native`, `platform-android`, `platform-ios`), initializes StatusBar color and style, hides native SplashScreen, and binds hardware back-button listener.
 - **Hardware Back Button Handling:** Automatically intercepts Android back presses. If a modal or drawer is open (`checkoutModal`, `productModal`, `profileModal`, `authModal`, `cartDrawer`, etc.), it dismisses the topmost modal instead of exiting the application.
-- `Platform.share({ title, text, url })`: Native Capacitor Share plugin → Web Share API → Clipboard fallback.
+- `Platform.share({ title, text, url })`: Native Capacitor Share plugin â†’ Web Share API â†’ Clipboard fallback.
 - `Platform.haptic(type)`: Subtle haptic vibration for button taps and action confirmations on mobile devices.
 - `Platform.openExternal(url)`: Native In-App Browser popover on Android/iOS; clean `target="_blank"` on desktop.
-- `Platform.setTheme(theme)` / `Platform.toggleTheme()`: **Legacy API** — retained for backward compatibility (typed in `src/types/index.d.ts`) but no customer-facing control calls it since dark mode was retired; `Platform.init()` always pins the light theme.
+- `Platform.setTheme(theme)` / `Platform.toggleTheme()`: **Legacy API** â€” retained for backward compatibility (typed in `src/types/index.d.ts`) but no customer-facing control calls it since dark mode was retired; `Platform.init()` always pins the light theme.
 
 ---
 
@@ -271,4 +275,5 @@ All tests run with Node's native test runner (`node --test tests/`):
 - **Safe Area Insets:** CSS variables `--sat` and `--sab` protect content against iPhone notches, dynamic islands, and Android gesture navigation bars.
 
 ---
-© Gurukripa Bricks Industry. All rights reserved.
+Â© Gurukripa Bricks Industry. All rights reserved.
+

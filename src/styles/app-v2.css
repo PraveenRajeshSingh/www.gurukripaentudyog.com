@@ -9901,3 +9901,42 @@ body .rfq-draft-actions .btn{flex:1 1 120px}
 body .rfq-draft-status{min-height:1.2em;margin:0 0 8px;color:var(--v2-muted);font-size:.74rem}
 body .rfq-api-note{margin:10px 0 0;color:var(--v2-muted);font-size:.72rem;line-height:1.55}
 body .rfq-context-note{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f4f7fa;border:1px solid var(--v2-line);color:var(--v2-ink-2);font-size:.8rem;line-height:1.5}
+
+/* PROCESS / QUALITY + FINAL CTA (page-format transformation) */
+body .process-sec { background: #fff; }
+body .process-layout { display:grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:start; }
+body .process-intro .sec-sub { max-width: 58ch; }
+body .process-proof { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0 0; }
+body .process-proof-item { padding:16px; border:1px solid var(--v2-line); border-radius:16px; background:var(--v2-bg-2); }
+body .process-proof-item strong { display:block; color:var(--v2-ink); font-family:var(--display); font-size:1rem; font-weight:800; }
+body .process-proof-item span { display:block; margin-top:4px; color:var(--v2-muted); font-size:.76rem; line-height:1.55; }
+body .process-cta { margin-top:18px; }
+body .process-timeline { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+body .process-step { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; padding:20px; border:1px solid var(--v2-line); border-radius:20px; background:linear-gradient(180deg,#fff 0%, #fbfcfd 100%); box-shadow:var(--v2-shadow-sm); }
+body .process-step__num { min-width:46px; color:var(--v2-brand); font-family:var(--display); font-size:1rem; font-weight:800; letter-spacing:.04em; }
+body .process-step__body h3 { margin:0; color:var(--v2-ink); font-family:var(--display); font-size:1rem; font-weight:800; line-height:1.3; }
+body .process-step__body p { margin:8px 0 0; color:var(--v2-muted); font-size:.84rem; line-height:1.72; }
+
+body .final-cta-sec { padding-top: 24px; padding-bottom: 24px; background: var(--v2-bg); }
+body .final-cta { display:grid; grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr); gap:24px; align-items:stretch; padding:clamp(24px,4vw,42px); border-radius:28px; background:linear-gradient(135deg, #13283d 0%, #1a3a57 55%, #18324a 100%); color:#fff; box-shadow:var(--v2-shadow-lg); overflow:hidden; position:relative; }
+body .final-cta::after { content:''; position:absolute; right:-80px; top:-80px; width:260px; height:260px; border-radius:50%; background:rgba(240,120,39,.16); pointer-events:none; }
+body .final-cta__tag { color:#f6b27a; }
+body .final-cta__title { color:#fff; margin-bottom:14px; max-width: 760px; }
+body .final-cta__title em { color:#f6b27a; font-style:italic; }
+body .final-cta__desc { margin:0; max-width: 700px; color:rgba(255,255,255,.82); font-size:1rem; line-height:1.8; }
+body .final-cta__actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+body .final-cta__btn-light { border-color:rgba(255,255,255,.28); color:#fff; background:rgba(255,255,255,.04); }
+body .final-cta__btn-light:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.42); color:#fff; }
+body .final-cta__panel { position:relative; z-index:1; padding:24px; border:1px solid rgba(255,255,255,.14); border-radius:22px; background:rgba(255,255,255,.06); backdrop-filter: blur(6px); }
+body .final-cta__panel-title { margin:0 0 14px; color:#fff; font-family:var(--display); font-size:1rem; font-weight:800; }
+body .final-cta__list { margin:0; padding-left:18px; color:rgba(255,255,255,.86); display:grid; gap:10px; line-height:1.6; font-size:.9rem; }
+body .final-cta__meta { display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); color:rgba(255,255,255,.72); font-size:.76rem; font-weight:700; }
+
+@media (max-width: 980px) {
+  body .process-layout, body .final-cta { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body .process-proof { grid-template-columns: 1fr; }
+  body .process-step { padding:16px; }
+  body .final-cta__actions .btn { width:100%; }
+}

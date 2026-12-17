@@ -99,9 +99,9 @@
                     <div class="rfq-panel" data-rfq-step="4">
                     <div class="rfq-review" id="rfqReviewBox" aria-live="polite"></div>
                     <div class="rfq-trust" aria-label="RFQ assurances">
-                        <span>Verified kiln response</span>
-                        <span>No fake online payment</span>
-                        <span>Rate confirmed by call/WhatsApp</span>
+                        <span data-i18n="bulk.trust1">Verified kiln response</span>
+                        <span data-i18n="bulk.trust2">No fake online payment</span>
+                        <span data-i18n="bulk.trust3">Rate confirmed by call/WhatsApp</span>
                     </div>
                     <div class="rfq-actions"><button type="button" class="btn btn-outline" onclick="rfqStepPrev(4)" data-i18n="bulk.back">Back</button></div>
 
@@ -111,10 +111,11 @@
                     <button type="submit" class="auth-submit btn-full" id="rfqSubmitBtn" style="margin-bottom:8px" data-i18n="bulk.submit">Submit Bulk RFQ Quotation Request</button>
                     <button type="button" class="btn btn-full" style="background:#16a34a;color:#fff;font-weight:700;border:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r-md);margin-bottom:8px" onclick="sendBulkQuoteViaWhatsApp()" data-i18n="bulk.whatsapp">WhatsApp Inquiry</button>
                     <div class="rfq-draft-actions">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftSave()">Save draft</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftLoad() && (showToast('Draft loaded on this device.','success'), rfqRenderReview())">Load draft</button>
-                        <button type="button" class="btn btn-ghost btn-sm" onclick="rfqDraftClear()">Clear draft</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftSave()" data-i18n="bulk.saveDraft">Save draft</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftLoad() && (showToast((typeof t==='function'?t('rfq.draftLoaded'):'Draft loaded on this device.'),'success'), rfqRenderReview())" data-i18n="bulk.loadDraft">Load draft</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="rfqDraftClear()" data-i18n="bulk.clearDraft">Clear draft</button>
                     </div>
-                    <p class="rfq-api-note">Draft is saved only on this device. Server-side RFQ tracking/assignment needs backend API.</p>
+                    <p class="rfq-api-note" data-i18n="bulk.draftNote">Draft is saved only on this device. Server-side RFQ tracking/assignment needs backend API.</p>
                     </div>
                 </form>
+

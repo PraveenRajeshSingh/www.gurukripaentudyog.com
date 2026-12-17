@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * build.js â€” Assemble root index.html from src/pages/index.src.html + partials.
+ * build.js Ã¢â‚¬â€ Assemble root index.html from src/pages/index.src.html + partials.
  *
  * Design goals:
  *   - Zero runtime cost: the served index.html remains a single HTTP response.
@@ -50,4 +50,5 @@ function main() {
 }
 
 main();
+
 
