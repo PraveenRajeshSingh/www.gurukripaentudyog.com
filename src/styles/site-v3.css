@@ -410,3 +410,14 @@ input,select,textarea,button{max-width:100%;}
 @media (min-width:1100px){.cap-grid{grid-template-columns:1.2fr repeat(3,minmax(0,1fr)) !important;}}
 .footer-main{padding-top:48px;}
 .footer-brand-desc{max-width:38ch;}
+
+
+/* scroll-lock recovery */
+body:not(.overlay-open){overflow-y:auto !important; position:static !important; top:auto !important; width:auto !important;}
+html,body{overscroll-behavior-y:auto;}
+
+/* nav more */
+.nav-more-menu[hidden]{display:none !important;}
+.nav-more.open .nav-more-menu{display:block !important;}
+.nav-more.open .nav-more-btn{color:var(--v3-ink); background:rgba(20,43,69,.05);}
+img.img-fallback{object-fit:contain !important; background:#eef2f6 !important;}

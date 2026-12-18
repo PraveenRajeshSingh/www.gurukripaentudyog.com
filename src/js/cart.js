@@ -142,7 +142,7 @@ function renderCartItems() {
     if (list) {
         list.innerHTML = cart.map(item => `
             <div class="cart-item">
-              <div class="cart-item-img"><img src="${item.img}" alt="${sanitizeHTML(item.name)}"></div>
+              <div class="cart-item-img"><img src="${item.img}" alt="${sanitizeHTML(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23eef2f6%22/%3E%3Ctext x=%2260%22 y=%2264%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%236b7a87%22%3ENo image%3C/text%3E%3C/svg%3E';"></div>
               <div class="cart-item-info">
                 <div class="cart-item-name">${sanitizeHTML(item.name)}</div>
                 <div class="cart-item-price">${formatINR(item.price * item.qty)} <span style="font-size:.72rem;color:var(--ink-3)">(₹${item.price}/${item.unit || 'pc'})</span></div>

@@ -40,6 +40,8 @@ function safeRun(label, fn) {
 
 // Main Bootstrap & Initialization
 document.addEventListener('DOMContentLoaded', () => {
+    try { if (typeof initNavMoreMenu === 'function') initNavMoreMenu(); } catch (_) {}
+    try { if (typeof initImageFallbacks === 'function') initImageFallbacks(); } catch (_) {}
     const steps = {
         'setLang': () => setLang((typeof getPreferredLang==='function'?getPreferredLang():((localStorage.getItem('gb_lang')==='hi'||localStorage.getItem('gb_lang')==='en')?localStorage.getItem('gb_lang'):'en')), { silent: true, render: false }),
         'renderProducts': () => renderProducts(),
