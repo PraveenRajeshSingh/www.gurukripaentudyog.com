@@ -9,7 +9,7 @@
                 <h2 id="wishlistDrawerTitle" data-i18n="wishlist.title">My Wishlist</h2>
                 <span class="cart-head-count" id="wishlistHeadCount">0 items</span>
             </div>
-            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close wishlist">
+            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close wishlist" data-i18n-aria-label="wishlist.close">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -24,7 +24,7 @@
                 <p data-i18n="wishlist.emptyText">Save bricks you love by tapping the heart on any product card.</p>
                 <button type="button" class="btn btn-primary btn-sm cart-empty-cta" onclick="closeWishlistDrawer();scrollToSection('products')" data-i18n="wishlist.browse">Browse Products</button>
             </div>
-            <div id="wishlistItemsList" hidden></div>
+            <div id="wishlistItemsList" hidden aria-live="polite"></div>
         </div>
         <div class="cart-footer" id="wishlistFooter" hidden>
             <button type="button" class="cart-checkout-btn" onclick="moveAllWishlistToCart()">

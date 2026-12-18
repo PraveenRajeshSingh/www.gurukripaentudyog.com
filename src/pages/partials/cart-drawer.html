@@ -45,17 +45,17 @@
                 <p data-i18n="cart.emptyText">Add Grade-A bricks to calculate project cost and delivery.</p>
                 <button type="button" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart();scrollToSection('products')" data-i18n="cart.browse">Browse Products</button>
             </div>
-            <div id="cartItemsList" style="display:none"></div>
+            <div id="cartItemsList" style="display:none" aria-live="polite" aria-label="Cart items"></div>
             <!-- Coupon -->
             <div id="cartCouponSection" style="display:none;margin-top:16px">
                 <div class="cart-coupon">
                     <input type="text" class="cart-coupon-input" id="couponInput" data-i18n="cart.couponPh" placeholder="Enter coupon code (e.g. GURU10)">
                     <button type="button" class="cart-coupon-btn" onclick="applyCoupon()" data-i18n="cart.apply">Apply</button>
                 </div>
-                <div id="couponMsg" class="cart-coupon-msg"></div>
+                <div id="couponMsg" class="cart-coupon-msg" aria-live="polite"></div>
             </div>
             <!-- Bill -->
-            <div class="cart-bill hidden" id="cartBill">
+            <section class="cart-bill hidden" id="cartBill" aria-label="Bill summary">
                 <div class="cart-bill-title" data-i18n="cart.billSummary">Bill Summary</div>
                 <div class="bill-row"><span data-i18n="cart.subtotal">Item Subtotal</span><span id="cartSubtotal">₹0</span></div>
                 <div class="bill-row"><span data-i18n="cart.delivery">Delivery Charge</span><span class="free" id="cartDeliveryFee">FREE</span></div>

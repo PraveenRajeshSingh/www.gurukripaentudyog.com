@@ -8,12 +8,12 @@
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closeGstInvoice()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
-            <div class="modal-body" style="padding:0;max-height:75vh;overflow-y:auto">
+            <div class="modal-body gst-invoice-body" style="padding:0;max-height:75vh;overflow-y:auto">
                 <div class="gst-invoice-paper" id="gstInvoicePrintArea">
                     <!-- Dynamic GST Invoice Content -->
                 </div>
             </div>
-            <div style="padding:12px 20px;background:var(--bg-subtle);border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+            <div class="gst-modal-foot">
                 <button type="button" class="btn btn-outline btn-sm" onclick="closeGstInvoice()">Close</button>
                 <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
             </div>

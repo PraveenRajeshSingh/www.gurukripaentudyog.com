@@ -41,7 +41,7 @@ function safeRun(label, fn) {
 // Main Bootstrap & Initialization
 document.addEventListener('DOMContentLoaded', () => {
     const steps = {
-        'setLang': () => setLang(currentLang, { silent: true, render: false }),
+        'setLang': () => setLang((typeof getPreferredLang==='function'?getPreferredLang():((localStorage.getItem('gb_lang')==='hi'||localStorage.getItem('gb_lang')==='en')?localStorage.getItem('gb_lang'):'en')), { silent: true, render: false }),
         'renderProducts': () => renderProducts(),
         'updateCartUI': () => updateCartUI(),
         'updateWishlistBadges': () => { if (typeof updateWishlistBadges === 'function') updateWishlistBadges(); },
@@ -476,3 +476,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+// Global search overlay (local index only; no backend search API)
+const GB_SEARCH_INDEX = [
+  { title: 'Products & Brick Grades', text: '2 Number, Awwal, brick grades, rates', action: function(){ scrollToSection('products'); }, type: 'Section' },
+  { title: 'Brick Calculator', text: 'estimate quantity, wall, room, trolley, cost', action: function(){ scrollToSection('calculator'); }, type: 'Tool' },
+  { title: 'Request a Quote', text: 'RFQ, bulk order, enquiry, project quote', action: function(){ openBulkQuoteModal(); }, type: 'Action' },
+  { title: 'Contact & Directions', text: 'phone, WhatsApp, address, Newada Jalalpur Jaunpur, map', action: function(){ scrollToSection('contact'); }, type: 'Section' },
+  { title: 'Quality & Process', text: 'kiln firing, sorting, dispatch, quality checks', action: function(){ scrollToSection('quality-process'); }, type: 'Section' },
+  { title: 'Factory Gallery', text: 'kiln photos, factory, infrastructure', action: function(){ scrollToSection('gallery'); }, type: 'Section' },
+  { title: 'About Gurukripa', text: 'since 1998, Newada kiln, manufacturer, Jaunpur', action: function(){ scrollToSection('about'); }, type: 'Section' },
+  { title: 'Privacy / Terms / Shipping', text: 'policy, legal, shipping, terms', action: function(){ openLegalModal('privacy'); }, type: 'Policy' }
+];
+function openSearchOverlay(prefill) {
+  var m = document.getElementById('searchOverlay'); if (!m) return;
+  if (m.classList.contains('open')) {
+    var inputOpen = document.getElementById('globalSearchInput');
+    if (inputOpen) { if (typeof prefill === 'string') inputOpen.value = prefill; inputOpen.focus(); runGlobalSearch(inputOpen.value); }
+    return;
+  }
+  m.classList.add('open'); m.setAttribute('aria-hidden','false');
+  if (typeof overlayLock === 'function') overlayLock(); else document.body.classList.add('modal-open');
+  var input = document.getElementById('globalSearchInput');
+  renderGlobalSearchSuggestions();
+  if (input) { input.value = prefill || ''; setTimeout(function(){ input.focus(); }, 50); runGlobalSearch(input.value); }
+}
+function closeSearchOverlay() {
+  var m = document.getElementById('searchOverlay'); if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+  if (typeof overlayUnlock === 'function') overlayUnlock();
+  else if (!document.querySelector('.modal-overlay.open,.cart-overlay.open')) document.body.classList.remove('modal-open');
+}
+function clearGlobalSearch(){ var i=document.getElementById('globalSearchInput'); if(i){i.value=''; i.focus(); runGlobalSearch(''); } }
+function renderGlobalSearchSuggestions(){
+  var el=document.getElementById('globalSearchSuggestions'); if(!el) return;
+  var quick=['2 Number','Awwal','Calculator','Quote','Contact','Quality'];
+  el.innerHTML = '<div class="search-overlay__label">Quick links</div><div class="search-overlay__chips">' + quick.map(function(q){ return '<button type="button" class="search-chip" data-q="'+q+'">'+q+'</button>'; }).join('') + '</div>';
+  el.querySelectorAll('[data-q]').forEach(function(btn){ btn.addEventListener('click', function(){ var i=document.getElementById('globalSearchInput'); if(i){ i.value=btn.getAttribute('data-q'); runGlobalSearch(i.value); } }); });
+}
+function runGlobalSearch(q){
+  var el=document.getElementById('globalSearchResults'); if(!el) return;
+  var query=(q||'').trim().toLowerCase();
+  var products = (window.products||[]).filter(function(p){ return !query || [p.name,p.hindi,p.category,p.description,p.size].join(' ').toLowerCase().indexOf(query) !== -1; }).slice(0,5);
+  var pages = GB_SEARCH_INDEX.filter(function(x){ return !query || (x.title+' '+x.text).toLowerCase().indexOf(query) !== -1; }).slice(0,6);
+  if(!query){ el.innerHTML = '<p class="search-overlay__empty">Type to search products, tools, company info, and contact options.</p>'; return; }
+  var html='';
+  if(products.length){ html += '<div class="search-overlay__group"><div class="search-overlay__label">Products</div>' + products.map(function(p){ return '<button type="button" class="search-result" data-product-id="'+p.id+'"><span class="search-result__title">'+p.name+'</span><span class="search-result__meta">'+(p.hindi||'')+(p.size?(' • '+p.size):'')+'</span></button>'; }).join('') + '</div>'; }
+  if(pages.length){ html += '<div class="search-overlay__group"><div class="search-overlay__label">Pages & actions</div>' + pages.map(function(p,i){ return '<button type="button" class="search-result" data-search-action="'+i+'"><span class="search-result__title">'+p.title+'</span><span class="search-result__meta">'+p.type+'</span></button>'; }).join('') + '</div>'; }
+  if(!html){ html = '<div class="search-overlay__empty"><strong>No results found.</strong><p>Try searching for a brick name, calculator, quote, contact, or quality.</p></div>'; }
+  el.innerHTML = html;
+  el.querySelectorAll('[data-product-id]').forEach(function(btn){ btn.addEventListener('click', function(){ var id=btn.getAttribute('data-product-id'); closeSearchOverlay(); scrollToSection('products'); setTimeout(function(){ if(typeof openProductDetail==='function') openProductDetail(id); },250); }); });
+  el.querySelectorAll('[data-search-action]').forEach(function(btn){ btn.addEventListener('click', function(){ var item=pages[Number(btn.getAttribute('data-search-action'))]; if(item){ closeSearchOverlay(); item.action(); } }); });
+}
+document.addEventListener('input', function(e){ if(e.target && e.target.id==='globalSearchInput') runGlobalSearch(e.target.value); });
+document.addEventListener('keydown', function(e){
+  const key = String(e.key || '').toLowerCase();
+  if((e.ctrlKey||e.metaKey) && key==='k'){
+    const tag = ((e.target && e.target.tagName) || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && !(e.target && e.target.isContentEditable)) {
+      e.preventDefault();
+      openSearchOverlay('');
+    }
+  }
+});
+window.openSearchOverlay = openSearchOverlay;
+window.closeSearchOverlay = closeSearchOverlay;
+window.clearGlobalSearch = clearGlobalSearch;
+window.runGlobalSearch = runGlobalSearch;

@@ -299,6 +299,24 @@ function toggleDrawer(options = {}) {
     }
 }
 
+let currentLang = 'en';
+
+function getPreferredLang() {
+    try {
+        const saved = localStorage.getItem('gb_lang');
+        if (saved === 'en' || saved === 'hi') return saved;
+    } catch (_) { /* ignore */ }
+    const doc = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    if (doc.startsWith('hi')) return 'hi';
+    return 'en';
+}
+
+window.getPreferredLang = getPreferredLang;
+window.toggleLang = toggleLang;
+function toggleLang() {
+    setLang(currentLang === 'hi' ? 'en' : 'hi');
+}
+
 function refreshDrawerLanguage() {
     const drawer = document.getElementById('mobileDrawer');
     if (drawer && typeof applyTranslations === 'function') applyTranslations(drawer);
@@ -679,7 +697,7 @@ function translationVars(el) {
  */
 function applyTranslations(root) {
     const scope = root && root.querySelectorAll ? root : document;
-    const selector = '[data-i18n],[data-i18n-aria-label],[data-i18n-title]';
+    const selector = '[data-i18n],[data-i18n-aria-label],[data-i18n-title],[data-i18n-placeholder]';
     const nodes = [];
     if (scope.matches?.(selector)) nodes.push(scope);
     scope.querySelectorAll?.(selector).forEach(el => nodes.push(el));
@@ -716,6 +734,7 @@ function applyTranslations(root) {
     });
 }
 
+window.setLang = setLang;
 function setLang(lang, options = {}) {
     // Guard: only 'en' or 'hi'. Bootstrap can suppress the toast and defer
     // rendering to its own isolated init step.
@@ -848,6 +867,7 @@ const OVERLAY_STACK = [
     ['authModal',        () => typeof closeAuth           === 'function' && closeAuth()],
     ['trackerModal',     () => typeof closeTrackerModal   === 'function' && closeTrackerModal()],
     ['notificationCenterModal', () => typeof closeNotificationCenter === 'function' && closeNotificationCenter()],
+    ['searchOverlay', () => typeof closeSearchOverlay === 'function' && closeSearchOverlay()],
     ['wishlistDrawer',   () => typeof closeWishlistDrawer === 'function' && closeWishlistDrawer()],
     ['cartDrawer',       () => typeof closeCart           === 'function' && closeCart()],
     ['mobileDrawer',     () => typeof toggleDrawer        === 'function' && toggleDrawer()]

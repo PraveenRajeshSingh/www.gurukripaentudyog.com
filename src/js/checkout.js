@@ -179,14 +179,42 @@ function buildCheckoutSummary() {
 
 // Called by the form submit and by the sticky footer button, so the event is
 // optional — the checks are the same either way.
+function showCheckoutStep1Error(msg) {
+    const el = document.getElementById('checkoutStep1Error');
+    if (el) el.textContent = msg || '';
+}
 function goToPayment(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
-    const name = document.getElementById('coName')?.value.trim();
-    const phone = document.getElementById('coPhone')?.value.trim();
-    const address = document.getElementById('coAddress')?.value.trim();
+    const name = (document.getElementById('coName')?.value || '').trim();
+    const phone = (document.getElementById('coPhone')?.value || '').trim().replace(/\D/g, '');
+    const address = (document.getElementById('coAddress')?.value || '').trim();
+    const pin = (document.getElementById('coPincode')?.value || '').trim();
+    const phoneInput = document.getElementById('coPhone');
+    const pinInput = document.getElementById('coPincode');
+    showCheckoutStep1Error('');
+    phoneInput?.classList.remove('error');
+    pinInput?.classList.remove('error');
 
     if (!name || !phone || !address) {
-        showToast(t('checkout.fillFields'), 'error');
+        const msg = t('checkout.fillFields') || 'Please fill required fields.';
+        showCheckoutStep1Error(msg);
+        showToast(msg, 'error');
+        return;
+    }
+    if (phone.length !== 10) {
+        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? '????? 10 ????? ?? ?????? ???? ???? ?????' : 'Please enter a valid 10-digit mobile number.';
+        phoneInput?.classList.add('error');
+        phoneInput?.focus();
+        showCheckoutStep1Error(msg);
+        showToast(msg, 'error');
+        return;
+    }
+    if (pin && !/^\d{6}$/.test(pin)) {
+        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? '????? 6 ????? ?? ?????? ???? ?????' : 'Please enter a valid 6-digit pincode.';
+        pinInput?.classList.add('error');
+        pinInput?.focus();
+        showCheckoutStep1Error(msg);
+        showToast(msg, 'error');
         return;
     }
 

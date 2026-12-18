@@ -181,6 +181,7 @@
     <!-- App V2: final full-page storefront layer (nav, hero, catalog, editorial,
          tools, trust, contact, sheets). Owns the visual design end-to-end. -->
     <link rel="stylesheet" href="src/styles/app-v2.css">
+    <link rel="stylesheet" href="src/styles/site-v3.css">
 </head>
 
 <body>
@@ -190,6 +191,29 @@
     <!-- Toast Container -->
     <div id="toast-container"></div>
 
+\n    <!-- SEARCH OVERLAY -->
+    <div class="modal-overlay search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true" onclick="if(event.target===this)closeSearchOverlay()">
+        <div class="search-overlay__panel" role="document">
+            <div class="search-overlay__head">
+                <div>
+                    <p class="search-overlay__eyebrow" data-i18n="search.eyebrow">Search the site</p>
+                    <h2 class="search-overlay__title" data-i18n="search.title">Find products, pages, and answers</h2>
+                </div>
+                <button type="button" class="modal-close-btn" onclick="closeSearchOverlay()" aria-label="Close search">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="search-overlay__input-wrap">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="globalSearchInput" class="search-overlay__input" type="search" placeholder="Search bricks, calculator, contact, quality..." autocomplete="off" aria-label="Search site">
+                <button type="button" class="search-overlay__clear" id="globalSearchClear" onclick="clearGlobalSearch()" aria-label="Clear search">Clear</button>
+            </div>
+            <div class="search-overlay__body">
+                <div class="search-overlay__suggestions" id="globalSearchSuggestions" aria-label="Quick links"></div>
+                <div class="search-overlay__results" id="globalSearchResults" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- LIGHTBOX (bottom-left WhatsApp float merged into bottom-right speed-dial FAB) -->
     <div class="lb-overlay" id="lb" onclick="lbClose(event)">
@@ -233,7 +257,17 @@
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
     <!-- ━━━━━━━━━━━━━━━━━ GLOBAL WEB HEADER & NAVBAR ━━━━━━━━━━━━━━━━━ -->
-    <header class="nav" role="banner">
+    <header class="nav nav-v3" role="banner">
+        <div class="nav-utility">
+            <div class="container nav-utility__inner">
+                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply ? Jaunpur, UP</span></p>
+                <div class="nav-utility__actions">
+                    <a href="tel:+919198923230" class="nav-utility__link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>+91 91989 23230</a>
+                    <span class="nav-utility__sep" aria-hidden="true"></span>
+                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon?Sat | 8:00 AM ? 6:00 PM</span>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <div class="nav-inner">
                 <a href="#home" class="nav-brand" onclick="setActiveNav(this)" aria-label="Gurukripa Ent Udyog Home">
@@ -241,8 +275,8 @@
                         <img src="src/assets/images/logo-new.svg" alt="Gurukripa Ent Udyog logo" width="40" height="40">
                     </div>
                     <div class="nav-brand-text">
-                        Gurukripa Ent Udyog
-                        <small>Brick Manufacturing &amp; Supply</small>
+                        <span class="nav-brand-name">Gurukripa <em>Ent Udyog</em></span>
+                        <small data-i18n="brand.tagline">Premium brick manufacturing & supply</small>
                     </div>
                 </a>
 
@@ -253,7 +287,7 @@
                         <circle cx="11" cy="11" r="8" />
                         <path d="M21 21l-4.35-4.35" />
                     </svg>
-                    <input type="search" class="nav-search-input" placeholder="Search bricks, prices... (Ctrl+K)" id="navSearch"
+                    <input type="search" class="nav-search-input" placeholder="Search bricks, prices... (Ctrl+K)" id="navSearch" onclick="openSearchOverlay(this.value)" onfocus="openSearchOverlay(this.value)" readOnly
                         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions"
                         autocomplete="off" data-i18n="search.placeholder" aria-label="Search brick products, grades, and prices">
                     <button id="voiceSearchBtn" type="button" class="nav-voice-btn"
@@ -276,8 +310,10 @@
                 <!-- Primary Desktop Navigation -->
                 <nav class="nav-links" aria-label="Primary">
                     <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
+                    
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
-                    <a href="#about" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.about">About</a>
+                    <a href="#quality-process" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.quality">Quality</a>
+                    <a href="#quality-process" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.quality">Quality</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
                     <div class="nav-more" id="navMoreWrap">
                         <button type="button" class="nav-link nav-more-btn" id="navMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="navMoreMenu">
@@ -296,7 +332,10 @@
 
                 <!-- Actions -->
                 <div class="nav-actions">
-                    <button type="button" class="nav-icon-btn nav-search-toggle" id="mobileSearchToggle" aria-expanded="false" aria-controls="navSearch" aria-label="Search bricks" title="Search">
+                    <button type="button" class="nav-icon-btn nav-lang-btn" id="navLangToggle" onclick="toggleLang()" aria-label="Switch language" title="Switch language / भाषा बदलें">
+                        <span id="navLangLabel" class="nav-lang-label">हिंदी</span>
+                    </button>
+                    <button type="button" class="nav-icon-btn nav-search-toggle" id="mobileSearchToggle" aria-expanded="false" aria-controls="searchOverlay" aria-label="Search site" title="Search" onclick="openSearchOverlay()">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                     </button>
 
@@ -586,7 +625,11 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span data-i18n="nav.about">About</span>
             </a>
-            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="event.preventDefault();closeDrawerAndNavigate('contact', this)">
+            <a href="#quality-process" class="drawer-link drawer-primary-btn" style="--stagger-i:5" onclick="event.preventDefault();closeDrawerAndNavigate('quality-process', this)">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                <span data-i18n="nav.quality">Quality</span>
+            </a>
+            <a href="#contact" class="drawer-link drawer-primary-btn" style="--stagger-i:6" onclick="event.preventDefault();closeDrawerAndNavigate('contact', this)">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span data-i18n="nav.contact">Contact</span>
             </a>
@@ -706,7 +749,7 @@
                 <h1 class="hero-h1" data-i18n="hero.title">Quality Bricks.<br><em>Reliable Supply.</em></h1>
 
                 <p class="hero-lead" data-i18n="hero.subtitle">
-                    Wholesale Grade-A bricks for homes, commercial infrastructure &amp; contractor projects across Jaunpur, Varanasi &amp; Eastern UP.
+                    Direct kiln supply for homes, contractors, and local projects across Jaunpur and nearby areas.
                 </p>
 
                 <div class="hero-cta">
@@ -721,9 +764,9 @@
                     <span class="hero-trustline__item"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/></svg><span data-i18n="hero.trust3">Trusted local kiln</span></span>
                 </div>
                 <div class="hero-metrics" aria-label="Key facts">
-                    <div class="hero-metric"><strong>25+</strong><span data-i18n="hero.metricYears">Years of operation</span></div>
+                    <div class="hero-metric"><strong>1998</strong><span data-i18n="hero.metricYears">Established</span></div>
                     <div class="hero-metric"><strong>8</strong><span data-i18n="hero.metricGrades">Brick grades</span></div>
-                    <div class="hero-metric"><strong data-i18n="hero.metricDispatchValue">Same day</strong><span data-i18n="hero.metricDispatch">Local dispatch</span></div>
+                    <div class="hero-metric"><strong data-i18n="hero.metricDispatchValue">Local</strong><span data-i18n="hero.metricDispatch">Dispatch support</span></div>
                 </div>
             </div>
         </div>
@@ -745,7 +788,7 @@
                 <div class="about-copy ios-about-copy">
                     <span class="sec-tag" data-i18n="about.tag">Our Story</span>
                     <h2 class="sec-title about-title" data-i18n="about.title">Jaunpur's Most<br><em>Trusted</em> Brick Maker</h2>
-                    <p class="about-lead ios-dropcap" data-i18n="about.desc">Since 1998, Gurukripa Bricks Industry has been the backbone of construction across Jaunpur, Varanasi and all of UP. Founded by Prem Narayan Singh, we've grown from a small kiln to a full-scale premium brick manufacturer supplying customers across Eastern UP.</p>
+                    <p class="about-lead ios-dropcap" data-i18n="about.desc">Since 1998, Gurukripa Ent Udyog has supplied clay bricks from Newada, Jalalpur (Jaunpur). We focus on consistent grades, clear pricing, and practical dispatch coordination for homes, contractors, and local projects.</p>
                     <blockquote class="ios-about-quote" data-i18n="about.quote">“Consistency is not a final check. It is every batch, every brick, every load.”</blockquote>
                     <div class="about-features">
                         <div class="about-feat">
@@ -787,68 +830,6 @@
                     </div>
                     <a href="tel:+919198923230" class="btn btn-primary" data-i18n="about.talkToUs">Talk to Us Today</a>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CAPABILITIES / INDUSTRY SHOWCASE -->
-    <section class="sec capabilities-sec" id="capabilities" aria-labelledby="capabilitiesTitle">
-        <div class="container">
-            <div class="catalog-head capabilities-head">
-                <div class="catalog-head-copy">
-                    <span class="sec-tag" data-i18n="cap.tag">Built for real projects</span>
-                    <h2 class="sec-title" id="capabilitiesTitle" data-i18n="cap.title">Brick supply, planned for the way sites actually work</h2>
-                    <p class="sec-sub" data-i18n="cap.desc">From home construction to bulk site orders, Gurukripa supports buyers with verified kiln products, practical guidance, and direct dispatch coordination from Jaunpur.</p>
-                </div>
-                <div class="catalog-head-facts capabilities-facts" aria-label="Service highlights">
-                    <div class="catalog-fact"><strong data-i18n="cap.fact1Value">Direct</strong><span data-i18n="cap.fact1">Kiln supply</span></div>
-                    <div class="catalog-fact"><strong data-i18n="cap.fact2Value">Project</strong><span data-i18n="cap.fact2">RFQ support</span></div>
-                    <div class="catalog-fact"><strong data-i18n="cap.fact3Value">Local</strong><span data-i18n="cap.fact3">Dispatch planning</span></div>
-                </div>
-            </div>
-
-            <div class="cap-grid">
-                <article class="cap-card cap-card--primary">
-                    <p class="cap-eyebrow" data-i18n="cap.primaryEyebrow">Core capability</p>
-                    <h3 class="cap-title" data-i18n="cap.primaryTitle">Reliable clay brick manufacturing for Eastern UP construction</h3>
-                    <p class="cap-text" data-i18n="cap.primaryText">We manufacture and supply red clay bricks with practical grade options for walls, homes, boundary work, and commercial construction. Every enquiry is handled with real product availability and dispatch guidance.</p>
-                    <div class="cap-pills" aria-label="Capabilities">
-                        <span class="cap-pill" data-i18n="cap.pill1">Grade-based selection</span>
-                        <span class="cap-pill" data-i18n="cap.pill2">Bulk order planning</span>
-                        <span class="cap-pill" data-i18n="cap.pill3">Site delivery coordination</span>
-                        <span class="cap-pill" data-i18n="cap.pill4">WhatsApp/phone support</span>
-                    </div>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card1Title">Residential builds</h3>
-                    <p class="cap-card-text" data-i18n="cap.card1Text">Brick guidance for houses, rooms, boundary walls and repair work with quantity estimation support.</p>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M6 21V7l6-4 6 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card2Title">Commercial & site supply</h3>
-                    <p class="cap-card-text" data-i18n="cap.card2Text">Bulk quotations for contractors and project sites with grade, quantity and delivery details captured clearly.</p>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card3Title">Dispatch coordination</h3>
-                    <p class="cap-card-text" data-i18n="cap.card3Text">Delivery planning based on location, road access and unloading needs discussed before dispatch.</p>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-5"/><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card4Title">Quality-first handling</h3>
-                    <p class="cap-card-text" data-i18n="cap.card4Text">Clear product grades, visible specs, and honest rate confirmation before final order booking.</p>
-                </article>
-            </div>
-
-            <div class="cap-process" aria-label="How ordering works">
-                <div class="cap-process-step"><span class="cap-step-num">01</span><div><strong data-i18n="cap.step1Title">Choose product</strong><p data-i18n="cap.step1Text">Browse grades, compare options, or use the estimator.</p></div></div>
-                <div class="cap-process-step"><span class="cap-step-num">02</span><div><strong data-i18n="cap.step2Title">Share requirement</strong><p data-i18n="cap.step2Text">Send quantity, site location and preferred brick type.</p></div></div>
-                <div class="cap-process-step"><span class="cap-step-num">03</span><div><strong data-i18n="cap.step3Title">Confirm rate & dispatch</strong><p data-i18n="cap.step3Text">We confirm availability, rate and delivery plan by call/WhatsApp.</p></div></div>
             </div>
         </div>
     </section>
@@ -966,64 +947,52 @@
 
     </section>
 
-    <!-- ━━━━━━━━━━━━━━━━━ WHY GURUKRIPA ━━━━━━━━━━━━━━━━━ -->
-    <section class="sec why-sec" id="why-gurukripa" aria-labelledby="whyTitle">
+    <!-- CAPABILITIES / USE CASES -->
+    <section class="sec capabilities-sec" id="capabilities" aria-labelledby="capabilitiesTitle">
         <div class="container">
-            <div class="why-layout">
-                <header class="why-intro">
-                    <span class="sec-tag" data-i18n="why.tag">Why Gurukripa</span>
-                    <h2 class="sec-title" id="whyTitle" data-i18n="why.title">A kiln you can<br><em>build on.</em></h2>
-                    <p class="sec-sub" data-i18n="why.desc">No dealers, no guesswork. Order straight from the Newada kiln and get the same grade, the same size, and the same rate on every load.</p>
-                    <a class="why-link" href="#about">
-                        <span data-i18n="why.link">Meet the kiln</span>
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </header>
-
-                <div class="why-grid">
-                    <article class="why-card">
-                        <span class="why-num" aria-hidden="true">01</span>
-                        <div class="why-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 15.4 6.8 18.2l1-5.8L3.5 8.2l5.9-.9z"/></svg>
-                        </div>
-                        <h3 data-i18n="why.card1Title">Inspected before dispatch</h3>
-                        <p data-i18n="why.card1Desc">Uniform dimensions, clean edges and a Grade-A firing check on every batch.</p>
-                    </article>
-
-                    <article class="why-card">
-                        <span class="why-num" aria-hidden="true">02</span>
-                        <div class="why-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="14" height="11" rx="1.5"/><path d="M15 10h4l4 4v3h-8"/><circle cx="5.5" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/></svg>
-                        </div>
-                        <h3 data-i18n="why.card2Title">Same-day local dispatch</h3>
-                        <p data-i18n="why.card2Desc">Morning orders leave the yard the same day across Jaunpur district.</p>
-                    </article>
-
-                    <article class="why-card">
-                        <span class="why-num" aria-hidden="true">03</span>
-                        <div class="why-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                        </div>
-                        <h3 data-i18n="why.card3Title">Direct kiln pricing</h3>
-                        <p data-i18n="why.card3Desc">Clear per-piece and 4,000-brick trolley rates, with bulk slabs published up front.</p>
-                    </article>
-
-                    <article class="why-card">
-                        <span class="why-num" aria-hidden="true">04</span>
-                        <div class="why-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l6-4 6 4v13"/><path d="M15 21V11l6 3v7"/><line x1="1" y1="21" x2="23" y2="21"/></svg>
-                        </div>
-                        <h3 data-i18n="why.card4Title">Capacity for real projects</h3>
-                        <p data-i18n="why.card4Desc">From a boundary wall to a commercial slab, plan quantity with the built-in estimator.</p>
-                    </article>
+            <div class="catalog-head capabilities-head">
+                <div class="catalog-head-copy">
+                    <span class="sec-tag" data-i18n="cap.tag">Capabilities</span>
+                    <h2 class="sec-title" id="capabilitiesTitle" data-i18n="cap.title">Brick supply planned for real site needs</h2>
+                    <p class="sec-sub" data-i18n="cap.desc">From home construction to bulk site orders, we help buyers choose the right grade, confirm quantity, and plan local dispatch from Jaunpur.</p>
+                </div>
+                <div class="catalog-head-facts capabilities-facts" aria-label="Service highlights">
+                    <div class="catalog-fact"><strong data-i18n="cap.fact1Value">Direct</strong><span data-i18n="cap.fact1">Kiln supply</span></div>
+                    <div class="catalog-fact"><strong data-i18n="cap.fact2Value">Project</strong><span data-i18n="cap.fact2">RFQ support</span></div>
+                    <div class="catalog-fact"><strong data-i18n="cap.fact3Value">Local</strong><span data-i18n="cap.fact3">Dispatch planning</span></div>
                 </div>
             </div>
 
-            <div class="why-stats" role="list" aria-label="Gurukripa at a glance">
-                <div class="why-stat" role="listitem"><strong>1998</strong><span data-i18n="why.stat1">Founded in Jaunpur</span></div>
-                <div class="why-stat" role="listitem"><strong>4,000</strong><span data-i18n="why.stat2">Bricks per trolley</span></div>
-                <div class="why-stat" role="listitem"><strong>10,000+</strong><span data-i18n="why.stat3">Loads delivered</span></div>
-                <div class="why-stat" role="listitem"><strong>4.8/5</strong><span data-i18n="why.stat4">Customer rating</span></div>
+            <div class="cap-grid">
+                <article class="cap-card cap-card--primary">
+                    <p class="cap-eyebrow" data-i18n="cap.primaryEyebrow">What we handle</p>
+                    <h3 class="cap-title" data-i18n="cap.primaryTitle">Clay brick manufacturing and supply for Eastern UP</h3>
+                    <p class="cap-text" data-i18n="cap.primaryText">Practical grade options for homes, boundary walls, shops, and local project work. Every enquiry is handled with real availability and dispatch guidance.</p>
+                    <div class="cap-pills" aria-label="Capabilities">
+                        <span class="cap-pill" data-i18n="cap.pill1">Grade selection</span>
+                        <span class="cap-pill" data-i18n="cap.pill2">Bulk quantity planning</span>
+                        <span class="cap-pill" data-i18n="cap.pill3">Delivery coordination</span>
+                        <span class="cap-pill" data-i18n="cap.pill4">Phone &amp; WhatsApp support</span>
+                    </div>
+                </article>
+
+                <article class="cap-card">
+                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
+                    <h3 class="cap-card-title" data-i18n="cap.card1Title">Residential builds</h3>
+                    <p class="cap-card-text" data-i18n="cap.card1Text">Houses, rooms, boundary walls, and repair work with quantity estimation support.</p>
+                </article>
+
+                <article class="cap-card">
+                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M6 21V7l6-4 6 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+                    <h3 class="cap-card-title" data-i18n="cap.card2Title">Commercial &amp; site supply</h3>
+                    <p class="cap-card-text" data-i18n="cap.card2Text">Bulk quotations for contractors and local project sites with clear grade and quantity details.</p>
+                </article>
+
+                <article class="cap-card">
+                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                    <h3 class="cap-card-title" data-i18n="cap.card3Title">Dispatch coordination</h3>
+                    <p class="cap-card-text" data-i18n="cap.card3Text">Delivery planning based on location, road access, and unloading needs before dispatch.</p>
+                </article>
             </div>
         </div>
     </section>
@@ -1509,37 +1478,6 @@
         </div>
     </section>
 
-﻿    <!-- FINAL ENQUIRY CTA -->
-    <section class="sec final-cta-sec" id="enquiry-cta" aria-labelledby="finalCtaTitle">
-        <div class="container">
-            <div class="final-cta">
-                <div class="final-cta__copy">
-                    <span class="sec-tag final-cta__tag" data-i18n="finalCta.tag">Ready to order?</span>
-                    <h2 class="sec-title final-cta__title" id="finalCtaTitle" data-i18n="finalCta.title">Get the right brick grade,<br><em>the right quantity,</em> and a clear dispatch plan.</h2>
-                    <p class="final-cta__desc" data-i18n="finalCta.desc">Share your site location and requirement. We’ll help with grade selection, quantity estimate, and rate confirmation by call or WhatsApp.</p>
-                    <div class="final-cta__actions">
-                        <button type="button" class="btn btn-primary btn-lg" onclick="openBulkQuoteModal()" data-i18n="finalCta.primary">Request a Quote</button>
-                        <a class="btn btn-outline btn-lg final-cta__btn-light" href="https://wa.me/919198923230?text=Namaste%21%20I%20need%20Gurukripa%20brick%20rate%20and%20availability." target="_blank" rel="noopener" data-i18n="finalCta.whatsapp">WhatsApp Us</a>
-                        <a class="btn btn-outline btn-lg final-cta__btn-light" href="tel:+919198923230" data-i18n="finalCta.call">Call +91 91989 23230</a>
-                    </div>
-                </div>
-                <div class="final-cta__panel" aria-label="What to share">
-                    <p class="final-cta__panel-title" data-i18n="finalCta.panelTitle">For a quick quote, share:</p>
-                    <ul class="final-cta__list">
-                        <li data-i18n="finalCta.item1">Brick grade / product name</li>
-                        <li data-i18n="finalCta.item2">Approximate quantity (pieces or trolley)</li>
-                        <li data-i18n="finalCta.item3">Delivery site location</li>
-                        <li data-i18n="finalCta.item4">Road access / unloading preference</li>
-                    </ul>
-                    <div class="final-cta__meta">
-                        <span data-i18n="finalCta.meta1">Jaunpur, UP</span>
-                        <span data-i18n="finalCta.meta2">Mon–Sat, 8:00 AM–6:00 PM</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- CONTACT -->
     <section class="sec contact-sec" id="contact">
         <div class="container">
@@ -1726,50 +1664,58 @@
 </main>
 
     <!-- FOOTER -->
-    <footer class="footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
+    <footer class="footer footer-v3" role="contentinfo">
+
+        <div class="container footer-main">
+            <div class="footer-grid footer-grid-v3">
                 <div class="footer-col footer-col-brand">
                     <div class="footer-brand-title">
                         <span class="footer-logo-badge">GBI</span>
-                        <span class="footer-brand-name">Gurukripa Ent Udyog<small data-i18n="footer.brandSub">Gurukripa Bricks Industry</small></span>
+                        <span class="footer-brand-name">Gurukripa Ent Udyog<small data-i18n="footer.brandSub">Premium brick manufacturing & supply</small></span>
                     </div>
                     <p class="footer-brand-desc" data-i18n="footer.brandDesc">
-                        Jaunpur's premier brick manufacturer since 1998. Quality bricks, reliable supply.
+                        Brick manufacturer in Newada, Jalalpur (Jaunpur) since 1998. Clay bricks, grade guidance, and local dispatch coordination.
                     </p>
+                    <div class="footer-trust-pills" aria-label="Business highlights">
+                        <span class="footer-trust-pill">Since 1998</span>
+                        <span class="footer-trust-pill">Jaunpur, UP</span>
+                        <span class="footer-trust-pill">Direct Kiln Supply</span>
+                    </div>
                     <div class="footer-social">
                         <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp" title="WhatsApp"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg></a>
-                        <a href="https://www.facebook.com/profile.php?id=100080293837397" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook" title="Facebook">f</a>
-                        <a href="https://www.instagram.com/prem_narayan_singh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram" title="Instagram">ig</a>
+                        <a href="https://www.facebook.com/profile.php?id=100080293837397" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook" title="Facebook"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                        <a href="https://www.instagram.com/prem_narayan_singh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram" title="Instagram"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
                         <a href="tel:+919198923230" class="social-btn" aria-label="Call" title="Call"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
                     </div>
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-col-title" data-i18n="footer.quickLinks">Quick Links</h4>
+                    <h4 class="footer-col-title" data-i18n="footer.quickLinks">Company</h4>
                     <ul class="footer-links">
                         <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                        <li><a href="#about" data-i18n="nav.about">About</a></li>
                         <li><a href="#products" data-i18n="nav.products">Products</a></li>
-                        <li><a href="#calculator" data-i18n="nav.calculator">Estimator</a></li>
+                        <li><a href="#capabilities" data-i18n="nav.services">Capabilities</a></li>
+                        <li><a href="#quality-process" data-i18n="nav.quality">Quality & Process</a></li>
                         <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-                        <li><button type="button" onclick="openTrackerModal()" data-i18n="nav.trackOrder">Track Delivery</button></li>
                         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-col-title" data-i18n="footer.ourProducts">Our Products</h4>
+                    <h4 class="footer-col-title" data-i18n="footer.ourProducts">Products & Tools</h4>
                     <ul class="footer-links">
                         <li><a href="#products" data-i18n="footer.prodShiv">Shiv Eent (Grade-A)</a></li>
                         <li><a href="#products" data-i18n="footer.prodAwwal">Awwal Bricks</a></li>
                         <li><a href="#products" data-i18n="footer.prodLaal">Laal Peti</a></li>
                         <li><a href="#products" data-i18n="footer.prodPremium">Premium Red Bricks</a></li>
-                        <li><a href="#products" class="footer-link-more" data-i18n="footer.allProducts">View all products</a></li>
+                        <li><a href="#calculator" data-i18n="nav.calculator">Brick Calculator</a></li>
+                        <li><button type="button" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get a Quote</button></li>
                     </ul>
                 </div>
 
                 <div class="footer-col footer-col-contact">
-                    <h4 class="footer-col-title" data-i18n="footer.reachUs">Reach Us</h4>
+                    <h4 class="footer-col-title" data-i18n="footer.reachUs">Contact</h4>
                     <div class="footer-contacts">
                         <div class="footer-contact-row">
                             <span class="footer-contact-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
@@ -1783,28 +1729,31 @@
                             <span class="footer-contact-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
                             <a class="footer-map-link" href="https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf" target="_blank" rel="noopener"><span data-i18n="footer.address">Newada, Jalalpur, Jaunpur (UP) - 222001</span></a>
                         </div>
+                        <div class="footer-contact-row">
+                            <span class="footer-contact-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                            <span data-i18n="topbar.hours">Mon?Sat | 8:00 AM ? 6:00 PM</span>
+                        </div>
                     </div>
 
-                    <div class="footer-newsletter-wrap">
-                        <p class="footer-newsletter-title" data-i18n="footer.newsletterTitle">Get rates &amp; offers</p>
-                        <form onsubmit="handleNewsletter(event)" class="newsletter-form footer-newsletter">
-                            <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Your email address" data-i18n="footer.emailPh" data-i18n-aria-label="footer.emailAria">
-                            <button type="submit" class="newsletter-submit" data-i18n="footer.subscribe">Subscribe</button>
-                        </form>
-                        <p class="footer-newsletter-note" data-i18n="footer.newsletterNote">Occasional updates only. No spam.</p>
-                    </div>
+                    
                 </div>
             </div>
+        </div>
 
-            <div class="footer-bottom">
-                <p class="footer-copy" data-i18n="footer.rights">© 2026 Gurukripa Bricks Industry. All rights reserved.</p>
+        <div class="footer-bottom">
+            <div class="container footer-bottom__inner">
+                <p class="footer-copy" data-i18n="footer.rights">? 2026 Gurukripa Bricks Industry. All rights reserved.</p>
                 <div class="footer-bottom-links">
                     <button type="button" class="footer-legal-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
-                    <span class="footer-legal-dot" aria-hidden="true">•</span>
+                    <span class="footer-legal-dot" aria-hidden="true">?</span>
                     <button type="button" class="footer-legal-link" onclick="openLegalModal('terms')" data-i18n="legal.terms">Terms of Sale</button>
-                    <span class="footer-legal-dot" aria-hidden="true">•</span>
+                    <span class="footer-legal-dot" aria-hidden="true">?</span>
                     <button type="button" class="footer-legal-link" onclick="openLegalModal('shipping')" data-i18n="legal.shipping">Shipping &amp; Delivery</button>
                 </div>
+                <button type="button" class="footer-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+                    <span data-i18n="footer.backTop">Back to top</span>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+                </button>
             </div>
         </div>
     </footer>
@@ -1856,17 +1805,17 @@
                 <p data-i18n="cart.emptyText">Add Grade-A bricks to calculate project cost and delivery.</p>
                 <button type="button" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart();scrollToSection('products')" data-i18n="cart.browse">Browse Products</button>
             </div>
-            <div id="cartItemsList" style="display:none"></div>
+            <div id="cartItemsList" style="display:none" aria-live="polite" aria-label="Cart items"></div>
             <!-- Coupon -->
             <div id="cartCouponSection" style="display:none;margin-top:16px">
                 <div class="cart-coupon">
                     <input type="text" class="cart-coupon-input" id="couponInput" data-i18n="cart.couponPh" placeholder="Enter coupon code (e.g. GURU10)">
                     <button type="button" class="cart-coupon-btn" onclick="applyCoupon()" data-i18n="cart.apply">Apply</button>
                 </div>
-                <div id="couponMsg" class="cart-coupon-msg"></div>
+                <div id="couponMsg" class="cart-coupon-msg" aria-live="polite"></div>
             </div>
             <!-- Bill -->
-            <div class="cart-bill hidden" id="cartBill">
+            <section class="cart-bill hidden" id="cartBill" aria-label="Bill summary">
                 <div class="cart-bill-title" data-i18n="cart.billSummary">Bill Summary</div>
                 <div class="bill-row"><span data-i18n="cart.subtotal">Item Subtotal</span><span id="cartSubtotal">₹0</span></div>
                 <div class="bill-row"><span data-i18n="cart.delivery">Delivery Charge</span><span class="free" id="cartDeliveryFee">FREE</span></div>
@@ -1924,7 +1873,7 @@
                 <h2 id="wishlistDrawerTitle" data-i18n="wishlist.title">My Wishlist</h2>
                 <span class="cart-head-count" id="wishlistHeadCount">0 items</span>
             </div>
-            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close wishlist">
+            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close wishlist" data-i18n-aria-label="wishlist.close">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -1939,7 +1888,7 @@
                 <p data-i18n="wishlist.emptyText">Save bricks you love by tapping the heart on any product card.</p>
                 <button type="button" class="btn btn-primary btn-sm cart-empty-cta" onclick="closeWishlistDrawer();scrollToSection('products')" data-i18n="wishlist.browse">Browse Products</button>
             </div>
-            <div id="wishlistItemsList" hidden></div>
+            <div id="wishlistItemsList" hidden aria-live="polite"></div>
         </div>
         <div class="cart-footer" id="wishlistFooter" hidden>
             <button type="button" class="cart-checkout-btn" onclick="moveAllWishlistToCart()">
@@ -2025,14 +1974,18 @@
                          inactive panel is removed from the a11y tree by `hidden`, so
                          every panel is reachable with Tab and no tabpanel/aria-selected
                          contract has to be maintained by hand. Matches the profile hub. -->
-                    <div class="auth-tabs" role="group" aria-label="Sign in or create an account">
-                        <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" aria-controls="loginPanel" aria-current="true" data-i18n="auth.signIn">Sign In</button>
-                        <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" aria-controls="registerPanel" data-i18n="auth.signUp">Sign Up</button>
+                    <div class="ux-section-card auth-access-card">
+                        <p class="ux-kicker">Account access</p>
+                        <p class="ux-section-sub" style="margin-bottom:12px">Sign in to manage orders, or create an account for faster checkout and site details.</p>
+                        <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+                            <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" role="tab" aria-controls="loginPanel" aria-selected="true" aria-current="true" data-i18n="auth.signIn">Sign In</button>
+                            <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" role="tab" aria-controls="registerPanel" aria-selected="false" data-i18n="auth.signUp">Sign Up</button>
+                        </div>
+                        <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
                     </div>
-                    <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
 
                     <!-- Login Panel -->
-                    <div id="loginPanel" class="auth-panel">
+                    <div id="loginPanel" class="auth-panel" role="tabpanel" aria-labelledby="tabLogin">
                         <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
                             <div class="auth-field">
                                 <label class="auth-label" for="loginEmail" data-i18n="auth.emailLabel">Email Address</label>
@@ -2040,7 +1993,7 @@
                                     <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
                                     <input type="email" id="loginEmail" name="email" class="auth-input"
                                         placeholder="your@email.com" data-i18n="auth.emailPh" required autocomplete="email">
-                                    <span class="auth-error-msg" id="loginEmailErr"></span>
+                                    <span class="auth-error-msg" id="loginEmailErr" role="status" aria-live="polite"></span>
                                 </div>
                             </div>
                             <div class="auth-field">
@@ -2051,7 +2004,7 @@
                                         placeholder="Enter password" data-i18n="auth.passwordPh" required autocomplete="current-password">
                                     <button type="button" class="auth-pw-toggle"
                                         onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                    <span class="auth-error-msg" id="loginPasswordErr"></span>
+                                    <span class="auth-error-msg" id="loginPasswordErr" role="status" aria-live="polite"></span>
                                 </div>
                             </div>
                             <div class="auth-options">
@@ -2091,7 +2044,7 @@
                     </div>
 
                     <!-- Register Panel -->
-                    <div id="registerPanel" class="auth-panel" hidden>
+                    <div id="registerPanel" class="auth-panel" role="tabpanel" aria-labelledby="tabRegister" hidden>
                         <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
                             <div class="auth-row">
                                 <div class="auth-field">
@@ -2100,7 +2053,7 @@
                                         <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                                         <input type="text" id="regName" name="name" class="auth-input"
                                             placeholder="Your full name" data-i18n="auth.namePh" required autocomplete="name">
-                                        <span class="auth-error-msg" id="regNameErr"></span>
+                                        <span class="auth-error-msg" id="regNameErr" role="status" aria-live="polite"></span>
                                     </div>
                                 </div>
                                 <div class="auth-field">
@@ -2110,7 +2063,7 @@
                                         <input type="tel" id="regMobile" name="mobile" class="auth-input"
                                             placeholder="10-digit number" data-i18n="auth.mobilePh" pattern="[0-9]{10}" required inputmode="numeric"
                                             autocomplete="tel">
-                                        <span class="auth-error-msg" id="regMobileErr"></span>
+                                        <span class="auth-error-msg" id="regMobileErr" role="status" aria-live="polite"></span>
                                     </div>
                                 </div>
                             </div>
@@ -2120,7 +2073,7 @@
                                     <span class="auth-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></span>
                                     <input type="email" id="regEmail" name="email" class="auth-input"
                                         placeholder="your@email.com" data-i18n="auth.emailPh" required autocomplete="email">
-                                    <span class="auth-error-msg" id="regEmailErr"></span>
+                                    <span class="auth-error-msg" id="regEmailErr" role="status" aria-live="polite"></span>
                                 </div>
                             </div>
                             <div class="auth-row">
@@ -2133,7 +2086,7 @@
                                             oninput="checkPwStrength(this.value)">
                                         <button type="button" class="auth-pw-toggle"
                                             onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                        <span class="auth-error-msg" id="regPasswordErr"></span>
+                                        <span class="auth-error-msg" id="regPasswordErr" role="status" aria-live="polite"></span>
                                         <div class="pw-strength">
                                             <div class="pw-strength-bar">
                                                 <div class="pw-strength-fill" id="pwStrengthFill"
@@ -2151,7 +2104,7 @@
                                             placeholder="Repeat password" data-i18n="auth.confirmPh" required autocomplete="new-password">
                                         <button type="button" class="auth-pw-toggle"
                                             onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
-                                        <span class="auth-error-msg" id="regConfirmErr"></span>
+                                        <span class="auth-error-msg" id="regConfirmErr" role="status" aria-live="polite"></span>
                                     </div>
                                 </div>
                             </div>
@@ -2162,7 +2115,7 @@
                                 <span>&amp;</span>
                                 <button type="button" class="auth-inline-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
                             </label>
-                            <div class="auth-error-msg auth-terms-err" id="regTermsErr"></div>
+                            <div class="auth-error-msg auth-terms-err" id="regTermsErr" role="status" aria-live="polite"></div>
                             <button type="submit" class="auth-submit" id="registerSubmitBtn">
                                 <span data-i18n="auth.submitRegister">Create Account</span>
                                 <svg class="auth-submit-arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -2325,14 +2278,14 @@
                             <button type="button" data-order-filter="active" aria-pressed="false" onclick="setOrderFilter('active')" data-i18n="profile.orders.active">Active</button>
                             <button type="button" data-order-filter="delivered" aria-pressed="false" onclick="setOrderFilter('delivered')" data-i18n="profile.orders.delivered">Delivered</button>
                         </div>
-                        <div id="orderHistoryList" aria-live="polite"></div>
+                        <div id="orderHistoryList" aria-live="polite" class="profile-list-stack"></div>
                     </div>
                 </section>
 
                 <section class="profile-tab-panel" id="pTabEnquiries" role="tabpanel" aria-labelledby="profileTabEnquiries" tabindex="0" hidden>
                     <div class="profile__panel-inner">
                         <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.enquiries.kicker">Quotation requests</span><h2 data-i18n="profile.enquiries.title">Enquiries &amp; Quotations</h2></div></div>
-                        <div id="enquiryList" aria-live="polite"></div>
+                        <div id="enquiryList" aria-live="polite" class="profile-list-stack"></div>
                         <div class="profile-view-actions"><button type="button" class="btn btn-primary btn-full" onclick="openBulkQuoteModal()" data-i18n="profile.enquiries.new">Raise a New Quotation Request</button></div>
                         <p class="gst-note" data-i18n="profile.enquiries.note">Enquiries and RFQs raised from this app are listed from this device's log. A Bhatta Manager reviews each one and replies on WhatsApp; the yard backend does not yet mirror them to your other devices.</p>
                     </div>
@@ -2342,7 +2295,7 @@
                     <div class="profile__panel-inner">
                         <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.sites.kicker">Delivery address book</span><h2 data-i18n="profile.sites.title">Saved Sites &amp; Pincodes</h2></div></div>
                         <div class="order-success-box"><div class="sites-default-label"><svg width="15" height="15" fill="none" stroke="var(--brand)" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="profile.sites.default">Default Delivery Address</span></div><div id="profileAddressDisplay">No saved address yet.</div></div>
-                        <div id="pTabSitesList" aria-live="polite"></div>
+                        <div id="pTabSitesList" aria-live="polite" class="profile-list-stack"></div>
                         <div class="profile-view-actions profile-view-actions--pair"><button type="button" class="btn btn-primary btn-full" onclick="addSiteFromProfile()" data-i18n="profile.sites.add">+ Save a Site</button><button type="button" class="btn btn-outline btn-full" onclick="switchProfileTab('info');switchToEditProfile()" data-i18n="profile.sites.editAddress">Edit Default Address</button></div>
                         <p class="gst-note" data-i18n="profile.sites.note">Each site keeps its own nickname, delivery pincode and road access, so checkout can fill the whole address block in one tap. Saved on this device — the yard backend does not sync them between your phone and your desk yet.</p>
                     </div>
@@ -2351,7 +2304,7 @@
                 <section class="profile-tab-panel" id="pTabWishlist" role="tabpanel" aria-labelledby="profileTabWishlist" tabindex="0" hidden>
                     <div class="profile__panel-inner">
                         <div class="profile__panel-heading"><div><span class="profile__panel-kicker" data-i18n="profile.wishlist.kicker">Saved products</span><h2 data-i18n="profile.wishlist.title">Wishlist</h2></div></div>
-                        <div class="wishlist-grid" id="profileWishlistGrid" aria-live="polite"></div>
+                        <div class="wishlist-grid profile-list-stack" id="profileWishlistGrid" aria-live="polite"></div>
                     </div>
                 </section>
 
@@ -2458,7 +2411,9 @@
                                 <input type="text" id="coPincode" class="co-input" inputmode="numeric" maxlength="6" placeholder="e.g. Jalalpur 222001" data-i18n="checkout.pincodePh" oninput="handleCheckoutAddressCheck()">
                             </div>
                         </div>
-                        <div id="serviceabilityBadge" style="display:none;font-size:0.75rem;padding:6px 10px;border-radius:6px;margin-top:8px"></div>
+                        <div id="serviceabilityBadge" style="display:none;font-size:0.75rem;padding:8px 10px;border-radius:8px;margin-top:10px" aria-live="polite"></div>
+                        <div id="checkoutStep1Error" class="auth-error-msg" role="status" aria-live="polite" style="margin-top:10px"></div>
+                        </div>
                         <!-- Optional site photo for dispatch planning (native camera / web capture) -->
                         <div class="co-site-photo" style="margin-top:12px">
                             <button type="button" class="co-photo-btn" onclick="SiteInspection.captureForCheckout()">
@@ -2499,6 +2454,10 @@
 
                 <!-- Step 2: Payment Options & Panels -->
                 <div class="step-panel" id="checkoutStep2">
+                    <div class="ux-section-card">
+                        <p class="ux-kicker">Step 2</p>
+                        <h3 class="ux-section-title">Payment preference</h3>
+                        <p class="ux-section-sub">Choose how you want to coordinate payment. Online payment is not auto-charged by this website unless a real gateway is configured.</p>
                     <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Select Payment Method:</div>
                     <div class="payment-methods-grid">
                         <div class="pay-method selected" data-method="cod" onclick="selectPayMethod(this)">
@@ -2797,6 +2756,7 @@
                 <div class="admin-header-left">
                     <span class="admin-badge">GBI Operations</span>
                     <h3 id="adminPortalTitle" class="admin-title">Admin, Dispatch &amp; Yard Management</h3>
+                    <p class="ux-modal-note admin-modal-note">Internal operations view for this device/session. Data shown depends on locally available records and configured services.</p>
                 </div>
                 <div class="admin-header-right">
                     <span class="admin-station">Kiln Station: Jaunpur Unit 1</span>
@@ -2843,7 +2803,7 @@
                 </nav>
 
                 <!-- Main Content Stage -->
-                <div class="admin-stage" id="adminStage">
+                <div class="admin-stage" id="adminStage" aria-live="polite">
                     <!-- Populated dynamically via JS -->
                 </div>
             </div>
@@ -2892,7 +2852,7 @@
                         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
                     </div>
                     <h3 class="modal-title">Delivery &amp; Freight Checker</h3>
-                    <p class="modal-subtitle">Direct from Gurukripa Kiln, Newada, Jalalpur</p>
+                    <p class="modal-subtitle">Check pincode coverage, vehicle fit, and freight estimate before dispatch.</p>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closePincodeModal()" aria-label="Close delivery modal">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -2941,7 +2901,7 @@
                     </div>
                 </div>
 
-                <div id="modalPincodeResult" class="pin-result" style="display:none"></div>
+                <div id="modalPincodeResult" class="pin-result" style="display:none" aria-live="polite"></div>
 
                 <div class="pin-guarantee" role="note">
                     <strong>Gurukripa Kiln Guarantee:</strong> Zero breakage replacement on unloading. Free delivery within 10 km.
@@ -2976,7 +2936,7 @@
 
                 <div id="trackerMapContainer" class="tracker-map-container" role="region" aria-label="Yard location map"></div>
 
-                <div id="trackerDisplayContent">
+                <div id="trackerDisplayContent" aria-live="polite">
                     <!-- Populated dynamically via JS -->
                 </div>
             </div>
@@ -2993,12 +2953,12 @@
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closeGstInvoice()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
-            <div class="modal-body" style="padding:0;max-height:75vh;overflow-y:auto">
+            <div class="modal-body gst-invoice-body" style="padding:0;max-height:75vh;overflow-y:auto">
                 <div class="gst-invoice-paper" id="gstInvoicePrintArea">
                     <!-- Dynamic GST Invoice Content -->
                 </div>
             </div>
-            <div style="padding:12px 20px;background:var(--bg-subtle);border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+            <div class="gst-modal-foot">
                 <button type="button" class="btn btn-outline btn-sm" onclick="closeGstInvoice()">Close</button>
                 <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
             </div>
@@ -3012,10 +2972,11 @@
                 <div>
                     <div class="modal-title">Invoice &amp; PDF</div>
                     <div class="modal-subtitle" id="invPdfSubtitle">Preview, download or print a GST invoice</div>
+                    <p class="ux-modal-note">Use Print/Save PDF for a hard copy. Share/Resend depends on your device capabilities.</p>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closeInvoicePdf()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
-            <div class="modal-body inv-pdf-body">
+            <div class="modal-body inv-pdf-body"><p class="ux-modal-note" id="invPdfHint">Invoice preview loads below when available.</p>
                 <iframe id="invPdfFrame" class="inv-pdf-frame" title="Invoice preview"></iframe>
             </div>
             <div class="inv-pdf-actions">
@@ -3159,7 +3120,7 @@
 
             <div class="modal-body legal-modal-body">
                 <!-- Privacy Section -->
-                <div class="legal-content active" id="legalContentPrivacy">
+                <div class="legal-content active" id="legalContentPrivacy" role="tabpanel" aria-labelledby="legalTabPrivacy">
                     <h4>1. Client-Side Data Privacy</h4>
                     <p>Gurukripa Bricks Industry is committed to complete data privacy. Our application operates as a privacy-first Progressive Web App. All personal profile details, cart selections, and local order logs are stored locally on your device within your browser or native app storage.</p>
                     <h4>2. Information Collected</h4>
@@ -3169,7 +3130,7 @@
                 </div>
 
                 <!-- Terms Section -->
-                <div class="legal-content" id="legalContentTerms">
+                <div class="legal-content" id="legalContentTerms" role="tabpanel" aria-labelledby="legalTabTerms">
                     <h4>1. Sale &amp; Supply Terms</h4>
                     <p>All brick sales from Gurukripa Bhatta Yard are subject to physical verification at the delivery site prior to tractor/trolley unloading.</p>
                     <h4>2. Transit Breakage Margin</h4>
@@ -3181,7 +3142,7 @@
                 </div>
 
                 <!-- Shipping Section -->
-                <div class="legal-content" id="legalContentShipping">
+                <div class="legal-content" id="legalContentShipping" role="tabpanel" aria-labelledby="legalTabShipping">
                     <h4>1. Dispatch Kiln Yard</h4>
                     <p>All dispatches originate from Gurukripa Brick Kiln Yard-1, located on the Jaunpur – Varanasi Highway, Uttar Pradesh.</p>
                     <h4>2. Delivery Fleet &amp; Capacity</h4>
@@ -3191,7 +3152,7 @@
                 </div>
 
                 <!-- Quality Section -->
-                <div class="legal-content" id="legalContentQuality">
+                <div class="legal-content" id="legalContentQuality" role="tabpanel" aria-labelledby="legalTabQuality">
                     <h4>1. IS Standard Compliance</h4>
                     <p>Our Grade-A Shiv Eent and Awwal bricks are fired using a double-kiln cycle compliant with Bureau of Indian Standards (BIS) IS:1077-1992 specifications for common burnt clay building bricks.</p>
                     <h4>2. Compressive Strength &amp; Water Absorption</h4>
@@ -3220,6 +3181,7 @@
                     </div>
                     <div class="modal-title">Order &amp; Rate Alerts</div>
                     <div class="modal-subtitle" id="alertUnreadCount">All caught up</div>
+                    <p class="ux-modal-note">Manage yard order updates and price alerts on this device.</p>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closeNotificationCenter()" aria-label="Close alerts"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
