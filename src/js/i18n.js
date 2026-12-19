@@ -33,7 +33,6 @@ const TRANSLATIONS = {
         'hero.trust1': 'Grade-A kiln bricks',
         'hero.stat1': 'Bricks Delivered', 'hero.stat2': 'Projects Done',
         'hero.stat3': 'Cities Served', 'hero.stat4': 'Satisfaction',
-        'hero.certTitle': 'Grade-A Double-Fired', 'hero.certSub': 'Direct Bhatta Wholesale',
         // Categories
         'categories.tag': 'Premium Categories', 'categories.title': 'Explore Our Range',
         'categories.desc': 'Choose from our wide range of premium quality bricks engineered for strength',
@@ -873,7 +872,6 @@ const TRANSLATIONS = {
         'hero.trust1': '\u0917\u094d\u0930\u0947\u0921-A \u092d\u091f\u094d\u0920\u093e \u0908\u0902\u091f\u0947\u0902',
         'hero.stat1': '\u0908\u0902\u091f\u0947\u0902 \u0921\u093f\u0932\u0940\u0935\u0930', 'hero.stat2': '\u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u092a\u0942\u0930\u094d\u0923',
         'hero.stat3': '\u0936\u0939\u0930\u094b\u0902 \u092e\u0947\u0902 \u0938\u0947\u0935\u093e', 'hero.stat4': '\u0938\u0902\u0924\u0941\u0937\u094d\u091f\u093f',
-        'hero.certTitle': '\u0917\u094d\u0930\u0947\u0921-A \u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924', 'hero.certSub': '\u0921\u092c\u0932-\u092b\u093e\u092f\u0930\u094d\u0921 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e',
         // Categories
         'categories.tag': '\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0936\u094d\u0930\u0947\u0923\u093f\u092f\u093e\u0901', 'categories.title': '\u0939\u092e\u093e\u0930\u0940 \u0936\u094d\u0930\u0947\u0923\u0940 \u0926\u0947\u0916\u0947\u0902',
         'categories.desc': '\u092e\u091c\u092c\u0942\u0924\u0940 \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930 \u0915\u0940 \u0917\u0908 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0908\u0902\u091f\u094b\u0902 \u0915\u0940 \u0935\u093f\u0936\u093e\u0932 \u0936\u094d\u0930\u0947\u0923\u0940 \u092e\u0947\u0902 \u0938\u0947 \u091a\u0941\u0928\u0947\u0902',

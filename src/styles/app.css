@@ -393,11 +393,7 @@ html {
         max-height: none;
         min-height: unset;
     }
-    .hero-img {
-        height: min(60vw, 320px);
-        order: 1;
-    }
-    .hero-content {
+.hero-content {
         order: 2;
     }
     .hero-copy {
@@ -418,26 +414,8 @@ html {
 }
 
 @media (max-width: 600px) {
-    .hero-img {
-        height: min(65vw, 280px);
-    }
-    /* Move floating badges so they don't overlap each other */
-    .hero-cert {
-        top: 14px;
-        left: 14px;
-        padding: 8px 12px;
-        border-radius: 12px;
-        gap: 8px;
-    }
-    .hero-cert-icon {
-        font-size: 1.1rem;
-    }
-    .hero-cert-text strong {
-        font-size: .75rem;
-    }
-    .hero-cert-text span {
-        font-size: .65rem;
-    }.hero-h1 {
+/* Move floating badges so they don't overlap each other */
+.hero-h1 {
         font-size: clamp(1.8rem, 7vw, 2.4rem);
         margin-bottom: 12px;
     }
@@ -459,10 +437,7 @@ html {
 }
 
 @media (max-width: 420px) {
-    .hero-img {
-        height: 56vw;
-    }
-    .hero-h1 {
+.hero-h1 {
         font-size: 1.7rem;
     }
     .hero-eyebrow {

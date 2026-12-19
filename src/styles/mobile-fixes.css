@@ -1372,12 +1372,7 @@
                 align-items: stretch !important;
                 gap: 0 !important;
             }
-            .hero-img {
-                height: 100% !important;
-                min-height: 480px !important;
-                max-height: none !important;
-            }
-            .hero-copy {
+.hero-copy {
                 padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 40px) !important;
             }
             .hero-h1 {
@@ -1400,15 +1395,7 @@
                 order: 1 !important;
                 width: 100% !important;
             }
-            .hero-img {
-                order: 2 !important;
-                width: 100% !important;
-                height: min(65vw, 320px) !important;
-                border-radius: var(--r-xl) !important;
-                margin: 12px 0 0 !important;
-                box-shadow: 0 12px 32px rgba(28,16,9,0.12) !important;
-            }
-            .hero-copy {
+.hero-copy {
                 padding: 24px 16px 12px !important;
             }
             .hero-eyebrow {
@@ -1452,12 +1439,7 @@
                 font-size: .68rem !important;
                 padding: 5px 10px !important;
             }
-            .hero-cert {
-                top: 12px !important;
-                left: 12px !important;
-                padding: 6px 10px !important;
-                font-size: .68rem !important;
-            }.hero-stats {
+.hero-stats {
                 order: 3 !important;
                 margin-top: 12px !important;
                 grid-template-columns: repeat(2, 1fr) !important;

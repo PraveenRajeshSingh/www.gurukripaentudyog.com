@@ -1174,12 +1174,7 @@
                 min-height: auto
             }
 
-            .hero-img {
-                height: min(60vw, 380px);
-                max-height: 420px
-            }
-
-            .hero-copy {
+.hero-copy {
                 padding: clamp(28px, 5vw, 48px)
             }
 
@@ -1261,11 +1256,7 @@
                 gap: 12px
             }
 
-            .hero-img {
-                height: min(72vw, 300px)
-            }
-
-            .hero-h1 {
+.hero-h1 {
                 font-size: clamp(1.85rem, 7vw, 2.6rem)
             }
 
@@ -1321,11 +1312,7 @@
                 font-size: .65rem
             }
 
-            .hero-img {
-                height: min(75vw, 280px)
-            }
-
-            .hero-h1 {
+.hero-h1 {
                 font-size: clamp(1.65rem, 7.5vw, 2.2rem)
             }
 
@@ -1487,11 +1474,7 @@
                 min-height: auto
             }
 
-            .hero-img {
-                display: none
-            }
-
-            .hero-copy {
+.hero-copy {
                 padding: 16px
             }
 
