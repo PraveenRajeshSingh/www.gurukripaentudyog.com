@@ -853,6 +853,58 @@ var __overlayCount = 0;
 var __overlayFocus = [];
 var __overlayScrollY = 0;
 var __overlayBodyStyle = null;
+function hasOpenOverlayLayers() {
+    try {
+        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .cart-overlay.open, .drawer.open, .wishlist-drawer.open, #searchOverlay.open, .filter-sheet.open, .filter-sheet-backdrop.open');
+    } catch (_) { return false; }
+}
+function _clearOverlayScrollLockStyles() {
+    const y = __overlayScrollY;
+    document.body.classList.remove('overlay-open');
+    if (__overlayBodyStyle) {
+        const body = document.body;
+        body.style.position = __overlayBodyStyle.position;
+        body.style.top = __overlayBodyStyle.top;
+        body.style.left = __overlayBodyStyle.left;
+        body.style.right = __overlayBodyStyle.right;
+        body.style.width = __overlayBodyStyle.width;
+        body.style.overflow = __overlayBodyStyle.overflow;
+        body.style.paddingRight = __overlayBodyStyle.paddingRight;
+        __overlayBodyStyle = null;
+    } else {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+    }
+    __overlayScrollY = 0;
+    if (y) window.scrollTo(0, y);
+}
+function syncOverlayScrollLock() {
+    try {
+        const open = hasOpenOverlayLayers();
+        if (open) {
+            if (!__overlayBodyStyle && !document.body.classList.contains('overlay-open')) {
+                __overlayCount = Math.max(1, __overlayCount);
+                // don't steal scroll position if unknown; just ensure class removal not needed
+            } else if (!__overlayBodyStyle && document.body.classList.contains('overlay-open')) {
+                // stuck state: no style snapshot but class set
+                __overlayCount = Math.max(1, __overlayCount);
+            }
+        } else {
+            __overlayCount = 0;
+            __overlayFocus = [];
+            if (__overlayBodyStyle || document.body.classList.contains('overlay-open') || document.body.style.position === 'fixed' || document.body.style.overflow === 'hidden') {
+                _clearOverlayScrollLockStyles();
+            } else {
+                document.body.classList.remove('overlay-open','drawer-open','cart-open');
+            }
+        }
+    } catch (_) {}
+}
 function overlayLock() {
     __overlayFocus.push(document.activeElement);
     if (__overlayCount === 0) {
@@ -887,28 +939,20 @@ function overlayLock() {
     }, 40);
 }
 function overlayUnlock() {
-    if (__overlayCount === 0) return;
+    if (__overlayCount <= 0) { syncOverlayScrollLock(); return; }
     const prev = __overlayFocus.pop();
     __overlayCount--;
-    if (__overlayCount === 0) {
-        document.body.classList.remove('overlay-open');
-        if (__overlayBodyStyle) {
-            const body = document.body;
-            body.style.position = __overlayBodyStyle.position;
-            body.style.top = __overlayBodyStyle.top;
-            body.style.left = __overlayBodyStyle.left;
-            body.style.right = __overlayBodyStyle.right;
-            body.style.width = __overlayBodyStyle.width;
-            body.style.overflow = __overlayBodyStyle.overflow;
-            body.style.paddingRight = __overlayBodyStyle.paddingRight;
-            __overlayBodyStyle = null;
+    if (__overlayCount <= 0) {
+        __overlayCount = 0;
+        if (hasOpenOverlayLayers()) {
+            __overlayCount = 1; // keep lock for still-open layer
+        } else {
+            _clearOverlayScrollLockStyles();
         }
-        // Return focus without letting the browser scroll away from the saved
-        // page offset, then restore that offset exactly.
-        if (prev && document.contains(prev) && typeof prev.focus === 'function') {
-            try { prev.focus({ preventScroll: true }); } catch (_e) {}
-        }
-        window.scrollTo(0, __overlayScrollY);
+    }
+    // Return focus without letting the browser scroll away.
+    if (prev && document.contains && document.contains(prev) && typeof prev.focus === 'function') {
+        try { prev.focus({ preventScroll: true }); } catch (_e) {}
     }
 }
 

@@ -255,10 +255,15 @@ function renderProductCard(product, index = 0) {
           ${discount >= 5 ? `<span class="product-discount-chip">-${discount}%</span>` : ''}
         </div>
         <div class="product-card-body">
+          <p class="product-card-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>${sanitizeHTML(catalogText('products.cardEyebrow','Gurukripa kiln brick'))}</span></p>
           <h3 class="product-card-name"><button type="button" class="product-card-name-btn" data-action="quick-view" data-product-id="${product.id}">${name}</button></h3>
           <div class="product-card-meta">
             <span class="product-card-grade">${grade} <span aria-hidden="true">|</span> ${size}</span>
-            <span class="product-card-rating" aria-label="${product.rating} out of 5 stars"><span aria-hidden="true">★</span> ${product.rating} (${product.reviews || 0})</span>
+            <span class="product-card-rating" aria-label="${product.rating} out of 5 stars"><span aria-hidden="true">?</span> ${product.rating} (${product.reviews || 0})</span>
+          </div>
+          <div class="product-card-specs" aria-label="Product highlights">
+            <span class="product-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v5c0 5.5 3.4 8.4 8 10 4.6-1.6 8-4.5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-5"/></svg>${sanitizeHTML(catalogText('products.spec.quality','Quality checked'))}</span>
+            <span class="product-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h11v8H4z"/><path d="M15 10h3l2 2v3h-5v-5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>${sanitizeHTML(catalogText('products.spec.dispatch','Local dispatch'))}</span>
           </div>
           <div class="product-card-price-row">
             <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}</div>
@@ -467,7 +472,16 @@ function setCatalogDensity(density) {
     renderProducts();
 }
 
+function syncCatalogFacts() {
+    try {
+        const grades = document.getElementById('catalogFactGrades');
+        const trolley = document.getElementById('catalogFactTrolley');
+        if (grades && typeof PRODUCTS !== 'undefined') grades.textContent = String(PRODUCTS.length || 8);
+        if (trolley) trolley.textContent = '4,000';
+    } catch (_) {}
+}
 function updateCategoryControls() {
+    syncCatalogFacts();
     document.querySelectorAll('.filter-btn[data-category]').forEach(button => {
         const category = button.dataset.category;
         const active = category === 'all' ? catalogState.categories.length === 0 : catalogState.categories.includes(category);
