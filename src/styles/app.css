@@ -437,21 +437,7 @@ html {
     }
     .hero-cert-text span {
         font-size: .65rem;
-    }
-    .hero-img-badge {
-        bottom: 14px;
-        right: 14px;     /* move to right side to avoid overlap with cert */
-        left: auto;
-        padding: 8px 12px;
-        border-radius: 12px;
-    }
-    .hero-img-badge .year {
-        font-size: 1.2rem;
-    }
-    .hero-img-badge .since {
-        font-size: .62rem;
-    }
-    .hero-h1 {
+    }.hero-h1 {
         font-size: clamp(1.8rem, 7vw, 2.4rem);
         margin-bottom: 12px;
     }

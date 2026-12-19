@@ -482,13 +482,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Global search overlay (local index only; no backend search API)
 const GB_SEARCH_INDEX = [
-  { title: 'Products & Brick Grades', text: '2 Number, Awwal, brick grades, rates', action: function(){ scrollToSection('products'); }, type: 'Section' },
+  { title: 'Products', text: '2 Number, Awwal, rates, sizes', action: function(){ scrollToSection('products'); }, type: 'Section' },
   { title: 'Brick Calculator', text: 'estimate quantity, wall, room, trolley, cost', action: function(){ scrollToSection('calculator'); }, type: 'Tool' },
   { title: 'Request a Quote', text: 'RFQ, bulk order, enquiry, project quote', action: function(){ openBulkQuoteModal(); }, type: 'Action' },
   { title: 'Contact & Directions', text: 'phone, WhatsApp, address, Newada Jalalpur Jaunpur, map', action: function(){ scrollToSection('contact'); }, type: 'Section' },
   { title: 'Quality & Process', text: 'kiln firing, sorting, dispatch, quality checks', action: function(){ scrollToSection('quality-process'); }, type: 'Section' },
   { title: 'Factory Gallery', text: 'kiln photos, factory, infrastructure', action: function(){ scrollToSection('gallery'); }, type: 'Section' },
-  { title: 'About Gurukripa', text: 'since 1998, Newada kiln, manufacturer, Jaunpur', action: function(){ scrollToSection('about'); }, type: 'Section' },
+  { title: 'About Gurukripa', text: 'Newada kiln, manufacturer, Jaunpur', action: function(){ scrollToSection('about'); }, type: 'Section' },
   { title: 'Privacy / Terms / Shipping', text: 'policy, legal, shipping, terms', action: function(){ openLegalModal('privacy'); }, type: 'Policy' }
 ];
 function openSearchOverlay(prefill) {
@@ -546,3 +546,14 @@ window.openSearchOverlay = openSearchOverlay;
 window.closeSearchOverlay = closeSearchOverlay;
 window.clearGlobalSearch = clearGlobalSearch;
 window.runGlobalSearch = runGlobalSearch;
+
+
+// Safe aliases for legacy/markup handler names (no-op fallbacks)
+window.openGlobalSearch = window.openGlobalSearch || window.openSearchOverlay;
+window.closeGlobalSearch = window.closeGlobalSearch || window.closeSearchOverlay;
+window.goHome = window.goHome || function(){ try{ if(typeof scrollToSection==='function') scrollToSection('home'); else window.scrollTo({top:0,behavior:'smooth'}); }catch(_){ window.location.hash='#home'; } };
+window.openOrderVia = window.openOrderVia || function(method){ try{ if(method==='cart'){ if(typeof openCart==='function') openCart(); return; } if(method==='whatsapp'){ window.open('https://wa.me/919198923230','_blank','noopener'); return; } if(typeof openBulkQuoteModal==='function') openBulkQuoteModal(); }catch(_){} };
+window.openCalculatorModal = window.openCalculatorModal || function(){ try{ if(typeof scrollToSection==='function') scrollToSection('calculator'); }catch(_){ location.hash='#calculator'; } };
+window.closeCalculatorModal = window.closeCalculatorModal || function(){};
+
+window.toggleCart = window.toggleCart || function(){ try{ const drawer=document.getElementById('cartDrawer'); if(drawer && drawer.classList.contains('open')){ if(typeof closeCart==='function') closeCart(); } else if(typeof openCart==='function') openCart(); }catch(_){} };

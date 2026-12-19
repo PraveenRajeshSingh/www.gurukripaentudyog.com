@@ -29,36 +29,7 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(135deg, rgba(37, 37, 37, .72) 0%, rgba(168, 50, 38, .28) 100%)
-        }
-
-        .hero-img-badge {
-            position: absolute;
-            bottom: 28px;
-            left: 28px;
-            background: rgba(255, 255, 255, .12);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, .25);
-            border-radius: var(--r-md);
-            padding: 12px 16px;
-            color: #fff
-        }
-
-        .hero-img-badge .year {
-            font-family: var(--display);
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1
-        }
-
-        .hero-img-badge .since {
-            font-size: .68rem;
-            opacity: .75;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            margin-top: 2px
-        }
-
-        .hero-cert {
+        }.hero-cert {
             position: absolute;
             top: 28px;
             left: 28px;
@@ -308,14 +279,7 @@
             }
         }
 
-        @media(max-width:480px) {
-
-            .hero-cert,
-            .hero-img-badge {
-                font-size: .75rem
-            }
-
-            .hero-h1 {
+        @media(max-width:480px) {.hero-h1 {
                 font-size: 1.9rem
             }
         }

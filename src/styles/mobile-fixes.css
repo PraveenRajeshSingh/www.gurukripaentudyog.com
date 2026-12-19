@@ -1457,14 +1457,7 @@
                 left: 12px !important;
                 padding: 6px 10px !important;
                 font-size: .68rem !important;
-            }
-            .hero-img-badge {
-                bottom: 12px !important;
-                right: 12px !important;
-                left: auto !important;
-                padding: 6px 10px !important;
-            }
-            .hero-stats {
+            }.hero-stats {
                 order: 3 !important;
                 margin-top: 12px !important;
                 grid-template-columns: repeat(2, 1fr) !important;

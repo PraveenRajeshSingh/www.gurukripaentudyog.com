@@ -113,7 +113,7 @@ const VENDORS = [
         type: 'dealer',
         name: 'Singh Construction Materials',
         location: 'Jaunpur City, UP',
-        desc: 'Premier authorized dealer for all Gurukripa brick grades. 8+ years partnership.',
+        desc: 'Premier authorized dealer for all Gurukripa brick grades. Long-term partnership.',
         contact: '+91 94150 12345',
         since: '2016',
         icon: '🏪'

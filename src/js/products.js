@@ -261,11 +261,7 @@ function renderProductCard(product, index = 0) {
             <span class="product-card-grade">${grade} <span aria-hidden="true">|</span> ${size}</span>
             <span class="product-card-rating" aria-label="${product.rating} out of 5 stars"><span aria-hidden="true">?</span> ${product.rating} (${product.reviews || 0})</span>
           </div>
-          <div class="product-card-specs" aria-label="Product highlights">
-            <span class="product-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 4 6v5c0 5.5 3.4 8.4 8 10 4.6-1.6 8-4.5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-5"/></svg>${sanitizeHTML(catalogText('products.spec.quality','Quality checked'))}</span>
-            <span class="product-spec-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h11v8H4z"/><path d="M15 10h3l2 2v3h-5v-5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg>${sanitizeHTML(catalogText('products.spec.dispatch','Local dispatch'))}</span>
-          </div>
-          <div class="product-card-price-row">
+<div class="product-card-price-row">
             <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}</div>
             <span class="product-price-unit">${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</span>
           </div>
@@ -472,14 +468,7 @@ function setCatalogDensity(density) {
     renderProducts();
 }
 
-function syncCatalogFacts() {
-    try {
-        const grades = document.getElementById('catalogFactGrades');
-        const trolley = document.getElementById('catalogFactTrolley');
-        if (grades && typeof PRODUCTS !== 'undefined') grades.textContent = String(PRODUCTS.length || 8);
-        if (trolley) trolley.textContent = '4,000';
-    } catch (_) {}
-}
+function syncCatalogFacts() { /* removed with catalog stat cards */ }
 function updateCategoryControls() {
     syncCatalogFacts();
     document.querySelectorAll('.filter-btn[data-category]').forEach(button => {

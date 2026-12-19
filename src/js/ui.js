@@ -1,17 +1,17 @@
-'use strict';
-// ══════════════════════════════════════════
+﻿'use strict';
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // UI SYSTEM
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // TOAST NOTIFICATIONS
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function showToast(msg, type = '') {
     const container = document.getElementById('toast-container');
     if (!container) return;
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    toast.innerHTML = `<span>${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+    toast.innerHTML = `<span>${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">Γ£ò</button>`;
     container.appendChild(toast);
     setTimeout(() => {
         toast.style.animation = 'toastOut .3s var(--ease) forwards';
@@ -19,9 +19,9 @@ function showToast(msg, type = '') {
     }, 3200);
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // SCROLL PROGRESS & 60FPS RAF DISPATCHER
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 let _scrollTicking = false;
 let _cachedSectionOffsets = null;
 
@@ -249,9 +249,9 @@ function openMobileTrack(el) {
     mnFeedback();
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // ORDER & RATE ALERT CENTER
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function openNotificationCenter() {
     const modal = document.getElementById('notificationCenterModal');
     if (!modal) return;
@@ -271,9 +271,9 @@ function closeNotificationCenter() {
     if (typeof PushNotifications !== 'undefined') PushNotifications.markAllRead();
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // MOBILE DRAWER
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 var _drawerHistoryOpen = false;
 var _drawerIgnorePop = false;
 var _drawerAfterClose = null;
@@ -410,11 +410,11 @@ function refreshDrawerLanguage() {
 
 window.addEventListener('popstate', handleDrawerPopstate);
 
-// ══════════════════════════════════════════
-// USER DROPDOWN (portaled fixed popup — avoids sticky-nav clipping)
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+// USER DROPDOWN (portaled fixed popup ΓÇö avoids sticky-nav clipping)
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function isAccountSheetMode() {
-    // Match mobile-fixes: #navUserMenu hidden ≤1024px — use bottom sheet there.
+    // Match mobile-fixes: #navUserMenu hidden Γëñ1024px ΓÇö use bottom sheet there.
     return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 1024px)').matches;
 }
 
@@ -602,9 +602,9 @@ window.addEventListener('resize', requestAccountPopupUpdate, { passive: true });
 window.addEventListener('scroll', requestAccountPopupUpdate, { passive: true });
 window.addEventListener('hashchange', () => closeUserDropdown());
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // FAB (Unified Speed-Dial Stack)
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function toggleFab(forceState) {
     const wrap = document.getElementById('fabWrap');
     const btn = document.getElementById('fabMainBtn');
@@ -715,10 +715,10 @@ function restoreFab() {
     }, { passive: true });
 })();
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // LANGUAGE TRANSLATION SYSTEM (Comprehensive)
-// ══════════════════════════════════════════
-// Translation helper — use for all dynamic strings (toasts, buttons, errors).
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+// Translation helper ΓÇö use for all dynamic strings (toasts, buttons, errors).
 // Falls back to English when a key is missing in the active language.
 function translationValue(key, vars) {
     if (typeof TRANSLATIONS === 'undefined') return null;
@@ -817,7 +817,7 @@ function setLang(lang, options = {}) {
     langHi?.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
 
     const drawerLang = document.getElementById('drawerLangLabel');
-    if (drawerLang) drawerLang.textContent = lang === 'hi' ? 'English / हिंदी' : 'हिंदी / EN';
+    if (drawerLang) drawerLang.textContent = lang === 'hi' ? 'English / αñ╣αñ┐αñéαñªαÑÇ' : 'αñ╣αñ┐αñéαñªαÑÇ / EN';
 
     document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
     const docTitle = translationValue('doc.title');
@@ -844,11 +844,11 @@ function setLang(lang, options = {}) {
     if (!settings.silent) showToast(lang === 'hi' ? t('toast.langChangedHi') : t('toast.langChanged'));
 }
 
-// ══════════════════════════════════════════
-// OVERLAY MANAGER — ref-counted scroll lock +
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+// OVERLAY MANAGER ΓÇö ref-counted scroll lock +
 // focus return, ESC closes the topmost layer,
 // Tab keeps focus trapped inside it.
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 var __overlayCount = 0;
 var __overlayFocus = [];
 var __overlayScrollY = 0;
@@ -956,7 +956,7 @@ function overlayUnlock() {
     }
 }
 
-// [element-id, closer] — checked top-most first (reverse paint order).
+// [element-id, closer] ΓÇö checked top-most first (reverse paint order).
 const OVERLAY_STACK = [
     ['pincodeModal',     () => typeof closePincodeModal   === 'function' && closePincodeModal()],
     ['lb',               () => typeof lbClose             === 'function' && lbClose()],
@@ -1014,7 +1014,7 @@ document.addEventListener('keydown', e => {
         if (dd && dd.classList.contains('open')) {
             closeUserDropdown();
             const btn = document.getElementById('userMenuBtn');
-            // Prefer navbar trigger; on ≤1024 it is hidden — return focus to mobile profile tab.
+            // Prefer navbar trigger; on Γëñ1024 it is hidden ΓÇö return focus to mobile profile tab.
             if (btn && btn.offsetParent !== null) btn.focus();
             else document.querySelector('.mn-item[onclick*="handleMobileProfile"]')?.focus();
             e.preventDefault();
@@ -1050,9 +1050,9 @@ document.addEventListener('keydown', e => {
     }
 });
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // LEGAL & POLICIES MODAL SYSTEM
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function openLegalModal(tab = 'privacy') {
     switchLegalTab(tab);
     const modal = document.getElementById('legalModal');
@@ -1081,9 +1081,9 @@ function switchLegalTab(tab) {
     });
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // LIGHTBOX
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function lbOpen(src, caption) {
     const lb = document.getElementById('lb');
     const img = document.getElementById('lbImg');
@@ -1103,9 +1103,9 @@ function lbClose(e) {
     }
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // SCROLL REVEAL (Intersection Observer)
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 
 /* Contact section: dynamic channels, status, map lazy-load, topic prefill */
 function initContactSection() {
@@ -1662,7 +1662,6 @@ function initScrollReveal() {
         '.sec-head',
         '.catalog-head',
         '.hero-copy > *',
-        '.hero-metrics .hero-metric',
         '.products-filters',
         '.products-toolbar',
         '.product-card',
@@ -1723,9 +1722,9 @@ function initScrollReveal() {
     nodes.forEach(el => revealObserver.observe(el));
 }
 
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 // TOUCH SWIPE (for mobile carousels etc.)
-// ══════════════════════════════════════════
+// ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
 function initTouchSwipe() {
     // Reserved for future carousel/swipe gestures
 }

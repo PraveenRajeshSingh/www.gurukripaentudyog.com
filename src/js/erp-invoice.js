@@ -37,7 +37,7 @@ window.GurukripaERP = window.GurukripaERP || {};
             line2: 'Jaunpur', state: 'Uttar Pradesh', stateCode: '09', pincode: '', country: 'India'
         },
         contact: { phone: '+91 91989 23230', email: 'info@gurukripaentudyog.com', website: 'www.gurukripaentudyog.com' },
-        registrations: { gstin: '09AAACG7481M1Z2', pan: '', cin: '', fssai: '', kilnLicense: 'GBI/JNP/1998/412', udyam: '' },
+        registrations: { gstin: '09AAACG7481M1Z2', pan: '', cin: '', fssai: '', kilnLicense: '', udyam: '' },
         numbering: { prefix: 'INV', serialWidth: 4, resetByFinYear: true, copyLabel: 'ORIGINAL' },
         tax: { scheme: 'exclusive', defaultRate: 5, defaultHsn: '6901.10.00', defaultPlace: 'intra', reverseCharge: false },
         bank: { accountName: '', accountNo: '', ifsc: '', bank: '', branch: '', upi: '', instructions: '' },

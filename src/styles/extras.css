@@ -1331,15 +1331,7 @@
 
             .hero-lead {
                 font-size: .9rem
-            }
-
-            .hero-cert,
-            .hero-img-badge {
-                font-size: .72rem;
-                padding: 8px 12px
-            }
-
-            .hero-rating-text {
+            }.hero-rating-text {
                 font-size: .75rem
             }
 
