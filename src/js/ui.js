@@ -326,7 +326,7 @@ function toggleDrawer(options = {}) {
     const d = document.getElementById('mobileDrawer');
     const o = document.getElementById('drawerOverlay');
     const trigger = document.getElementById('navToggle');
-    if (!d || !o || !trigger) return;
+    if (!d || !o) return;
     const settings = typeof options === 'boolean' ? { open: options } : (options || {});
     const isOpen = typeof settings.open === 'boolean' ? settings.open : !d.classList.contains('open');
     if (isOpen === d.classList.contains('open')) return;
@@ -334,20 +334,26 @@ function toggleDrawer(options = {}) {
     d.classList.toggle('open', isOpen);
     try {
         o.classList.toggle('open', isOpen);
-        trigger.classList.toggle('open', isOpen);
+        if (trigger) {
+            trigger.classList.toggle('open', isOpen);
+            trigger.classList.toggle('is-open', isOpen);
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            trigger.setAttribute('aria-label', isOpen ? t('nav.closeMenu') : t('nav.openMenu'));
+        }
         document.body.classList.toggle('drawer-open', isOpen);
-        trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        trigger.setAttribute('aria-label', isOpen ? t('nav.closeMenu') : t('nav.openMenu'));
         d.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
         if (isOpen) {
             _drawerAfterClose = null;
             d.removeAttribute('inert');
-            overlayLock();
+            if (typeof overlayLock === 'function') overlayLock();
             pushDrawerHistory();
-            setTimeout(() => d.querySelector('.drawer-close')?.focus({ preventScroll: true }), 120);
+            setTimeout(() => {
+                const first = d.querySelector('.drawer-close, .drawer-link, button:not([disabled]), a[href]');
+                if (first && typeof first.focus === 'function') first.focus({ preventScroll: true });
+            }, 120);
         } else {
             d.setAttribute('inert', '');
-            overlayUnlock();
+            if (typeof overlayUnlock === 'function') overlayUnlock();
             if (_drawerHistoryOpen) {
                 _drawerHistoryOpen = false;
                 if (!settings.fromHistory && window.history?.state?.gbDrawerOpen && typeof window.history.back === 'function') {
@@ -359,11 +365,17 @@ function toggleDrawer(options = {}) {
             } else {
                 runDrawerAfterClose();
             }
+            if (trigger && typeof trigger.focus === 'function') {
+                setTimeout(() => { try { trigger.focus({ preventScroll: true }); } catch (_) {} }, 0);
+            }
         }
     } finally {
         o.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     }
 }
+window.toggleDrawer = toggleDrawer;
+window.closeDrawerThen = closeDrawerThen;
+window.closeDrawerAndNavigate = closeDrawerAndNavigate;
 
 let currentLang = 'en';
 

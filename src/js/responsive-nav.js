@@ -235,9 +235,10 @@
         drawer.addEventListener('pointerup', (event) => finishDrawerSwipe(event, false), { passive: true });
         drawer.addEventListener('pointercancel', (event) => finishDrawerSwipe(event, true), { passive: true });
         drawer.addEventListener('click', (event) => {
-            if (Date.now() >= suppressClickUntil) return;
-            event.preventDefault();
-            event.stopPropagation();
+            if (Date.now() < suppressClickUntil) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
         }, true);
 
         // Keep the hamburger notification dot in sync with the existing unread badge.

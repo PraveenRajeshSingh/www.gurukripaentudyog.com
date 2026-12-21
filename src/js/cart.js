@@ -4,16 +4,96 @@
 const _trashSVG = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`;
 const _tagSVG = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`;
 
-function addToCart(id, qty = 1) {
-    const p = PRODUCTS.find(x => x.id === id);
-    if (!p) return;
-    const existing = cart.find(i => i.id === id);
-    if (existing) { existing.qty += qty; }
-    else { cart.push({ ...p, qty }); }
+function normalizeCartId(value) {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function normalizeCartQty(value, fallback) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) return fallback;
+    return Math.max(1, Math.floor(n));
+}
+
+function normalizeCartItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const id = normalizeCartId(raw.id);
+    if (id == null) return null;
+    const product = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
+        ? PRODUCTS.find(p => normalizeCartId(p.id) === id)
+        : null;
+    const qty = normalizeCartQty(raw.qty, 0);
+    const price = Number(raw.price);
+    const resolvedPrice = Number.isFinite(price) && price >= 0
+        ? price
+        : (product && Number.isFinite(Number(product.price)) ? Number(product.price) : NaN);
+    if (qty <= 0 || !Number.isFinite(resolvedPrice) || resolvedPrice < 0) return null;
+    return {
+        ...(product || {}),
+        ...raw,
+        id,
+        qty,
+        price: resolvedPrice,
+        name: raw.name || (product && product.name) || 'Product',
+        unit: raw.unit || (product && product.unit) || 'pc',
+        img: raw.img || (product && product.img) || ''
+    };
+}
+
+function normalizeCartState() {
+    if (!Array.isArray(cart)) { cart = []; return; }
+    const merged = [];
+    cart.forEach((item) => {
+        const normalized = normalizeCartItem(item);
+        if (!normalized) return;
+        const existing = merged.find(i => i.id === normalized.id && (i.grade || '') === (normalized.grade || '') && Number(i.price) === Number(normalized.price));
+        if (existing) existing.qty += normalized.qty;
+        else merged.push(normalized);
+    });
+    cart = merged;
+}
+
+function addCartItem(product, qty = 1) {
+    const id = normalizeCartId(product && product.id);
+    const safeQty = normalizeCartQty(qty, 0);
+    if (id == null || safeQty <= 0) return false;
+    const base = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
+        ? PRODUCTS.find(p => normalizeCartId(p.id) === id)
+        : null;
+    const source = base ? { ...base, ...(product || {}), id } : { ...(product || {}), id };
+    const price = Number(source.price);
+    if (!Number.isFinite(price) || price < 0) return false;
+    source.price = price;
+    source.qty = safeQty;
+
+    const existing = cart.find(i => normalizeCartId(i.id) === id && (i.grade || '') === (source.grade || '') && Number(i.price) === Number(source.price));
+    if (existing) {
+        existing.qty = normalizeCartQty(existing.qty, 0) + safeQty;
+        existing.price = price;
+        if (source.grade) existing.grade = source.grade;
+        if (source.name) existing.name = source.name;
+        if (source.img) existing.img = source.img;
+        if (source.unit) existing.unit = source.unit;
+    } else {
+        cart.push(source);
+    }
+
     saveCart();
     updateCartUI();
+    renderCartItems();
     bounceCartBadges();
-    showToast(t('toast.addedToCart', { name: sanitizeHTML(p.name) }), 'success');
+    const label = typeof productName === 'function' ? productName(source) : (source.name || 'Item');
+    showToast(t('toast.addedToCart', { name: sanitizeHTML(label) }), 'success');
+    return true;
+}
+
+function addToCart(id, qty = 1) {
+    const safeId = normalizeCartId(id);
+    const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
+        ? PRODUCTS.find(x => normalizeCartId(x.id) === safeId)
+        : null;
+    if (!p) return false;
+    return addCartItem(p, qty);
 }
 
 // Bounce animation on cart badges (nav + bottom nav) after adding items
@@ -28,23 +108,33 @@ function bounceCartBadges() {
 }
 
 function removeFromCart(id) {
-    cart = cart.filter(i => i.id !== id);
+    const safeId = normalizeCartId(id);
+    cart = cart.filter(i => normalizeCartId(i.id) !== safeId);
     saveCart();
     updateCartUI();
     renderCartItems();
 }
 
 function changeQty(id, delta) {
-    const item = cart.find(i => i.id === id);
+    const safeId = normalizeCartId(id);
+    const item = cart.find(i => normalizeCartId(i.id) === safeId);
     if (!item) return;
-    item.qty = Math.max(1, item.qty + delta);
+    const step = Number(delta);
+    if (!Number.isFinite(step) || step === 0) return;
+    item.qty = normalizeCartQty(item.qty, 1) + step;
+    if (item.qty <= 0) {
+        cart = cart.filter(i => i !== item);
+    } else {
+        item.qty = Math.max(1, Math.floor(item.qty));
+    }
     saveCart();
     updateCartUI();
     renderCartItems();
 }
 
 function updateCartUI() {
-    const total = cart.reduce((s, i) => s + i.qty, 0);
+    normalizeCartState();
+    const total = cart.reduce((s, i) => s + normalizeCartQty(i.qty, 0), 0);
     const navBadge = document.getElementById('cartBadgeNav');
     if (navBadge) navBadge.textContent = total;
     const mb = document.getElementById('mobileCartBadge') || document.getElementById('mn-cart-badge');
@@ -157,7 +247,7 @@ function renderCartItems() {
         `).join('');
     }
 
-    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const subtotal = cart.reduce((s, i) => s + (Number(i.price)||0) * normalizeCartQty(i.qty, 0), 0);
     const total = Math.max(0, subtotal - couponDiscount);
     const subtotalEl = document.getElementById('cartSubtotal');
     if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);

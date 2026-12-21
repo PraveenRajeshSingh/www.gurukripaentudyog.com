@@ -871,16 +871,30 @@ function triggerCartBounce(btn) {
 
 // Single entry point for the card "Add to Cart" tap. Guards against rapid
 // duplicate taps (which would silently add extra pieces), keeps the cart-count
-// update immediate (addToCart -> updateCartUI) and gives haptic + bounce feedback.
+// update immediate (addCartItem -> updateCartUI) and gives haptic + bounce feedback.
 function handleAddToCart(btn, id) {
-    if (btn.dataset.busy === '1') return;
+    if (!btn || btn.dataset.busy === '1') return;
+    const safeId = Number(id);
+    const product = PRODUCTS.find(p => Number(p.id) === safeId);
+    if (!product) {
+        showToast(catalogText('catalog.toast.unavailable', 'This product is unavailable right now.'), 'error');
+        return;
+    }
     btn.dataset.busy = '1';
     btn.setAttribute('aria-disabled', 'true');
     triggerCartBounce(btn);
     const originalContent = btn.innerHTML;
+    const added = (typeof addCartItem === 'function')
+        ? addCartItem(product, 1)
+        : (typeof addToCart === 'function' ? addToCart(product.id, 1) !== false : false);
+    if (!added) {
+        btn.dataset.busy = '0';
+        btn.removeAttribute('aria-disabled');
+        showToast(catalogText('catalog.toast.unavailable', 'Could not add this item. Please try again.'), 'error');
+        return;
+    }
     btn.classList.add('is-added');
     btn.innerHTML = `${_checkSVG}<span>${sanitizeHTML(catalogText('catalog.added', 'Added'))}</span>`;
-    addToCart(id);
     if (window.GBiOS && typeof GBiOS.island === 'function') GBiOS.island(catalogText('catalog.toast.added', 'Added to enquiry'));
     if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
     setTimeout(function () {
@@ -1185,18 +1199,26 @@ function checkPdDelivery(event) {
 function addPdToCart() {
     const content = document.getElementById('pdContent');
     const p = selectedPdProduct();
-    if (!p || !content) return;
-    const qty = readPdQty();
+    if (!p || !content) {
+        showToast(catalogText('catalog.toast.unavailable', 'This product is unavailable right now.'), 'error');
+        return;
+    }
+    const qty = normalizeCartQty ? normalizeCartQty(readPdQty(), 0) : readPdQty();
     const price = finiteNonNegative(content.dataset.unitPrice) || finiteNonNegative(p.price);
-    if (price <= 0) return;
-    const existing = cart.find((item) => item.id === p.id);
-    if (existing) { existing.qty += qty; existing.price = price; }
-    else { cart.push({ ...p, price, grade: content.dataset.grade, qty }); }
-    saveCart();
-    updateCartUI();
+    if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(price) || price <= 0) {
+        showToast(catalogText('catalog.toast.unavailable', 'Please select a valid quantity and grade.'), 'error');
+        return;
+    }
+    const grade = content.dataset.grade || p.grade || p.name;
+    const added = (typeof addCartItem === 'function')
+        ? addCartItem({ ...p, price, grade }, qty)
+        : false;
+    if (!added) {
+        showToast(catalogText('catalog.toast.unavailable', 'Could not add this item. Please try again.'), 'error');
+        return;
+    }
     closeProductModal();
-    if (window.GBiOS) { GBiOS.island(catalogText('catalog.add', 'Added')); GBiOS.haptic(); }
-    showToast(t('toast.addedToCart', { name: sanitizeHTML(productName(p)) }), 'success');
+    if (window.GBiOS) { GBiOS.island(catalogText('catalog.add', 'Added')); if (typeof GBiOS.haptic === 'function') GBiOS.haptic(); }
 }
 
 function addPdToEnquiry() {
