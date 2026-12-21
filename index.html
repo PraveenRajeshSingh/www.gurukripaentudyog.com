@@ -719,31 +719,63 @@
 
 
 <main id="main-content" role="main">
-    <!-- HERO -->
-    <section id="home" class="hero hero-compact">
-        <div class="hero-content">
-            <div class="hero-copy">
+﻿    <!-- HERO -->
+    <section id="home" class="hero hero-compact hero-v4">
+        <div class="container hero-v4__grid">
+            <div class="hero-copy hero-v4__copy">
                 <div class="hero-eyebrow">
                     <span class="hero-eyebrow-dot" aria-hidden="true"></span>
                     <span data-i18n="hero.eyebrow">Jaunpur's Direct Kiln Manufacturer</span>
                 </div>
 
-                <h1 class="hero-h1" data-i18n="hero.title">Quality Bricks.<br><em>Reliable Supply.</em></h1>
+                <p class="hero-v4__kicker">Build better with kiln-fired clay bricks</p>
+                <h1 class="hero-h1 hero-v4__title" data-i18n="hero.title">Quality Bricks.<br><em>Reliable Supply.</em></h1>
 
-                <p class="hero-lead" data-i18n="hero.subtitle">
+                <p class="hero-lead hero-v4__lead" data-i18n="hero.subtitle">
                     Direct kiln supply for homes, contractors, and local projects across Jaunpur and nearby areas.
                 </p>
 
-                <div class="hero-cta">
-                    <a href="#products" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Explore Products</a>
+                <div class="hero-cta hero-v4__cta">
+                    <a href="#products" class="btn btn-primary btn-lg" data-i18n="hero.cta1">Shop Bricks</a>
                     <a href="#calculator" class="btn btn-outline btn-lg" data-i18n="hero.cta2">Calculate Quantity</a>
                     <button type="button" class="btn btn-outline btn-lg hero-cta-quote" onclick="openBulkQuoteModal()" data-i18n="hero.cta3">Get Quick Quote</button>
                 </div>
 
-                <div class="hero-trustline" aria-label="Quality highlights">
+                <div class="hero-trustline hero-v4__trust" aria-label="Quality highlights">
                     <span class="hero-trustline__item"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hero.trust1">Grade-A kiln bricks</span></span>
                     <span class="hero-trustline__item"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span data-i18n="hero.trust2">Site delivery support</span></span>
                     <span class="hero-trustline__item"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/></svg><span data-i18n="hero.trust3">Trusted local kiln</span></span>
+                </div>
+
+                <div class="hero-v4__stats" aria-label="Quick facts">
+                    <div class="hero-v4__stat"><strong>3</strong><span>Brick grades</span></div>
+                    <div class="hero-v4__stat"><strong>Direct</strong><span>Kiln pricing</span></div>
+                    <div class="hero-v4__stat"><strong>Jaunpur</strong><span>Local dispatch</span></div>
+                </div>
+            </div>
+
+            <div class="hero-v4__visual" aria-label="Featured brick products">
+                <div class="hero-v4__main-card">
+                    <div class="hero-v4__main-media">
+                        <img src="src/assets/images/brick-product-3.jpg" alt="Shiv Eent Grade-A premium red bricks" fetchpriority="high" decoding="async" width="960" height="720">
+                    </div>
+                    <div class="hero-v4__main-overlay">
+                        <span class="hero-v4__badge">Best Seller</span>
+                        <div class="hero-v4__main-info">
+                            <p class="hero-v4__main-name">Shiv Eent Grade-A</p>
+                            <p class="hero-v4__main-price">₹12 <small>/ piece</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-v4__thumbs">
+                    <button type="button" class="hero-v4__thumb" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'}); setTimeout(function(){ if(typeof openProductDetail==='function') openProductDetail(7); }, 350);">
+                        <img src="src/assets/images/brick-product-1.jpg" alt="Awwal bricks" loading="lazy" decoding="async" width="320" height="240">
+                        <span class="hero-v4__thumb-meta"><strong>Awwal</strong><em>₹7.05/pc</em></span>
+                    </button>
+                    <button type="button" class="hero-v4__thumb" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'}); setTimeout(function(){ if(typeof openProductDetail==='function') openProductDetail(8); }, 350);">
+                        <img src="src/assets/images/brick-product-2.jpg" alt="Laal Peti bricks" loading="lazy" decoding="async" width="320" height="240">
+                        <span class="hero-v4__thumb-meta"><strong>Laal Peti</strong><em>₹6.25/pc</em></span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -806,6 +838,91 @@
                         </div>
                     </div>
                     <a href="tel:+919198923230" class="btn btn-primary" data-i18n="about.talkToUs">Talk to Us Today</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━━━━ -->
+    <section class="sec home-categories-sec" id="categories">
+        <div class="container">
+            <div class="home-categories-head">
+                <div>
+                    <span class="sec-tag" data-i18n="categories.tag">Browse by category</span>
+                    <h2 class="sec-title" data-i18n="categories.title">Find the right brick for the job.</h2>
+                    <p class="sec-sub" data-i18n="categories.desc">Choose a real kiln grade based on your wall, budget, and site requirement.</p>
+                </div>
+                <a class="home-categories-link" href="#products">View full catalog <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="home-category-grid" aria-label="Product categories">
+                <button type="button" class="home-category-card" onclick="filterProducts('all', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                    <span class="home-category-card__title">All Bricks</span>
+                    <span class="home-category-card__desc">Compare every available grade in one place.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('shiv-eent', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9L12 2z"/></svg></span>
+                    <span class="home-category-card__title">Shiv Eent Grade-A</span>
+                    <span class="home-category-card__desc">Premium load-bearing choice for stronger builds.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('awwal', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 6 3v15"/><path d="M9 21v-6h4v6"/></svg></span>
+                    <span class="home-category-card__title">Awwal Bricks</span>
+                    <span class="home-category-card__desc">Durable option for homes and heavy-duty walls.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('laal-peti', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M4 12h16"/><path d="M9 7v10"/><path d="M15 7v10"/></svg></span>
+                    <span class="home-category-card__title">Laal Peti Bricks</span>
+                    <span class="home-category-card__desc">Value-friendly grade for general construction.</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+﻿    <!-- HOME FEATURED / POPULAR PICKS (real catalog data) -->
+    <section class="sec home-featured-sec" id="featured-picks" aria-labelledby="featuredPicksTitle">
+        <div class="container">
+            <div class="section-head-row home-featured-head">
+                <div>
+                    <span class="sec-tag" data-i18n="home.featuredTag">Popular picks</span>
+                    <h2 class="sec-title" id="featuredPicksTitle" data-i18n="home.featuredTitle">Choose the right brick for your build.</h2>
+                    <p class="sec-sub" data-i18n="home.featuredDesc">Popular grades, recent additions, and direct kiln rates — selected from our real catalog.</p>
+                </div>
+                <div class="home-featured-tabs" role="tablist" aria-label="Product picks">
+                    <button type="button" class="home-pick-tab active" role="tab" aria-selected="true" data-pick-tab="popular" onclick="renderHomePicks('popular', this)">Popular</button>
+                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="new" onclick="renderHomePicks('new', this)">New Arrivals</button>
+                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="value" onclick="renderHomePicks('value', this)">Best Value</button>
+                </div>
+            </div>
+
+            <div class="home-featured-layout">
+                <article class="home-offer-card" aria-label="Direct kiln supply offer">
+                    <div class="home-offer-card__media">
+                        <img src="src/assets/images/brick-product-3.jpg" alt="Premium red clay bricks from Gurukripa kiln" loading="lazy" decoding="async" width="640" height="480">
+                    </div>
+                    <div class="home-offer-card__body">
+                        <p class="home-offer-card__eyebrow">Direct from kiln</p>
+                        <h3 class="home-offer-card__title">Bulk trolley rates, confirmed on WhatsApp.</h3>
+                        <p class="home-offer-card__text">Get grade guidance, quantity estimate, and dispatch confirmation for your site in Jaunpur and nearby areas.</p>
+                        <div class="home-offer-card__actions">
+                            <button type="button" class="btn btn-primary" onclick="openBulkQuoteModal()">Get Bulk Quote</button>
+                            <a class="btn btn-outline home-offer-card__btn-light" href="#products">View all products</a>
+                        </div>
+                        <ul class="home-offer-card__points">
+                            <li>Real catalog pricing</li>
+                            <li>Grade guidance by use</li>
+                            <li>Dispatch confirmation by yard</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="home-picks-panel">
+                    <div class="home-picks-grid" id="homePicksGrid" aria-live="polite">
+                        <!-- Rendered by JS from existing PRODUCTS -->
+                    </div>
+                    <div class="home-picks-footer">
+                        <a class="home-picks-all-link" href="#products">Browse full catalog <span aria-hidden="true">→</span></a>
+                    </div>
                 </div>
             </div>
         </div>

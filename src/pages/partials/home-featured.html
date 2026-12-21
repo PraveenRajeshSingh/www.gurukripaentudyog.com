@@ -1,0 +1,48 @@
+﻿    <!-- HOME FEATURED / POPULAR PICKS (real catalog data) -->
+    <section class="sec home-featured-sec" id="featured-picks" aria-labelledby="featuredPicksTitle">
+        <div class="container">
+            <div class="section-head-row home-featured-head">
+                <div>
+                    <span class="sec-tag" data-i18n="home.featuredTag">Popular picks</span>
+                    <h2 class="sec-title" id="featuredPicksTitle" data-i18n="home.featuredTitle">Choose the right brick for your build.</h2>
+                    <p class="sec-sub" data-i18n="home.featuredDesc">Popular grades, recent additions, and direct kiln rates — selected from our real catalog.</p>
+                </div>
+                <div class="home-featured-tabs" role="tablist" aria-label="Product picks">
+                    <button type="button" class="home-pick-tab active" role="tab" aria-selected="true" data-pick-tab="popular" onclick="renderHomePicks('popular', this)">Popular</button>
+                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="new" onclick="renderHomePicks('new', this)">New Arrivals</button>
+                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="value" onclick="renderHomePicks('value', this)">Best Value</button>
+                </div>
+            </div>
+
+            <div class="home-featured-layout">
+                <article class="home-offer-card" aria-label="Direct kiln supply offer">
+                    <div class="home-offer-card__media">
+                        <img src="src/assets/images/brick-product-3.jpg" alt="Premium red clay bricks from Gurukripa kiln" loading="lazy" decoding="async" width="640" height="480">
+                    </div>
+                    <div class="home-offer-card__body">
+                        <p class="home-offer-card__eyebrow">Direct from kiln</p>
+                        <h3 class="home-offer-card__title">Bulk trolley rates, confirmed on WhatsApp.</h3>
+                        <p class="home-offer-card__text">Get grade guidance, quantity estimate, and dispatch confirmation for your site in Jaunpur and nearby areas.</p>
+                        <div class="home-offer-card__actions">
+                            <button type="button" class="btn btn-primary" onclick="openBulkQuoteModal()">Get Bulk Quote</button>
+                            <a class="btn btn-outline home-offer-card__btn-light" href="#products">View all products</a>
+                        </div>
+                        <ul class="home-offer-card__points">
+                            <li>Real catalog pricing</li>
+                            <li>Grade guidance by use</li>
+                            <li>Dispatch confirmation by yard</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <div class="home-picks-panel">
+                    <div class="home-picks-grid" id="homePicksGrid" aria-live="polite">
+                        <!-- Rendered by JS from existing PRODUCTS -->
+                    </div>
+                    <div class="home-picks-footer">
+                        <a class="home-picks-all-link" href="#products">Browse full catalog <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

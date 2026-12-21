@@ -1,66 +1,35 @@
     <!-- ━━━━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━━━━ -->
-    <section class="sec" id="categories">
+    <section class="sec home-categories-sec" id="categories">
         <div class="container">
-            <div class="text-center">
-                <span class="sec-tag" data-i18n="categories.tag">Premium Categories</span>
-                <h2 class="sec-title" data-i18n="categories.title">Explore Our Range</h2>
-                <p class="sec-sub" data-i18n="categories.desc">Choose from our wide range of premium quality bricks engineered for strength</p>
+            <div class="home-categories-head">
+                <div>
+                    <span class="sec-tag" data-i18n="categories.tag">Browse by category</span>
+                    <h2 class="sec-title" data-i18n="categories.title">Find the right brick for the job.</h2>
+                    <p class="sec-sub" data-i18n="categories.desc">Choose a real kiln grade based on your wall, budget, and site requirement.</p>
+                </div>
+                <a class="home-categories-link" href="#products">View full catalog <span aria-hidden="true">→</span></a>
             </div>
-            <div class="ios-hscroll ios-category-chips" aria-label="Filter products by category">
-                <button type="button" onclick="filterProducts('all',this)">All bricks</button>
-                <button type="button" onclick="filterProducts('shiv-eent',this)">Grade-A</button>
-                <button type="button" onclick="filterProducts('awwal',this)">Awwal</button>
-                <button type="button" onclick="filterProducts('laal-peti',this)">Laal Peti</button>
-                <button type="button" onclick="filterProducts('premium',this)">Premium</button>
-                <button type="button" onclick="filterProducts('machine-made',this)">Wirecut</button>
-                <button type="button" onclick="filterProducts('standard',this)">Standard</button>
-            </div>
-            <div class="categories-grid">
-                <div class="cat-card" onclick="filterProducts('shiv-eent')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_3.png" alt="Shiv Eent Grade-A Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">⭐</div>
-                        <div class="cat-card-title">Shiv Eent <small
-                                style="font-family:var(--body);font-size:.75rem;opacity:.8">(Grade-A)</small></div>
-                        <div class="cat-card-sub">Ultra-Premium Quality</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('premium')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_2.png" alt="Premium Red Clay Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">🔥</div>
-                        <div class="cat-card-title">Premium Red Bricks</div>
-                        <div class="cat-card-sub">Double-Fired Durability</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('standard')">
-                    <img class="cat-card-img" src="src/assets/images/redbrick1.jpg" alt="Standard Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">🏗️</div>
-                        <div class="cat-card-title">Standard Bricks</div>
-                        <div class="cat-card-sub">Best Value Choice</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
-                <div class="cat-card" onclick="filterProducts('machine-made')">
-                    <img class="cat-card-img" src="src/assets/images/brick_product_1.png" alt="Machine Made Bricks"
-                        loading="lazy" decoding="async" width="400" height="280">
-                    <div class="cat-card-overlay"></div>
-                    <div class="cat-card-body">
-                        <div class="cat-card-icon">⚙️</div>
-                        <div class="cat-card-title">Machine Made</div>
-                        <div class="cat-card-sub">Precision Shape & Size</div>
-                    </div>
-                    <div class="cat-card-arrow">→</div>
-                </div>
+            <div class="home-category-grid" aria-label="Product categories">
+                <button type="button" class="home-category-card" onclick="filterProducts('all', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                    <span class="home-category-card__title">All Bricks</span>
+                    <span class="home-category-card__desc">Compare every available grade in one place.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('shiv-eent', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9L12 2z"/></svg></span>
+                    <span class="home-category-card__title">Shiv Eent Grade-A</span>
+                    <span class="home-category-card__desc">Premium load-bearing choice for stronger builds.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('awwal', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 6 3v15"/><path d="M9 21v-6h4v6"/></svg></span>
+                    <span class="home-category-card__title">Awwal Bricks</span>
+                    <span class="home-category-card__desc">Durable option for homes and heavy-duty walls.</span>
+                </button>
+                <button type="button" class="home-category-card" onclick="filterProducts('laal-peti', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+                    <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M4 12h16"/><path d="M9 7v10"/><path d="M15 7v10"/></svg></span>
+                    <span class="home-category-card__title">Laal Peti Bricks</span>
+                    <span class="home-category-card__desc">Value-friendly grade for general construction.</span>
+                </button>
             </div>
         </div>
     </section>

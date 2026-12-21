@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const steps = {
         'setLang': () => setLang((typeof getPreferredLang==='function'?getPreferredLang():((localStorage.getItem('gb_lang')==='hi'||localStorage.getItem('gb_lang')==='en')?localStorage.getItem('gb_lang'):'en')), { silent: true, render: false }),
         'renderProducts': () => renderProducts(),
+        'renderHomePicks': () => { if (typeof renderHomePicks === 'function') renderHomePicks('popular'); },
         'updateCartUI': () => updateCartUI(),
         'updateWishlistBadges': () => { if (typeof updateWishlistBadges === 'function') updateWishlistBadges(); },
         'updateAuthUI': () => updateAuthUI(),

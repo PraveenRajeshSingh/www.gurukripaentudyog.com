@@ -1481,3 +1481,65 @@ window.applyProductDeepLink = applyProductDeepLink;
 document.addEventListener('DOMContentLoaded', function(){
     try { updateCompareCount(); renderRecentlyViewed(); applyProductDeepLink(); } catch (_) {}
 });
+
+
+// Home featured/picks section (uses real PRODUCTS catalog; no fake data)
+function getHomePicks(kind) {
+  const list = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.slice() : [];
+  if (kind === 'new') return list.slice().sort((a,b)=>(Number(b.newest)||0)-(Number(a.newest)||0) || (Number(b.id)||0)-(Number(a.id)||0)).slice(0,3);
+  if (kind === 'value') return list.slice().sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0) || (Number(b.rating)||0)-(Number(a.rating)||0)).slice(0,3);
+  return list.slice().sort((a,b)=> (b.badge?1:0)-(a.badge?1:0) || (Number(b.rating)||0)-(Number(a.rating)||0) || (Number(b.reviews)||0)-(Number(a.reviews)||0)).slice(0,3);
+}
+function renderHomePicks(kind, btn) {
+  const grid = document.getElementById('homePicksGrid');
+  if (!grid) return;
+  const active = ['popular','new','value'].includes(kind) ? kind : (grid.dataset.pickKind || 'popular');
+  grid.dataset.pickKind = active;
+  document.querySelectorAll('[data-pick-tab]').forEach(el => {
+    const on = el.getAttribute('data-pick-tab') === active;
+    el.classList.toggle('active', on);
+    el.setAttribute('aria-selected', on ? 'true' : 'false');
+    el.setAttribute('tabindex', on ? '0' : '-1');
+  });
+  const items = getHomePicks(active);
+  grid.innerHTML = items.map(p => {
+    const name = (typeof productName==='function'?productName(p):p.name) || '';
+    const img = (p.img || 'src/assets/images/brick-product-1.jpg');
+    const webp = p.imageWebp || img;
+    const grade = (typeof productGrade==='function'?productGrade(p):(p.grade||p.category||''));
+    const price = Number(p.price)||0;
+    const badge = p.badge ? '<span class="home-pick-card__badge">'+sanitizeHTML(String(p.badge))+'</span>' : '';
+    return '<article class="home-pick-card">' +
+      '<button type="button" class="home-pick-card__media" onclick="openProductDetail('+Number(p.id)+')" aria-label="View '+sanitizeHTML(name)+'">' +
+        '<picture><source type="image/webp" srcset="'+sanitizeHTML(imageVariant(webp,320))+' 320w, '+sanitizeHTML(webp)+' 640w" sizes="(max-width:700px) 50vw, 220px"><img src="'+sanitizeHTML(img)+'" alt="'+sanitizeHTML(name)+'" loading="lazy" decoding="async" width="640" height="480" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"></picture>' +
+      '</button>' +
+      '<div class="home-pick-card__body">' +
+        '<div class="home-pick-card__top">' + badge + '<span class="home-pick-card__grade">'+sanitizeHTML(String(grade))+'</span></div>' +
+        '<h3 class="home-pick-card__title"><button type="button" class="home-pick-card__title-btn" onclick="openProductDetail('+Number(p.id)+')">'+sanitizeHTML(name)+'</button></h3>' +
+        '<p class="home-pick-card__price">₹'+formatRupee(price)+' <small>/ pc</small></p>' +
+        '<div class="home-pick-card__actions">' +
+          '<button type="button" class="btn btn-primary btn-sm home-pick-card__add" data-action="add-cart" onclick="handleAddToCart(this, '+Number(p.id)+')">Add to cart</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" onclick="openProductDetail('+Number(p.id)+')">Details</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+window.renderHomePicks = renderHomePicks;
+window.getHomePicks = getHomePicks;
+
+
+;(function(){
+  if (window.__homePicksWrapped) return;
+  window.__homePicksWrapped = true;
+  const _rp = typeof renderProducts === 'function' ? renderProducts : null;
+  if (_rp) {
+    window.renderProducts = function(){
+      const r = _rp.apply(this, arguments);
+      try { if (typeof renderHomePicks === 'function') renderHomePicks(document.getElementById('homePicksGrid')?.dataset?.pickKind || 'popular'); } catch (_) {}
+      return r;
+    };
+    // keep local reference name used by other code
+    try { renderProducts = window.renderProducts; } catch (_) {}
+  }
+})();
