@@ -322,14 +322,19 @@ function handleDrawerPopstate() {
     }
 }
 
+let _drawerToggleTs = 0;
 function toggleDrawer(options = {}) {
     const d = document.getElementById('mobileDrawer');
     const o = document.getElementById('drawerOverlay');
-    const trigger = document.getElementById('navToggle');
+    const trigger = document.getElementById('navToggle') || document.querySelector('[aria-controls="mobileDrawer"]');
     if (!d || !o) return;
     const settings = typeof options === 'boolean' ? { open: options } : (options || {});
     const isOpen = typeof settings.open === 'boolean' ? settings.open : !d.classList.contains('open');
     if (isOpen === d.classList.contains('open')) return;
+    // Prevent double-toggle when inline onclick and a JS listener both fire for the same user action.
+    const now = Date.now();
+    if (!settings.force && now - _drawerToggleTs < 250) return;
+    _drawerToggleTs = now;
 
     d.classList.toggle('open', isOpen);
     try {
