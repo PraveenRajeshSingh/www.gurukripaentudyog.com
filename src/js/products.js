@@ -1356,10 +1356,10 @@ function renderRecentlyViewed() {
     const grid = document.getElementById('recentlyViewedGrid');
     if (!section || !grid) return;
     const ids = getRecentIds().slice(0,4);
-    const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+    const items = ids.map(id => PRODUCTS.find(p => Number(p.id) === Number(id))).filter(Boolean);
     if (items.length < 1) { section.hidden = true; grid.innerHTML = ''; return; }
     section.hidden = false;
-    grid.innerHTML = items.map(p => '<button type="button" class="recent-product-card" data-action="quick-view" data-product-id="' + p.id + '"><img src="' + sanitizeHTML(p.img || '') + '" alt="' + sanitizeHTML(productName(p)) + '" loading="lazy" width="96" height="72" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"><span class="recent-product-name">' + sanitizeHTML(productName(p)) + '</span><span class="recent-product-price">₹' + formatRupee(p.price) + '</span></button>').join('');
+    grid.innerHTML = items.map(p => '<button type="button" class="recent-product-card" data-action="quick-view" data-product-id="' + Number(p.id) + '"><img src="' + sanitizeHTML(p.img || '') + '" alt="' + sanitizeHTML(productName(p)) + '" loading="lazy" decoding="async" width="96" height="72" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"><span><span class="recent-product-name">' + sanitizeHTML(productName(p)) + '</span><span class="recent-product-price">₹' + formatRupee(p.price) + ' / pc</span></span></button>').join('');
 }
 
 async function shareCurrentProduct() {
@@ -1553,12 +1553,34 @@ if (typeof window !== 'undefined') {
   window.closeProductModal = window.closeProductModal || closeProductModal;
   window.filterProducts = window.filterProducts || filterProducts;
   window.renderProducts = window.renderProducts || renderProducts;
-  window.selectGrade = window.selectGrade || selectGrade;
-  window.selectQty = window.selectQty || selectQty;
+  if (typeof updatePdGrade === 'function') window.updatePdGrade = window.updatePdGrade || updatePdGrade;
+  if (typeof selectGrade === 'function') window.selectGrade = window.selectGrade || selectGrade;
+  if (typeof selectQty === 'function') window.selectQty = window.selectQty || selectQty;
   window.readPdQty = window.readPdQty || readPdQty;
   window.changePdQty = window.changePdQty || changePdQty;
   window.filterHomePicks = window.filterHomePicks || function(kind, btn){ renderHomePicks(kind, btn); };
   window.toggleWishlist = window.toggleWishlist || toggleWishlist;
   window.quickOrder = window.quickOrder || quickOrder;
-  window.scrollToSection = window.scrollToSection || scrollToSection;
+  if (typeof scrollToSection === 'function') window.scrollToSection = window.scrollToSection || scrollToSection;
 }
+
+
+function quickOrder(id, gradeName, price) {
+  const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x => Number(x.id) === Number(id)) : null;
+  if (!p) { if (typeof showToast==='function') showToast('Product not found', 'error'); return; }
+  const grade = gradeName || (typeof productGrade==='function' ? productGrade(p) : (p.grade||''));
+  const resolvedPrice = Number(price) > 0 ? Number(price) : (Number(p.price)||0);
+  if (typeof addCartItem === 'function') addCartItem({ ...p, price: resolvedPrice }, grade, 1);
+  else if (typeof addToCart === 'function') addToCart(Number(id));
+}
+
+
+function selectQty(btn, qty) {
+  if (!btn) return;
+  document.querySelectorAll('[data-pd-qty-option]').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-checked','false'); });
+  btn.classList.add('active');
+  btn.setAttribute('aria-checked','true');
+  const input = document.getElementById('pdQty');
+  if (input) { input.value = String(normalizeCartQty ? normalizeCartQty(qty,1) : Math.max(1, Number(qty)||1)); input.dispatchEvent(new Event('input',{bubbles:true})); }
+}
+if (typeof window !== 'undefined') { window.selectQty = window.selectQty || selectQty; window.selectGrade = window.selectGrade || (typeof updatePdGrade==='function' ? function(btn){ updatePdGrade(btn); } : undefined); }

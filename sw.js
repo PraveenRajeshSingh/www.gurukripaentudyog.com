@@ -13,6 +13,7 @@ const ASSETS_TO_PRECACHE = [
     './sitemap.xml',
     './404.html',
     './500.html',
+    './offline.html',
     './src/styles/ios-ui.css',
     './src/styles/responsive-nav.css',
     './src/js/ios-ui.js',

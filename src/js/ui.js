@@ -1785,3 +1785,139 @@ function openMobileAccountTab(el){
 window.openMobileCartTab = openMobileCartTab;
 window.openMobileAccountTab = openMobileAccountTab;
 window.openMobileCart = window.openMobileCart || openMobileCartTab;
+
+
+// Search overlay (uses existing SearchEngine + product/catalog handlers)
+function openSearchOverlay() {
+    const overlay = document.getElementById('searchOverlay');
+    const input = document.getElementById('globalSearchInput');
+    if (!overlay) {
+        // fallback to inline nav search
+        const navInput = document.getElementById('navSearch');
+        if (navInput) { navInput.focus({ preventScroll: true }); navInput.select?.(); }
+        return;
+    }
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('overlay-open');
+    renderGlobalSearchSuggestions();
+    renderGlobalSearchResults(input?.value || '');
+    setTimeout(() => { input?.focus({ preventScroll: true }); input?.select?.(); }, 30);
+}
+function closeSearchOverlay() {
+    const overlay = document.getElementById('searchOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.modal-overlay.open, .cart-overlay.open, .drawer-overlay.open')) {
+        document.body.classList.remove('overlay-open');
+    }
+}
+function clearGlobalSearch() {
+    const input = document.getElementById('globalSearchInput');
+    if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+    renderGlobalSearchSuggestions();
+    renderGlobalSearchResults('');
+}
+function renderGlobalSearchSuggestions() {
+    const box = document.getElementById('globalSearchSuggestions');
+    if (!box) return;
+    const recent = (window.SearchEngine && SearchEngine.getRecentSearches ? SearchEngine.getRecentSearches() : []).slice(0,5);
+    const popular = ['Awwal', 'Laal Peti', 'Shiv Eent', 'Wirecut', 'Bhatta rate'];
+    const chips = (items, label, action) => items.length ? '<div class="search-sug-group"><span>'+label+'</span></div><div class="search-chip-row">' + items.map(v => '<button type="button" class="search-chip" data-q="'+String(v).replace(/"/g,'&quot;')+'">'+String(v)+'</button>').join('') + '</div>' : '';
+    box.innerHTML = chips(recent, 'Recent searches', 'recent') + chips(popular.filter(p=>!recent.includes(p)).slice(0,5), 'Popular', 'popular');
+    box.querySelectorAll('[data-q]').forEach(btn => btn.addEventListener('click', () => {
+        const q = btn.getAttribute('data-q') || '';
+        const input = document.getElementById('globalSearchInput');
+        if (input) input.value = q;
+        renderGlobalSearchResults(q);
+    }));
+}
+function renderGlobalSearchResults(query) {
+    const box = document.getElementById('globalSearchResults');
+    if (!box) return;
+    const q = String(query || '').trim();
+    if (!q) {
+        box.innerHTML = '<div class="search-empty-hint">Search by product name, category, price, quote, delivery or calculator.</div>';
+        return;
+    }
+    const engine = window.SearchEngine;
+    const res = engine && engine.searchProducts ? engine.searchProducts(q) : { products: [], categories: [], quickAnswers: [], didYouMean: null };
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    let html = '';
+    if (res.didYouMean) html += '<div class="search-sug-dym">Did you mean <button type="button" class="search-dym-btn" data-q="'+esc(res.didYouMean)+'">'+esc(res.didYouMean)+'</button>?</div>';
+    if (res.quickAnswers && res.quickAnswers.length) {
+        html += '<div class="search-sug-group"><span>Quick actions</span></div>';
+        html += res.quickAnswers.slice(0,3).map(qa => '<button type="button" class="search-result-row" data-qa="'+esc(qa.id)+'"><span>'+esc(qa.title)+'</span><span class="search-sug-meta">Open</span></button>').join('');
+    }
+    if (res.categories && res.categories.length) {
+        html += '<div class="search-sug-group"><span>Categories</span></div>';
+        html += res.categories.slice(0,4).map(c => '<button type="button" class="search-result-row" data-cat="'+esc(c.slug)+'"><span>'+esc(c.title)+'</span><span class="search-sug-meta">Category</span></button>').join('');
+    }
+    if (res.products && res.products.length) {
+        html += '<div class="search-sug-group"><span>Products</span></div>';
+        html += res.products.slice(0,8).map(p => {
+            const name = (typeof productName==='function'?productName(p):p.name) || p.name || 'Product';
+            const price = Number(p.price)||0;
+            return '<button type="button" class="search-result-row" data-product-id="'+Number(p.id)+'"><span class="search-result-main"><strong>'+esc(name)+'</strong><small>₹'+price.toLocaleString('en-IN')+'/pc</small></span><span class="search-sug-meta">View</span></button>';
+        }).join('');
+    }
+    if (!html) html = '<div class="search-empty-hint">No direct matches. Try Awwal, Laal Peti, Shiv Eent, calculator, or delivery.</div>';
+    box.innerHTML = html;
+    box.querySelectorAll('[data-product-id]').forEach(btn => btn.addEventListener('click', () => {
+        const id = Number(btn.getAttribute('data-product-id'));
+        const p = (typeof PRODUCTS!=='undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.find(x=>Number(x.id)===id) : null;
+        if (p && window.SearchEngine?.saveRecentSearch) SearchEngine.saveRecentSearch((typeof productName==='function'?productName(p):p.name)||p.name||'');
+        closeSearchOverlay();
+        if (typeof openProductDetail === 'function') openProductDetail(id);
+    }));
+    box.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-cat');
+        closeSearchOverlay();
+        scrollToSection('products');
+        const chip = document.querySelector('.cat-chip[data-category="'+slug+'"]') || Array.from(document.querySelectorAll('.cat-chip')).find(c => c.getAttribute('data-category')===slug);
+        if (typeof filterProducts === 'function') filterProducts(slug, chip || null);
+    }));
+    box.querySelectorAll('[data-qa]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-qa');
+        closeSearchOverlay();
+        if (id === 'qa-calc') scrollToSection('calculator');
+        else if (id === 'qa-quote' && typeof openBulkQuoteModal === 'function') openBulkQuoteModal();
+        else if (id === 'qa-pincode' && typeof openPincodeModal === 'function') openPincodeModal('Bricks');
+        else if (id === 'qa-rates') scrollToSection('products');
+    }));
+    box.querySelectorAll('[data-q]').forEach(btn => btn.addEventListener('click', () => {
+        const qv = btn.getAttribute('data-q') || '';
+        const input = document.getElementById('globalSearchInput');
+        if (input) input.value = qv;
+        renderGlobalSearchResults(qv);
+    }));
+}
+
+function initGlobalSearchOverlay() {
+    const input = document.getElementById('globalSearchInput');
+    if (input && !input.__gbBound) {
+        input.__gbBound = true;
+        input.addEventListener('input', (e) => renderGlobalSearchResults(e.target.value));
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { e.preventDefault(); closeSearchOverlay(); }
+            if (e.key === 'Enter') {
+                const first = document.querySelector('#globalSearchResults [data-product-id], #globalSearchResults [data-cat], #globalSearchResults [data-qa], #globalSearchResults [data-q]');
+                if (first) { e.preventDefault(); first.click(); }
+            }
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable) return;
+            e.preventDefault();
+            openSearchOverlay();
+        }
+    });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGlobalSearchOverlay); else initGlobalSearchOverlay();
+
+window.openSearchOverlay = openSearchOverlay;
+window.closeSearchOverlay = closeSearchOverlay;
+window.clearGlobalSearch = clearGlobalSearch;
