@@ -621,3 +621,6 @@ if (typeof window !== 'undefined') {
         if (dy > 90 && dy > Math.abs(dx) * 1.4) closeProfile();
     }, { passive: true });
 })();
+
+window.openProfileModal = window.openProfileModal || function(tab){ return typeof openProfile==='function' ? openProfile(tab) : undefined; };
+window.closeProfileModal = window.closeProfileModal || function(){ return typeof closeProfile==='function' ? closeProfile() : undefined; };

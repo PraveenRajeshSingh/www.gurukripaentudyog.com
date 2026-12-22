@@ -42,7 +42,7 @@
             home: '#home',
             'home-editorial': '#home',
             products: '#products',
-            categories: '#products',
+            categories: '#categories',
             calculator: '#calculator',
             contact: '#contact',
             about: '#contact',
@@ -340,7 +340,7 @@
     function initTabBar() {
         const nav = document.querySelector('.mobile-nav');
         if (!nav || !('IntersectionObserver' in window)) return;
-        const sections = ['home', 'products', 'calculator', 'contact']
+        const sections = ['home', 'categories', 'products', 'contact']
             .map((id) => document.getElementById(id))
             .filter(Boolean);
         if (!sections.length) return;

@@ -323,22 +323,22 @@ function handleDrawerPopstate() {
 }
 
 let _drawerToggleTs = 0;
+let _drawerToggling = false;
 function toggleDrawer(options = {}) {
     const d = document.getElementById('mobileDrawer');
     const o = document.getElementById('drawerOverlay');
     const trigger = document.getElementById('navToggle') || document.querySelector('[aria-controls="mobileDrawer"]');
-    if (!d || !o) return;
+    if (!d) return;
     const settings = typeof options === 'boolean' ? { open: options } : (options || {});
     const isOpen = typeof settings.open === 'boolean' ? settings.open : !d.classList.contains('open');
-    if (isOpen === d.classList.contains('open')) return;
+    if (isOpen === d.classList.contains('open')) { _drawerToggling = false; return; }
     // Prevent double-toggle when inline onclick and a JS listener both fire for the same user action.
-    const now = Date.now();
-    if (!settings.force && now - _drawerToggleTs < 250) return;
-    _drawerToggleTs = now;
-
-    d.classList.toggle('open', isOpen);
+    if (!settings.force && _drawerToggling) return;
+    _drawerToggling = true;
+    _drawerToggleTs = Date.now();
     try {
-        o.classList.toggle('open', isOpen);
+        d.classList.toggle('open', isOpen);
+        if (o) o.classList.toggle('open', isOpen);
         if (trigger) {
             trigger.classList.toggle('open', isOpen);
             trigger.classList.toggle('is-open', isOpen);
@@ -374,28 +374,43 @@ function toggleDrawer(options = {}) {
                 setTimeout(() => { try { trigger.focus({ preventScroll: true }); } catch (_) {} }, 0);
             }
         }
+    } catch (err) {
+        console.error('[GBI] toggleDrawer error:', err);
     } finally {
-        o.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        if (o) o.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        _drawerToggling = false;
     }
 }
 window.toggleDrawer = toggleDrawer;
 window.closeDrawerThen = closeDrawerThen;
 window.closeDrawerAndNavigate = closeDrawerAndNavigate;
 
-let currentLang = 'en';
+// Defensive binding: ensures hamburger works even if inline onclick is missed/blocked.
+function bindHamburgerToggle(){
+  const btn = document.getElementById('navToggle') || document.querySelector('[aria-controls="mobileDrawer"]');
+  if (!btn || btn.__gbDrawerBound) return;
+  btn.__gbDrawerBound = true;
+  // Avoid double-fire when inline onclick already calls toggleDrawer().
+  const inline = (btn.getAttribute('onclick') || '');
+  if (inline.includes('toggleDrawer')) return;
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    toggleDrawer();
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindHamburgerToggle);
+else bindHamburgerToggle();
 
+// currentLang is declared in state.js; do not redeclare here (causes SyntaxError).
 function getPreferredLang() {
     try {
         const saved = localStorage.getItem('gb_lang');
         if (saved === 'en' || saved === 'hi') return saved;
-    } catch (_) { /* ignore */ }
-    const doc = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-    if (doc.startsWith('hi')) return 'hi';
-    return 'en';
+    } catch (_) { }
+    return navigator.language && navigator.language.startsWith('hi') ? 'hi' : 'en';
 }
+try { if (typeof currentLang === 'undefined' || !currentLang) { currentLang = getPreferredLang(); } } catch (_) { window.currentLang = getPreferredLang(); }
 
-window.getPreferredLang = getPreferredLang;
-window.toggleLang = toggleLang;
 function toggleLang() {
     setLang(currentLang === 'hi' ? 'en' : 'hi');
 }
@@ -1784,6 +1799,8 @@ function openMobileAccountTab(el){
 }
 window.openMobileCartTab = openMobileCartTab;
 window.openMobileAccountTab = openMobileAccountTab;
+window.setMNActive = window.setMNActive || setMNActive;
+window.mnFeedback = window.mnFeedback || mnFeedback;
 window.openMobileCart = window.openMobileCart || openMobileCartTab;
 
 

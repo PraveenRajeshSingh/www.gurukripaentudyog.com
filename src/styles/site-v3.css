@@ -827,3 +827,8 @@ body .mobile-nav .mn-item:focus-visible{outline:2px solid #2f6ea5; outline-offse
 .recent-product-name{display:block;font-size:14px;font-weight:700;color:#142b45;line-height:1.35;}
 .recent-product-price{display:block;font-size:13px;color:#c95712;font-weight:700;margin-top:4px;}
 @media (min-width:900px){.recently-viewed-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+
+/* Defensive: hamburger drawer open state must always be visible */
+#mobileDrawer.open{transform:translateX(0) !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;}
+#drawerOverlay.open{opacity:1 !important;visibility:visible !important;pointer-events:auto !important;}

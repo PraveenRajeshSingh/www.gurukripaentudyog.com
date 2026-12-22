@@ -45,7 +45,7 @@ describe('Responsive Navigation & Scroll Helpers', () => {
         assert.equal(resolveActiveTabSection('home'), '#home');
         assert.equal(resolveActiveTabSection('home-editorial'), '#home');
         assert.equal(resolveActiveTabSection('products'), '#products');
-        assert.equal(resolveActiveTabSection('categories'), '#products');
+        assert.equal(resolveActiveTabSection('categories'), '#categories');
         assert.equal(resolveActiveTabSection('calculator'), '#calculator');
         assert.equal(resolveActiveTabSection('contact'), '#contact');
         assert.equal(resolveActiveTabSection('about'), '#contact');

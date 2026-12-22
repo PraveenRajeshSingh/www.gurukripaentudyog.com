@@ -447,3 +447,6 @@ function handleForgotPw() {
 }
 
 window.handleMobileProfile = window.handleMobileProfile || handleMobileProfile;
+
+window.openAuthModal = window.openAuthModal || function(mode){ return typeof openAuth==='function' ? openAuth(mode||'login') : undefined; };
+window.handleLogout = window.handleLogout || function(){ return typeof handleSignOut === 'function' ? handleSignOut() : (typeof logout==='function' ? logout() : undefined); };

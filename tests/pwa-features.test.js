@@ -484,10 +484,10 @@ describe('Mobile bottom navigation', () => {
     const drawer = read('src/pages/partials/mobile-drawer.html');
 
     test('exposes exactly the five primary destinations in order', () => {
-        const labels = [...partial.matchAll(/class="mn-label"[^>]*>([^<]+)</g)].map(m => m[1].trim());
-        // Phase 3/4 IA: Account (profile) is the consistent mobile profile entry;
-        // Live Track lives in the drawer so the bar never exceeds five targets.
-        assert.deepEqual(labels, ['Home', 'Products', 'Calculator', 'Contact', 'Account']);
+        const partial = read('src/pages/partials/mobile-bottom-nav.html');
+        const labels = [...partial.matchAll(/<span class="mn-label"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]);
+        // Mobile-first app tab bar: Home, Categories, Shop, Cart, Account.
+        assert.deepEqual(labels, ['Home', 'Categories', 'Shop', 'Cart', 'Account']);
     });
 
     test('drops the elevated cart FAB and the legacy profile FAB shortcut', () => {
@@ -496,11 +496,32 @@ describe('Mobile bottom navigation', () => {
         assert.equal((partial.match(/class="mn-item/g) || []).length, 5);
     });
 
-    test('calculator and contact are hash destinations; account opens the profile popup', () => {
-        assert.ok(partial.includes('href="#calculator"'));
-        assert.ok(partial.includes('href="#contact"'));
+test('mobile bottom nav has the five core destinations and opens cart/account as actions', () => {
+        const partial = read('src/pages/partials/mobile-bottom-nav.html');
+        const labels = [...partial.matchAll(/<span class="mn-label"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]);
+        // Mobile app tab bar: Home, Categories, Shop (products), Cart drawer action, Account action.
+        assert.deepEqual(labels, ['Home', 'Categories', 'Shop', 'Cart', 'Account']);
+        assert.ok(partial.includes('data-mn-tab="categories"'));
+        assert.ok(partial.includes('data-mn-tab="products"'));
+        assert.ok(partial.includes('data-mn-tab="cart"'));
+        assert.ok(partial.includes('data-mn-tab="account"'));
+        assert.ok(!partial.includes('mn-cart-fab'));
+        assert.ok(partial.includes('openMobileCartTab(this)'));
         assert.ok(partial.includes('handleMobileProfile()'));
-        assert.ok(!partial.includes('mobileCartBadge'));
+        assert.ok(!partial.includes('openTrackerModal()'));
+        assert.ok(partial.includes('aria-label="Bottom tabs"'));
+        // Cart tab shows a live badge driven by existing cart state (gb_cart/updateCartUI).
+        assert.ok(partial.includes('mn-cart-badge'));
+    });
+
+    test('section tabs use hashes and cart/account use existing actions', () => {
+        const partial = read('src/pages/partials/mobile-bottom-nav.html');
+        assert.ok(partial.includes('href="#home"'));
+        assert.ok(partial.includes('href="#categories"'));
+        assert.ok(partial.includes('href="#products"'));
+        assert.ok(partial.includes('openMobileCartTab(this)'));
+        assert.ok(partial.includes('handleMobileProfile()'));
+        assert.ok(partial.includes('mn-cart-badge'));
     });
 
     test('track and account remain reachable from the drawer', () => {

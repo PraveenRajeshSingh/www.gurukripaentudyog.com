@@ -558,3 +558,6 @@ window.openCalculatorModal = window.openCalculatorModal || function(){ try{ if(t
 window.closeCalculatorModal = window.closeCalculatorModal || function(){};
 
 window.toggleCart = window.toggleCart || function(){ try{ const drawer=document.getElementById('cartDrawer'); if(drawer && drawer.classList.contains('open')){ if(typeof closeCart==='function') closeCart(); } else if(typeof openCart==='function') openCart(); }catch(_){} };
+
+window.openBulkQuoteModal = window.openBulkQuoteModal || openBulkQuoteModal;
+window.closeBulkQuoteModal = window.closeBulkQuoteModal || closeBulkQuoteModal;
