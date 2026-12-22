@@ -561,3 +561,18 @@ window.toggleCart = window.toggleCart || function(){ try{ const drawer=document.
 
 window.openBulkQuoteModal = window.openBulkQuoteModal || openBulkQuoteModal;
 window.closeBulkQuoteModal = window.closeBulkQuoteModal || closeBulkQuoteModal;
+
+
+function ensureMobileBottomNav(){
+  try {
+    var nav = document.getElementById('mobileBottomNav') || document.querySelector('.mobile-nav[data-mobile-nav]');
+    if (!nav) return;
+    // Root-cause guard: if nav was nested inside a hidden modal/overlay, move it to body.
+    if (nav.parentElement !== document.body) document.body.appendChild(nav);
+    nav.style.display = '';
+    nav.removeAttribute('hidden');
+    if (typeof updateCartUI === 'function') updateCartUI();
+  } catch (e) { console.warn('[GBI] ensureMobileBottomNav failed', e); }
+}
+window.ensureMobileBottomNav = ensureMobileBottomNav;
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureMobileBottomNav, { once: true }); else ensureMobileBottomNav();

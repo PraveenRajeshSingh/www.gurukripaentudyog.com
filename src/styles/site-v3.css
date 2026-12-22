@@ -832,3 +832,25 @@ body .mobile-nav .mn-item:focus-visible{outline:2px solid #2f6ea5; outline-offse
 /* Defensive: hamburger drawer open state must always be visible */
 #mobileDrawer.open{transform:translateX(0) !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;}
 #drawerOverlay.open{opacity:1 !important;visibility:visible !important;pointer-events:auto !important;}
+
+
+/* Mobile bottom nav: force visible on mobile (was hidden by conflicting styles/parent contexts) */
+.mobile-nav{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  transform:none !important;
+  position:fixed !important;
+  left:12px; right:12px; bottom:max(10px, env(safe-area-inset-bottom, 0px));
+  z-index:1000 !important;
+  height:auto !important;
+  max-height:none !important;
+}
+.mobile-nav[hidden]{display:none !important;}
+@media (min-width: 900px){
+  .mobile-nav{display:none !important;}
+}
+@media (max-width: 899px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px)) !important;}
+  .cart-drawer .cart-footer, .cart-drawer .cart-checkout-btn{padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px));}
+}

@@ -2839,7 +2839,9 @@
                     <p class="rfq-api-note" data-i18n="bulk.draftNote">Draft is saved only on this device. Server-side RFQ tracking/assignment needs backend API.</p>
                     </div>
                 </form>
-
+            </div>
+        </div>
+    </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ ADMIN & OPERATIONS PORTAL MODAL ━━━━━━━━━━━━━━━━━ -->
     <div class="modal-overlay" id="adminPortalModal" role="dialog" aria-modal="true" aria-labelledby="adminPortalTitle" onclick="if(event.target===this)closeAdminPortal()">
@@ -3443,7 +3445,7 @@
     </div>
 
     <!-- MOBILE BOTTOM APP TAB BAR (mobile-first; hidden on desktop via CSS) -->
-    <nav class="mobile-nav" aria-label="Bottom tabs" id="mobileBottomNav">
+    <nav class="mobile-nav" aria-label="Bottom tabs" id="mobileBottomNav" data-mobile-nav="true">
         <div class="mobile-nav-inner">
             <a href="#home" class="mn-item active" data-mn-tab="home" aria-current="true" aria-label="Home" onclick="setMNActive(this);mnFeedback()">
                 <span class="mn-pill" aria-hidden="true"></span>
