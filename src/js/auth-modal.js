@@ -445,3 +445,5 @@ function handleForgotPw() {
         else window.location.href = 'tel:+919198923230';
     });
 }
+
+window.handleMobileProfile = window.handleMobileProfile || handleMobileProfile;

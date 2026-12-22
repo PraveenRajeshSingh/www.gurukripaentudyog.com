@@ -392,16 +392,18 @@ function initTouchSwipe() {
 
 
 // Expose cart API for inline handlers / other modules (idempotent).
-window.addCartItem = window.addCartItem || addCartItem;
-window.addToCart = window.addToCart || addToCart;
-window.removeFromCart = window.removeFromCart || removeFromCart;
-window.changeQty = window.changeQty || changeQty;
-window.updateCartUI = window.updateCartUI || updateCartUI;
-window.openCart = window.openCart || openCart;
-window.closeCart = window.closeCart || closeCart;
-window.renderCartItems = window.renderCartItems || renderCartItems;
-window.renderCart = window.renderCart || renderCartItems;
-window.toggleCartGst = window.toggleCartGst || toggleCartGst;
-window.calculateCartGstBreakup = window.calculateCartGstBreakup || calculateCartGstBreakup;
-window.applyCoupon = window.applyCoupon || applyCoupon;
-window.copyCoupon = window.copyCoupon || copyCoupon;
+if (typeof window !== 'undefined') {
+  window.addCartItem = window.addCartItem || addCartItem;
+  window.addToCart = window.addToCart || addToCart;
+  window.removeFromCart = window.removeFromCart || removeFromCart;
+  window.changeQty = window.changeQty || changeQty;
+  window.updateCartUI = window.updateCartUI || updateCartUI;
+  window.openCart = window.openCart || openCart;
+  window.closeCart = window.closeCart || closeCart;
+  window.renderCartItems = window.renderCartItems || renderCartItems;
+  window.renderCart = window.renderCart || renderCartItems;
+  window.toggleCartGst = window.toggleCartGst || toggleCartGst;
+  window.calculateCartGstBreakup = window.calculateCartGstBreakup || calculateCartGstBreakup;
+  window.applyCoupon = window.applyCoupon || applyCoupon;
+  window.copyCoupon = window.copyCoupon || (typeof copyCoupon === 'function' ? copyCoupon : function(){ /* no-op */ });
+}

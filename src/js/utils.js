@@ -17,3 +17,8 @@ function formatINR(n) {
 function formatNum(n) {
     return Number(n || 0).toLocaleString('en-IN');
 }
+
+
+// Compatibility alias used by some UI snippets.
+function formatRupee(n){ return Number(n||0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+if (typeof window !== 'undefined') window.formatRupee = window.formatRupee || formatRupee;

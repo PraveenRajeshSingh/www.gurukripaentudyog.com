@@ -1543,3 +1543,22 @@ window.getHomePicks = getHomePicks;
     try { renderProducts = window.renderProducts; } catch (_) {}
   }
 })();
+
+
+// Expose product UI handlers for inline onclick attributes (defensive; function decls are already global).
+if (typeof window !== 'undefined') {
+  window.handleAddToCart = window.handleAddToCart || handleAddToCart;
+  window.addPdToCart = window.addPdToCart || addPdToCart;
+  window.openProductDetail = window.openProductDetail || openProductDetail;
+  window.closeProductModal = window.closeProductModal || closeProductModal;
+  window.filterProducts = window.filterProducts || filterProducts;
+  window.renderProducts = window.renderProducts || renderProducts;
+  window.selectGrade = window.selectGrade || selectGrade;
+  window.selectQty = window.selectQty || selectQty;
+  window.readPdQty = window.readPdQty || readPdQty;
+  window.changePdQty = window.changePdQty || changePdQty;
+  window.filterHomePicks = window.filterHomePicks || function(kind, btn){ renderHomePicks(kind, btn); };
+  window.toggleWishlist = window.toggleWishlist || toggleWishlist;
+  window.quickOrder = window.quickOrder || quickOrder;
+  window.scrollToSection = window.scrollToSection || scrollToSection;
+}

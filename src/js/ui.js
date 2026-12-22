@@ -1770,3 +1770,18 @@ window.addEventListener('wheel', function () {
   } catch (_) {}
 }, { passive: true });
 window.addEventListener('DOMContentLoaded', function () { try { if (typeof syncOverlayScrollLock === 'function') syncOverlayScrollLock(); } catch (_) {} });
+
+
+function openMobileCartTab(el){
+  if (typeof setMNActive === 'function') setMNActive(el, false);
+  if (typeof openCart === 'function') openCart();
+}
+function openMobileAccountTab(el){
+  if (typeof setMNActive === 'function') setMNActive(el, false);
+  if (typeof handleMobileProfile === 'function') return handleMobileProfile();
+  if (typeof openAuthModal === 'function') return openAuthModal();
+  if (typeof openAuth === 'function') return openAuth('login');
+}
+window.openMobileCartTab = openMobileCartTab;
+window.openMobileAccountTab = openMobileAccountTab;
+window.openMobileCart = window.openMobileCart || openMobileCartTab;
