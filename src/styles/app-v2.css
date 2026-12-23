@@ -5885,13 +5885,15 @@ body .fab-wrap {
 
 body .fab-dismiss {
     position: absolute;
-    right: -4px;
-    bottom: 42px;
+    right: -8px;
+    bottom: 40px;
     z-index: 3;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
     padding: 0;
     border: 1px solid rgba(23, 19, 16, .16);
     border-radius: 50%;
@@ -5900,6 +5902,12 @@ body .fab-dismiss {
     box-shadow: 0 4px 12px rgba(23, 19, 16, .18);
     cursor: pointer;
     transition: background .16s, color .16s, transform .16s;
+}
+body .fab-dismiss::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
 }
 
 body .fab-dismiss:hover,
@@ -5946,9 +5954,11 @@ body:has(.catalog-enquiry-dock:not([hidden])) .fab-wrap {
 
     body .fab-dismiss {
         bottom: 38px;
-        right: -2px;
-        width: 20px;
-        height: 20px;
+        right: -6px;
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
     }
 }
 
