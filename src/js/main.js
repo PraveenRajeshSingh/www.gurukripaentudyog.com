@@ -521,7 +521,8 @@ function renderGlobalSearchSuggestions(){
 function runGlobalSearch(q){
   var el=document.getElementById('globalSearchResults'); if(!el) return;
   var query=(q||'').trim().toLowerCase();
-  var products = (window.products||[]).filter(function(p){ return !query || [p.name,p.hindi,p.category,p.description,p.size].join(' ').toLowerCase().indexOf(query) !== -1; }).slice(0,5);
+  var productSource = Array.isArray(window.products) ? window.products : (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS) ? PRODUCTS : []);
+  var products = productSource.filter(function(p){ return !query || [p.name,p.hindi,p.category,p.description,p.size].join(' ').toLowerCase().indexOf(query) !== -1; }).slice(0,5);
   var pages = GB_SEARCH_INDEX.filter(function(x){ return !query || (x.title+' '+x.text).toLowerCase().indexOf(query) !== -1; }).slice(0,6);
   if(!query){ el.innerHTML = '<p class="search-overlay__empty">Type to search products, tools, company info, and contact options.</p>'; return; }
   var html='';
@@ -575,4 +576,5 @@ function ensureMobileBottomNav(){
   } catch (e) { console.warn('[GBI] ensureMobileBottomNav failed', e); }
 }
 window.ensureMobileBottomNav = ensureMobileBottomNav;
+window.dismissEnquiryDock = window.dismissEnquiryDock || function(){ try{ if(typeof dismissEnquiryDock==='function') dismissEnquiryDock(); }catch(_){} };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureMobileBottomNav, { once: true }); else ensureMobileBottomNav();

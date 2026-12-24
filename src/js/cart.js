@@ -173,7 +173,12 @@ function updateEnquiryDock() {
     const subtotal = cart.reduce((sum, item) => sum + cartFiniteNumber(item.price) * cartFiniteNumber(item.qty), 0);
     const discount = typeof couponDiscount !== 'undefined' ? cartFiniteNumber(couponDiscount) : 0;
     const amount = Math.max(0, subtotal - discount);
-    dock.hidden = cart.length === 0;
+    const dismissed = window.__enquiryDockDismissedQty;
+    // Keep dock hidden until the user adds another item after dismissing.
+    if (typeof dismissed === 'number' && quantity > dismissed) window.__enquiryDockDismissedQty = null;
+    const hideBecauseDismissed = typeof window.__enquiryDockDismissedQty === 'number' && quantity <= window.__enquiryDockDismissedQty;
+    dock.hidden = cart.length === 0 || hideBecauseDismissed;
+    dock.classList.toggle('is-visible', !dock.hidden);
     const count = document.getElementById('catalogDockCount');
     const total = document.getElementById('catalogDockTotal');
     if (count) count.textContent = (typeof currentLang !== 'undefined' && currentLang === 'hi'
@@ -182,11 +187,20 @@ function updateEnquiryDock() {
     if (total) total.textContent = '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
     const whatsapp = document.getElementById('catalogDockWhatsapp');
     if (whatsapp) {
-        const lines = cart.map(item => `${item.name} × ${item.qty} @ ₹${item.price}`).join('\n');
-        const message = (typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'नमस्ते, मैं यह सामान ऑर्डर करना चाहता/चाहती हूँ:' : 'Namaste, I would like to order:')
+        const lines = cart.map(item => `${item.name} x ${item.qty} @ ₹${item.price}`).join('\n');
+        const message = (typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'नमस्ते, मुझे यह ऑर्डर चाहिए:' : 'Namaste, I would like to order:')
             + `\n${lines}\n${typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'अनुमानित कुल' : 'Estimated total'}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
         whatsapp.href = `https://wa.me/919198923230?text=${encodeURIComponent(message)}`;
     }
+}
+
+function dismissEnquiryDock() {
+    const dock = document.getElementById('catalogEnquiryDock');
+    if (!dock) return;
+    const quantity = cart.reduce((sum, item) => sum + cartFiniteNumber(item.qty), 0);
+    window.__enquiryDockDismissedQty = quantity;
+    dock.hidden = true;
+    dock.classList.remove('is-visible');
 }
 
 function cartFiniteNumber(value) {

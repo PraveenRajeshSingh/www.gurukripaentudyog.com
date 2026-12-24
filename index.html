@@ -200,7 +200,7 @@
                     <p class="search-overlay__eyebrow" data-i18n="search.eyebrow">Search the site</p>
                     <h2 class="search-overlay__title" data-i18n="search.title">Find products, pages, and answers</h2>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeSearchOverlay()" aria-label="Close search">
+                <button type="button" class="modal-close-btn" onclick="closeSearchOverlay()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -568,7 +568,7 @@
                 </div>
                 <span class="drawer-head__eyebrow" data-i18n="drawer.eyebrow">Factory direct - Jaunpur</span>
             </div>
-            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close menu" data-i18n-aria-label="nav.closeMenu">
+            <button type="button" class="drawer-close" onclick="toggleDrawer()" aria-label="Close">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -1017,7 +1017,8 @@
                 </div>
             </div>
 
-            <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden>
+                                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden>
+                <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                 <div class="catalog-enquiry-dock__summary">
                     <span data-i18n="catalog.dockTitle">Your enquiry</span>
                     <strong id="catalogDockTotal">₹0</strong>
@@ -1026,12 +1027,6 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
                 <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
             </div>
-            <section class="catalog-recent" id="recentlyViewedSection" aria-labelledby="recentlyViewedTitle" hidden>
-                <div class="catalog-recent__head">
-                    <div>
-                        <span class="sec-tag" data-i18n="catalog.recentTag">Continue browsing</span>
-                        <h3 class="catalog-recent__title" id="recentlyViewedTitle" data-i18n="catalog.recentTitle">Recently viewed products</h3>
-                    </div>
                 </div>
                 <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
             </section>
@@ -1859,7 +1854,7 @@
                 <h2 id="cartDrawerTitle" data-i18n="cart.title">My Cart</h2>
                 <span class="cart-head-count" id="cartHeadCount">0 items</span>
             </div>
-            <button type="button" class="cart-close" onclick="closeCart()" aria-label="Close cart" data-i18n-aria-label="cart.close">
+            <button type="button" class="cart-close" onclick="closeCart()" aria-label="Close">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -1966,7 +1961,7 @@
                 <h2 id="wishlistDrawerTitle" data-i18n="wishlist.title">My Wishlist</h2>
                 <span class="cart-head-count" id="wishlistHeadCount">0 items</span>
             </div>
-            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close wishlist" data-i18n-aria-label="wishlist.close">
+            <button type="button" class="cart-close" onclick="closeWishlistDrawer()" aria-label="Close">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
@@ -2050,7 +2045,7 @@
                             <div class="modal-subtitle" id="authSubtitle">Welcome back!</div>
                         </div>
                     </div>
-                    <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close sign in" data-i18n-aria-label="auth.closeAria">
+                    <button type="button" class="modal-close-btn" onclick="closeAuth()" aria-label="Close">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                     </button>
                 </header>
@@ -2254,7 +2249,7 @@
                 <div class="profile__grab" aria-hidden="true"></div>
                 <div class="profile__titlebar">
                     <span class="profile__eyebrow" data-i18n="profile.title">My Account</span>
-                    <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" data-i18n-aria-label="profile.close" aria-label="Close profile" data-autofocus>
+                    <button type="button" class="modal-close-btn profile-close-btn" onclick="closeProfile()" aria-label="Close" data-autofocus>
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -2426,7 +2421,7 @@
     </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ CHECKOUT SLIDE-OVER (MOBILE-FIRST) ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay checkout-modal co-sheet" id="checkoutModal">
+    <div class="modal-overlay checkout-modal co-sheet" id="checkoutModal" onclick="handleCheckoutOverlayClick(event)">
         <div class="modal-box modal-box--lg" id="checkoutBox" role="dialog" aria-modal="true" aria-labelledby="coSheetTitle">
             <!-- Sticky sheet header -->
             <div class="co-sheet__head">
@@ -2438,7 +2433,7 @@
                     <div class="co-sheet__title" id="coSheetTitle" data-i18n="checkout.title">Checkout &amp; Order Summary</div>
                     <div class="co-sheet__sub" data-i18n="checkout.sub">The yard confirms the loading slot after the order reaches it.</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeCheckout()" aria-label="Close Checkout" data-i18n-aria-label="checkout.close">
+                <button type="button" class="modal-close-btn" onclick="closeCheckout()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -2727,7 +2722,7 @@
                     <span class="sec-tag" style="margin-bottom:4px" data-i18n="bulk.tag">B2B &amp; Wholesale</span>
                     <h3 class="modal-title" id="rfqTitle" data-i18n="bulk.title">Request Bulk Project Quotation</h3>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeBulkQuoteModal()" aria-label="Close dialog" data-i18n-aria-label="bulk.close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeBulkQuoteModal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body" style="padding:20px">
                 <form id="bulkQuoteForm" onsubmit="handleBulkQuoteSubmit(event)">
@@ -2855,7 +2850,7 @@
                 </div>
                 <div class="admin-header-right">
                     <span class="admin-station">Kiln Station: Jaunpur Unit 1</span>
-                    <button type="button" class="modal-close-btn admin-close" onclick="closeAdminPortal()" aria-label="Close Admin Portal"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                    <button type="button" class="modal-close-btn admin-close" onclick="closeAdminPortal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                 </div>
             </div>
 
@@ -2913,7 +2908,7 @@
                     <div class="modal-title" id="productModalTitle" data-i18n="catalog.quick.title">Quick view</div>
                     <div class="modal-subtitle" id="productModalSubtitle" data-i18n="catalog.quick.subtitle">Specs, quantity and delivery estimate</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeProductModal()" aria-label="Close quick view" data-i18n-aria-label="catalog.quick.close" data-autofocus>
+                <button type="button" class="modal-close-btn" onclick="closeProductModal()" aria-label="Close" data-autofocus>
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </header>
@@ -2949,7 +2944,7 @@
                     <h3 class="modal-title">Delivery &amp; Freight Checker</h3>
                     <p class="modal-subtitle">Check pincode coverage, vehicle fit, and freight estimate before dispatch.</p>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closePincodeModal()" aria-label="Close delivery modal">
+                <button type="button" class="modal-close-btn" onclick="closePincodeModal()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -3021,7 +3016,7 @@
                     <div class="modal-title">Delivery Tracker</div>
                     <div class="modal-subtitle">Yard dispatch status for orders on this device — not live GPS</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeTrackerModal()" aria-label="Close tracker"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeTrackerModal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body tracker-modal-body">
                 <div class="tracker-search-wrap">
@@ -3046,7 +3041,7 @@
                     <div class="modal-title">Tax Invoice / Cash Memo</div>
                     <div class="modal-subtitle">Gurukripa Bricks Industry Official GST Invoice</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeGstInvoice()" aria-label="Close GST invoice"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeGstInvoice()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body gst-invoice-body" style="padding:0;max-height:75vh;overflow-y:auto">
                 <div class="gst-invoice-paper" id="gstInvoicePrintArea">
@@ -3069,7 +3064,7 @@
                     <div class="modal-subtitle" id="invPdfSubtitle">Preview, download or print a GST invoice</div>
                     <p class="ux-modal-note">Use Print/Save PDF for a hard copy. Share/Resend depends on your device capabilities.</p>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeInvoicePdf()" aria-label="Close invoice preview"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeInvoicePdf()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body inv-pdf-body"><p class="ux-modal-note" id="invPdfHint">Invoice preview loads below when available.</p>
                 <iframe id="invPdfFrame" class="inv-pdf-frame" title="Invoice preview"></iframe>
@@ -3092,7 +3087,7 @@
                     <div class="modal-title">Company Profile</div>
                     <div class="modal-subtitle">These details appear on every generated invoice</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeCompanyProfile()" aria-label="Close company profile"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeCompanyProfile()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body cp-body">
                 <form id="companyProfileForm" onsubmit="return false" autocomplete="off">
@@ -3202,7 +3197,7 @@
                     <span class="sec-tag" style="margin-bottom:6px">Official Compliance</span>
                     <h3 class="modal-title" id="legalModalTitle">Terms &amp; Policies</h3>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeLegalModal()" aria-label="Close modal"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeLegalModal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
 
             <!-- Tab Navigation -->
@@ -3278,7 +3273,7 @@
                     <div class="modal-subtitle" id="alertUnreadCount">All caught up</div>
                     <p class="ux-modal-note">Manage yard order updates and price alerts on this device.</p>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeNotificationCenter()" aria-label="Close alerts"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeNotificationCenter()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
 
             <div class="modal-body">
@@ -3373,7 +3368,7 @@
                 <button type="button" class="chatbot-head-min" onclick="minimizeChatbot()" aria-label="Minimize chat" title="Minimize">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg>
                 </button>
-                <button type="button" class="chatbot-head-close" onclick="toggleChatbot(false)" aria-label="Close chat" title="Close">✕</button>
+                <button type="button" class="chatbot-head-close" onclick="toggleChatbot(false)" aria-label="Close" title="Close">✕</button>
             </div>
             <div class="chatbot-messages" id="chatMessages" role="log" aria-live="polite">
                 <div class="chat-msg bot" data-i18n="chat.greeting">Namaste! 🙏 I am the Gurukripa Kiln helper. I can share brick rates, delivery and tracking info, and help you estimate material. Tap a topic below, or type your question in Hindi or English.</div>
@@ -3515,6 +3510,7 @@
     <div class="ios-sheet-layer" id="iosActionSheet" aria-hidden="true">
         <div class="ios-sheet-backdrop" data-ios-close-sheet></div>
         <section class="ios-action-sheet" role="dialog" aria-modal="true" aria-labelledby="iosActionTitle">
+            <button type="button" class="modal-close-btn ios-sheet-close" data-ios-close-sheet aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             <div class="ios-sheet-grab" aria-hidden="true"></div>
             <h2 id="iosActionTitle">Product actions</h2>
             <p id="iosActionProductName"></p>
@@ -3547,7 +3543,7 @@
                     <div class="modal-title">Order &amp; enquiry</div>
                     <div class="modal-subtitle">Plan the load, then move it through the yard stages.</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="GBiOS.closeOrder()" aria-label="Close order and enquiry">
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeOrder()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -3626,7 +3622,7 @@
                     <div class="modal-title">Saved estimates</div>
                     <div class="modal-subtitle">Swipe left for actions, or use the Actions button.</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="GBiOS.closeSavedEstimates()" aria-label="Close saved estimates">
+                <button type="button" class="modal-close-btn" onclick="GBiOS.closeSavedEstimates()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
             </div>

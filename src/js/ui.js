@@ -849,7 +849,7 @@ function setLang(lang, options = {}) {
     langHi?.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
 
     const drawerLang = document.getElementById('drawerLangLabel');
-    if (drawerLang) drawerLang.textContent = lang === 'hi' ? 'English / αñ╣αñ┐αñéαñªαÑÇ' : 'αñ╣αñ┐αñéαñªαÑÇ / EN';
+    if (drawerLang) drawerLang.textContent = lang === 'hi' ? t('lang.switchToHindi') : t('lang.switchToEnglish');
 
     document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
     const docTitle = translationValue('doc.title');
@@ -872,6 +872,7 @@ function setLang(lang, options = {}) {
     if (window.SavedSites && typeof SavedSites.renderAll === 'function') SavedSites.renderAll();
 
     refreshDrawerLanguage();
+    if (typeof refreshChatbotLanguage === 'function') refreshChatbotLanguage();
 
     if (!settings.silent) showToast(lang === 'hi' ? t('toast.langChangedHi') : t('toast.langChanged'));
 }
@@ -1071,6 +1072,13 @@ document.addEventListener('keydown', e => {
             }
             pair[1]();
             e.preventDefault();
+            return;
+        }
+        // Floating "Your enquiry" dock: ESC dismisses only the dock, never the cart.
+        const enquiryDock = document.getElementById('catalogEnquiryDock');
+        if (enquiryDock && !enquiryDock.hidden && typeof dismissEnquiryDock === 'function') {
+            dismissEnquiryDock();
+            e.preventDefault();
         }
     } else if (e.key === 'Tab') {
         const ov = activeOverlayEl();
@@ -1088,6 +1096,16 @@ document.addEventListener('keydown', e => {
             window.SearchEngine.focusSearchInput();
         }
     }
+});
+
+// Outside-click dismisses the floating enquiry popup without touching cart items.
+document.addEventListener('click', function (e) {
+    const dock = document.getElementById('catalogEnquiryDock');
+    if (!dock || dock.hidden || typeof dismissEnquiryDock !== 'function') return;
+    if (activeOverlay()) return;
+    if (dock.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('[data-add-to-cart], .product-add-btn, .add-cart-btn, #pdAddBtn')) return;
+    dismissEnquiryDock();
 });
 
 // ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ

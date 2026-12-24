@@ -1099,10 +1099,23 @@ body .catalog-enquiry-dock {
     border-radius: 18px;
     background: rgba(255, 253, 250, .96);
     box-shadow: 0 20px 50px -20px rgba(29, 20, 14, .45);
+    padding: 12px 56px 12px 14px;
 }
-
+body .catalog-enquiry-dock__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    z-index: 2;
+}
+body .catalog-enquiry-dock__summary { min-width: 0; }
 body .catalog-enquiry-dock__summary strong {
     color: var(--v2-brand);
+    display: inline-block;
+    line-height: 1.2;
 }
 
 /* Desktop-only catalog chrome */
@@ -3638,7 +3651,12 @@ body .cart-coupon-btn {
     }
 
     body .catalog-enquiry-dock {
-        bottom: calc(60px + max(10px, env(safe-area-inset-bottom, 0px)) + 16px);
+        left: 10px;
+        right: 10px;
+        bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+        padding: 10px 54px 12px 12px;
     }
 
     body .wa-float,
@@ -7153,7 +7171,7 @@ body .mobile-nav .mn-item.active .mn-label { position: relative; z-index: 1; }
     /* keep floating controls above bottom nav */
     body .fab-wrap { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
     .gb-chat-wrap { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
-    body:has(.catalog-enquiry-dock:not([hidden])) .fab-wrap { bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important; }
+    body:has(.catalog-enquiry-dock.is-visible) .fab-wrap { bottom: calc(238px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 /* Overflow / overlap guards ---------------------------------------------- */
@@ -9471,7 +9489,8 @@ body .cap-process-step p { margin:5px 0 0; color:var(--v2-muted); font-size:.76r
   }
   body .mobile-quick-actions .mqa-primary { background:var(--v2-brand); border-color:var(--v2-brand); color:#fff; }
   body .mobile-quick-actions .mqa-wa { background:#198754; border-color:#198754; color:#fff; }
-  body:has(.mobile-quick-actions) .fab-wrap { bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important; }
+  body:has(.mobile-quick-actions) .fab-wrap { bottom: calc(220px + env(safe-area-inset-bottom, 0px)) !important; }
+  body:has(.mobile-quick-actions) .catalog-enquiry-dock { bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important; }
   body:has(.mobile-quick-actions) .mobile-nav { box-shadow: 0 -8px 24px rgba(20,43,69,.08); }
 }
 
