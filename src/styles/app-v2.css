@@ -3787,13 +3787,23 @@ body .co-sheet__kick {
 }
 
 body .modal-close-btn,
-body .cart-close {
+body .cart-close,
+body .wishlist-close,
+body .drawer-close,
+body .chatbot-head-min,
+body .chatbot-head-close {
     width: 40px !important;
     height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
     border: 1px solid var(--v2-line) !important;
     background: var(--v2-bg-2) !important;
     color: var(--v2-ink-2) !important;
     box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 }
 
 body .modal-close-btn:hover,

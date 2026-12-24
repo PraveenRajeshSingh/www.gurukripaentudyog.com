@@ -1041,6 +1041,14 @@ const OVERLAY_FOCUSABLE = 'a[href],button:not([disabled]),textarea:not([disabled
 // Global keyboard: ESC closes topmost, Tab traps focus inside it, Ctrl/Cmd+K search.
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+        // Chatbot widget (floating, not in modal overlay stack)
+        const chatWrap = document.getElementById('chatbotWrap');
+        const chatBox = document.getElementById('chatbotBox');
+        if (chatWrap && chatBox && chatBox.classList.contains('open')) {
+            e.preventDefault();
+            if (typeof toggleChatbot === 'function') toggleChatbot(false);
+            return;
+        }
         // Topmost dismissible: the account dropdown (not a locked overlay).
         const dd = document.getElementById('userDropdown');
         if (dd && dd.classList.contains('open')) {

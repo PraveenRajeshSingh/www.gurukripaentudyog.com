@@ -2426,7 +2426,7 @@
     </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ CHECKOUT SLIDE-OVER (MOBILE-FIRST) ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay checkout-modal co-sheet" id="checkoutModal" onclick="handleCheckoutOverlayClick(event)">
+    <div class="modal-overlay checkout-modal co-sheet" id="checkoutModal">
         <div class="modal-box modal-box--lg" id="checkoutBox" role="dialog" aria-modal="true" aria-labelledby="coSheetTitle">
             <!-- Sticky sheet header -->
             <div class="co-sheet__head">
@@ -3046,7 +3046,7 @@
                     <div class="modal-title">Tax Invoice / Cash Memo</div>
                     <div class="modal-subtitle">Gurukripa Bricks Industry Official GST Invoice</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeGstInvoice()"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeGstInvoice()" aria-label="Close GST invoice"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body gst-invoice-body" style="padding:0;max-height:75vh;overflow-y:auto">
                 <div class="gst-invoice-paper" id="gstInvoicePrintArea">
@@ -3069,7 +3069,7 @@
                     <div class="modal-subtitle" id="invPdfSubtitle">Preview, download or print a GST invoice</div>
                     <p class="ux-modal-note">Use Print/Save PDF for a hard copy. Share/Resend depends on your device capabilities.</p>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeInvoicePdf()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeInvoicePdf()" aria-label="Close invoice preview"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body inv-pdf-body"><p class="ux-modal-note" id="invPdfHint">Invoice preview loads below when available.</p>
                 <iframe id="invPdfFrame" class="inv-pdf-frame" title="Invoice preview"></iframe>
@@ -3092,7 +3092,7 @@
                     <div class="modal-title">Company Profile</div>
                     <div class="modal-subtitle">These details appear on every generated invoice</div>
                 </div>
-                <button type="button" class="modal-close-btn" onclick="closeCompanyProfile()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                <button type="button" class="modal-close-btn" onclick="closeCompanyProfile()" aria-label="Close company profile"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="modal-body cp-body">
                 <form id="companyProfileForm" onsubmit="return false" autocomplete="off">
