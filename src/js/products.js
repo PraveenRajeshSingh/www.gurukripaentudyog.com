@@ -895,7 +895,7 @@ function handleAddToCart(btn, id) {
     }
     btn.classList.add('is-added');
     btn.innerHTML = `${_checkSVG}<span>${sanitizeHTML(catalogText('catalog.added', 'Added'))}</span>`;
-    if (window.GBiOS && typeof GBiOS.island === 'function') GBiOS.island(catalogText('catalog.toast.added', 'Added to enquiry'));
+    // Single toast is emitted by cart.js addCartItem() to avoid duplicate/conflicting messages.
     if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
     setTimeout(function () {
         btn.dataset.busy = '0';

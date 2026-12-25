@@ -2749,3 +2749,11 @@ body.overlay-open .chatbot-box {
         padding: 16px !important;
     }
 }
+
+
+/* compact dock stack */
+body:has(.catalog-enquiry-dock.is-visible) .mobile-quick-actions { display: none !important; }
+.catalog-enquiry-dock { cursor: pointer; }
+@media (max-width: 768px) {
+  .mobile-quick-actions { z-index: 1000; }
+}

@@ -40,6 +40,19 @@ function normalizeCartItem(raw) {
     };
 }
 
+
+const CART_STORAGE_KEY = 'gb_cart';
+function saveCart() {
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.isArray(cart) ? cart : [])); } catch (_) {}
+}
+function loadCart() {
+    try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY) || localStorage.getItem('gb_cart_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) { cart = parsed; normalizeCartState(); }
+    } catch (_) {}
+}
 function normalizeCartState() {
     if (!Array.isArray(cart)) { cart = []; return; }
     const merged = [];
@@ -53,7 +66,10 @@ function normalizeCartState() {
     cart = merged;
 }
 
-function addCartItem(product, qty = 1) {
+loadCart();
+
+function addCartItem(product, qty = 1, options) {
+    const silent = !!(options && options.silent);
     const id = normalizeCartId(product && product.id);
     const safeQty = normalizeCartQty(qty, 0);
     if (id == null || safeQty <= 0) return false;
@@ -83,11 +99,17 @@ function addCartItem(product, qty = 1) {
     renderCartItems();
     bounceCartBadges();
     const label = typeof productName === 'function' ? productName(source) : (source.name || 'Item');
-    showToast(t('toast.addedToCart', { name: sanitizeHTML(label) }), 'success');
+    const actionQty = cartFiniteNumber(safeQty);
+    const actionAmountValue = cartFiniteNumber(source.price) * actionQty;
+    const actionAmount = (typeof formatINR === 'function') ? formatINR(actionAmountValue) : ('₹' + Math.round(actionAmountValue).toLocaleString('en-IN'));
+    const unit = actionQty === 1 ? t('cart.brick') : t('cart.bricks');
+    if (!silent && typeof showToast === 'function') {
+        showToast(t('toast.addedToCart', { name: label, qty: actionQty, unit: unit, amount: actionAmount }), 'success');
+    }
     return true;
 }
 
-function addToCart(id, qty = 1) {
+function addToCart(id, qty = 1, options) {
     const safeId = normalizeCartId(id);
     const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
         ? PRODUCTS.find(x => normalizeCartId(x.id) === safeId)
@@ -107,12 +129,17 @@ function bounceCartBadges() {
     });
 }
 
-function removeFromCart(id) {
-    const safeId = normalizeCartId(id);
-    cart = cart.filter(i => normalizeCartId(i.id) !== safeId);
+function removeFromCart(id, options) {
+    const silent = !!(options && options.silent);
+    const removed = cart.find(i => String(i.id) === String(id));
+    cart = cart.filter(i => String(i.id) !== String(id));
     saveCart();
     updateCartUI();
     renderCartItems();
+    if (!silent && removed && typeof showToast === 'function') {
+        const label = typeof productName === 'function' ? productName(removed) : (removed.name || 'Item');
+        showToast(t('toast.itemRemoved', { name: label }), 'success');
+    }
 }
 
 function changeQty(id, delta) {
@@ -121,15 +148,31 @@ function changeQty(id, delta) {
     if (!item) return;
     const step = Number(delta);
     if (!Number.isFinite(step) || step === 0) return;
-    item.qty = normalizeCartQty(item.qty, 1) + step;
+    const beforeQty = normalizeCartQty(item.qty, 1);
+    item.qty = beforeQty + step;
     if (item.qty <= 0) {
+        const removed = item;
         cart = cart.filter(i => i !== item);
-    } else {
-        item.qty = Math.max(1, Math.floor(item.qty));
+        saveCart();
+        updateCartUI();
+        renderCartItems();
+        if (typeof showToast === 'function') {
+            const label = typeof productName === 'function' ? productName(removed) : (removed.name || 'Item');
+            showToast(t('toast.itemRemoved', { name: label }), 'success');
+        }
+        return;
     }
+    item.qty = Math.max(1, Math.floor(item.qty));
     saveCart();
     updateCartUI();
     renderCartItems();
+    if (typeof showToast === 'function') {
+        const label = typeof productName === 'function' ? productName(item) : (item.name || 'Item');
+        const qty = cartFiniteNumber(item.qty);
+        const amount = formatINR(cartFiniteNumber(item.price) * qty);
+        const unit = qty === 1 ? t('cart.brick') : t('cart.bricks');
+        showToast(t('toast.cartUpdated', { name: label, qty: qty, unit: unit, amount: amount }), 'success');
+    }
 }
 
 function updateCartUI() {
@@ -181,15 +224,16 @@ function updateEnquiryDock() {
     dock.classList.toggle('is-visible', !dock.hidden);
     const count = document.getElementById('catalogDockCount');
     const total = document.getElementById('catalogDockTotal');
-    if (count) count.textContent = (typeof currentLang !== 'undefined' && currentLang === 'hi'
-        ? `${quantity.toLocaleString('en-IN')} ईंट`
-        : `${quantity.toLocaleString('en-IN')} bricks`);
+    if (count) {
+            const n = quantity.toLocaleString('en-IN');
+            const unit = quantity === 1 ? t('cart.brick') : t('cart.bricks');
+            count.textContent = n + ' ' + unit;
+        }
     if (total) total.textContent = '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
     const whatsapp = document.getElementById('catalogDockWhatsapp');
     if (whatsapp) {
         const lines = cart.map(item => `${item.name} x ${item.qty} @ ₹${item.price}`).join('\n');
-        const message = (typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'नमस्ते, मुझे यह ऑर्डर चाहिए:' : 'Namaste, I would like to order:')
-            + `\n${lines}\n${typeof currentLang !== 'undefined' && currentLang === 'hi' ? 'अनुमानित कुल' : 'Estimated total'}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+        const message = t('cart.whatsappGreeting') + `\n${lines}\n${t('cart.estimatedTotal')}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
         whatsapp.href = `https://wa.me/919198923230?text=${encodeURIComponent(message)}`;
     }
 }
@@ -420,4 +464,11 @@ if (typeof window !== 'undefined') {
   window.calculateCartGstBreakup = window.calculateCartGstBreakup || calculateCartGstBreakup;
   window.applyCoupon = window.applyCoupon || applyCoupon;
   window.copyCoupon = window.copyCoupon || (typeof copyCoupon === 'function' ? copyCoupon : function(){ /* no-op */ });
+}
+
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', function () {
+        try { loadCart(); updateCartUI(); if (typeof renderCartItems === 'function') renderCartItems(); } catch (_) {}
+    });
 }

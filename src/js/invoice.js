@@ -117,7 +117,7 @@ function reorderTrolley(orderId) {
     const price = matched ? Math.round(matched.total / qty * 100) / 100 : 7.05;
     cart.push({ id: Date.now(), name: 'Brick Re-Order (Trolley)', price: price, unit: 'per piece', qty: qty, img: 'src/assets/images/brick_product_1.png' });
     saveCart(); updateCartUI(); openCart();
-    showToast(t('invoice.trolleyAdded'), 'success');
+    showToast(t('invoice.trolleyAdded', { amount: (typeof formatINR==='function'?formatINR(Number(inv.total||0)||0):inv.total) }), 'success');
 }
 
 // ── Delivery → invoice hook (used by admin/driver actions) ───────

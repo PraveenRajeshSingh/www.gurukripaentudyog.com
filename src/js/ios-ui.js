@@ -196,7 +196,7 @@
                 const grade = $('pdContent')?.dataset.grade;
                 if (qty) qty.value = validQty ? String(selectedQty) : '1000';
                 if (notes) notes.value = `${product.name} · ${grade || 'Selected grade'} · ${validQty ? selectedQty.toLocaleString('en-IN') : '1,000'} pieces`;
-                island('Added to enquiry');
+// island toast removed: cart.js emits the single localized add-to-cart toast
             }
         }
         renderBoard();
@@ -234,8 +234,8 @@
         if ($('iosEnquiryNotice')) $('iosEnquiryNotice').hidden = false;
         $('iosEnquiryForm')?.reset();
         if ($('iosEnquiryQty')) $('iosEnquiryQty').value = '1000';
-        island('Added to enquiry');
-        haptic();
+        // Single localized toast emitted by cart.js
+haptic();
     }
 
     function sendEnquiryWhatsApp() {

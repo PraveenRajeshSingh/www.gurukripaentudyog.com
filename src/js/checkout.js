@@ -118,7 +118,7 @@ function setCheckoutBusy(on) {
 }
 
 function openCheckout() {
-    if (!cart.length) { showToast(t('checkout.emptyCart')); return; }
+    if (!cart.length) { showToast(typeof t==='function'?t('checkout.emptyCart'):'Your cart is empty.'); return; }
     closeCart();
     resetCheckout();
     buildCheckoutSummary();

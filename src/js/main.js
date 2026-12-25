@@ -1,6 +1,6 @@
-﻿// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ══════════════════════════════════════════
 // MAIN BOOTSTRAP & APPLICATION INITIALIZATION
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ══════════════════════════════════════════
 
 // â”€â”€ Global error resilience â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // One unexpected error should never leave a customer staring at a broken,
@@ -412,7 +412,7 @@ function sendBulkQuoteViaWhatsApp() {
         return;
     }
     if (!window.WhatsAppOrder) {
-        showToast('WhatsApp handoff unavailable â€” use â€œSubmit Bulk RFQâ€.', 'warning');
+        showToast(typeof t==='function'?t('rfq.whatsappUnavailable'):'WhatsApp handoff unavailable - use Submit Bulk RFQ.', 'warning');
         return;
     }
 
@@ -431,7 +431,7 @@ function sendBulkQuoteViaWhatsApp() {
     const gstin = payload.gstin.toUpperCase();
     const gstOk = gstin && (!window.BuyerProfile || BuyerProfile.validGstin(gstin).ok);
 
-    const lines = ['*BULK RFQ â€” Gurukripa Bricks Industry*'];
+    const lines = ['*BULK RFQ -” Gurukripa Bricks Industry*'];
     if (quote && quote.id) lines.push(`Enquiry ref: *${quote.id}*`);
     lines.push(`Name: ${payload.name}`);
     if (payload.company) lines.push(`Firm / Project: ${payload.company}`);
@@ -441,8 +441,8 @@ function sendBulkQuoteViaWhatsApp() {
     lines.push(`Site: ${payload.site}`);
     lines.push(`Road access: ${payload.roadAccess === 'narrow' ? 'Narrow village road (mini trolley)' : 'Wide road (standard trolley)'}`);
     lines.push(`Unloading: ${payload.unloadingReq === 'self' ? 'Self-unloading at site' : 'Bhatta unloading labour required'}`);
-    if (gstOk) lines.push(`GSTIN: ${gstin} â€” please bill in our firm name.`);
-    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters â€” kindly check before invoicing.`);
+    if (gstOk) lines.push(`GSTIN: ${gstin} -” please bill in our firm name.`);
+    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters -” kindly check before invoicing.`);
     lines.push('');
     lines.push('Please share the latest rate and the next dispatch slot from the Jalalpur yard.');
 

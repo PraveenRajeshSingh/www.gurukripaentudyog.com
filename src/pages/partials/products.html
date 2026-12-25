@@ -83,10 +83,10 @@
                 </div>
             </div>
 
-                                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden>
+                                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden onclick="if(event.target.closest('.catalog-enquiry-dock__close,.catalog-dock-wa'))return; openCart();" role="button" tabindex="0" aria-label="Open cart">
                 <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
                 <div class="catalog-enquiry-dock__summary">
-                    <span data-i18n="catalog.dockTitle">Your enquiry</span>
+                    <span data-i18n="cart.title">My Cart</span>
                     <strong id="catalogDockTotal">₹0</strong>
                     <small id="catalogDockCount">0 bricks</small>
                 </div>

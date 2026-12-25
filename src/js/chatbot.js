@@ -144,7 +144,7 @@
   }
 
   // ── Quantity & pincode extraction ───────────────────────────────────────
-  const PINCODE_TABLE = root.PINCODE_TABLE || (typeof PINCODE_TABLE !== 'undefined' ? PINCODE_TABLE : null);
+  const PINCODE_MAP = root.PINCODE_TABLE || (typeof PINCODE_TABLE !== 'undefined' ? PINCODE_TABLE : null);
 
   function extractPincode(text) {
     const m = String(text || '').match(/\b([1-9]\d{5})\b/);
@@ -213,7 +213,7 @@
   }
 
   function deliveryText(lang, pincode, trolleys) {
-    if (pincode && PINCODE_TABLE && PINCODE_TABLE[pincode]) {
+    if (pincode && PINCODE_MAP && PINCODE_MAP[pincode]) {
       const res = typeof checkPincodeDelivery === 'function'
         ? checkPincodeDelivery(pincode, Math.max(1, Math.ceil((trolleys || TROLLEY_BRICKS) / TROLLEY_BRICKS)), 'trolley')
         : null;

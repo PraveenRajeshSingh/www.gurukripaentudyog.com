@@ -340,7 +340,7 @@ function addCalcToCart(name, qty, unitPrice) {
     saveCart();
     updateCartUI();
     openCart();
-    showToast(t('calc.addedToCart', { qty: formatNum(qty), name }), 'success');
+    showToast(t('calc.addedToCart', { qty: formatNum(qty), name, amount: formatNum(Math.round((Number(unitPrice)||0) * (Number(qty)||0))) }), 'success');
 }
 
 // ══════════════════════════════════════════
