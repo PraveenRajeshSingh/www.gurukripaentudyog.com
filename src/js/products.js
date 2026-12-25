@@ -16,10 +16,7 @@ const BRICK_PLACEHOLDER_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURICom
 );
 if (typeof window !== 'undefined') window.BRICK_PLACEHOLDER_SVG = BRICK_PLACEHOLDER_SVG;
 
-// SVG helpers for product cards
-const _starSVG = (filled) => filled
-    ? `<svg width="13" height="13" fill="#F5A623" stroke="#F5A623" stroke-width="1" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
-    : `<svg width="13" height="13" fill="none" stroke="#ccc" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+// Ratings/review counts were unverified and are intentionally not rendered.
 
 const _heartSVG = (filled) => filled
     ? `<svg width="16" height="16" fill="#e53e3e" stroke="#e53e3e" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
@@ -183,7 +180,7 @@ function sortProductList(list, sortBy) {
         case 'price-desc': sorted.sort((a, b) => b.price - a.price); break;
         case 'name-asc': sorted.sort((a, b) => productName(a).localeCompare(productName(b))); break;
         case 'newest': sorted.sort((a, b) => finiteNonNegative(b.newest) - finiteNonNegative(a.newest)); break;
-        case 'rating-desc': sorted.sort((a, b) => finiteNonNegative(b.rating) - finiteNonNegative(a.rating)); break;
+
     }
     return sorted;
 }
@@ -259,7 +256,6 @@ function renderProductCard(product, index = 0) {
           <h3 class="product-card-name"><button type="button" class="product-card-name-btn" data-action="quick-view" data-product-id="${product.id}">${name}</button></h3>
           <div class="product-card-meta">
             <span class="product-card-grade">${grade} <span aria-hidden="true">|</span> ${size}</span>
-            <span class="product-card-rating" aria-label="${product.rating} out of 5 stars"><span aria-hidden="true">?</span> ${product.rating} (${product.reviews || 0})</span>
           </div>
 <div class="product-card-price-row">
             <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}</div>
@@ -1029,7 +1025,6 @@ function openProductDetail(id) {
             <section class="pd-info">
                 <span class="sec-tag">${sanitizeHTML(categoryLabel(p.category))}</span>
                 <h3 class="pd-title">${sanitizeHTML(productName(p))}</h3>
-                <div class="pd-rating">${Array.from({ length: 5 }, (_, i) => _starSVG(i < Math.floor(p.rating))).join('')}<span>${p.rating} · ${sanitizeHTML(catalogText('catalog.reviews', '{n} reviews', { n: p.reviews || 0 }))}</span></div>
                 <div class="pd-price" id="pdCurrentPrice">₹${formatRupee(p.price)} <small>${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</small></div>
                 <div class="pd-rate-summary">
                     <span><strong id="pdPerThousandRate">₹${formatRupee(perThousand(p.price))}</strong> ${sanitizeHTML(catalogText('catalog.perThousandUnit', 'per 1,000 pcs'))}</span>
@@ -1322,7 +1317,7 @@ function openCompareModal() {
         [catalogText('catalog.perThousandUnit','per 1,000 pcs'), (p) => '₹' + formatRupee(perThousand(p.price))],
         [catalogText('catalog.quick.stock','Stock'), (p) => stockLabel(p)],
         [catalogText('catalog.quick.delivery','Delivery'), (p) => p.dispatch === 'same-day' ? catalogText('catalog.dispatch.sameDay','Same day') : catalogText('catalog.dispatch.scheduled','Scheduled')],
-        ['Rating', (p) => (p.rating || '-') + ' / 5']
+        ['Grade', (p) => isHindi() ? (p.grade_hi || p.grade || '-') : (p.grade || '-')]
     ];
     modal.innerHTML = '<div class="modal-box compare-modal-box"><div class="modal-header"><div><span class="sec-tag">' + sanitizeHTML(catalogText('catalog.compareTag','Product comparison')) + '</span><h3 id="compareModalTitle">' + sanitizeHTML(catalogText('catalog.compareTitle','Compare bricks')) + '</h3></div><button type="button" class="close-btn" onclick="closeCompareModal()" aria-label="Close">&times;</button></div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>' + sanitizeHTML(catalogText('catalog.compareFeature','Feature')) + '</th>' + items.map(p => '<th><div class="compare-product-head"><strong>' + sanitizeHTML(productName(p)) + '</strong><button type="button" class="compare-remove" data-compare-remove="' + p.id + '">' + sanitizeHTML(catalogText('catalog.remove','Remove')) + '</button></div></th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr><td>' + sanitizeHTML(r[0]) + '</td>' + items.map(p => '<td>' + sanitizeHTML(String(r[1](p))) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><div class="compare-modal-actions">' + items.map(p => '<button type="button" class="btn btn-outline btn-sm" onclick="closeCompareModal();openProductDetail(' + p.id + ')">' + sanitizeHTML(catalogText('catalog.quickView','Quick view')) + ': ' + sanitizeHTML(productName(p)) + '</button>').join('') + '</div></div>';
     modal.classList.add('open');
@@ -1487,8 +1482,8 @@ document.addEventListener('DOMContentLoaded', function(){
 function getHomePicks(kind) {
   const list = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS.slice() : [];
   if (kind === 'new') return list.slice().sort((a,b)=>(Number(b.newest)||0)-(Number(a.newest)||0) || (Number(b.id)||0)-(Number(a.id)||0)).slice(0,3);
-  if (kind === 'value') return list.slice().sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0) || (Number(b.rating)||0)-(Number(a.rating)||0)).slice(0,3);
-  return list.slice().sort((a,b)=> (b.badge?1:0)-(a.badge?1:0) || (Number(b.rating)||0)-(Number(a.rating)||0) || (Number(b.reviews)||0)-(Number(a.reviews)||0)).slice(0,3);
+  if (kind === 'value') return list.slice().sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0)).slice(0,3);
+  return list.slice().sort((a,b)=>(Number(b.newest)||0)-(Number(a.newest)||0)).slice(0,3);
 }
 function renderHomePicks(kind, btn) {
   const grid = document.getElementById('homePicksGrid');
