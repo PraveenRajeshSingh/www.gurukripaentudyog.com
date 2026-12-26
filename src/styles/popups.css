@@ -479,13 +479,20 @@
     color: var(--ink-2);
 }
 
-/* ── Unified Dialog / Bottom-Sheet Geometry ───────────────────────────── */
+/* ── Unified Dialog / Bottom-Sheet Geometry & 3D Lift (<250ms) ──────── */
 .modal-overlay .modal-box {
     max-height: 90dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-radius: 16px;
+    opacity: 0;
+    transform: perspective(900px) translateY(12px) rotateX(4deg);
+    transition: transform 220ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+}
+.modal-overlay.open .modal-box {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
 }
 .modal-overlay .modal-head,
 .modal-overlay .co-sheet__head,
@@ -495,11 +502,27 @@
     flex: 0 0 auto;
 }
 .modal-overlay .modal-body,
-.modal-overlay .co-sheet__body {
+.modal-overlay .co-sheet__body,
+.cart-body {
     flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
+.legal-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.legal-tabs::-webkit-scrollbar { display: none; }
+.legal-tab { flex: 0 0 auto; white-space: nowrap; }
+.alert-pref-row { flex-wrap: nowrap; align-items: center; gap: 12px; }
+.alert-pref-text { min-width: 0; flex: 1 1 auto; }
+.alert-switch { flex: 0 0 auto; }
 @media (max-width: 767px) {
     .modal-overlay {
         align-items: flex-end !important;

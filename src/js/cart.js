@@ -98,6 +98,15 @@ function addCartItem(product, qty = 1, options) {
     updateCartUI();
     renderCartItems();
     bounceCartBadges();
+    if (!silent && typeof window !== 'undefined' && ((window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) || (window.Platform && window.Platform.isNative && window.Platform.isNative()))) {
+        try {
+            if (window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics && window.Capacitor.Plugins.Haptics.impact) {
+                window.Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' });
+            } else if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                navigator.vibrate(12);
+            }
+        } catch (_e) { /* ignore */ }
+    }
     const label = typeof productName === 'function' ? productName(source) : (source.name || 'Item');
     const actionQty = cartFiniteNumber(safeQty);
     const actionAmountValue = cartFiniteNumber(source.price) * actionQty;
@@ -266,6 +275,7 @@ function openCart() {
 function closeCart() {
     document.getElementById('cartOverlay')?.classList.remove('open');
     document.getElementById('cartDrawer')?.classList.remove('open');
+    if (window.Gurukripa3D && typeof window.Gurukripa3D.dispose === 'function') window.Gurukripa3D.dispose();
     overlayUnlock();
 }
 
@@ -276,12 +286,18 @@ function renderCartItems() {
     const footer = document.getElementById('cartFooter');
     const couponSection = document.getElementById('cartCouponSection');
 
+    const delProg = document.getElementById('cartDeliveryProgress');
+    const trolProg = document.getElementById('cartTrolleyProgress');
+
     if (!cart.length) {
         if (empty) empty.style.display = 'block';
         if (list) list.style.display = 'none';
         if (bill) bill.classList.add('hidden');
         if (footer) footer.style.display = 'none';
         if (couponSection) couponSection.style.display = 'none';
+        if (delProg) delProg.style.display = 'none';
+        if (trolProg) trolProg.style.display = 'none';
+        updateRepeatOrderBtn();
         return;
     }
     if (empty) empty.style.display = 'none';
@@ -289,6 +305,9 @@ function renderCartItems() {
     if (bill) bill.classList.remove('hidden');
     if (footer) footer.style.display = 'block';
     if (couponSection) couponSection.style.display = 'block';
+    if (delProg) delProg.style.display = 'block';
+    if (trolProg) trolProg.style.display = 'block';
+    updateRepeatOrderBtn();
 
     if (list) {
         list.innerHTML = cart.map(item => `
@@ -298,12 +317,12 @@ function renderCartItems() {
                 <div class="cart-item-name">${sanitizeHTML(item.name)}</div>
                 <div class="cart-item-price">${formatINR(item.price * item.qty)} <span style="font-size:.72rem;color:var(--ink-3)">(₹${item.price}/${item.unit || 'pc'})</span></div>
                 <div class="cart-item-qty">
-                  <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="Decrease quantity">−</button>
                   <span class="qty-val">${item.qty}</span>
-                  <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="Increase quantity">+</button>
                 </div>
               </div>
-              <button class="cart-item-remove" onclick="removeFromCart(${item.id})" title="${t('cart.remove')}" aria-label="${t('cart.remove')}">${_trashSVG}</button>
+              <button type="button" class="cart-item-remove" onclick="removeFromCart(${item.id})" title="${t('cart.remove')}" aria-label="${t('cart.remove')}">${_trashSVG}</button>
             </div>
         `).join('');
     }
@@ -511,3 +530,114 @@ function downloadQuotePDF() {
     w.document.open(); w.document.write(html); w.document.close();
 }
 window.downloadQuotePDF = downloadQuotePDF;
+
+const LAST_ORDER_KEY = 'gb_last_order';
+
+function saveLastOrder(payload) {
+    try {
+        const items = (payload && Array.isArray(payload.items) && payload.items.length)
+            ? payload.items
+            : (Array.isArray(cart) ? cart : []);
+        if (!items.length) return;
+        const snapshot = {
+            savedAt: Date.now(),
+            items: items.map(it => ({
+                id: Number(it.id),
+                name: String(it.name || ''),
+                price: Number(it.price) || 0,
+                qty: normalizeCartQty(it.qty, 1),
+                unit: String(it.unit || 'pc')
+            })).filter(it => Number.isFinite(it.id) && it.id > 0)
+        };
+        if (snapshot.items.length) localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(snapshot));
+        updateRepeatOrderBtn();
+    } catch (_) {}
+}
+
+function getLastOrder() {
+    try {
+        const raw = localStorage.getItem(LAST_ORDER_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && Array.isArray(parsed.items) && parsed.items.length) ? parsed : null;
+    } catch (_) {
+        return null;
+    }
+}
+
+function updateRepeatOrderBtn() {
+    const btn = document.getElementById('repeatLastOrderBtn');
+    if (!btn) return;
+    const has = !!getLastOrder();
+    btn.disabled = !has;
+    btn.setAttribute('aria-disabled', has ? 'false' : 'true');
+}
+
+function repeatLastOrder() {
+    const last = getLastOrder();
+    if (!last) {
+        updateRepeatOrderBtn();
+        if (typeof showToast === 'function') showToast(t('cart.noLastOrder'), 'info');
+        return false;
+    }
+    const catalog = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS : [];
+    const rateChanges = [];
+    const unavailable = [];
+    let added = 0;
+
+    last.items.forEach(saved => {
+        const prod = catalog.find(p => Number(p.id) === Number(saved.id));
+        if (!prod || prod.stock === 0) {
+            unavailable.push(saved.name || ('#' + saved.id));
+            return;
+        }
+        const currentPrice = Number(prod.price);
+        if (Number.isFinite(currentPrice) && Number(saved.price) > 0 && currentPrice !== Number(saved.price)) {
+            rateChanges.push(`${prod.name}: ₹${saved.price} → ₹${currentPrice}`);
+        }
+        if (addCartItem({ ...prod, price: Number.isFinite(currentPrice) ? currentPrice : saved.price }, saved.qty, { silent: true })) {
+            added++;
+        }
+    });
+
+    if (typeof showToast === 'function') {
+        if (!added) {
+            showToast('Previous items are currently unavailable.', 'warning');
+        } else if (rateChanges.length || unavailable.length) {
+            const parts = [];
+            if (rateChanges.length) parts.push('Updated rates: ' + rateChanges.join(', '));
+            if (unavailable.length) parts.push('Unavailable: ' + unavailable.join(', '));
+            showToast(parts.join(' · '), 'info');
+        } else {
+            showToast(t('cart.repeated'), 'success');
+        }
+    }
+    return added > 0;
+}
+
+function clearCartWithConfirm() {
+    if (!Array.isArray(cart) || !cart.length) return;
+    const doClear = () => {
+        cart = [];
+        couponDiscount = 0;
+        appliedCoupon = '';
+        saveCart();
+        updateCartUI();
+        renderCartItems();
+        if (typeof showToast === 'function') showToast('Cart cleared.', 'info');
+    };
+    if (typeof GBDialogs !== 'undefined' && typeof GBDialogs.confirm === 'function') {
+        GBDialogs.confirm({
+            title: 'Clear cart?',
+            message: 'Remove all bricks from your cart?',
+            confirmLabel: 'Clear cart',
+            danger: true
+        }).then(ok => { if (ok) doClear(); });
+    } else {
+        doClear();
+    }
+}
+
+window.saveLastOrder = saveLastOrder;
+window.repeatLastOrder = repeatLastOrder;
+window.clearCartWithConfirm = clearCartWithConfirm;

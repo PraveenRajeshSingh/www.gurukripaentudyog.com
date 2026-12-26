@@ -1002,9 +1002,11 @@ function openProductDetail(id) {
             <section class="pd-gallery-column">
                 <div class="gk-3d-stage gk-3d-stage--product" id="product3dStage" data-3d-scene="product-brick">
                     <div class="gk-3d-dims"><span>9 × 4.5 × 3 in</span></div>
-                    <div class="gk-3d-controls" aria-label="Rotate 3D brick">
+                    <div class="gk-3d-controls" aria-label="Rotate and zoom 3D brick">
                         <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
                         <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
+                        <button type="button" class="gk-3d-btn" data-3d-rot="in" aria-label="Zoom in">+</button>
+                        <button type="button" class="gk-3d-btn" data-3d-rot="out" aria-label="Zoom out">−</button>
                     </div>
                 </div>
                 <div class="pd-gallery" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
@@ -1436,6 +1438,7 @@ function closeProductModal() {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     modal.setAttribute('inert', '');
+    if (window.Gurukripa3D && typeof window.Gurukripa3D.dispose === 'function') window.Gurukripa3D.dispose();
     overlayUnlock();
 }
 

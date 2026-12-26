@@ -1,4 +1,4 @@
-const CACHE_VERSION = '4.6.0';
+const CACHE_VERSION = '4.7.0';
 const VERSION = CACHE_VERSION;
 const CACHE_NAME = `gurukripa-cache-v${VERSION}`;
 
@@ -23,6 +23,9 @@ const ASSETS_TO_PRECACHE = [
     './src/js/search-engine.js',
     './src/js/products.js',
     './src/js/offline-store.js',
+    './src/assets/vendors/three/three.module.min.js',
+    './src/js/scene3d/core.js',
+    './src/js/scene3d/index.js',
 ];
 
 // ── Install: precache critical assets ─────────────────────────────────
