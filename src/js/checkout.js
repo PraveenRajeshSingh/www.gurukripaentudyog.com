@@ -94,11 +94,11 @@ function renderCheckoutFooter(n) {
     foot.classList.remove('is-busy');
 
     if (n === 1) {
-        primary.innerHTML = 'Continue to Payment →';
-        primary.setAttribute('aria-label', 'Continue to payment');
+        primary.innerHTML = (typeof t==='function'?t('checkout.placeOrderWa'):'Place Order on WhatsApp') + ' →';
+        primary.setAttribute('aria-label', (typeof t==='function'?t('checkout.placeOrderWa'):'Place Order on WhatsApp'));
     } else {
-        primary.innerHTML = 'Pay via UPI / Cash on Delivery';
-        primary.setAttribute('aria-label', 'Confirm order and pay');
+        primary.innerHTML = (typeof t==='function'?t('checkout.confirmWa'):'Confirm on WhatsApp') + ' →';
+        primary.setAttribute('aria-label', (typeof t==='function'?t('checkout.confirmWa'):'Confirm on WhatsApp'));
     }
 }
 
@@ -195,14 +195,18 @@ function goToPayment(e) {
     phoneInput?.classList.remove('error');
     pinInput?.classList.remove('error');
 
-    if (!name || !phone || !address) {
+        if (!name || name.length < 2) {
+        const msg = (typeof t==='function' && t('checkout.errName')!=='checkout.errName') ? t('checkout.errName') : ((typeof currentLang!=='undefined'&&currentLang==='hi')?'Kripya apna naam darj karein (kam se kam 2 akshar).':'Please enter your name (at least 2 characters).');
+        showCheckoutStep1Error(msg); showToast(msg,'error'); document.getElementById('coName')?.focus(); return;
+    }
+    if (!phone || !address) {
         const msg = t('checkout.fillFields') || 'Please fill required fields.';
         showCheckoutStep1Error(msg);
         showToast(msg, 'error');
         return;
     }
     if (phone.length !== 10) {
-        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? '????? 10 ????? ?? ?????? ???? ???? ?????' : 'Please enter a valid 10-digit mobile number.';
+        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? 'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें' : 'Please enter a valid 10-digit mobile number.';
         phoneInput?.classList.add('error');
         phoneInput?.focus();
         showCheckoutStep1Error(msg);
@@ -210,7 +214,7 @@ function goToPayment(e) {
         return;
     }
     if (pin && !/^\d{6}$/.test(pin)) {
-        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? '????? 6 ????? ?? ?????? ???? ?????' : 'Please enter a valid 6-digit pincode.';
+        const msg = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? 'कृपया सही 6 अंकों का पिनकोड दर्ज करें' : 'Please enter a valid 6-digit pincode.';
         pinInput?.classList.add('error');
         pinInput?.focus();
         showCheckoutStep1Error(msg);
@@ -278,8 +282,8 @@ function placeOrder() {
         showToast(t('checkout.onlinePayUnavailable') || 'Online card/UPI checkout is not connected yet. Use Cash on Delivery or confirm on WhatsApp.', 'warning');
         const title = document.querySelector('#paymentProcessingState .processing-title');
         const sub = document.querySelector('#paymentProcessingState .processing-sub');
-        if (title) title.textContent = 'Online payment unavailable';
-        if (sub) sub.textContent = 'No payment gateway is configured. Choose Cash on Delivery, or confirm the order on WhatsApp.';
+        if (title) title.textContent = (typeof t==='function'?t('checkout.onlineUnavailableTitle'):'Online payment unavailable');
+        if (sub) sub.textContent = (typeof t==='function'?t('checkout.onlineUnavailableBody'):'No online online payment is configured on this site. Confirm your order on WhatsApp or by phone.');
         if (procState) procState.style.display = 'block';
         if (btnsRow) btnsRow.style.display = 'flex';
         setCheckoutBusy(false);
@@ -290,8 +294,8 @@ function placeOrder() {
     if (procState) {
         const title = procState.querySelector('.processing-title');
         const sub = procState.querySelector('.processing-sub');
-        if (title) title.textContent = 'Recording COD order…';
-        if (sub) sub.textContent = 'Saving your order token on this device. The yard confirms by phone or WhatsApp — no online payment is charged.';
+        if (title) title.textContent = (typeof t==='function'?t('checkout.codRecordingTitle'):'Saving your order details');
+        if (sub) sub.textContent = (typeof t==='function'?t('checkout.codRecordingBody'):'Saving your order details on this device. The yard confirms availability and delivery by phone or WhatsApp. No online payment is charged.');
         procState.style.display = 'block';
     }
     setCheckoutBusy(true);
@@ -391,6 +395,7 @@ function confirmOrderOnWhatsApp() {
     const payload = WhatsAppOrder.buildCheckoutOrder();
     if (!payload) return;
 
+    saveLastOrder(payload);
     const order = recordOrder(payload.ref, payload.total, navigator.onLine ? 'Sent on WhatsApp' : 'Queued (offline)');
     WhatsAppOrder.open(payload);
     if (!navigator.onLine) WhatsAppOrder.queueOffline(payload);

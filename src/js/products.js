@@ -539,7 +539,7 @@ function restoreCatalogState() {
     catalogState.minPrice = params ? Math.max(CATALOG_PRICE_MIN, Math.min(CATALOG_PRICE_MAX, finiteNonNegative(params.get('min')) || CATALOG_PRICE_MIN)) : CATALOG_PRICE_MIN;
     catalogState.maxPrice = params ? Math.max(catalogState.minPrice, Math.min(CATALOG_PRICE_MAX, finiteNonNegative(params.get('max')) || CATALOG_PRICE_MAX)) : CATALOG_PRICE_MAX;
     catalogState.density = ['compact', 'comfortable', 'list'].includes(density) ? density : 'compact';
-    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'rating-desc'].includes(sort) ? sort : 'default';
+    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'newest'].includes(sort) ? sort : 'default';
     catalogState.page = 1;
     currentFilter = catalogState.categories.length === 1 ? catalogState.categories[0] : (catalogState.categories.length ? 'multi' : 'all');
 }
@@ -853,7 +853,7 @@ function renderProductsSafe(filter, options = {}) {
 
 function sortProducts(sortBy) {
     ensureCatalogState();
-    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'rating-desc'].includes(sortBy) ? sortBy : 'default';
+    catalogState.sort = ['default', 'price-asc', 'price-desc', 'name-asc', 'newest', 'newest'].includes(sortBy) ? sortBy : 'default';
     catalogState.page = 1;
     const sortEl = document.getElementById('productsSort');
     if (sortEl) sortEl.value = catalogState.sort;
@@ -959,15 +959,15 @@ if (window.matchMedia) {
 }
 
 const PD_GRADES = {
-    'shiv-eent': [['Grade-A / Shiv Eent', 12], ['Premium Red', 10], ['Standard', 8]],
+    'shiv-eent': [['Shiv Eent', 12], ['Premium Red', 10], ['Standard', 8]],
     'awwal': [['Awwal', 7.05], ['Laal Peti', 6.25], ['Standard', 8]],
     'laal-peti': [['Laal Peti', 6.25], ['Awwal', 7.05], ['Standard', 8]],
-    'premium': [['Premium Red', 10], ['Grade-A / Shiv Eent', 12], ['Standard', 8]],
-    'machine-made': [['Machine Wirecut', 11], ['Premium Red', 10], ['Grade-A / Shiv Eent', 12]],
+    'premium': [['Premium Red', 10], ['Shiv Eent', 12], ['Standard', 8]],
+    'machine-made': [['Machine Wirecut', 11], ['Premium Red', 10], ['Shiv Eent', 12]],
     'standard': [['Standard', 8], ['Laal Peti', 6.25], ['Awwal', 7.05]]
 };
 const PD_GRADE_HI = {
-    'Grade-A / Shiv Eent': 'ग्रेड-A / शिव ईंट', 'Premium Red': 'प्रीमियम लाल',
+    'Shiv Eent': 'शिव ईंट', 'Premium Red': 'प्रीमियम लाल',
     'Standard': 'स्टैंडर्ड', 'Awwal': 'आव्वल', 'Laal Peti': 'लाल पेटी',
     'Machine Wirecut': 'मशीन वायरकट'
 };

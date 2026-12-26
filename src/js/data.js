@@ -5,13 +5,13 @@
 // ══════════════════════════════════════════
 const PRODUCTS = [
     {
-        id: 1, name: 'Shiv Eent Grade-A', name_hi: 'शिव ईंट ग्रेड-A',
+        id: 1, name: 'Shiv Eent', name_hi: 'शिव ईंट',
         category: 'shiv-eent', price: 12, mrp: 14, oldPrice: 14, unit: 'per piece',
         desc: 'Clay brick grade listed in our catalog. Confirm size, availability and suitability with the yard before ordering.',
         desc_hi: 'हमारी सूची में उपलब्ध मिट्टी की ईंट। ऑर्डर से पहले आकार, उपलब्धता और उपयोग की पुष्टि करें।',
         badge: null, badgeKey: null,
         stock: 'in-stock', stockText: 'In Stock', minOrder: 100,
-        grade: 'Grade-A', grade_hi: 'ग्रेड-A', size: '9 × 4.5 × 3 in',
+        grade: '', grade_hi: '', size: '9 × 4.5 × 3 in',
         trolleyPrice: 48000, dispatch: 'scheduled', newest: 8,
         img: 'src/assets/images/brick-product-3.jpg', imageWebp: 'src/assets/images/brick-product-3.webp',
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],

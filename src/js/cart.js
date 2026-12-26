@@ -472,3 +472,39 @@ if (typeof document !== 'undefined' && document.addEventListener) {
         try { loadCart(); updateCartUI(); if (typeof renderCartItems === 'function') renderCartItems(); } catch (_) {}
     });
 }
+
+
+function downloadQuotePDF() {
+    const items = Array.isArray(cart) ? cart : [];
+    if (!items.length) { showToast((typeof t==='function'?t('cart.emptyQuote'):'Add products to cart before downloading a quote.'), 'warning'); return; }
+    const lang = (typeof currentLang !== 'undefined' && currentLang === 'hi') ? 'hi' : 'en';
+    const title = lang==='hi' ? 'Rate Quotation / Order Summary' : 'Quotation / Order Summary';
+    const date = new Date().toLocaleString('en-IN');
+    const rows = items.map((it,i)=>{
+        const qty = Number(it.qty)||0; const price = Number(it.price)||0; const total = qty*price;
+        return '<tr><td>'+(i+1)+'</td><td>'+String(it.name||'')+'</td><td>'+qty+'</td><td>Rs. '+price.toLocaleString('en-IN')+'</td><td>Rs. '+total.toLocaleString('en-IN')+'</td></tr>';
+    }).join('');
+    const subtotal = items.reduce((s,it)=>s + (Number(it.qty)||0)*(Number(it.price)||0),0);
+    const biz = (typeof SITE_CONFIG!=='undefined'&&SITE_CONFIG)?SITE_CONFIG:{};
+    const name = (biz.name)||'Gurukripa Bricks';
+    const phone = (biz.phone)||'';
+    const addr = [biz.address,biz.city,biz.state,biz.pincode].filter(Boolean).join(', ');
+    const note1 = lang==='hi'
+      ? 'Yeh quotation site par uplabdh jankari ke aadhaar par hai. Antim rate, uplabdhata, delivery aur payment shartein call/WhatsApp par confirm hongi.'
+      : 'This quote is based on information available on the site. Final rate, availability, delivery, and payment terms are confirmed on call/WhatsApp.';
+    const note2 = lang==='hi'
+      ? 'Is website par koi online payment nahi liya jata.'
+      : 'No online payment is collected on this website.';
+    const html = '<!doctype html><html><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#222}h1{margin:0 0 6px;font-size:24px}p{margin:4px 0}.meta{margin:12px 0 18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:14px}th{background:#f5f5f5}.total{margin-top:14px;font-size:18px;font-weight:700}.note{margin-top:18px;font-size:12px;color:#555}@media print{button{display:none}}</style></head><body>'+
+      '<h1>'+name+'</h1><p>'+addr+'</p><p>'+phone+'</p>'+
+      '<div class="meta"><p><strong>'+title+'</strong></p><p>'+date+'</p></div>'+
+      '<table><thead><tr><th>#</th><th>'+(lang==='hi'?'Product':'Product')+'</th><th>'+(lang==='hi'?'Qty':'Qty')+'</th><th>'+(lang==='hi'?'Rate':'Rate')+'</th><th>'+(lang==='hi'?'Total':'Total')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<p class="total">'+(lang==='hi'?'Anumanit kul':'Estimated total')+': Rs. '+subtotal.toLocaleString('en-IN')+'</p>'+
+      '<p class="note">'+note1+'</p>'+
+      '<p class="note">'+note2+'</p>'+
+      '<script>window.onload=function(){window.print();};<\/script></body></html>';
+    const w = window.open('', '_blank');
+    if(!w){ showToast((typeof t==='function'?t('cart.popupBlocked'):'Please allow popups to download the quote.'),'warning'); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+}
+window.downloadQuotePDF = downloadQuotePDF;

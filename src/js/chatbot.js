@@ -138,7 +138,7 @@
         if (score < bestScore) { bestScore = score; best = alias.id; }
       }
     }
-    // "Grade-A" alone should only mean Shiv Eent when not explicitly another grade.
+    // "" alone should only mean Shiv Eent when not explicitly another grade.
     if (bestScore <= 3 && best != null) return productById(best);
     return context && context.productId ? productById(context.productId) : null;
   }

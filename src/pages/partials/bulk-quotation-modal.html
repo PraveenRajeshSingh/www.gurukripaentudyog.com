@@ -1,123 +1,123 @@
-﻿    <!-- â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” BULK QUOTATION & B2B RFQ MODAL â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â” -->
-    <div class="modal-overlay" id="bulkQuoteModal" role="dialog" aria-modal="true" aria-labelledby="rfqTitle" aria-hidden="true" onclick="if(event.target===this)closeBulkQuoteModal()">
-        <div class="modal-box modal-box--lg">
-            <div class="modal-head">
-                <div>
-                    <span class="sec-tag" style="margin-bottom:4px" data-i18n="bulk.tag">B2B &amp; Wholesale</span>
-                    <h3 class="modal-title" id="rfqTitle" data-i18n="bulk.title">Request Bulk Project Quotation</h3>
-                </div>
-                <button type="button" class="modal-close-btn" onclick="closeBulkQuoteModal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-            </div>
-            <div class="modal-body" style="padding:20px">
-                <form id="bulkQuoteForm" onsubmit="handleBulkQuoteSubmit(event)">
-                    <div id="rfqContextNote" class="rfq-context-note" hidden></div>
-                    <div class="rfq-steps" aria-label="RFQ steps">
-                        <div class="rfq-step is-active" data-rfq-step-indicator="1"><span class="rfq-step-num">01</span><span data-i18n="bulk.step1">Requirement</span></div>
-                        <div class="rfq-step" data-rfq-step-indicator="2"><span class="rfq-step-num">02</span><span data-i18n="bulk.step2">Site details</span></div>
-                        <div class="rfq-step" data-rfq-step-indicator="3"><span class="rfq-step-num">03</span><span data-i18n="bulk.step3">Contact</span></div>
-                        <div class="rfq-step" data-rfq-step-indicator="4"><span class="rfq-step-num">04</span><span data-i18n="bulk.step4">Review</span></div>
-                    </div>
-                    <!-- Quick requirement pills -->
-                    <div class="rfq-panel is-active" data-rfq-step="1">
-                    <div style="margin-bottom:14px">
-                        <label class="co-form-label" style="margin-bottom:6px" data-i18n="bulk.volume">Quick Volume Select</label>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap">
-                            <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=4000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol1">1 Trolley (4k)</button>
-                            <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=8000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol2">2 Trolleys (8k)</button>
-                            <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=15000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol3">Commercial (15k+)</button>
-                        </div>
-                    </div>
-
-                    <div class="rfq-grid">
-                        <div>
-                            <label class="co-form-label" for="rfqName"><span data-i18n="bulk.name">Full Name / Contact Person</span> *</label>
-                            <input type="text" id="rfqName" class="co-input" placeholder="e.g. Rajesh Singh" data-i18n="bulk.namePh">
-                        </div>
-                        <div>
-                            <label class="co-form-label" for="rfqPhone"><span data-i18n="bulk.phone">Phone Number (10 Digits)</span> *</label>
-                            <input type="tel" id="rfqPhone" class="co-input" placeholder="e.g. 9198923230" data-i18n="bulk.phonePh" data-pattern="phone10">
-                        </div>
-                    </div>
-
-                    <div class="rfq-grid">
-                        <div>
-                            <label class="co-form-label" for="rfqCompany" data-i18n="bulk.company">Company / Project Name</label>
-                            <input type="text" id="rfqCompany" class="co-input" placeholder="e.g. Highway Enclave Site" data-i18n="bulk.companyPh">
-                        </div>
-                        <div>
-                            <label class="co-form-label" for="rfqGstin" data-i18n="bulk.gstin">GSTIN (Optional for B2B Claim)</label>
-                            <input type="text" id="rfqGstin" class="co-input" placeholder="09AAAAA0000A1Z5" data-i18n="bulk.gstinPh" style="text-transform:uppercase">
-                        </div>
-                    </div>
-
-                                        <div class="rfq-actions"><button type="button" class="btn btn-primary" onclick="rfqStepNext(1)" data-i18n="bulk.nextSite">Next: Site details</button></div>
-                    </div>
-
-                    <div class="rfq-panel" data-rfq-step="2">
-                    <div class="rfq-grid rfq-grid--wide">
-                        <div>
-                            <label class="co-form-label" for="rfqProduct" data-i18n="bulk.product">Select Brick Grade *</label>
-                            <select id="rfqProduct" class="co-input">
-                                <option value="shiv-eent" data-i18n="bulk.productShiv">Shiv Eent (Grade-A Double-Fired)</option>
-                                <option value="awwal" selected data-i18n="bulk.productAwwal">Awwal Bricks (₹28,200 / 4,000 Trolley)</option>
-                                <option value="laal-peti" data-i18n="bulk.productLaal">Laal Peti (₹25,000 / 4,000 Trolley)</option>
-                                <option value="machine-made" data-i18n="bulk.productMachine">Machine-Made Wirecut</option>
-                                <option value="premium" data-i18n="bulk.productPremium">Premium Red Bricks</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="co-form-label" for="rfqQty" data-i18n="bulk.qty">Estimated Count *</label>
-                            <input type="number" id="rfqQty" class="co-input" value="8000" min="1000" step="1000">
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom:12px">
-                        <label class="co-form-label" for="rfqSite"><span data-i18n="bulk.site">Delivery Site Address &amp; District</span> *</label>
-                        <textarea id="rfqSite" class="co-input" style="height:60px;resize:none" placeholder="Site location, Landmark, PIN Code" data-i18n="bulk.sitePh"></textarea>
-                    </div>
-
-                    <div class="rfq-grid">
-                        <div>
-                            <label class="co-form-label" for="rfqRoad" data-i18n="bulk.road">Site Road Access</label>
-                            <select id="rfqRoad" class="co-input">
-                                <option value="wide" data-i18n="bulk.roadWide">Wide Main Road (Standard Truck/Trolley)</option>
-                                <option value="narrow" data-i18n="bulk.roadNarrow">Narrow Village Road (Mini Trolley)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="co-form-label" for="rfqUnload" data-i18n="bulk.unload">Unloading Requirement</label>
-                            <select id="rfqUnload" class="co-input">
-                                <option value="driver" data-i18n="bulk.unloadLabor">Bhatta Unloading Labor Required</option>
-                                <option value="self" data-i18n="bulk.unloadSelf">Self-Unloading at Site</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="rfq-actions"><button type="button" class="btn btn-outline" onclick="rfqStepPrev(3)" data-i18n="bulk.back">Back</button><button type="button" class="btn btn-primary" onclick="rfqStepNext(3)" data-i18n="bulk.nextReview">Review request</button></div>
-                    </div>
-
-                    <div class="rfq-panel" data-rfq-step="4">
-                    <div class="rfq-review" id="rfqReviewBox" aria-live="polite"></div>
-                    <div class="rfq-trust" aria-label="RFQ assurances">
-                        <span data-i18n="bulk.trust1">Verified kiln response</span>
-                        <span data-i18n="bulk.trust2">No fake online payment</span>
-                        <span data-i18n="bulk.trust3">Rate confirmed by call/WhatsApp</span>
-                    </div>
-                    <div class="rfq-actions"><button type="button" class="btn btn-outline" onclick="rfqStepPrev(4)" data-i18n="bulk.back">Back</button></div>
-
-                                                            <div id="rfqResultNotice" style="display:none;background:var(--success-bg);border:1px solid var(--success-border);border-radius:var(--r-sm);padding:10px;margin-bottom:14px;color:var(--success);font-size:.85rem;font-weight:600"></div>
-                    <p id="rfqDraftStatus" class="rfq-draft-status" aria-live="polite"></p>
-
-                    <button type="submit" class="auth-submit btn-full" id="rfqSubmitBtn" style="margin-bottom:8px" data-i18n="bulk.submit">Submit Bulk RFQ Quotation Request</button>
-                    <button type="button" class="btn btn-full" style="background:#16a34a;color:#fff;font-weight:700;border:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r-md);margin-bottom:8px" onclick="sendBulkQuoteViaWhatsApp()" data-i18n="bulk.whatsapp">WhatsApp Inquiry</button>
-                    <div class="rfq-draft-actions">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftSave()" data-i18n="bulk.saveDraft">Save draft</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftLoad() && (showToast((typeof t==='function'?t('rfq.draftLoaded'):'Draft loaded on this device.'),'success'), rfqRenderReview())" data-i18n="bulk.loadDraft">Load draft</button>
-                        <button type="button" class="btn btn-ghost btn-sm" onclick="rfqDraftClear()" data-i18n="bulk.clearDraft">Clear draft</button>
-                    </div>
-                    <p class="rfq-api-note" data-i18n="bulk.draftNote">Draft is saved only on this device. Server-side RFQ tracking/assignment needs backend API.</p>
-                    </div>
-                </form>
-            </div>
+  <!-- Bulk quotation / B2B RFQ modal -->
+  <div class="modal-overlay" id="bulkQuoteModal" role="dialog" aria-modal="true" aria-labelledby="rfqTitle" aria-hidden="true" onclick="if(event.target===this)closeBulkQuoteModal()">
+    <div class="modal-box modal-box--lg">
+      <div class="modal-head">
+        <div>
+          <span class="sec-tag" style="margin-bottom:4px" data-i18n="bulk.tag">B2B &amp; Wholesale</span>
+          <h3 class="modal-title" id="rfqTitle" data-i18n="bulk.title">Request Bulk Project Quotation</h3>
         </div>
+        <button type="button" class="modal-close-btn" onclick="closeBulkQuoteModal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body" style="padding:20px">
+        <form id="bulkQuoteForm" onsubmit="handleBulkQuoteSubmit(event)">
+          <div id="rfqContextNote" class="rfq-context-note" hidden></div>
+          <div class="rfq-steps" aria-label="RFQ steps">
+            <div class="rfq-step is-active" data-rfq-step-indicator="1"><span class="rfq-step-num">01</span><span data-i18n="bulk.step1">Requirement</span></div>
+            <div class="rfq-step" data-rfq-step-indicator="2"><span class="rfq-step-num">02</span><span data-i18n="bulk.step2">Site details</span></div>
+            <div class="rfq-step" data-rfq-step-indicator="3"><span class="rfq-step-num">03</span><span data-i18n="bulk.step3">Contact</span></div>
+            <div class="rfq-step" data-rfq-step-indicator="4"><span class="rfq-step-num">04</span><span data-i18n="bulk.step4">Review</span></div>
+          </div>
+          <!-- Quick requirement pills -->
+          <div class="rfq-panel is-active" data-rfq-step="1">
+          <div style="margin-bottom:14px">
+            <label class="co-form-label" style="margin-bottom:6px" data-i18n="bulk.volume">Quick Volume Select</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=4000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol1">1 Trolley (4k)</button>
+              <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=8000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol2">2 Trolleys (8k)</button>
+              <button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:6px 10px;border-radius:20px" onclick="document.getElementById('rfqQty').value=15000;if(navigator.vibrate)navigator.vibrate(25)" data-i18n="bulk.vol3">Commercial (15k+)</button>
+            </div>
+          </div>
+
+          <div class="rfq-grid">
+            <div>
+              <label class="co-form-label" for="rfqName"><span data-i18n="bulk.name">Full Name / Contact Person</span> *</label>
+              <input type="text" id="rfqName" class="co-input" placeholder="e.g. Rajesh Singh" data-i18n="bulk.namePh">
+            </div>
+            <div>
+              <label class="co-form-label" for="rfqPhone"><span data-i18n="bulk.phone">Phone Number (10 Digits)</span> *</label>
+              <input type="tel" id="rfqPhone" class="co-input" placeholder="e.g. 9198923230" data-i18n="bulk.phonePh" data-pattern="phone10">
+            </div>
+          </div>
+
+          <div class="rfq-grid">
+            <div>
+              <label class="co-form-label" for="rfqCompany" data-i18n="bulk.company">Company / Project Name</label>
+              <input type="text" id="rfqCompany" class="co-input" placeholder="e.g. Highway Enclave Site" data-i18n="bulk.companyPh">
+            </div>
+            <div>
+              <label class="co-form-label" for="rfqGstin" data-i18n="bulk.gstin">GSTIN (Optional for B2B Claim)</label>
+              <input type="text" id="rfqGstin" class="co-input" placeholder="09AAAAA0000A1Z5" data-i18n="bulk.gstinPh" style="text-transform:uppercase">
+            </div>
+          </div>
+
+                    <div class="rfq-actions"><button type="button" class="btn btn-primary" onclick="rfqStepNext(1)" data-i18n="bulk.nextSite">Next: Site details</button></div>
+          </div>
+
+          <div class="rfq-panel" data-rfq-step="2">
+          <div class="rfq-grid rfq-grid--wide">
+            <div>
+              <label class="co-form-label" for="rfqProduct" data-i18n="bulk.product">Select Brick Grade *</label>
+              <select id="rfqProduct" class="co-input">
+                <option value="shiv-eent" data-i18n="bulk.productShiv">Shiv Eent( Double-Fired)</option>
+                <option value="awwal" selected data-i18n="bulk.productAwwal">Awwal Bricks (₹28,200 / 4,000 Trolley)</option>
+                <option value="laal-peti" data-i18n="bulk.productLaal">Laal Peti (₹25,000 / 4,000 Trolley)</option>
+                <option value="machine-made" data-i18n="bulk.productMachine">Machine-Made Wirecut</option>
+                <option value="premium" data-i18n="bulk.productPremium">Premium Red Bricks</option>
+              </select>
+            </div>
+            <div>
+              <label class="co-form-label" for="rfqQty" data-i18n="bulk.qty">Estimated Count *</label>
+              <input type="number" id="rfqQty" class="co-input" value="8000" min="1000" step="1000">
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label class="co-form-label" for="rfqSite"><span data-i18n="bulk.site">Delivery Site Address &amp; District</span> *</label>
+            <textarea id="rfqSite" class="co-input" style="height:60px;resize:none" placeholder="Site location, Landmark, PIN Code" data-i18n="bulk.sitePh"></textarea>
+          </div>
+
+          <div class="rfq-grid">
+            <div>
+              <label class="co-form-label" for="rfqRoad" data-i18n="bulk.road">Site Road Access</label>
+              <select id="rfqRoad" class="co-input">
+                <option value="wide" data-i18n="bulk.roadWide">Wide Main Road (Standard Truck/Trolley)</option>
+                <option value="narrow" data-i18n="bulk.roadNarrow">Narrow Village Road (Mini Trolley)</option>
+              </select>
+            </div>
+            <div>
+              <label class="co-form-label" for="rfqUnload" data-i18n="bulk.unload">Unloading Requirement</label>
+              <select id="rfqUnload" class="co-input">
+                <option value="driver" data-i18n="bulk.unloadLabor">Bhatta Unloading Labor Required</option>
+                <option value="self" data-i18n="bulk.unloadSelf">Self-Unloading at Site</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rfq-actions"><button type="button" class="btn btn-outline" onclick="rfqStepPrev(3)" data-i18n="bulk.back">Back</button><button type="button" class="btn btn-primary" onclick="rfqStepNext(3)" data-i18n="bulk.nextReview">Review request</button></div>
+          </div>
+
+          <div class="rfq-panel" data-rfq-step="4">
+          <div class="rfq-review" id="rfqReviewBox" aria-live="polite"></div>
+          <div class="rfq-trust" aria-label="RFQ assurances">
+            <span data-i18n="bulk.trust1">Verified kiln response</span>
+            <span data-i18n="bulk.trust2">No fake online payment</span>
+            <span data-i18n="bulk.trust3">Rate confirmed by call/WhatsApp</span>
+          </div>
+          <div class="rfq-actions"><button type="button" class="btn btn-outline" onclick="rfqStepPrev(4)" data-i18n="bulk.back">Back</button></div>
+
+                              <div id="rfqResultNotice" style="display:none;background:var(--success-bg);border:1px solid var(--success-border);border-radius:var(--r-sm);padding:10px;margin-bottom:14px;color:var(--success);font-size:.85rem;font-weight:600"></div>
+          <p id="rfqDraftStatus" class="rfq-draft-status" aria-live="polite"></p>
+
+          <button type="submit" class="auth-submit btn-full" id="rfqSubmitBtn" style="margin-bottom:8px" data-i18n="bulk.submit">Submit Bulk RFQ Quotation Request</button>
+          <button type="button" class="btn btn-full" style="background:#16a34a;color:#fff;font-weight:700;border:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r-md);margin-bottom:8px" onclick="sendBulkQuoteViaWhatsApp()" data-i18n="bulk.whatsapp">WhatsApp Inquiry</button>
+          <div class="rfq-draft-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftSave()" data-i18n="bulk.saveDraft">Save draft</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="rfqDraftLoad() && (showToast((typeof t==='function'?t('rfq.draftLoaded'):'Draft loaded on this device.'),'success'), rfqRenderReview())" data-i18n="bulk.loadDraft">Load draft</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="rfqDraftClear()" data-i18n="bulk.clearDraft">Clear draft</button>
+          </div>
+          <p class="rfq-api-note" data-i18n="bulk.draftNote">Draft is saved only on this device. Server-side RFQ tracking/assignment needs backend API.</p>
+          </div>
+        </form>
+      </div>
     </div>
+  </div>

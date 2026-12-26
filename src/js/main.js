@@ -356,10 +356,10 @@ function handleBulkQuoteSubmit(e) {
     e.preventDefault();
     const payload = collectBulkQuote();
     const missing = [];
-    if (!payload.name) missing.push('name');
-    if (!/^\d{10}$/.test(payload.phone || '')) missing.push('valid 10-digit phone');
+    if (!payload.name || payload.name.length < 2) missing.push('name (min 2 chars)');
+    const _rqPhone=(payload.phone||'').replace(/\D/g,'').slice(-10); if(!/^[6-9]\d{9}$/.test(_rqPhone)) missing.push('valid 10-digit mobile'); payload.phone=_rqPhone;
     if (!payload.qty || !(Number(payload.qty) > 0)) missing.push('quantity');
-    if (!payload.site) missing.push('site address');
+    if (!payload.site || payload.site.length < 5) missing.push('site address (min 5 chars)');
     if (missing.length) {
         showToast(t('rfq.completeFields', { fields: missing.join(', ') }), 'warning');
         if (!payload.qty) rfqStepSet(1);
@@ -578,3 +578,80 @@ function ensureMobileBottomNav(){
 window.ensureMobileBottomNav = ensureMobileBottomNav;
 window.dismissEnquiryDock = window.dismissEnquiryDock || function(){ try{ if(typeof dismissEnquiryDock==='function') dismissEnquiryDock(); }catch(_){} };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureMobileBottomNav, { once: true }); else ensureMobileBottomNav();
+
+
+function registerSafeSW() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', async () => {
+        try {
+            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+            const showUpdate = (waiting) => {
+                if (!waiting) return;
+                if (document.getElementById('swUpdateBanner')) return;
+                const bar = document.createElement('div');
+                bar.id = 'swUpdateBanner';
+                bar.setAttribute('role','status');
+                bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px/1.4 system-ui,sans-serif;';
+                bar.innerHTML = '<span>' + ((typeof t==='function' && t('pwa.updateAvailable')!=='pwa.updateAvailable')?t('pwa.updateAvailable'):'A new version is available.') + '</span>';
+                const btn = document.createElement('button');
+                btn.textContent = (typeof t==='function' && t('pwa.refresh')!=='pwa.refresh')?t('pwa.refresh'):'Refresh';
+                btn.style.cssText = 'background:#b45309;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;';
+                btn.onclick = () => { waiting.postMessage({type:'SKIP_WAITING'}); };
+                bar.appendChild(btn);
+                document.body.appendChild(bar);
+            };
+            if (reg.waiting) showUpdate(reg.waiting);
+            reg.addEventListener('updatefound', () => {
+                const nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', () => {
+                    if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw);
+                });
+            });
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return; refreshing = true; window.location.reload();
+            });
+        } catch (e) { console.warn('[SW] registration failed', e); }
+    });
+}
+if(!window.__gbSwSafe){window.__gbSwSafe=true; registerSafeSW();}
+
+
+function init3DEnhancements() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const scene = document.getElementById('hero3dScene');
+  if (scene) {
+    if (reduce) { scene.style.animation = 'none'; }
+    else if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { scene.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; });
+      }, { threshold: 0.05 });
+      io.observe(scene);
+    }
+  }
+  if (!reduce && finePointer) {
+    const bindTilt = (card) => {
+      if (!card || card.__tiltBound) return;
+      card.__tiltBound = true;
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--gb-tilt-y', ((x - 0.5) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--gb-tilt-x', ((0.5 - y) * 6).toFixed(2) + 'deg');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--gb-tilt-y', '0deg');
+        card.style.setProperty('--gb-tilt-x', '0deg');
+      });
+    };
+    document.querySelectorAll('.product-card').forEach(bindTilt);
+    const grid = document.getElementById('productGrid') || document.getElementById('productsGrid');
+    if (grid && 'MutationObserver' in window) {
+      new MutationObserver(() => grid.querySelectorAll('.product-card').forEach(bindTilt)).observe(grid, { childList: true, subtree: true });
+    }
+  }
+}
+window.addEventListener('load', () => { try { init3DEnhancements(); } catch(e){ console.warn('3D init failed', e); } });

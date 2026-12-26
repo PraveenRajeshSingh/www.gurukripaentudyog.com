@@ -44,7 +44,7 @@ self.addEventListener('install', (event) => {
                     )
                 );
             })
-            .then(() => self.skipWaiting())
+            .then(() => {/* wait for user */})
     );
 });
 
@@ -179,7 +179,7 @@ self.addEventListener('message', (event) => {
     const message = event.data || {};
 
     if (message.type === 'SKIP_WAITING') {
-        self.skipWaiting();
+        // self.skipWaiting(); // wait for user confirmation
         return;
     }
 
