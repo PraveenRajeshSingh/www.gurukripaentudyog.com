@@ -1,45 +1,43 @@
-    <!-- PROCESS / QUALITY (verified workflow) -->
+    <!-- PROCESS (4 kiln stages: Moulding, Drying, Firing, Dispatch) -->
     <section class="sec process-sec" id="quality-process" aria-labelledby="processTitle">
         <div class="container">
             <div class="process-layout">
                 <div class="process-intro">
-                    <span class="sec-tag" data-i18n="process.tag">Quality & Process</span>
-                    <h2 class="sec-title" id="processTitle" data-i18n="process.title">A simple process.<br><em>Consistent kiln quality.</em></h2>
-                    <p class="sec-sub" data-i18n="process.desc">From clay preparation to dispatch, we focus on practical quality checks and clear communication so buyers get the right brick grade for the job.</p>
-                    <div class="process-proof">
-                        <div class="process-proof-item"><strong data-i18n="process.proof1Value">Double-fired</strong><span data-i18n="process.proof1">for strength & durability</span></div>
-                        <div class="process-proof-item"><strong data-i18n="process.proof2Value">Grade-checked</strong><span data-i18n="process.proof2">before loading/dispatch</span></div>
+                    <span class="sec-tag" data-i18n="process.tag">Kiln Process</span>
+                    <h2 class="sec-title" id="processTitle" data-i18n="process.title">4 Steps from Clay to Site</h2>
+                    <p class="sec-sub" data-i18n="process.desc">Tap any stage to preview how bricks move from moulding to dispatch.</p>
+                    <div class="gk-3d-stage gk-3d-stage--process" id="process3dStage" data-3d-scene="process" data-process-step="0">
+                        <img class="gk-3d-fallback" src="src/assets/images/gurukripaEnt1.png" alt="Brick moulding and kiln process at Gurukripa" width="640" height="360" loading="lazy" decoding="async">
                     </div>
-                    <a href="#contact" class="btn btn-outline process-cta" data-i18n="process.cta">Talk about your requirement</a>
                 </div>
 
                 <ol class="process-timeline" aria-label="Manufacturing and order process">
-                    <li class="process-step">
+                    <li class="process-step is-active" data-process-btn="0" tabindex="0" role="button">
                         <span class="process-step__num">01</span>
                         <div class="process-step__body">
-                            <h3 data-i18n="process.step1Title">Clay preparation & moulding</h3>
-                            <p data-i18n="process.step1Text">Raw clay is prepared and moulded into consistent brick shapes for reliable masonry work.</p>
+                            <h3 data-i18n="process.step1Title">Moulding</h3>
+                            <p data-i18n="process.step1Text">Raw clay is prepared and moulded into uniform 9 × 4.5 × 3 in bricks.</p>
                         </div>
                     </li>
-                    <li class="process-step">
+                    <li class="process-step" data-process-btn="1" tabindex="0" role="button">
                         <span class="process-step__num">02</span>
                         <div class="process-step__body">
-                            <h3 data-i18n="process.step2Title">Drying & kiln firing</h3>
-                            <p data-i18n="process.step2Text">Bricks are dried and kiln-fired with controlled handling to achieve solid construction performance.</p>
+                            <h3 data-i18n="process.step2Title">Drying</h3>
+                            <p data-i18n="process.step2Text">Green bricks are sun-dried in stacks before entering the kiln chamber.</p>
                         </div>
                     </li>
-                    <li class="process-step">
+                    <li class="process-step" data-process-btn="2" tabindex="0" role="button">
                         <span class="process-step__num">03</span>
                         <div class="process-step__body">
-                            <h3 data-i18n="process.step3Title">Sorting by grade</h3>
-                            <p data-i18n="process.step3Text">Bricks are sorted by practical grades so customers can choose the right option for house, boundary, or site work.</p>
+                            <h3 data-i18n="process.step3Title">Firing</h3>
+                            <p data-i18n="process.step3Text">Kiln firing and grade sorting into Shiv Eent, Awwal, and Laal Peti.</p>
                         </div>
                     </li>
-                    <li class="process-step">
+                    <li class="process-step" data-process-btn="3" tabindex="0" role="button">
                         <span class="process-step__num">04</span>
                         <div class="process-step__body">
-                            <h3 data-i18n="process.step4Title">Dispatch & site coordination</h3>
-                            <p data-i18n="process.step4Text">Quantity, rate, road access and unloading are confirmed before dispatch for smoother local delivery.</p>
+                            <h3 data-i18n="process.step4Title">Dispatch</h3>
+                            <p data-i18n="process.step4Text">4,000-brick tractor-trolley or truck dispatch coordinated by call or WhatsApp.</p>
                         </div>
                     </li>
                 </ol>

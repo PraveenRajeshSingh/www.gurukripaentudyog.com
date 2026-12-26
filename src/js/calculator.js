@@ -3,7 +3,7 @@
 // UI + calculation for the #calculator section.
 // The three verified formulas below are the yard's existing rules and
 // are preserved exactly; only the presentation/validation were reworked.
-//   • Wall     : bricks = ceil(L·H · 8.6 · (thickness/4.5))
+//   • Wall     : bricks = ceil(L·H · GB_CONFIG.pricing.bricksPerSqFtPer45In (4.75) · (thickness/4.5))
 //   • Building : bricks = ceil(areaSqft · floors · 19);  cement = area·floors·0.4 bags;  sand = area·floors·1.8 cu.ft
 //   • Boundary : bricks = ceil(L·H · 9.5)   (fixed Awwal rate ₹7.05)
 // Costs are priced for bricks only (the one rate we actually have). Cement
@@ -76,7 +76,10 @@ function computeWall() {
     showErr('calcOpeningsErr', '');
     const net = Math.max(0, gross - openingsFt2);
 
-    const bricks = Math.ceil(net * 8.6 * (thick / 4.5));
+    const bricksPerSqFt = (typeof GB_CONFIG !== 'undefined' && GB_CONFIG.pricing && Number(GB_CONFIG.pricing.bricksPerSqFtPer45In) > 0)
+        ? Number(GB_CONFIG.pricing.bricksPerSqFtPer45In)
+        : 4.75;
+    const bricks = Math.ceil(net * bricksPerSqFt * (thick / 4.5));
     const cement = Math.ceil(bricks * 0.007);
     const sand = Math.ceil(bricks * 0.35);
     const trolleys = bricks / 4000;

@@ -221,7 +221,9 @@
 
             <div class="studio-preview" id="wallPreviewWrap">
               <div class="studio-preview__head" data-i18n="calculator.preview">Live wall preview</div>
-              <canvas id="wallPreviewCanvas" class="ios-wall-canvas" width="720" height="320" role="img" aria-label="Running-bond brick pattern preview"></canvas>
+              <div class="gk-3d-stage gk-3d-stage--wall" id="wall3dStage" data-3d-scene="wall">
+                <canvas id="wallPreviewCanvas" class="ios-wall-canvas gk-3d-fallback" width="720" height="320" role="img" aria-label="Running-bond brick pattern preview"></canvas>
+              </div>
             </div>
 
             <div class="calc-pin-checker studio-pin-card">

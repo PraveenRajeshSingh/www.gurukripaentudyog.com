@@ -3,16 +3,6 @@
 
     <!-- ━━━━━━━━━━━━━━━━━ GLOBAL WEB HEADER & NAVBAR ━━━━━━━━━━━━━━━━━ -->
     <header class="nav nav-v3" role="banner">
-        <div class="nav-utility">
-            <div class="container nav-utility__inner">
-                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply · Jaunpur, UP</span></p>
-                <div class="nav-utility__actions">
-                    <a href="tel:+919198923230" class="nav-utility__link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>+91 91989 23230</a>
-                    <span class="nav-utility__sep" aria-hidden="true"></span>
-                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                </div>
-            </div>
-        </div>
         <div class="container">
             <div class="nav-inner">
                 <a href="#home" class="nav-brand" onclick="setActiveNav(this)" aria-label="Gurukripa Ent Udyog Home">
@@ -55,23 +45,9 @@
                 <!-- Primary Desktop Navigation -->
                 <nav class="nav-links" aria-label="Primary">
                     <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
-                    
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
-                    <a href="#quality-process" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.quality">Quality</a>
+                    <a href="#calculator" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.calculator">Calculator</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
-                    <div class="nav-more" id="navMoreWrap">
-                        <button type="button" class="nav-link nav-more-btn" id="navMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="navMoreMenu">
-                            <span data-i18n="nav.more">More</span>
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="nav-more-menu" id="navMoreMenu" role="menu" hidden>
-                            <a href="#products" class="nav-more-item" role="menuitem" data-i18n="nav.categories">Categories</a>
-                            <a href="#calculator" class="nav-more-item" role="menuitem" data-i18n="drawer.estimator">Brick Calculator</a>
-                            <a href="#gallery" class="nav-more-item" role="menuitem" data-i18n="nav.gallery">Gallery</a>
-                            <button type="button" class="nav-more-item" role="menuitem" onclick="openTrackerModal()" data-i18n="nav.trackOrder">Track Delivery</button>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-sm nav-quote-btn" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get a Quote</button>
                 </nav>
 
                 <!-- Actions -->
@@ -81,15 +57,6 @@
                     </button>
                     <button type="button" class="nav-icon-btn nav-search-toggle" id="mobileSearchToggle" aria-expanded="false" aria-controls="searchOverlay" aria-label="Search site" title="Search" onclick="openSearchOverlay()">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    </button>
-
-                    <!-- Order status & rate drop alerts (desktop only; moved to drawer on mobile/tablet) -->
-                    <button type="button" class="nav-icon-btn nav-alert-btn" onclick="openNotificationCenter()" aria-label="Order and rate alerts" title="Order &amp; Rate Alerts">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                            <path d="M13.73 21a2 2 0 01-3.46 0" />
-                        </svg>
-                        <span class="nav-badge alert-nav-badge" id="alertBadgeNav" hidden>0</span>
                     </button>
 
                     <!-- Shopping Cart / Enquiry Bag -->
@@ -103,13 +70,7 @@
                         <span class="nav-badge cart-badge-off" id="cartBadgeNav">0</span>
                     </button>
 
-                    <!-- Wishlist (desktop only; moved to drawer on mobile/tablet) -->
-                    <button type="button" class="nav-icon-btn nav-wishlist-btn" onclick="openWishlistDrawer()" aria-label="Wishlist" title="My Wishlist">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                        </svg>
-                        <span class="nav-badge" id="wishlistBadgeNav">0</span>
-                    </button>
+                    <button type="button" class="btn btn-primary btn-sm nav-quote-btn" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get Quote</button>
 
                     <!-- Auth State: Logged Out (hidden until real auth server exists) -->
                     <div class="nav-auth" id="navAuthBtns" hidden>

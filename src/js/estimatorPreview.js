@@ -151,6 +151,9 @@
     window.drawWallPreview = function drawWallPreview(lenFt, htFt, thick, openings) {
         const canvas = document.getElementById('wallPreviewCanvas');
         paint(canvas, { length: lenFt, height: htFt, thickness: thick, openings: openings || 0 });
+        if (window.Gurukripa3D && typeof window.Gurukripa3D.updateWall === 'function') {
+            window.Gurukripa3D.updateWall({ lenFt: lenFt, htFt: htFt, thick: thick, openings: openings || 0 });
+        }
     };
 
     function readEstimatorOptions() {

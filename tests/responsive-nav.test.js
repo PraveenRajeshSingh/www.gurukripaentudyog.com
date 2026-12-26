@@ -59,13 +59,13 @@ describe('Responsive Nav HTML & CSS Contracts', () => {
         assert.equal(matches.length, 1);
         assert.ok(matches[0].includes('width=device-width, initial-scale=1, viewport-fit=cover'));
         assert.ok(!matches[0].includes('user-scalable=no'));
-        assert.ok(head.includes('Noto+Sans+Devanagari'));
+        assert.ok(head.includes('Mukta'));
     });
 
-    test('navbar includes Primary nav, More popover, search close, and noscript fallback', () => {
+    test('navbar includes Primary nav, language toggle, search close, and noscript fallback', () => {
         const nav = read('src/pages/partials/navbar.html');
         assert.ok(nav.includes('aria-label="Primary"'));
-        assert.ok(nav.includes('id="navMoreMenu"'));
+        assert.ok(nav.includes('id="navLangToggle"'));
         assert.ok(nav.includes('id="mobileSearchClose"'));
         assert.ok(nav.includes('<noscript>'));
     });
@@ -110,10 +110,10 @@ describe('Pure Storefront Guards, Search, Storage & Formatting', () => {
             const p = Number(price);
             if (!Number.isFinite(l) || !Number.isFinite(h) || !Number.isFinite(t) || !Number.isFinite(p)) return null;
             if (len === '' || ht === '' || l <= 0 || h <= 0 || t <= 0 || p < 0) return null;
-            const bricks = Math.ceil(l * h * 8.6 * (t / 4.5));
+            const bricks = Math.ceil(l * h * 4.75 * (t / 4.5));
             return { bricks, totalCost: Math.ceil(bricks * p) };
         }
-        assert.deepEqual(guardWall(20, 10, 9, 12), { bricks: 3440, totalCost: 41280 });
+        assert.deepEqual(guardWall(20, 10, 9, 12), { bricks: 1900, totalCost: 22800 });
         assert.equal(guardWall(NaN, 10, 9, 12), null);
         assert.equal(guardWall('', 10, 9, 12), null);
         assert.equal(guardWall(-5, 10, 9, 12), null);

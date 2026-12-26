@@ -130,12 +130,10 @@
       }
     </script>
 
-    <!-- Fonts -->
+    <!-- Fonts (Mukta: Devanagari + Latin) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Theme: respect saved preference or OS prefers-color-scheme before paint -->
     <script>
@@ -156,8 +154,7 @@
     <!-- Critical Header & Layout CSS (prevents CLS before external CSS loads) -->
     <style>
       :root { --header-h: 64px; --tabbar-h: 56px; }
-      body { margin: 0; overflow-x: clip; background: #F4F7FA; color: #202B3C; }
-      .topbar { min-height: 36px; background: #1f1a17; color: #fff; }
+      body { margin: 0; overflow-x: clip; background: #EBE8E2; color: #2A1712; font-family: 'Mukta', system-ui, -apple-system, sans-serif; }
       header.nav { position: sticky; top: 0; z-index: 100; min-height: var(--header-h); background: rgba(255,255,255,0.96); }
       .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 8px; }
       @media (min-width: 900px) { :root { --tabbar-h: 0px; } .mobile-nav { display: none; } }
@@ -209,7 +206,7 @@
             </div>
             <div class="search-overlay__input-wrap">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                <input id="globalSearchInput" class="search-overlay__input" type="search" placeholder="Search bricks, calculator, contact, quality..." autocomplete="off" aria-label="Search site">
+                <input id="globalSearchInput" class="search-overlay__input" type="search" placeholder="Search bricks or rates..." autocomplete="off" aria-label="Search site">
                 <button type="button" class="search-overlay__clear" id="globalSearchClear" onclick="clearGlobalSearch()" aria-label="Clear search">Clear</button>
             </div>
             <div class="search-overlay__body">
@@ -226,50 +223,11 @@
         <div class="lb-caption" id="lbCap"></div>
     </div>
 
-    <!-- ━━━━━━━━━━━━━━━━━ TOPBAR ━━━━━━━━━━━━━━━━━ -->
-    <div class="topbar" role="complementary" aria-label="Quick Contacts and Operational Status">
-        <div class="container">
-            <div class="topbar-inner">
-                <div class="topbar-left">
-                    <div class="topbar-ticker" aria-label="Operational status">
-                        <span class="topbar-status-pill topbar-ticker-track">
-                            <span class="live-pulse" aria-hidden="true"></span>
-                            <span data-i18n="topbar.status">Kiln Contact · WhatsApp / Call</span>
-                        </span>
-                    </div>
-                    <div class="topbar-extra">
-                        <span class="topbar-divider-dot" aria-hidden="true">•</span>
-                        <span><a href="tel:+919198923230" aria-label="Call Gurukripa Kiln at +91 91989 23230">+91 91989 23230</a></span>
-                        <span class="topbar-divider-dot" aria-hidden="true">•</span>
-                        <span><a href="mailto:info@gurukripaentudyog.com" aria-label="Email info@gurukripaentudyog.com">info@gurukripaentudyog.com</a></span>
-                    </div>
-                </div>
-                <div class="topbar-right">
-                    <span class="topbar-hours topbar-extra" data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                    <div class="topbar-controls" role="group" aria-label="Language">
-                        <button type="button" class="lang-btn active" onclick="setLang('en')" id="langEn" aria-pressed="true" aria-label="Switch language to English">EN</button>
-                        <button type="button" class="lang-btn" onclick="setLang('hi')" id="langHi" aria-pressed="false" aria-label="हिंदी भाषा चुनें">HI</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- ━━━━━━━━━━━━━━━━━ ACCESSIBILITY SKIP LINK ━━━━━━━━━━━━━━━━━ -->
     <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
     <!-- ━━━━━━━━━━━━━━━━━ GLOBAL WEB HEADER & NAVBAR ━━━━━━━━━━━━━━━━━ -->
     <header class="nav nav-v3" role="banner">
-        <div class="nav-utility">
-            <div class="container nav-utility__inner">
-                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply · Jaunpur, UP</span></p>
-                <div class="nav-utility__actions">
-                    <a href="tel:+919198923230" class="nav-utility__link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>+91 91989 23230</a>
-                    <span class="nav-utility__sep" aria-hidden="true"></span>
-                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                </div>
-            </div>
-        </div>
         <div class="container">
             <div class="nav-inner">
                 <a href="#home" class="nav-brand" onclick="setActiveNav(this)" aria-label="Gurukripa Ent Udyog Home">
@@ -312,23 +270,9 @@
                 <!-- Primary Desktop Navigation -->
                 <nav class="nav-links" aria-label="Primary">
                     <a href="#home" class="nav-link active" onclick="setActiveNav(this)" aria-current="page" data-i18n="nav.home">Home</a>
-                    
                     <a href="#products" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.products">Products</a>
-                    <a href="#quality-process" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.quality">Quality</a>
+                    <a href="#calculator" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.calculator">Calculator</a>
                     <a href="#contact" class="nav-link" onclick="setActiveNav(this)" data-i18n="nav.contact">Contact</a>
-                    <div class="nav-more" id="navMoreWrap">
-                        <button type="button" class="nav-link nav-more-btn" id="navMoreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="navMoreMenu">
-                            <span data-i18n="nav.more">More</span>
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="nav-more-menu" id="navMoreMenu" role="menu" hidden>
-                            <a href="#products" class="nav-more-item" role="menuitem" data-i18n="nav.categories">Categories</a>
-                            <a href="#calculator" class="nav-more-item" role="menuitem" data-i18n="drawer.estimator">Brick Calculator</a>
-                            <a href="#gallery" class="nav-more-item" role="menuitem" data-i18n="nav.gallery">Gallery</a>
-                            <button type="button" class="nav-more-item" role="menuitem" onclick="openTrackerModal()" data-i18n="nav.trackOrder">Track Delivery</button>
-                        </div>
-                    </div>
-                    <button type="button" class="btn btn-primary btn-sm nav-quote-btn" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get a Quote</button>
                 </nav>
 
                 <!-- Actions -->
@@ -338,15 +282,6 @@
                     </button>
                     <button type="button" class="nav-icon-btn nav-search-toggle" id="mobileSearchToggle" aria-expanded="false" aria-controls="searchOverlay" aria-label="Search site" title="Search" onclick="openSearchOverlay()">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-                    </button>
-
-                    <!-- Order status & rate drop alerts (desktop only; moved to drawer on mobile/tablet) -->
-                    <button type="button" class="nav-icon-btn nav-alert-btn" onclick="openNotificationCenter()" aria-label="Order and rate alerts" title="Order &amp; Rate Alerts">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                            <path d="M13.73 21a2 2 0 01-3.46 0" />
-                        </svg>
-                        <span class="nav-badge alert-nav-badge" id="alertBadgeNav" hidden>0</span>
                     </button>
 
                     <!-- Shopping Cart / Enquiry Bag -->
@@ -360,13 +295,7 @@
                         <span class="nav-badge cart-badge-off" id="cartBadgeNav">0</span>
                     </button>
 
-                    <!-- Wishlist (desktop only; moved to drawer on mobile/tablet) -->
-                    <button type="button" class="nav-icon-btn nav-wishlist-btn" onclick="openWishlistDrawer()" aria-label="Wishlist" title="My Wishlist">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                        </svg>
-                        <span class="nav-badge" id="wishlistBadgeNav">0</span>
-                    </button>
+                    <button type="button" class="btn btn-primary btn-sm nav-quote-btn" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get Quote</button>
 
                     <!-- Auth State: Logged Out (hidden until real auth server exists) -->
                     <div class="nav-auth" id="navAuthBtns" hidden>
@@ -718,9 +647,8 @@
 
 
 <main id="main-content" role="main">
- <!-- MERGED HERO + OUR STORY (single polished responsive section) -->
+ <!-- HERO SECTION (Headline, 1-line subtitle, View rates + WhatsApp, Kiln photo + 3D Brick Stage) -->
  <section id="home" class="hero-story" aria-labelledby="heroStoryTitle">
- <!-- #about anchor preserved for existing nav/footer links -->
  <span id="about" class="hero-story__anchor" aria-hidden="true"></span>
  <div class="container hero-story__container">
  <div class="hero-story__card">
@@ -729,223 +657,44 @@
  <div class="hero-story__copy">
  <p class="hero-story__eyebrow">
  <span class="hero-story__eyebrow-dot" aria-hidden="true"></span>
- <span data-i18n="hero.eyebrow">Jaunpur's Direct Kiln Manufacturer</span>
+ <span data-i18n="hero.eyebrow">Newada, Jalalpur · Jaunpur, UP</span>
  </p>
 
  <h1 class="hero-story__title" id="heroStoryTitle">
  Quality Bricks.
- <span class="hero-story__title-accent">Reliable Supply.</span>
+ <span class="hero-story__title-accent">Direct from Kiln.</span>
  </h1>
 
- <p class="hero-story__lead">
- <span class="hero-story__lead-label">Our Story</span>
- <span class="hero-story__lead-text">Jaunpur's Most Trusted Brick Maker</span>
- </p>
-
  <p class="hero-story__text">
- Direct kiln supply for homes, contractors, and local projects across Jaunpur and nearby areas. From our Newada, Jalalpur kiln, we deliver clay bricks with consistent grades, clear pricing, and practical dispatch coordination you can build on.
+ Clay bricks from our Newada, Jalalpur kiln with clear rates and direct call/WhatsApp dispatch.
  </p>
-
- <figure class="hero-story__quote">
- <blockquote data-i18n="about.quote">“Consistency is not a final check. It is every batch, every brick, every load.”</blockquote>
- </figure>
 
  <div class="hero-story__actions">
- <a href="#products" class="btn btn-primary hero-story__btn" data-i18n="hero.cta1">Explore Products</a>
- <a href="#calculator" class="btn btn-outline hero-story__btn" data-i18n="hero.cta2">Calculate Quantity</a>
+ <a href="#products" class="btn btn-primary hero-story__btn" data-i18n="hero.cta1">View rates</a>
+ <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="btn btn-whatsapp hero-story__btn" data-i18n="drawer.whatsapp">WhatsApp</a>
+ </div>
  </div>
 
- <ul class="hero-story__trust" aria-label="Quality highlights">
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
- <span data-i18n="hero.trust1">Clay bricks from kiln</span>
- </li>
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
- <span data-i18n="hero.trust2">Delivery coordination</span>
- </li>
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/></svg>
- <span data-i18n="hero.trust3">Trusted local kiln</span>
- </li>
- </ul>
- </div>
-
- <!-- Right: image -->
+ <!-- Right: 3D Brick Stage + Kiln Photo Fallback -->
  <div class="hero-story__media">
-                    <div class="hero-3d-wrap" id="hero3dWrap" aria-hidden="true" style="pointer-events:none">
-                      <div class="hero-3d-shadow"></div>
-                      <div class="hero-3d-scene" id="hero3dScene">
-                        <div class="hero-3d-cube">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube small">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube top">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                      </div>
-                      <p class="hero-3d-caption">9 × 4.5 × 3 in <span style="opacity:.75">(listed size)</span></p>
-                    </div>
- <figure class="hero-story__figure">
- <img class="hero-story__image"
- src="src/assets/images/gurukripaEnt.jpg"
- alt="Gurukripa Ent Udyog clay brick kiln and yard in Newada, Jalalpur, Jaunpur"
- width="960" height="960"
- fetchpriority="high" decoding="async">
- <div class="hero-story__badge" aria-label="25 plus years of excellence">
- <span class="hero-story__badge-num">1998</span>
- <span class="hero-story__badge-label" data-i18n="about.yearsLabel">Since 1998</span>
- </div>
- <figcaption class="hero-story__caption">
- <span data-i18n="about.figCaption">The Newada kiln and yard — Jalalpur, Jaunpur</span>
- </figcaption>
- </figure>
+ <div class="gk-3d-stage gk-3d-stage--hero" id="hero3dStage" data-3d-scene="hero-brick">
+   <img class="gk-3d-fallback hero-story__image"
+     src="src/assets/images/gurukripaEnt.jpg"
+     alt="Gurukripa Bricks Industry clay brick kiln in Newada, Jalalpur, Jaunpur"
+     width="960" height="720" fetchpriority="high" decoding="async">
+   <div class="gk-3d-dims" aria-label="Listed brick dimensions">
+     <span>9 × 4.5 × 3 in</span>
+   </div>
+   <div class="gk-3d-controls" aria-label="Rotate 3D brick">
+     <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
+     <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
+   </div>
  </div>
  </div>
-
- <!-- Feature cards (full width) -->
- <div class="hero-story__features" aria-label="Key strengths">
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2c2 3 5 4.5 5 8.5a5 5 0 11-10 0c0-2.5 1.2-4.5 3-6.5.2 1.6.8 2.8 2 3.8V2z"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat1Title">Double-Fired Process</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat1Desc">Clay bricks supplied from our kiln. Confirm grade and suitability before ordering.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat2Title">Uniform Dimensions</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat2Desc">Listed size is shown on product cards; confirm current batch details before ordering.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat3Title">Delivery Coordination</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat3Desc">Delivery is coordinated by location and load after confirmation on call or WhatsApp.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat4Title">Quality Guaranteed</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat4Desc">For quality or order concerns, contact the yard directly for resolution.</p>
- </div>
- </article>
  </div>
  </div>
  </div>
  </section>
-
- <!-- ━━━━━━━━━━━━━━━━━ CATEGORIES ━━━━━━━━━━━━━━━━━ -->
- <section class="sec home-categories-sec" id="categories">
- <div class="container">
- <div class="home-categories-head">
- <div>
- <span class="sec-tag" data-i18n="categories.tag">Browse by category</span>
- <h2 class="sec-title" data-i18n="categories.title">Find the right brick for the job.</h2>
- <p class="sec-sub" data-i18n="categories.desc">Choose a real kiln grade based on your wall, budget, and site requirement.</p>
- </div>
- <a class="home-categories-link" href="#products">View full catalog <span aria-hidden="true">→</span></a>
- </div>
- <div class="home-category-grid" aria-label="Product categories">
- <button type="button" class="home-category-card" onclick="filterProducts('all', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
- <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
- <span class="home-category-card__title">All Bricks</span>
- <span class="home-category-card__desc">Compare every available grade in one place.</span>
- </button>
- <button type="button" class="home-category-card" onclick="filterProducts('shiv-eent', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
- <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9L12 2z"/></svg></span>
- <span class="home-category-card__title">Shiv Eent</span>
- <span class="home-category-card__desc">Premium load-bearing choice for stronger builds.</span>
- </button>
- <button type="button" class="home-category-card" onclick="filterProducts('awwal', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
- <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l8-4 6 3v15"/><path d="M9 21v-6h4v6"/></svg></span>
- <span class="home-category-card__title">Awwal Bricks</span>
- <span class="home-category-card__desc">Durable option for homes and heavy-duty walls.</span>
- </button>
- <button type="button" class="home-category-card" onclick="filterProducts('laal-peti', this); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
- <span class="home-category-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M4 12h16"/><path d="M9 7v10"/><path d="M15 7v10"/></svg></span>
- <span class="home-category-card__title">Laal Peti Bricks</span>
- <span class="home-category-card__desc">Value-friendly grade for general construction.</span>
- </button>
- </div>
- </div>
- </section>
-
-    <!-- HOME FEATURED / POPULAR PICKS (real catalog data) -->
-    <section class="sec home-featured-sec" id="featured-picks" aria-labelledby="featuredPicksTitle">
-        <div class="container">
-            <div class="section-head-row home-featured-head">
-                <div>
-                    <span class="sec-tag" data-i18n="home.featuredTag">Popular picks</span>
-                    <h2 class="sec-title" id="featuredPicksTitle" data-i18n="home.featuredTitle">Choose the right brick for your build.</h2>
-                    <p class="sec-sub" data-i18n="home.featuredDesc">Popular grades, recent additions, and direct kiln rates — selected from our real catalog.</p>
-                </div>
-                <div class="home-featured-tabs" role="tablist" aria-label="Product picks">
-                    <button type="button" class="home-pick-tab active" role="tab" aria-selected="true" data-pick-tab="popular" onclick="renderHomePicks('popular', this)">Popular</button>
-                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="new" onclick="renderHomePicks('new', this)">New Arrivals</button>
-                    <button type="button" class="home-pick-tab" role="tab" aria-selected="false" data-pick-tab="value" onclick="renderHomePicks('value', this)">Best Value</button>
-                </div>
-            </div>
-
-            <div class="home-featured-layout">
-                <article class="home-offer-card" aria-label="Direct kiln supply offer">
-                    <div class="home-offer-card__media">
-                        <img src="src/assets/images/brick-product-3.jpg" alt="Premium red clay bricks from Gurukripa kiln" loading="lazy" decoding="async" width="640" height="480">
-                    </div>
-                    <div class="home-offer-card__body">
-                        <p class="home-offer-card__eyebrow">Direct from kiln</p>
-                        <h3 class="home-offer-card__title">Bulk trolley rates, confirmed on WhatsApp.</h3>
-                        <p class="home-offer-card__text">Get grade guidance, quantity estimate, and dispatch confirmation for your site in Jaunpur and nearby areas.</p>
-                        <div class="home-offer-card__actions">
-                            <button type="button" class="btn btn-primary" onclick="openBulkQuoteModal()">Get Bulk Quote</button>
-                            <a class="btn btn-outline home-offer-card__btn-light" href="#products">View all products</a>
-                        </div>
-                        <ul class="home-offer-card__points">
-                            <li>Real catalog pricing</li>
-                            <li>Grade guidance by use</li>
-                            <li>Dispatch confirmation by yard</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <div class="home-picks-panel">
-                    <div class="home-picks-grid" id="homePicksGrid" aria-live="polite">
-                        <!-- Rendered by JS from existing PRODUCTS -->
-                    </div>
-                    <div class="home-picks-footer">
-                        <a class="home-picks-all-link" href="#products">Browse full catalog <span aria-hidden="true">→</span></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Recently Viewed (rendered from existing local browsing state; hidden when empty) -->
-    <section class="sec home-recently-viewed" id="recentlyViewedSection" hidden aria-labelledby="recentlyViewedTitle">
-        <div class="container">
-            <div class="sec-head sec-head-row">
-                <div>
-                    <span class="sec-tag">Continue browsing</span>
-                    <h2 class="sec-title" id="recentlyViewedTitle">Recently viewed</h2>
-                    <p class="sec-sub">Pick up where you left off.</p>
-                </div>
-            </div>
-            <div class="recently-viewed-grid" id="recentlyViewedGrid" aria-live="polite"></div>
-        </div>
-    </section>
 
     <!-- ━━━━━━━━━━━━━━━━━ PRODUCTS CATALOG SECTION ━━━━━━━━━━━━━━━━━ -->
     <section class="sec products-sec" id="products" aria-labelledby="productsTitle">
@@ -957,7 +706,7 @@
                     <p class="sec-sub" data-i18n="products.desc">Clay bricks listed with available rates. Select a product, check details, and request a quote.</p>
 </div>
 
-            </div></div>
+            </div>
 
             <!-- The category rail is the only category control shared by every view. -->
             <div class="products-filters" role="group" aria-label="Categories" data-i18n-aria-label="catalog.categories">
@@ -976,20 +725,6 @@
                             <span class="products-count" id="productsCount" aria-live="polite">8 products</span>
                         </div>
                         <div class="products-toolbar-right">
-                            <div class="catalog-view">
-                                <span class="catalog-view-label" data-i18n="catalog.layout">Layout</span>
-                                <div class="catalog-density" role="group" aria-label="Product layout" data-i18n-aria-label="catalog.layout" title="Choose how product cards are shown" data-i18n-title="catalog.viewHint">
-                                    <button type="button" data-density="compact" class="active" onclick="setCatalogDensity('compact')" aria-pressed="true" title="Grid view" data-i18n-title="catalog.view.grid">
-                                        <span class="view-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></span><span class="view-label" data-i18n="catalog.view.grid">Grid</span>
-                                    </button>
-                                    <button type="button" data-density="comfortable" onclick="setCatalogDensity('comfortable')" aria-pressed="false" title="Large cards" data-i18n-title="catalog.view.large">
-                                        <span class="view-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="1.5" width="13" height="5.5" rx="1"/><rect x="1.5" y="9" width="13" height="5.5" rx="1"/></svg></span><span class="view-label" data-i18n="catalog.view.large">Large</span>
-                                    </button>
-                                    <button type="button" data-density="list" onclick="setCatalogDensity('list')" aria-pressed="false" title="List view" data-i18n-title="catalog.view.list">
-                                        <span class="view-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><line x1="1.5" y1="3" x2="14.5" y2="3"/><line x1="1.5" y1="8" x2="14.5" y2="8"/><line x1="1.5" y1="13" x2="14.5" y2="13"/></svg></span><span class="view-label" data-i18n="catalog.view.list">List</span>
-                                    </button>
-                                </div>
-                            </div>
                             <select class="products-sort" id="productsSort" onchange="sortProducts(this.value)" aria-label="Sort products" data-i18n-aria-label="catalog.sort">
                                 <option value="default" data-i18n="catalog.sort.default">Best selling</option>
                                 <option value="price-asc" data-i18n="catalog.sort.priceAsc">Price: low to high</option>
@@ -997,10 +732,6 @@
                                 <option value="name-asc" data-i18n="catalog.sort.name">Name: A to Z</option>
                                 <option value="newest" data-i18n="catalog.sort.newest">Newest</option>
                             </select>
-                            <button type="button" class="btn btn-outline btn-sm catalog-compare-btn" id="catalogCompareBtn" onclick="openCompareModal()" aria-haspopup="dialog">
-                                <span data-i18n="catalog.compare">Compare</span>
-                                <span class="catalog-compare-count" id="catalogCompareCount">0</span>
-                            </button>
                         </div>
                     </div>
 
@@ -1048,170 +779,6 @@
         </div>
 
 
-    </section>
-
-    <!-- CAPABILITIES / USE CASES -->
-    <section class="sec capabilities-sec" id="capabilities" aria-labelledby="capabilitiesTitle">
-        <div class="container">
-            <div class="catalog-head capabilities-head">
-                <div class="catalog-head-copy">
-                    <span class="sec-tag" data-i18n="cap.tag">Capabilities</span>
-                    <h2 class="sec-title" id="capabilitiesTitle" data-i18n="cap.title">Brick supply planned for real site needs</h2>
-                    <p class="sec-sub" data-i18n="cap.desc">From home construction to bulk site orders, we help buyers choose the right grade, confirm quantity, and plan delivery from Jaunpur.</p>
-                </div>
-                <div class="catalog-head-facts capabilities-facts" aria-label="Service highlights">
-                    <div class="catalog-fact"><strong data-i18n="cap.fact1Value">Direct</strong><span data-i18n="cap.fact1">Kiln supply</span></div>
-                    <div class="catalog-fact"><strong data-i18n="cap.fact2Value">Project</strong><span data-i18n="cap.fact2">RFQ support</span></div>
-                    <div class="catalog-fact"><strong data-i18n="cap.fact3Value">Local</strong><span data-i18n="cap.fact3">Dispatch planning</span></div>
-                </div>
-            </div>
-
-            <div class="cap-grid">
-                <article class="cap-card cap-card--primary">
-                    <p class="cap-eyebrow" data-i18n="cap.primaryEyebrow">What we handle</p>
-                    <h3 class="cap-title" data-i18n="cap.primaryTitle">Clay brick manufacturing and supply for Eastern UP</h3>
-                    <p class="cap-text" data-i18n="cap.primaryText">Practical grade options for homes, boundary walls, shops, and local project work. Every enquiry is handled with real availability and dispatch guidance.</p>
-                    <div class="cap-pills" aria-label="Capabilities">
-                        <span class="cap-pill" data-i18n="cap.pill1">Grade selection</span>
-                        <span class="cap-pill" data-i18n="cap.pill2">Bulk quantity planning</span>
-                        <span class="cap-pill" data-i18n="cap.pill3">Delivery coordination</span>
-                        <span class="cap-pill" data-i18n="cap.pill4">Phone &amp; WhatsApp support</span>
-                    </div>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card1Title">Residential builds</h3>
-                    <p class="cap-card-text" data-i18n="cap.card1Text">Houses, rooms, boundary walls, and repair work with quantity estimation support.</p>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M6 21V7l6-4 6 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card2Title">Commercial &amp; site supply</h3>
-                    <p class="cap-card-text" data-i18n="cap.card2Text">Bulk quotations for contractors and local project sites with clear grade and quantity details.</p>
-                </article>
-
-                <article class="cap-card">
-                    <div class="cap-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-                    <h3 class="cap-card-title" data-i18n="cap.card3Title">Dispatch coordination</h3>
-                    <p class="cap-card-text" data-i18n="cap.card3Text">Delivery planning based on location, road access, and unloading needs before dispatch.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- FACTORY / KILN GALLERY -->
-    <section class="gallery-sec factory-sec" id="gallery">
-        <div class="container">
-            <header class="sec-head gallery-head factory-head">
-                <div>
-                    <span class="sec-tag gallery-sec-tag" data-i18n="about.gallery.tag">Our Factory</span>
-                    <h2 class="sec-title" style="color:#fff" data-i18n="about.gallery.title">Inside Gurukripa Bricks</h2>
-                    <p class="sec-sub" style="color:rgba(255,255,255,.72)" data-i18n="about.gallery.desc">A look inside our manufacturing facility in Jaunpur, UP</p>
-                </div>
-                <a href="#contact" class="btn btn-outline gallery-visit-btn" data-i18n="gallery.visitCta">Plan a kiln visit</a>
-            </header>
-
-            <div class="factory-showcase" data-factory-gallery>
-                <div class="factory-feature">
-                    <button type="button" class="factory-feature__media" data-gallery-open aria-label="Open factory photo">
-                        <img data-gallery-main src="src/assets/images/gurukripaEnt.jpg" alt="Gurukripa Factory Main View" loading="eager" decoding="async" width="1200" height="800">
-                        <div class="factory-feature__overlay" aria-hidden="true"></div>
-                        <div class="factory-feature__top">
-                            <span class="factory-feature__eyebrow">Live kiln view</span>
-                            <span class="factory-feature__count"><span data-gallery-current>1</span> / <span data-gallery-total>5</span></span>
-                        </div>
-                        <div class="factory-feature__caption">
-                            <p class="factory-feature__label" data-gallery-caption data-i18n="gallery.caption1">Main Kiln Factory - Jaunpur</p>
-                            <span class="factory-feature__hint" data-i18n="gallery.viewPhoto">View photo</span>
-                        </div>
-                    </button>
-
-                    <div class="factory-controls" aria-label="Factory gallery controls">
-                        <button type="button" class="factory-control" data-gallery-prev aria-label="Previous photo">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-                        </button>
-                        <div class="factory-progress" aria-hidden="true"><span class="factory-progress__bar" data-gallery-progress></span></div>
-                        <button type="button" class="factory-control" data-gallery-next aria-label="Next photo">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                        </button>
-                        <button type="button" class="factory-control factory-control--toggle" data-gallery-toggle aria-pressed="true" aria-label="Pause slideshow">Pause</button>
-                    </div>
-                </div>
-
-                <div class="factory-thumbs" aria-label="Factory photos">
-                    <button type="button" class="factory-thumb is-active" data-gallery-item data-index="0" data-src="src/assets/images/gurukripaEnt.jpg" data-full="src/assets/images/gurukripaEnt.jpg" data-alt="Gurukripa Factory Main View" data-caption="Main Kiln Factory - Jaunpur" data-caption-key="gallery.caption1" aria-label="Show Main Kiln Factory photo" aria-current="true">
-                        <img src="src/assets/images/gurukripaEnt.jpg" alt="" loading="lazy" width="300" height="200">
-                        <span class="factory-thumb__meta"><span class="factory-thumb__num">01</span><span class="factory-thumb__label" data-i18n="gallery.caption1">Main Kiln Factory - Jaunpur</span></span>
-                    </button>
-                    <button type="button" class="factory-thumb" data-gallery-item data-index="1" data-src="src/assets/images/gurukripaEnt1.png" data-full="src/assets/images/gurukripaEnt1.png" data-alt="Gurukripa Production Area" data-caption="Production &amp; Moulding Yard" data-caption-key="gallery.caption2" aria-label="Show production yard photo">
-                        <img src="src/assets/images/gurukripaEnt1.png" alt="" loading="lazy" width="300" height="200">
-                        <span class="factory-thumb__meta"><span class="factory-thumb__num">02</span><span class="factory-thumb__label" data-i18n="gallery.caption2">Production &amp; Moulding Yard</span></span>
-                    </button>
-                    <button type="button" class="factory-thumb" data-gallery-item data-index="2" data-src="src/assets/images/redbrick1.jpg" data-full="src/assets/images/redbrick1.jpg" data-alt="Premium Red Bricks Ready" data-caption="Ready for Dispatch" data-caption-key="gallery.caption3" aria-label="Show dispatch photo">
-                        <img src="src/assets/images/redbrick1.jpg" alt="" loading="lazy" width="300" height="200">
-                        <span class="factory-thumb__meta"><span class="factory-thumb__num">03</span><span class="factory-thumb__label" data-i18n="gallery.caption3">Ready for Dispatch</span></span>
-                    </button>
-                    <button type="button" class="factory-thumb" data-gallery-item data-index="3" data-src="src/assets/images/gurukripaEnt2.png" data-full="src/assets/images/gurukripaEnt2.png" data-alt="Gurukripa Kiln Area" data-caption="Kiln Firing Chambers" data-caption-key="gallery.caption4" aria-label="Show kiln firing photo">
-                        <img src="src/assets/images/gurukripaEnt2.png" alt="" loading="lazy" width="300" height="200">
-                        <span class="factory-thumb__meta"><span class="factory-thumb__num">04</span><span class="factory-thumb__label" data-i18n="gallery.caption4">Kiln Firing Chambers</span></span>
-                    </button>
-                    <button type="button" class="factory-thumb" data-gallery-item data-index="4" data-src="src/assets/images/redbricks.jpg" data-full="src/assets/images/redbricks.jpg" data-alt=" Red Bricks" data-caption=" Red Bricks" data-caption-key="gallery.caption5" aria-label="Show red bricks photo">
-                        <img src="src/assets/images/redbricks.jpg" alt="" loading="lazy" width="300" height="200">
-                        <span class="factory-thumb__meta"><span class="factory-thumb__num">05</span><span class="factory-thumb__label" data-i18n="gallery.caption5"> Red Bricks</span></span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROCESS / QUALITY (verified workflow) -->
-    <section class="sec process-sec" id="quality-process" aria-labelledby="processTitle">
-        <div class="container">
-            <div class="process-layout">
-                <div class="process-intro">
-                    <span class="sec-tag" data-i18n="process.tag">Quality & Process</span>
-                    <h2 class="sec-title" id="processTitle" data-i18n="process.title">A simple process.<br><em>Consistent kiln quality.</em></h2>
-                    <p class="sec-sub" data-i18n="process.desc">From clay preparation to dispatch, we focus on practical quality checks and clear communication so buyers get the right brick grade for the job.</p>
-                    <div class="process-proof">
-                        <div class="process-proof-item"><strong data-i18n="process.proof1Value">Double-fired</strong><span data-i18n="process.proof1">for strength & durability</span></div>
-                        <div class="process-proof-item"><strong data-i18n="process.proof2Value">Grade-checked</strong><span data-i18n="process.proof2">before loading/dispatch</span></div>
-                    </div>
-                    <a href="#contact" class="btn btn-outline process-cta" data-i18n="process.cta">Talk about your requirement</a>
-                </div>
-
-                <ol class="process-timeline" aria-label="Manufacturing and order process">
-                    <li class="process-step">
-                        <span class="process-step__num">01</span>
-                        <div class="process-step__body">
-                            <h3 data-i18n="process.step1Title">Clay preparation & moulding</h3>
-                            <p data-i18n="process.step1Text">Raw clay is prepared and moulded into consistent brick shapes for reliable masonry work.</p>
-                        </div>
-                    </li>
-                    <li class="process-step">
-                        <span class="process-step__num">02</span>
-                        <div class="process-step__body">
-                            <h3 data-i18n="process.step2Title">Drying & kiln firing</h3>
-                            <p data-i18n="process.step2Text">Bricks are dried and kiln-fired with controlled handling to achieve solid construction performance.</p>
-                        </div>
-                    </li>
-                    <li class="process-step">
-                        <span class="process-step__num">03</span>
-                        <div class="process-step__body">
-                            <h3 data-i18n="process.step3Title">Sorting by grade</h3>
-                            <p data-i18n="process.step3Text">Bricks are sorted by practical grades so customers can choose the right option for house, boundary, or site work.</p>
-                        </div>
-                    </li>
-                    <li class="process-step">
-                        <span class="process-step__num">04</span>
-                        <div class="process-step__body">
-                            <h3 data-i18n="process.step4Title">Dispatch & site coordination</h3>
-                            <p data-i18n="process.step4Text">Quantity, rate, road access and unloading are confirmed before dispatch for smoother local delivery.</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </div>
     </section>
 
   <!-- SMART CONSTRUCTION STUDIO / 3-in-1 ESTIMATOR -->
@@ -1437,7 +1004,9 @@
 
             <div class="studio-preview" id="wallPreviewWrap">
               <div class="studio-preview__head" data-i18n="calculator.preview">Live wall preview</div>
-              <canvas id="wallPreviewCanvas" class="ios-wall-canvas" width="720" height="320" role="img" aria-label="Running-bond brick pattern preview"></canvas>
+              <div class="gk-3d-stage gk-3d-stage--wall" id="wall3dStage" data-3d-scene="wall">
+                <canvas id="wallPreviewCanvas" class="ios-wall-canvas gk-3d-fallback" width="720" height="320" role="img" aria-label="Running-bond brick pattern preview"></canvas>
+              </div>
             </div>
 
             <div class="calc-pin-checker studio-pin-card">
@@ -1462,6 +1031,118 @@
       </div>
     </div>
   </section>
+
+    <!-- PROCESS (4 kiln stages: Moulding, Drying, Firing, Dispatch) -->
+    <section class="sec process-sec" id="quality-process" aria-labelledby="processTitle">
+        <div class="container">
+            <div class="process-layout">
+                <div class="process-intro">
+                    <span class="sec-tag" data-i18n="process.tag">Kiln Process</span>
+                    <h2 class="sec-title" id="processTitle" data-i18n="process.title">4 Steps from Clay to Site</h2>
+                    <p class="sec-sub" data-i18n="process.desc">Tap any stage to preview how bricks move from moulding to dispatch.</p>
+                    <div class="gk-3d-stage gk-3d-stage--process" id="process3dStage" data-3d-scene="process" data-process-step="0">
+                        <img class="gk-3d-fallback" src="src/assets/images/gurukripaEnt1.png" alt="Brick moulding and kiln process at Gurukripa" width="640" height="360" loading="lazy" decoding="async">
+                    </div>
+                </div>
+
+                <ol class="process-timeline" aria-label="Manufacturing and order process">
+                    <li class="process-step is-active" data-process-btn="0" tabindex="0" role="button">
+                        <span class="process-step__num">01</span>
+                        <div class="process-step__body">
+                            <h3 data-i18n="process.step1Title">Moulding</h3>
+                            <p data-i18n="process.step1Text">Raw clay is prepared and moulded into uniform 9 × 4.5 × 3 in bricks.</p>
+                        </div>
+                    </li>
+                    <li class="process-step" data-process-btn="1" tabindex="0" role="button">
+                        <span class="process-step__num">02</span>
+                        <div class="process-step__body">
+                            <h3 data-i18n="process.step2Title">Drying</h3>
+                            <p data-i18n="process.step2Text">Green bricks are sun-dried in stacks before entering the kiln chamber.</p>
+                        </div>
+                    </li>
+                    <li class="process-step" data-process-btn="2" tabindex="0" role="button">
+                        <span class="process-step__num">03</span>
+                        <div class="process-step__body">
+                            <h3 data-i18n="process.step3Title">Firing</h3>
+                            <p data-i18n="process.step3Text">Kiln firing and grade sorting into Shiv Eent, Awwal, and Laal Peti.</p>
+                        </div>
+                    </li>
+                    <li class="process-step" data-process-btn="3" tabindex="0" role="button">
+                        <span class="process-step__num">04</span>
+                        <div class="process-step__body">
+                            <h3 data-i18n="process.step4Title">Dispatch</h3>
+                            <p data-i18n="process.step4Text">4,000-brick tractor-trolley or truck dispatch coordinated by call or WhatsApp.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACTORY / KILN GALLERY -->
+    <section class="gallery-sec factory-sec" id="gallery">
+        <div class="container">
+            <header class="sec-head gallery-head factory-head">
+                <div>
+                    <span class="sec-tag gallery-sec-tag" data-i18n="about.gallery.tag">Our Factory</span>
+                    <h2 class="sec-title" style="color:#fff" data-i18n="about.gallery.title">Inside Gurukripa Bricks</h2>
+                    <p class="sec-sub" style="color:rgba(255,255,255,.72)" data-i18n="about.gallery.desc">A look inside our manufacturing facility in Jaunpur, UP</p>
+                </div>
+                <a href="#contact" class="btn btn-outline gallery-visit-btn" data-i18n="gallery.visitCta">Plan a kiln visit</a>
+            </header>
+
+            <div class="factory-showcase" data-factory-gallery>
+                <div class="factory-feature">
+                    <button type="button" class="factory-feature__media" data-gallery-open aria-label="Open factory photo">
+                        <img data-gallery-main src="src/assets/images/gurukripaEnt.jpg" alt="Gurukripa Factory Main View" loading="eager" decoding="async" width="1200" height="800">
+                        <div class="factory-feature__overlay" aria-hidden="true"></div>
+                        <div class="factory-feature__top">
+                            <span class="factory-feature__eyebrow">Live kiln view</span>
+                            <span class="factory-feature__count"><span data-gallery-current>1</span> / <span data-gallery-total>5</span></span>
+                        </div>
+                        <div class="factory-feature__caption">
+                            <p class="factory-feature__label" data-gallery-caption data-i18n="gallery.caption1">Main Kiln Factory - Jaunpur</p>
+                            <span class="factory-feature__hint" data-i18n="gallery.viewPhoto">View photo</span>
+                        </div>
+                    </button>
+
+                    <div class="factory-controls" aria-label="Factory gallery controls">
+                        <button type="button" class="factory-control" data-gallery-prev aria-label="Previous photo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <div class="factory-progress" aria-hidden="true"><span class="factory-progress__bar" data-gallery-progress></span></div>
+                        <button type="button" class="factory-control" data-gallery-next aria-label="Next photo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                        </button>
+                        <button type="button" class="factory-control factory-control--toggle" data-gallery-toggle aria-pressed="true" aria-label="Pause slideshow">Pause</button>
+                    </div>
+                </div>
+
+                <div class="factory-thumbs" aria-label="Factory photos">
+                    <button type="button" class="factory-thumb is-active" data-gallery-item data-index="0" data-src="src/assets/images/gurukripaEnt.jpg" data-full="src/assets/images/gurukripaEnt.jpg" data-alt="Gurukripa Factory Main View" data-caption="Main Kiln Factory - Jaunpur" data-caption-key="gallery.caption1" aria-label="Show Main Kiln Factory photo" aria-current="true">
+                        <img src="src/assets/images/gurukripaEnt.jpg" alt="" loading="lazy" width="300" height="200">
+                        <span class="factory-thumb__meta"><span class="factory-thumb__num">01</span><span class="factory-thumb__label" data-i18n="gallery.caption1">Main Kiln Factory - Jaunpur</span></span>
+                    </button>
+                    <button type="button" class="factory-thumb" data-gallery-item data-index="1" data-src="src/assets/images/gurukripaEnt1.png" data-full="src/assets/images/gurukripaEnt1.png" data-alt="Gurukripa Production Area" data-caption="Production &amp; Moulding Yard" data-caption-key="gallery.caption2" aria-label="Show production yard photo">
+                        <img src="src/assets/images/gurukripaEnt1.png" alt="" loading="lazy" width="300" height="200">
+                        <span class="factory-thumb__meta"><span class="factory-thumb__num">02</span><span class="factory-thumb__label" data-i18n="gallery.caption2">Production &amp; Moulding Yard</span></span>
+                    </button>
+                    <button type="button" class="factory-thumb" data-gallery-item data-index="2" data-src="src/assets/images/redbrick1.jpg" data-full="src/assets/images/redbrick1.jpg" data-alt="Premium Red Bricks Ready" data-caption="Ready for Dispatch" data-caption-key="gallery.caption3" aria-label="Show dispatch photo">
+                        <img src="src/assets/images/redbrick1.jpg" alt="" loading="lazy" width="300" height="200">
+                        <span class="factory-thumb__meta"><span class="factory-thumb__num">03</span><span class="factory-thumb__label" data-i18n="gallery.caption3">Ready for Dispatch</span></span>
+                    </button>
+                    <button type="button" class="factory-thumb" data-gallery-item data-index="3" data-src="src/assets/images/gurukripaEnt2.png" data-full="src/assets/images/gurukripaEnt2.png" data-alt="Gurukripa Kiln Area" data-caption="Kiln Firing Chambers" data-caption-key="gallery.caption4" aria-label="Show kiln firing photo">
+                        <img src="src/assets/images/gurukripaEnt2.png" alt="" loading="lazy" width="300" height="200">
+                        <span class="factory-thumb__meta"><span class="factory-thumb__num">04</span><span class="factory-thumb__label" data-i18n="gallery.caption4">Kiln Firing Chambers</span></span>
+                    </button>
+                    <button type="button" class="factory-thumb" data-gallery-item data-index="4" data-src="src/assets/images/redbricks.jpg" data-full="src/assets/images/redbricks.jpg" data-alt=" Red Bricks" data-caption=" Red Bricks" data-caption-key="gallery.caption5" aria-label="Show red bricks photo">
+                        <img src="src/assets/images/redbricks.jpg" alt="" loading="lazy" width="300" height="200">
+                        <span class="factory-thumb__meta"><span class="factory-thumb__num">05</span><span class="factory-thumb__label" data-i18n="gallery.caption5"> Red Bricks</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ━━━━━━━━━━━━━━━━━ FAQ ━━━━━━━━━━━━━━━━━ -->
     <section class="sec" id="faq">
@@ -1709,58 +1390,42 @@
 
 </main>
 
- <!-- FOOTER -->
+ <!-- FOOTER (3 columns: Business, Links, Contact + Hours) -->
  <footer class="footer footer-v3" role="contentinfo">
-
  <div class="container footer-main">
- <div class="footer-grid footer-grid-v3">
+ <div class="footer-grid footer-grid-v3 footer-grid--3col">
  <div class="footer-col footer-col-brand">
  <div class="footer-brand-title">
  <span class="footer-logo-badge">GBI</span>
- <span class="footer-brand-name">Gurukripa Ent Udyog<small data-i18n="footer.brandSub">Premium brick manufacturing & supply</small></span>
+ <span class="footer-brand-name">Gurukripa Bricks Industry<small data-i18n="footer.brandSub">Clay bricks · Newada, Jalalpur</small></span>
  </div>
  <p class="footer-brand-desc" data-i18n="footer.brandDesc">
  Brick kiln in Newada, Jalalpur (Jaunpur). Clay bricks, grade guidance, and delivery coordination.
  </p>
- <div class="footer-trust-pills" aria-label="Business highlights">
- <span class="footer-trust-pill">Jaunpur, UP</span>
- <span class="footer-trust-pill">Direct Kiln Supply</span>
- </div>
  <div class="footer-social">
  <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp" title="WhatsApp"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg></a>
+ <a href="tel:+919198923230" class="social-btn" aria-label="Call" title="Call"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
  <a href="https://www.facebook.com/profile.php?id=100080293837397" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook" title="Facebook"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
  <a href="https://www.instagram.com/prem_narayan_singh" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram" title="Instagram"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
- <a href="tel:+919198923230" class="social-btn" aria-label="Call" title="Call"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
  </div>
  </div>
 
- <div class="footer-col">
- <h4 class="footer-col-title" data-i18n="footer.quickLinks">Company</h4>
- <ul class="footer-links">
+ <div class="footer-col footer-col-links">
+ <h4 class="footer-col-title" data-i18n="footer.quickLinks">Links</h4>
+ <ul class="footer-links footer-links--2col-mobile">
  <li><a href="#home" data-i18n="nav.home">Home</a></li>
- <li><a href="#about" data-i18n="nav.about">About</a></li>
  <li><a href="#products" data-i18n="nav.products">Products</a></li>
- <li><a href="#capabilities" data-i18n="nav.services">Capabilities</a></li>
- <li><a href="#quality-process" data-i18n="nav.quality">Quality & Process</a></li>
- <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
- <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
- </ul>
- </div>
-
- <div class="footer-col">
- <h4 class="footer-col-title" data-i18n="footer.ourProducts">Products & Tools</h4>
- <ul class="footer-links">
- <li><a href="#products" data-i18n="footer.prodShiv">Shiv Eent()</a></li>
- <li><a href="#products" data-i18n="footer.prodAwwal">Awwal Bricks</a></li>
- <li><a href="#products" data-i18n="footer.prodLaal">Laal Peti</a></li>
- <li><a href="#products" data-i18n="footer.prodPremium">Premium Red Bricks</a></li>
  <li><a href="#calculator" data-i18n="nav.calculator">Brick Calculator</a></li>
- <li><button type="button" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get a Quote</button></li>
+ <li><a href="#quality-process" data-i18n="nav.quality">Process</a></li>
+ <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+ <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+ <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+ <li><button type="button" onclick="openBulkQuoteModal()" data-i18n="nav.getQuote">Get Quote</button></li>
  </ul>
  </div>
 
  <div class="footer-col footer-col-contact">
- <h4 class="footer-col-title" data-i18n="footer.reachUs">Contact</h4>
+ <h4 class="footer-col-title" data-i18n="footer.reachUs">Contact &amp; Hours</h4>
  <div class="footer-contacts">
  <div class="footer-contact-row">
  <span class="footer-contact-icon"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
@@ -1779,8 +1444,6 @@
  <span data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
  </div>
  </div>
-
- 
  </div>
  </div>
  </div>
@@ -1826,8 +1489,11 @@
       </div>
     </div>
 
-    <!-- Trolley Capacity Load Bar & Bulk Discount Ladder -->
+    <!-- Trolley Capacity Load Bar & 3D Trolley Mount -->
     <div class="cart-trolley-progress" id="cartTrolleyProgress">
+      <div class="gk-3d-stage gk-3d-stage--trolley" id="trolley3dStage" data-3d-scene="trolley">
+        <div class="gk-3d-fallback gk-3d-fallback--trolley" aria-hidden="true">4,000 pcs / trolley</div>
+      </div>
       <div class="cart-trolley-progress__row">
         <span data-i18n="cart.trolleyLoad">Trolley Load (4,000 pcs)</span>
         <span class="cart-trolley-progress__pct" id="cartTrolleyPct">0%</span>
@@ -3140,61 +2806,40 @@
         </button>
     </div>
 
-    <!-- MOBILE STICKY QUICK ACTIONS (visible on small screens) -->
-    <div class="mobile-quick-actions" aria-label="Quick contact actions">
-        <a class="mqa-call" href="tel:+919198923230" aria-label="Call Gurukripa">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 9.81 19.79 19.79 0 01.11 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
-            <span data-i18n="mqa.call">Call</span>
-        </a>
-        <a class="mqa-wa" href="https://wa.me/919198923230?text=Namaste%21%20I%20need%20Gurukripa%20brick%20rate%20and%20availability." target="_blank" rel="noopener" aria-label="WhatsApp Gurukripa">
-            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
-            <span data-i18n="mqa.whatsapp">WhatsApp</span>
-        </a>
-        <button type="button" class="mqa-primary" onclick="openBulkQuoteModal()" aria-label="Get a quote" data-i18n="mqa.quote">Get Quote</button>
-    </div>
-
-    <!-- MOBILE BOTTOM APP TAB BAR (mobile-first; hidden on desktop via CSS) -->
+    <!-- MOBILE BOTTOM APP TAB BAR (4 actions: Call, WhatsApp, Products, Cart) -->
     <nav class="mobile-nav" aria-label="Bottom tabs" id="mobileBottomNav" data-mobile-nav="true">
         <div class="mobile-nav-inner">
-            <a href="#home" class="mn-item active" data-mn-tab="home" aria-current="true" aria-label="Home" onclick="setMNActive(this);mnFeedback()">
+            <a href="tel:+919198923230" class="mn-item" data-mn-tab="call" aria-label="Call Gurukripa Bricks" onclick="mnFeedback()">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
                 </span>
-                <span class="mn-label" data-i18n="mobile.home">Home</span>
+                <span class="mn-label" data-i18n="drawer.call">Call</span>
             </a>
 
-            <a href="#categories" class="mn-item" data-mn-tab="categories" aria-label="Categories" onclick="setMNActive(this);mnFeedback()">
+            <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="mn-item mn-item--wa" data-mn-tab="whatsapp" aria-label="Chat on WhatsApp" onclick="mnFeedback()">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
                 </span>
-                <span class="mn-label" data-i18n="mobile.categories">Categories</span>
+                <span class="mn-label" data-i18n="drawer.whatsapp">WhatsApp</span>
             </a>
 
-            <a href="#products" class="mn-item" data-mn-tab="products" aria-label="Shop products" onclick="setMNActive(this);mnFeedback()">
+            <a href="#products" class="mn-item" data-mn-tab="products" aria-label="Products" onclick="setMNActive(this);mnFeedback()">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 7V6a6 6 0 1 1 12 0v1"/><path d="M3 7h18l-1 14H4L3 7Z"/><path d="M9 11a3 3 0 1 0 6 0"/></svg>
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 7V6a6 6 0 1 1 12 0v1"/><path d="M3 7h18l-1 14H4L3 7Z"/><path d="M9 11a3 3 0 1 0 6 0"/></svg>
                 </span>
-                <span class="mn-label" data-i18n="mobile.shop">Shop</span>
+                <span class="mn-label" data-i18n="nav.products">Products</span>
             </a>
 
             <button type="button" class="mn-item" data-mn-tab="cart" aria-label="Open cart" onclick="openMobileCartTab(this);mnFeedback()">
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20 7H7"/></svg>
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20 7H7"/></svg>
                     <span class="mn-badge" id="mn-cart-badge">0</span>
                 </span>
                 <span class="mn-label" data-i18n="mobile.cart">Cart</span>
-            </button>
-
-            <button type="button" class="mn-item" data-mn-tab="account" aria-label="My account and profile" onclick="handleMobileProfile();mnFeedback()" hidden>
-                <span class="mn-pill" aria-hidden="true"></span>
-                <span class="mn-icon-wrap" aria-hidden="true">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
-                </span>
-                <span class="mn-label" data-i18n="mobile.profile">Account</span>
             </button>
         </div>
     </nav>
@@ -3397,6 +3042,7 @@
     <script src="src/js/main.js" defer></script>
     <script src="src/js/ios-ui.js" defer></script>
     <script src="src/js/responsive-nav.js" defer></script>
+    <script src="src/js/three-scenes.js" defer></script>
 </body>
 
 </html>

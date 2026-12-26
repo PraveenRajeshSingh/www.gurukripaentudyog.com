@@ -1586,3 +1586,26 @@
 .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
 @media (max-width: 768px){ .hero-3d-wrap{ width:min(240px,68vw); margin-bottom:6px;} .hero-3d-cube{width:110px;height:34px;} .hero-3d-cube.small{width:76px;height:24px;} .hero-3d-cube.top{width:88px;height:28px;} }
 @media (prefers-reduced-motion: reduce){ .hero-3d-scene{ animation:none !important; } .product-card,.btn,.btn-primary,.btn-secondary,.calc-btn,.contact-send-btn,.banner-cta,.cart-checkout-btn,.cart-wa-btn,.modal-box,.cart-drawer,.lightbox-content{ transition:none !important; transform:none !important; } }
+
+/* ── 3D Stage & Photo Fallback ────────────────────────────────────────── */
+.gk-3d-stage { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(240,165,43,.12), rgba(42,23,18,.06)); border: 1px solid var(--line); touch-action: pan-y; }
+.gk-3d-stage--hero { min-height: 280px; }
+.gk-3d-stage--product { min-height: 200px; margin-bottom: 12px; }
+.gk-3d-stage--process { min-height: 200px; margin-top: 16px; }
+.gk-3d-stage--wall { min-height: 220px; }
+.gk-3d-stage--trolley { min-height: 110px; margin-bottom: 10px; }
+.gk-3d-canvas { display: block; width: 100% !important; height: auto !important; touch-action: pan-y; }
+.gk-3d-stage.is-3d-ready .gk-3d-fallback { display: none !important; }
+.gk-3d-fallback { display: block; width: 100%; height: auto; object-fit: cover; }
+.gk-3d-fallback--trolley { padding: 10px 12px; font-size: .78rem; font-weight: 700; color: var(--ink-2); text-align: center; }
+.gk-3d-dims { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(42,23,18,.84); color: #EBE8E2; font-size: 12px; font-weight: 700; pointer-events: none; }
+.gk-3d-controls { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+.gk-3d-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.92); color: #2A1712; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
+.gk-3d-btn:hover { background: #fff; border-color: #A8402A; }
+
+/* ── Products grid: 4 desktop, 2 mobile, aligned to 1200px container ──── */
+.products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1024px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.process-step[data-process-btn] { cursor: pointer; }
+.process-step.is-active { border-color: var(--fired-clay, #A8402A); background: rgba(168,64,42,.06); }

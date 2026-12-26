@@ -264,4 +264,37 @@
         isDirty: isDirty,
         requestDismiss: requestDismiss
     };
+
+    // Android Back / browser popstate closes the topmost open overlay
+    var _pushedState = false;
+    function hasOpenOverlay() {
+        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .drawer.open');
+    }
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+        var _obs = new MutationObserver(function () {
+            if (hasOpenOverlay() && !_pushedState && window.history && history.pushState) {
+                _pushedState = true;
+                try { history.pushState({ gbDialogOpen: true }, ''); } catch (_e) {}
+            } else if (!hasOpenOverlay()) {
+                _pushedState = false;
+            }
+        });
+        _obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+
+    if (typeof window.addEventListener === 'function') {
+        window.addEventListener('popstate', function () {
+            if (!hasOpenOverlay()) { _pushedState = false; return; }
+            _pushedState = false;
+            if (typeof OVERLAY_STACK !== 'undefined') {
+                for (var i = 0; i < OVERLAY_STACK.length; i++) {
+                    var pair = OVERLAY_STACK[i];
+                    var node = document.getElementById(pair[0]);
+                    if (node && node.classList.contains('open')) { pair[1](); return; }
+                }
+            }
+            var openEl = document.querySelector('.modal-overlay.open, .cart-drawer.open, .drawer.open');
+            if (openEl) openEl.classList.remove('open');
+        });
+    }
 })();

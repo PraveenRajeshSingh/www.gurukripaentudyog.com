@@ -127,12 +127,10 @@
       }
     </script>
 
-    <!-- Fonts -->
+    <!-- Fonts (Mukta: Devanagari + Latin) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Theme: respect saved preference or OS prefers-color-scheme before paint -->
     <script>
@@ -153,8 +151,7 @@
     <!-- Critical Header & Layout CSS (prevents CLS before external CSS loads) -->
     <style>
       :root { --header-h: 64px; --tabbar-h: 56px; }
-      body { margin: 0; overflow-x: clip; background: #F4F7FA; color: #202B3C; }
-      .topbar { min-height: 36px; background: #1f1a17; color: #fff; }
+      body { margin: 0; overflow-x: clip; background: #EBE8E2; color: #2A1712; font-family: 'Mukta', system-ui, -apple-system, sans-serif; }
       header.nav { position: sticky; top: 0; z-index: 100; min-height: var(--header-h); background: rgba(255,255,255,0.96); }
       .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 8px; }
       @media (min-width: 900px) { :root { --tabbar-h: 0px; } .mobile-nav { display: none; } }

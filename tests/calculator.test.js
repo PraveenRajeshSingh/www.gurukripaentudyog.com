@@ -2,9 +2,9 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 
 // Brick estimator mathematical models used in calculator.js
-function calculateWall(len, ht, thick, price) {
+function calculateWall(len, ht, thick, price, bricksPerSqFt = 4.75) {
     const area = len * ht;
-    const bricks = Math.ceil(area * 8.6 * (thick / 4.5));
+    const bricks = Math.ceil(area * bricksPerSqFt * (thick / 4.5));
     const trolleys = Number((bricks / 4000).toFixed(1));
     const totalCost = Math.ceil(bricks * price);
     const cementBags = Math.ceil(bricks * 0.007);
@@ -31,12 +31,12 @@ function calculateBoundary(len, ht, price = 7.05) {
 describe('Estimator Mathematical Formulas', () => {
     test('Standard Wall (20x10ft, 9-inch wall, ₹12/brick)', () => {
         const res = calculateWall(20, 10, 9, 12);
-        // area = 200 sq.ft; 200 * 8.6 * (9 / 4.5) = 200 * 8.6 * 2 = 3440 bricks
-        assert.equal(res.bricks, 3440);
-        assert.equal(res.trolleys, 0.9);
-        assert.equal(res.totalCost, 41280);
-        assert.equal(res.cementBags, Math.ceil(3440 * 0.007));
-        assert.equal(res.sandCuFt, Math.ceil(3440 * 0.35));
+        // area = 200 sq.ft; 200 * 4.75 * (9 / 4.5) = 200 * 4.75 * 2 = 1900 bricks
+        assert.equal(res.bricks, 1900);
+        assert.equal(res.trolleys, 0.5);
+        assert.equal(res.totalCost, 22800);
+        assert.equal(res.cementBags, Math.ceil(1900 * 0.007));
+        assert.equal(res.sandCuFt, Math.ceil(1900 * 0.35));
     });
 
     test('House estimation (1000 sqft, 2 floors, ₹7.05/brick)', () => {

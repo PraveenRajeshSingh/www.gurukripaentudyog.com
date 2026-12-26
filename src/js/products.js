@@ -1000,6 +1000,13 @@ function openProductDetail(id) {
     content.innerHTML = `
         <div class="pd-layout">
             <section class="pd-gallery-column">
+                <div class="gk-3d-stage gk-3d-stage--product" id="product3dStage" data-3d-scene="product-brick">
+                    <div class="gk-3d-dims"><span>9 × 4.5 × 3 in</span></div>
+                    <div class="gk-3d-controls" aria-label="Rotate 3D brick">
+                        <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
+                        <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
+                    </div>
+                </div>
                 <div class="pd-gallery" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
                     ${galleryProducts.map((item, i) => {
                         const image = item.img || 'src/assets/images/brick-product-1.jpg';
@@ -1060,6 +1067,12 @@ function openProductDetail(id) {
         </div>`;
     const modal = document.getElementById('productModal');
     if (!modal) return;
+    if (window.Gurukripa3D) {
+        const tints = { 'shiv-eent': '#A8402A', 'awwal': '#B84B31', 'laal-peti': '#C95E42', 'premium': '#92301E', 'machine-made': '#9E3A26', 'standard': '#B0543C' };
+        window.Gurukripa3D.setProductTint(tints[p.category] || '#A8402A');
+        const stage = document.getElementById('product3dStage');
+        if (stage) window.Gurukripa3D.mount(stage);
+    }
     const changed = !modal.classList.contains('open');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');

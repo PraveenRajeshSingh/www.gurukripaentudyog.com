@@ -195,6 +195,9 @@ function updateCartUI() {
     const tLadder = document.getElementById('cartTrolleyLadder');
     if (tFill) tFill.style.width = trolleyPct + '%';
     if (tPctEl) tPctEl.textContent = `${total.toLocaleString('en-IN')} / 4,000 (${trolleyPct}%)`;
+    if (window.Gurukripa3D && typeof window.Gurukripa3D.updateTrolley === 'function') {
+        window.Gurukripa3D.updateTrolley(total);
+    }
     if (tLadder) {
         if (total === 0) {
             tLadder.innerHTML = t('cart.ladderEmpty');

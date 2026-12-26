@@ -1,6 +1,5 @@
- <!-- MERGED HERO + OUR STORY (single polished responsive section) -->
+ <!-- HERO SECTION (Headline, 1-line subtitle, View rates + WhatsApp, Kiln photo + 3D Brick Stage) -->
  <section id="home" class="hero-story" aria-labelledby="heroStoryTitle">
- <!-- #about anchor preserved for existing nav/footer links -->
  <span id="about" class="hero-story__anchor" aria-hidden="true"></span>
  <div class="container hero-story__container">
  <div class="hero-story__card">
@@ -9,120 +8,40 @@
  <div class="hero-story__copy">
  <p class="hero-story__eyebrow">
  <span class="hero-story__eyebrow-dot" aria-hidden="true"></span>
- <span data-i18n="hero.eyebrow">Jaunpur's Direct Kiln Manufacturer</span>
+ <span data-i18n="hero.eyebrow">Newada, Jalalpur · Jaunpur, UP</span>
  </p>
 
  <h1 class="hero-story__title" id="heroStoryTitle">
  Quality Bricks.
- <span class="hero-story__title-accent">Reliable Supply.</span>
+ <span class="hero-story__title-accent">Direct from Kiln.</span>
  </h1>
 
- <p class="hero-story__lead">
- <span class="hero-story__lead-label">Our Story</span>
- <span class="hero-story__lead-text">Jaunpur's Most Trusted Brick Maker</span>
- </p>
-
  <p class="hero-story__text">
- Direct kiln supply for homes, contractors, and local projects across Jaunpur and nearby areas. From our Newada, Jalalpur kiln, we deliver clay bricks with consistent grades, clear pricing, and practical dispatch coordination you can build on.
+ Clay bricks from our Newada, Jalalpur kiln with clear rates and direct call/WhatsApp dispatch.
  </p>
-
- <figure class="hero-story__quote">
- <blockquote data-i18n="about.quote">“Consistency is not a final check. It is every batch, every brick, every load.”</blockquote>
- </figure>
 
  <div class="hero-story__actions">
- <a href="#products" class="btn btn-primary hero-story__btn" data-i18n="hero.cta1">Explore Products</a>
- <a href="#calculator" class="btn btn-outline hero-story__btn" data-i18n="hero.cta2">Calculate Quantity</a>
+ <a href="#products" class="btn btn-primary hero-story__btn" data-i18n="hero.cta1">View rates</a>
+ <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="btn btn-whatsapp hero-story__btn" data-i18n="drawer.whatsapp">WhatsApp</a>
+ </div>
  </div>
 
- <ul class="hero-story__trust" aria-label="Quality highlights">
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
- <span data-i18n="hero.trust1">Clay bricks from kiln</span>
- </li>
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
- <span data-i18n="hero.trust2">Delivery coordination</span>
- </li>
- <li class="hero-story__trust-item">
- <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/></svg>
- <span data-i18n="hero.trust3">Trusted local kiln</span>
- </li>
- </ul>
- </div>
-
- <!-- Right: image -->
+ <!-- Right: 3D Brick Stage + Kiln Photo Fallback -->
  <div class="hero-story__media">
-                    <div class="hero-3d-wrap" id="hero3dWrap" aria-hidden="true" style="pointer-events:none">
-                      <div class="hero-3d-shadow"></div>
-                      <div class="hero-3d-scene" id="hero3dScene">
-                        <div class="hero-3d-cube">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube small">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube top">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                      </div>
-                      <p class="hero-3d-caption">9 × 4.5 × 3 in <span style="opacity:.75">(listed size)</span></p>
-                    </div>
- <figure class="hero-story__figure">
- <img class="hero-story__image"
- src="src/assets/images/gurukripaEnt.jpg"
- alt="Gurukripa Ent Udyog clay brick kiln and yard in Newada, Jalalpur, Jaunpur"
- width="960" height="960"
- fetchpriority="high" decoding="async">
- <div class="hero-story__badge" aria-label="25 plus years of excellence">
- <span class="hero-story__badge-num">1998</span>
- <span class="hero-story__badge-label" data-i18n="about.yearsLabel">Since 1998</span>
- </div>
- <figcaption class="hero-story__caption">
- <span data-i18n="about.figCaption">The Newada kiln and yard — Jalalpur, Jaunpur</span>
- </figcaption>
- </figure>
+ <div class="gk-3d-stage gk-3d-stage--hero" id="hero3dStage" data-3d-scene="hero-brick">
+   <img class="gk-3d-fallback hero-story__image"
+     src="src/assets/images/gurukripaEnt.jpg"
+     alt="Gurukripa Bricks Industry clay brick kiln in Newada, Jalalpur, Jaunpur"
+     width="960" height="720" fetchpriority="high" decoding="async">
+   <div class="gk-3d-dims" aria-label="Listed brick dimensions">
+     <span>9 × 4.5 × 3 in</span>
+   </div>
+   <div class="gk-3d-controls" aria-label="Rotate 3D brick">
+     <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
+     <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
+   </div>
  </div>
  </div>
-
- <!-- Feature cards (full width) -->
- <div class="hero-story__features" aria-label="Key strengths">
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2c2 3 5 4.5 5 8.5a5 5 0 11-10 0c0-2.5 1.2-4.5 3-6.5.2 1.6.8 2.8 2 3.8V2z"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat1Title">Double-Fired Process</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat1Desc">Clay bricks supplied from our kiln. Confirm grade and suitability before ordering.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat2Title">Uniform Dimensions</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat2Desc">Listed size is shown on product cards; confirm current batch details before ordering.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat3Title">Delivery Coordination</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat3Desc">Delivery is coordinated by location and load after confirmation on call or WhatsApp.</p>
- </div>
- </article>
- <article class="hero-story__feature">
- <div class="hero-story__feature-icon" aria-hidden="true">
- <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
- </div>
- <div class="hero-story__feature-body">
- <h3 class="hero-story__feature-title" data-i18n="about.feat4Title">Quality Guaranteed</h3>
- <p class="hero-story__feature-text" data-i18n="about.feat4Desc">For quality or order concerns, contact the yard directly for resolution.</p>
- </div>
- </article>
  </div>
  </div>
  </div>

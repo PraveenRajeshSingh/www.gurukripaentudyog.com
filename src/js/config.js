@@ -63,6 +63,8 @@ const GB_CONFIG = {
         },
         // TODO(owner): confirm the standard trolley brick count.
         trolleyBricks: 4000,
+        // TODO(mason): confirm ~4.75 bricks per sq ft per 4.5 in thickness incl. 5% wastage for 9x4.5x3 in bricks.
+        bricksPerSqFtPer45In: 4.75,
         // TODO(owner): confirm free-delivery threshold in INR.
         freeDeliveryThreshold: 5000,
         // TODO(owner): confirm GST rate and CGST/SGST split for clay bricks.

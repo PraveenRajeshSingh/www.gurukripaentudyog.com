@@ -479,6 +479,41 @@
     color: var(--ink-2);
 }
 
+/* ── Unified Dialog / Bottom-Sheet Geometry ───────────────────────────── */
+.modal-overlay .modal-box {
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+}
+.modal-overlay .modal-head,
+.modal-overlay .co-sheet__head,
+.modal-overlay .pd-sticky-bar,
+.modal-overlay .co-sheet__foot,
+.modal-overlay .modal-foot {
+    flex: 0 0 auto;
+}
+.modal-overlay .modal-body,
+.modal-overlay .co-sheet__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+    .modal-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+    .modal-overlay .modal-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90dvh;
+        border-radius: 16px 16px 0 0 !important;
+        margin: 0 !important;
+    }
+}
+
 .pin-vehicle__option input {
     accent-color: var(--brand);
     margin-top: 3px;
