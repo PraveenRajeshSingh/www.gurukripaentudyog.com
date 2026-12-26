@@ -1588,6 +1588,10 @@
 @media (prefers-reduced-motion: reduce){ .hero-3d-scene{ animation:none !important; } .product-card,.btn,.btn-primary,.btn-secondary,.calc-btn,.contact-send-btn,.banner-cta,.cart-checkout-btn,.cart-wa-btn,.modal-box,.cart-drawer,.lightbox-content{ transition:none !important; transform:none !important; } }
 
 /* ── 3D Stage & Photo Fallback ────────────────────────────────────────── */
+.hero-story{background:linear-gradient(135deg,#2A1712 0%,#3E2119 100%);color:#FAF8F5;}
+.hero-story__card{background:transparent;border:0;box-shadow:none;}
+.hero-story__title,.hero-story__text,.hero-story__eyebrow{color:#FAF8F5;}
+.hero-story__title-accent{color:#F0A52B;}
 .gk-3d-stage { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(240,165,43,.12), rgba(42,23,18,.06)); border: 1px solid var(--line); touch-action: pan-y; }
 .gk-3d-stage--hero { min-height: 280px; }
 .gk-3d-stage--product { min-height: 200px; margin-bottom: 12px; }
