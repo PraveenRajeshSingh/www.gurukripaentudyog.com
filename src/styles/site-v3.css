@@ -748,8 +748,10 @@ img.img-fallback{object-fit:contain !important; background:#eef2f6 !important;}
 .nav-brand{min-width:0;max-width:100%;}
 .nav-brand-text,.nav-brand-name{min-width:0;}
 .nav-brand-name{white-space:nowrap;}
-.nav-links{min-width:0;}
+.nav-links{min-width:0;flex:0 0 auto;white-space:nowrap;}
+.nav-search{min-width:140px;}
 .nav-actions{margin-left:auto;min-width:0;flex:0 0 auto;}
+.nav-lang-btn{width:auto !important;min-width:52px;padding:0 12px;}
 .nav-icon-btn,.nav-toggle,.hero-story__btn,.home-category-card,.home-pick-tab{touch-action:manipulation;}
 .nav-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center;}
 /* Tablet/mobile: show hamburger, hide desktop links/auth clutter */

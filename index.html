@@ -242,8 +242,6 @@
                         <span><a href="tel:+919198923230" aria-label="Call Gurukripa Kiln at +91 91989 23230">+91 91989 23230</a></span>
                         <span class="topbar-divider-dot" aria-hidden="true">•</span>
                         <span><a href="mailto:info@gurukripaentudyog.com" aria-label="Email info@gurukripaentudyog.com">info@gurukripaentudyog.com</a></span>
-                        <span class="topbar-divider-dot" aria-hidden="true">•</span>
-                        <button type="button" class="topbar-ops-btn" onclick="openAdminPortal()" data-i18n="topbar.ops">Operations Portal</button>
                     </div>
                 </div>
                 <div class="topbar-right">
@@ -264,11 +262,11 @@
     <header class="nav nav-v3" role="banner">
         <div class="nav-utility">
             <div class="container nav-utility__inner">
-                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply ? Jaunpur, UP</span></p>
+                <p class="nav-utility__msg"><span class="nav-utility__dot" aria-hidden="true"></span><span data-i18n="topbar.direct">Direct kiln supply · Jaunpur, UP</span></p>
                 <div class="nav-utility__actions">
                     <a href="tel:+919198923230" class="nav-utility__link"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.02 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>+91 91989 23230</a>
                     <span class="nav-utility__sep" aria-hidden="true"></span>
-                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon?Sat | 8:00 AM ? 6:00 PM</span>
+                    <span class="nav-utility__hours" data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
                 </div>
             </div>
         </div>
@@ -370,8 +368,8 @@
                         <span class="nav-badge" id="wishlistBadgeNav">0</span>
                     </button>
 
-                    <!-- Auth State: Logged Out -->
-                    <div class="nav-auth" id="navAuthBtns">
+                    <!-- Auth State: Logged Out (hidden until real auth server exists) -->
+                    <div class="nav-auth" id="navAuthBtns" hidden>
                         <button type="button" class="btn btn-outline btn-sm nav-signin-btn" onclick="openAuth('login')" data-i18n="auth.signIn">Sign In</button>
                         <button type="button" class="btn btn-primary btn-sm nav-signup-btn" onclick="openAuth('register')" data-i18n="auth.signUp">Sign Up</button>
                     </div>
@@ -576,8 +574,8 @@
             </button>
         </div>
 
-        <!-- 1. User Card -->
-        <div class="drawer-user-card" id="drawerUserCard">
+        <!-- 1. User Card (hidden until real auth server exists) -->
+        <div class="drawer-user-card" id="drawerUserCard" hidden>
             <button type="button" class="drawer-user-row" onclick="handleDrawerProfile()">
                 <span class="drawer-user-avatar" id="drawerUserAvatar">G</span>
                 <span class="drawer-user-meta">
@@ -700,7 +698,6 @@
             </div>
             <div class="drawer-qc-meta">
                 <span data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                <button type="button" class="drawer-ops-link" onclick="closeDrawerThen(function(){openAdminPortal();})" data-i18n="topbar.ops">Operations Portal</button>
             </div>
         </div>
 
@@ -789,7 +786,7 @@
                           <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
                         </div>
                       </div>
-                      <p class="hero-3d-caption">230 ? 110 ? 70 mm <span style="opacity:.75">(listed size)</span></p>
+                      <p class="hero-3d-caption">9 × 4.5 × 3 in <span style="opacity:.75">(listed size)</span></p>
                     </div>
  <figure class="hero-story__figure">
  <img class="hero-story__image"
@@ -887,7 +884,7 @@
  </div>
  </section>
 
-﻿    <!-- HOME FEATURED / POPULAR PICKS (real catalog data) -->
+    <!-- HOME FEATURED / POPULAR PICKS (real catalog data) -->
     <section class="sec home-featured-sec" id="featured-picks" aria-labelledby="featuredPicksTitle">
         <div class="container">
             <div class="section-head-row home-featured-head">
@@ -1168,7 +1165,7 @@
         </div>
     </section>
 
-﻿    <!-- PROCESS / QUALITY (verified workflow) -->
+    <!-- PROCESS / QUALITY (verified workflow) -->
     <section class="sec process-sec" id="quality-process" aria-labelledby="processTitle">
         <div class="container">
             <div class="process-layout">
@@ -1308,9 +1305,9 @@
               <div class="studio-field">
                 <label class="studio-label" for="calcThickness" data-i18n="calculator.thickness">Wall thickness</label>
                 <select class="studio-input" id="calcThickness" data-live-calc>
-                  <option value="4.5" data-i18n="calculator.th45">4.5 inch ? single partition wall</option>
-                  <option value="9" selected data-i18n="calculator.th9">9 inch ? main load-bearing wall</option>
-                  <option value="13.5" data-i18n="calculator.th135">13.5 inch ? foundation / triple wall</option>
+                  <option value="4.5" data-i18n="calculator.th45">4.5 inch — single partition wall</option>
+                  <option value="9" selected data-i18n="calculator.th9">9 inch — main load-bearing wall</option>
+                  <option value="13.5" data-i18n="calculator.th135">13.5 inch — foundation / triple wall</option>
                 </select>
                 <p class="studio-err" id="calcThicknessErr" aria-live="polite"></p>
               </div>
@@ -1335,15 +1332,15 @@
                 <select class="studio-input" id="calcBrickType" onchange="onBrickGradeChange('calcBrickType','calcRate')" data-live-calc>
                   <option value="7.05">Awwal (आव्वल) — ₹7.05/pc</option>
                   <option value="6.25">Laal Peti (लाल पेटी) — ₹6.25/pc</option>
-                  <option value="12" selected>Shiv Eent ? ?12/pc</option>
-                  <option value="10">Premium Red ? ?10/pc</option>
-                  <option value="8">Standard ? ?8/pc</option>
+                  <option value="12" selected>Shiv Eent — ₹12/pc</option>
+                  <option value="10">Premium Red — ₹10/pc</option>
+                  <option value="8">Standard — ₹8/pc</option>
                 </select>
               </div>
               <div class="studio-field">
-                <label class="studio-label" for="calcRate"><span data-i18n="calculator.rate">Brick rate</span> <em>? / pc</em></label>
+                <label class="studio-label" for="calcRate"><span data-i18n="calculator.rate">Brick rate</span> <em>₹ / pc</em></label>
                 <input type="number" class="studio-input" id="calcRate" min="0" step="0.05" value="12" inputmode="decimal" autocomplete="off" data-live-calc>
-                <p class="studio-hint" data-i18n="calculator.rateHint">Editable. Sets the cost below ? it does not change quantities.</p>
+                <p class="studio-hint" data-i18n="calculator.rateHint">Editable. Sets the cost below — it does not change quantities.</p>
                 <p class="studio-err" id="calcRateErr"></p>
               </div>
             </fieldset>
@@ -1371,14 +1368,14 @@
                 <div class="studio-field">
                   <label class="studio-label" for="houseBrickRate" data-i18n="calculator.grade">Brick grade</label>
                   <select class="studio-input" id="houseBrickRate" onchange="onBrickGradeChange('houseBrickRate','houseRate')" data-live-calc>
-                    <option value="12">Shiv Eent ? ?12/pc</option>
-                    <option value="7.05" selected>Awwal ? ?7.05/pc</option>
-                    <option value="6.25">Laal Peti ? ?6.25/pc</option>
+                    <option value="12">Shiv Eent — ₹12/pc</option>
+                    <option value="7.05" selected>Awwal — ₹7.05/pc</option>
+                    <option value="6.25">Laal Peti — ₹6.25/pc</option>
                   </select>
                 </div>
               </div>
               <div class="studio-field">
-                <label class="studio-label" for="houseRate"><span data-i18n="calculator.rate">Brick rate</span> <em>? / pc</em></label>
+                <label class="studio-label" for="houseRate"><span data-i18n="calculator.rate">Brick rate</span> <em>₹ / pc</em></label>
                 <input type="number" class="studio-input" id="houseRate" min="0" step="0.05" value="7.05" inputmode="decimal" autocomplete="off" data-live-calc>
                 <p class="studio-err" id="houseRateErr"></p>
               </div>
@@ -1401,7 +1398,7 @@
                   <p class="studio-err" id="boundaryHeightErr"></p>
                 </div>
               </div>
-              <p class="studio-hint studio-hint--box" data-i18n="calculator.boundHint">Boundary walls are estimated at the standard Awwal rate of ?7.05/pc with 9? brickwork.</p>
+              <p class="studio-hint studio-hint--box" data-i18n="calculator.boundHint">Boundary walls are estimated at the standard Awwal rate of ₹7.05/pc with 9″ brickwork.</p>
             </fieldset>
 
             <div class="studio-actions studio-actions--v2">
@@ -1429,8 +1426,8 @@
 
             <div class="studio-live" id="calcLiveSummary">
               <div class="studio-live__item"><span class="studio-live__k">Mode</span><strong class="studio-live__v" id="calcLiveMode">Wall / Brick</strong></div>
-              <div class="studio-live__item"><span class="studio-live__k">Size</span><strong class="studio-live__v" id="calcLiveSize">20 ? 10 ft</strong></div>
-              <div class="studio-live__item"><span class="studio-live__k">Rate</span><strong class="studio-live__v" id="calcLiveRate">?12 / pc</strong></div>
+              <div class="studio-live__item"><span class="studio-live__k">Size</span><strong class="studio-live__v" id="calcLiveSize">20 × 10 ft</strong></div>
+              <div class="studio-live__item"><span class="studio-live__k">Rate</span><strong class="studio-live__v" id="calcLiveRate">₹12 / pc</strong></div>
               <div class="studio-live__item"><span class="studio-live__k">Status</span><strong class="studio-live__v studio-live__v--status" id="calcLiveStatus">Ready to calculate</strong></div>
             </div>
 
@@ -1790,12 +1787,12 @@
 
  <div class="footer-bottom">
  <div class="container footer-bottom__inner">
- <p class="footer-copy" data-i18n="footer.rights">? 2026 Gurukripa Bricks Industry. All rights reserved.</p>
+ <p class="footer-copy" data-i18n="footer.rights">© 2026 Gurukripa Bricks Industry. All rights reserved.</p>
  <div class="footer-bottom-links">
  <button type="button" class="footer-legal-link" onclick="openLegalModal('privacy')" data-i18n="auth.privacy">Privacy Policy</button>
- <span class="footer-legal-dot" aria-hidden="true">?</span>
+ <span class="footer-legal-dot" aria-hidden="true">·</span>
  <button type="button" class="footer-legal-link" onclick="openLegalModal('terms')" data-i18n="legal.terms">Terms of Sale</button>
- <span class="footer-legal-dot" aria-hidden="true">?</span>
+ <span class="footer-legal-dot" aria-hidden="true">·</span>
  <button type="button" class="footer-legal-link" onclick="openLegalModal('shipping')" data-i18n="legal.shipping">Shipping &amp; Delivery</button>
  </div>
  <button type="button" class="footer-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
@@ -1905,10 +1902,6 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
         <span data-i18n="cart.orderWhatsApp">Order on WhatsApp</span>
       </button>
-      <div class="cart-secure-note">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span data-i18n="cart.secure">100% Encrypted &amp; Safe Checkout</span>
-      </div>
     </div>
   </div>
 
@@ -2415,13 +2408,6 @@
                         <div class="co-step-num">2</div>
                         <div class="co-step-label" data-i18n="checkout.stepPayment">Payment</div>
                     </div>
-                    <div class="co-step-line"></div>
-                </div>
-                <div class="co-step-item">
-                    <div class="co-step-wrap" id="cStepWrap3">
-                        <div class="co-step-num">3</div>
-                        <div class="co-step-label" data-i18n="checkout.stepConfirm">Confirm</div>
-                    </div>
                 </div>
             </div>
 
@@ -2519,10 +2505,6 @@
                             <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
                             <span data-i18n="checkout.upiManual">UPI (manual)</span>
                         </div>
-                        <div class="pay-method" data-method="card" onclick="selectPayMethod(this)">
-                            <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-                            <span data-i18n="checkout.cardUnavailable">Card (unavailable)</span>
-                        </div>
                     </div>
 
                     <!-- Panel 1: UPI Sub-Panel -->
@@ -2539,39 +2521,6 @@
                                 <button class="upi-copy-btn" type="button" onclick="copyUpiId()" data-i18n="checkout.copyId">Copy ID</button>
                             </div>
                             <p id="upiPayNote" style="font-size:.72rem;color:var(--ink-3);margin-top:8px" data-i18n="checkout.copyNote">Copying the ID does not complete payment on this site.</p>
-                        </div>
-                    </div>
-
-                    <!-- Panel 2: Credit/Debit Card Sub-Panel -->
-                    <div class="payment-panel" id="panelCard">
-                        <div class="card-visual">
-                            <span class="card-brand-icon" id="cardBrandLogo"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-                            <div class="card-chip"></div>
-                            <div class="card-number-display" id="cardNumDisp">•••• •••• •••• ••••</div>
-                            <div class="card-bottom">
-                                <div>
-                                    <div class="card-holder-display" data-i18n="checkout.cardHolder">CARD HOLDER</div>
-                                    <div class="card-holder-name" id="cardNameDisp" data-i18n="checkout.yourName">YOUR NAME</div>
-                                </div>
-                                <div class="card-expiry-display">
-                                    <div class="card-expiry-label" data-i18n="checkout.expires">EXPIRES</div>
-                                    <div class="card-expiry-val" id="cardExpDisp">MM/YY</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label class="co-form-label" data-i18n="checkout.cardNumber">Card Number</label>
-                            <input type="text" class="co-input" id="cardNumInput" placeholder="4532 •••• •••• 8890" maxlength="19" oninput="syncCardVisual()">
-                        </div>
-                        <div class="card-form-row" style="margin-top:10px">
-                            <div class="auth-field">
-                                <label class="co-form-label" data-i18n="checkout.expiry">Expiration Date</label>
-                                <input type="text" class="co-input" id="cardExpInput" placeholder="MM/YY" maxlength="5" oninput="syncCardVisual()">
-                            </div>
-                            <div class="auth-field">
-                                <label class="co-form-label" data-i18n="checkout.cvv">CVV / CVC</label>
-                                <input type="password" class="co-input" placeholder="•••" maxlength="4">
-                            </div>
                         </div>
                     </div>
 
@@ -2628,32 +2577,6 @@
                     </div>
                 </div>
 
-                <!-- Step 3: Success Confirmation -->
-                <div class="step-panel" id="checkoutStep3" style="position:relative;overflow:hidden">
-                    <div id="confettiContainer"></div>
-                    <div class="success-checkmark">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                    </div>
-                    <div style="text-align:center">
-                        <h3 style="font-family:var(--display);font-size:1.4rem;color:var(--ink);margin-bottom:4px">Order Confirmed!</h3>
-                        <p style="font-size:.85rem;color:var(--ink-3);margin-bottom:16px">Your brick order has been logged into Gurukripa system.</p>
-                        
-                        <div class="order-success-box">
-                            <div style="font-size:.74rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em">TRACKING NUMBER</div>
-                            <div class="order-success-id" id="orderIdDisplay">GBI-20260728-4912</div>
-                            <div class="order-success-meta" id="orderSuccessMeta">Estimated Delivery: Within 24-48 Hours</div>
-                        </div>
-
-                        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-                            <a href="https://wa.me/919198923230" id="orderWaBtn" target="_blank" rel="noopener" class="btn btn-primary" style="background:#16a34a">
-                                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg> Track on WhatsApp
-                            </a>
-                            <button type="button" class="btn btn-outline" onclick="closeCheckout()">Continue Shopping</button>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Sticky action bar: the only place a buyer can order from -->
@@ -2800,68 +2723,6 @@
       </div>
     </div>
   </div>
-
-    <!-- ━━━━━━━━━━━━━━━━━ ADMIN & OPERATIONS PORTAL MODAL ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay" id="adminPortalModal" role="dialog" aria-modal="true" aria-labelledby="adminPortalTitle" onclick="if(event.target===this)closeAdminPortal()">
-        <div class="modal-box modal-box--full admin-modal-box">
-            <!-- Admin Header -->
-            <div class="admin-header">
-                <div class="admin-header-left">
-                    <span class="admin-badge">GBI Operations</span>
-                    <h3 id="adminPortalTitle" class="admin-title">Admin, Dispatch &amp; Yard Management</h3>
-                    <p class="ux-modal-note admin-modal-note">Internal operations view for this device/session. Data shown depends on locally available records and configured services.</p>
-                </div>
-                <div class="admin-header-right">
-                    <span class="admin-station">Kiln Station: Jaunpur Unit 1</span>
-                    <button type="button" class="modal-close-btn admin-close" onclick="closeAdminPortal()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-                </div>
-            </div>
-
-            <!-- Admin Workspace Grid -->
-            <div class="admin-workspace">
-                <!-- Sidebar Nav -->
-                <nav class="admin-sidebar" aria-label="Operations sections">
-                    <button type="button" class="admin-nav-item active" onclick="switchAdminTab('overview', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                        <span>Dashboard Overview</span>
-                    </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('quotations', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                        <span>B2B Quotations</span>
-                    </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('orders', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span>Customer Orders</span>
-                    </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('inventory', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                        <span>Yard Stock &amp; Batches</span>
-                    </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('dispatch', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                        <span>Dispatch &amp; Drivers</span>
-                    </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('invoices', this)">
-                                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                                            <span>Invoices &amp; PDFs</span>
-                                        </button>
-                    <button type="button" class="admin-nav-item" onclick="switchAdminTab('financials', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="5" y="11" width="3" height="10"/><rect x="10.5" y="6" width="3" height="15"/><rect x="16" y="13" width="3" height="8"/></svg>
-                        <span>Finance &amp; Reports</span>
-                    </button>
-<button type="button" class="admin-nav-item" onclick="switchAdminTab('company', this)">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><line x1="9" y1="21" x2="9" y2="12"/><line x1="15" y1="21" x2="15" y2="12"/></svg>
-                        <span>Company Profile</span>
-                    </button>
-                </nav>
-
-                <!-- Main Content Stage -->
-                <div class="admin-stage" id="adminStage" aria-live="polite">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- ━━━━━━━━━━━━━━━━━ PRODUCT DETAIL / QUICK VIEW ━━━━━━━━━━━━━━━━━ -->
     <div class="modal-overlay product-detail-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" aria-describedby="productModalSubtitle" aria-hidden="true" inert onclick="handleProductModalClick(event)">
@@ -3038,116 +2899,6 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="shareCurrentInvoice()">🔗 Share</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="resendCurrentInvoice()">✉️ Resend</button>
                 <button type="button" class="btn btn-primary btn-sm" onclick="closeInvoicePdf()">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ━━━━━━━━━━━━━━━━━ COMPANY PROFILE MODAL ━━━━━━━━━━━━━━━━━ -->
-    <div class="modal-overlay" id="companyProfileModal" role="dialog" aria-modal="true" aria-label="Company profile" onclick="if(event.target.id==='companyProfileModal')closeCompanyProfile()">
-        <div class="modal-box modal-box--lg cp-box">
-            <div class="modal-head">
-                <div>
-                    <div class="modal-title">Company Profile</div>
-                    <div class="modal-subtitle">These details appear on every generated invoice</div>
-                </div>
-                <button type="button" class="modal-close-btn" onclick="closeCompanyProfile()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-            </div>
-            <div class="modal-body cp-body">
-                <form id="companyProfileForm" onsubmit="return false" autocomplete="off">
-                    <div class="cp-grid">
-                        <fieldset>
-                            <legend>Identity</legend>
-                            <div class="cp-logo-row">
-                                <img id="cpLogoPreview" class="cp-logo" alt="Logo preview" />
-                                <div>
-                                    <label class="cp-file">Upload logo<input type="file" accept="image/*" id="cpLogoInput" /></label>
-                                    <button type="button" class="link-btn" onclick="clearCompanyLogo()">Remove logo</button>
-                                    <p class="cp-hint">Stored locally; a small square PNG/JPG works best.</p>
-                                </div>
-                            </div>
-                            <label>Legal business name<input name="legalName" /></label>
-                            <label>Trade name<input name="tradeName" /></label>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Registered office</legend>
-                            <label>Address line 1<input name="addr.line1" /></label>
-                            <label>Address line 2<input name="addr.line2" /></label>
-                            <div class="cp-2col">
-                                <label>State<input name="addr.state" /></label>
-                                <label>State code<input name="addr.stateCode" maxlength="2" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Pincode<input name="addr.pincode" /></label>
-                                <label>Country<input name="addr.country" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Phone<input name="contact.phone" /></label>
-                                <label>Email<input name="contact.email" /></label>
-                            </div>
-                            <label>Website<input name="contact.website" /></label>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Registrations &amp; tax</legend>
-                            <div class="cp-2col">
-                                <label>GSTIN<input name="reg.gstin" /></label>
-                                <label>PAN<input name="reg.pan" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Kiln licence<input name="reg.kilnLicense" /></label>
-                                <label>Udyam / CIN<input name="reg.udyam" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Default HSN/SAC<input name="tax.defaultHsn" /></label>
-                                <label>Default GST %<input name="tax.defaultRate" type="number" step="0.01" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Tax scheme<select name="tax.scheme"><option value="exclusive">Exclusive (tax added)</option><option value="inclusive">Inclusive (tax within)</option></select></label>
-                                <label>Default place<select name="tax.defaultPlace"><option value="intra">Intra-state (CGST+SGST)</option><option value="inter">Inter-state (IGST)</option></select></label>
-                            </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Invoice numbering</legend>
-                            <div class="cp-2col">
-                                <label>Prefix<input name="num.prefix" /></label>
-                                <label>Serial width<input name="num.serialWidth" type="number" min="2" max="8" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Copy label<input name="num.copyLabel" /></label>
-                                <label class="cp-check"><input name="num.resetByFinYear" type="checkbox" /> Reset each financial year</label>
-                            </div>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Bank &amp; payment</legend>
-                            <label>Account name<input name="bank.accountName" /></label>
-                            <div class="cp-2col">
-                                <label>Bank<input name="bank.bank" /></label>
-                                <label>Branch<input name="bank.branch" /></label>
-                            </div>
-                            <div class="cp-2col">
-                                <label>Account no.<input name="bank.accountNo" /></label>
-                                <label>IFSC<input name="bank.ifsc" /></label>
-                            </div>
-                            <label>UPI ID<input name="bank.upi" /></label>
-                            <label>Payment instructions<textarea name="bank.instructions" rows="2"></textarea></label>
-                        </fieldset>
-                        <fieldset>
-                            <legend>Signatory &amp; terms</legend>
-                            <div class="cp-2col">
-                                <label>Authorised signatory<input name="signatory.name" /></label>
-                                <label>Designation<input name="signatory.designation" /></label>
-                            </div>
-                            <label>Terms &amp; conditions<textarea name="terms" rows="3"></textarea></label>
-                            <label>Declaration<textarea name="declaration" rows="2"></textarea></label>
-                            <label>Footer note<input name="footer" /></label>
-                        </fieldset>
-                    </div>
-                </form>
-            </div>
-            <div class="cp-actions">
-                <button type="button" class="btn btn-outline btn-sm" onclick="resetCompanyProfileForm()">Reset to defaults</button>
-                <div style="flex:1"></div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="closeCompanyProfile()">Cancel</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="saveCompanyProfileForm()">Save profile</button>
             </div>
         </div>
     </div>
@@ -3438,7 +3189,7 @@
                 <span class="mn-label" data-i18n="mobile.cart">Cart</span>
             </button>
 
-            <button type="button" class="mn-item" data-mn-tab="account" aria-label="My account and profile" onclick="handleMobileProfile();mnFeedback()">
+            <button type="button" class="mn-item" data-mn-tab="account" aria-label="My account and profile" onclick="handleMobileProfile();mnFeedback()" hidden>
                 <span class="mn-pill" aria-hidden="true"></span>
                 <span class="mn-icon-wrap" aria-hidden="true">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
@@ -3633,7 +3384,6 @@
     <script src="src/js/profile-modal.js" defer></script>
     <script src="src/js/google-auth.js" defer></script>
     <script src="src/js/checkout.js" defer></script>
-    <script src="src/js/admin-portal.js" defer></script>
     <script src="src/js/dispatch-ops.js" defer></script>
     <script src="src/js/estimatorPreview.js" defer></script>
     <script src="src/js/calculator.js" defer></script>

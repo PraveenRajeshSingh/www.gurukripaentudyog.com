@@ -236,11 +236,9 @@ function selectPayMethod(el) {
     selectedPayMethod = el.dataset.method;
 
     const pUpi = document.getElementById('panelUpi');
-    const pCard = document.getElementById('panelCard');
     const pCod = document.getElementById('panelCod');
 
     if (pUpi) pUpi.classList.toggle('visible', selectedPayMethod === 'upi');
-    if (pCard) pCard.classList.toggle('visible', selectedPayMethod === 'card');
     if (pCod) pCod.classList.toggle('visible', selectedPayMethod === 'cod');
 }
 
@@ -250,25 +248,6 @@ function copyUpiId() {
     input.select();
     navigator.clipboard?.writeText(input.value);
     showToast(t('checkout.upiCopied'), 'success');
-}
-
-function syncCardVisual() {
-    const input = document.getElementById('cardNumInput');
-    if (!input) return;
-    let raw = input.value.replace(/\D/g, '').substring(0, 16);
-    let formatted = raw.match(/.{1,4}/g)?.join(' ') || raw;
-    input.value = formatted;
-
-    const exp = document.getElementById('cardExpInput')?.value || 'MM/YY';
-    const name = document.getElementById('coName')?.value || 'YOUR NAME';
-
-    const numDisp = document.getElementById('cardNumDisp');
-    const expDisp = document.getElementById('cardExpDisp');
-    const nameDisp = document.getElementById('cardNameDisp');
-
-    if (numDisp) numDisp.textContent = formatted || '•••• •••• •••• ••••';
-    if (expDisp) expDisp.textContent = exp || 'MM/YY';
-    if (nameDisp) nameDisp.textContent = name.toUpperCase();
 }
 
 function placeOrder() {
@@ -313,13 +292,6 @@ function placeOrder() {
             ? WhatsAppOrder.buildCheckoutOrder(orderId)
             : null;
 
-        const orderIdDisp = document.getElementById('orderIdDisplay');
-        if (orderIdDisp) orderIdDisp.textContent = orderId;
-        const waBtn = document.getElementById('orderWaBtn');
-        if (waBtn) {
-            waBtn.href = `https://wa.me/919198923230?text=${encodeURIComponent(`Namaste! My COD Order ID is ${orderId}. Please confirm delivery.`)}`;
-        }
-
         cart = [];
         saveCart();
         updateCartUI();
@@ -336,12 +308,11 @@ function placeOrder() {
         if (btnsRow) btnsRow.style.display = 'flex';
         setCheckoutBusy(false);
 
-        showCheckoutStep(3);
-        triggerConfetti();
+        closeCheckout();
         showToast(navigator.onLine
-            ? (t('checkout.codPlaced') || 'COD order token saved. Confirm with the yard on WhatsApp or phone.')
+            ? (t('checkout.codPlaced') || 'COD enquiry saved. Confirm with the yard on WhatsApp or call +91 91989 23230.')
             : 'Order saved offline — send it on WhatsApp when you are back online.', 'success');
-    }, 900);
+    }, 450);
 }
 
 function makeLocalOrderRef() {
@@ -400,11 +371,6 @@ function confirmOrderOnWhatsApp() {
     WhatsAppOrder.open(payload);
     if (!navigator.onLine) WhatsAppOrder.queueOffline(payload);
 
-    const orderIdDisp = document.getElementById('orderIdDisplay');
-    if (orderIdDisp) orderIdDisp.textContent = payload.ref;
-    const waBtn = document.getElementById('orderWaBtn');
-    if (waBtn) waBtn.href = WhatsAppOrder.buildLink(`Namaste! My Order ID is ${payload.ref}. Please confirm dispatch.`);
-
     cart = [];
     saveCart();
     updateCartUI();
@@ -412,26 +378,10 @@ function confirmOrderOnWhatsApp() {
     appliedCoupon = '';
 
     if (window.PushNotifications) PushNotifications.notifyOrderStatus(order, 'token');
-    showCheckoutStep(3);
-    triggerConfetti();
+    closeCheckout();
     showToast(navigator.onLine
         ? 'Order handed off to WhatsApp for confirmation.'
         : 'Order saved offline — send it when signal returns.', 'success');
-}
-
-function triggerConfetti() {
-    const container = document.getElementById('confettiContainer');
-    if (!container) return;
-    container.innerHTML = '';
-    const colors = ['#A83226', '#D66A45', '#198754', '#3b82f6', '#ec4899'];
-    for (let i = 0; i < 40; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = Math.random() * 100 + '%';
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDelay = Math.random() * 0.4 + 's';
-        container.appendChild(piece);
-    }
 }
 
 function prefillUserInCheckout() {

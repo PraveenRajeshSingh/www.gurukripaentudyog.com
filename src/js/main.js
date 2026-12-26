@@ -2,7 +2,7 @@
 // MAIN BOOTSTRAP & APPLICATION INITIALIZATION
 // ══════════════════════════════════════════
 
-// â”€â”€ Global error resilience â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Global error resilience ──────────────────────────────
 // One unexpected error should never leave a customer staring at a broken,
 // frozen page. We log the technical detail for developers and show a calm,
 // friendly message to the user (rate-limited so it can never spam).
@@ -431,7 +431,7 @@ function sendBulkQuoteViaWhatsApp() {
     const gstin = payload.gstin.toUpperCase();
     const gstOk = gstin && (!window.BuyerProfile || BuyerProfile.validGstin(gstin).ok);
 
-    const lines = ['*BULK RFQ -” Gurukripa Bricks Industry*'];
+    const lines = ['*BULK RFQ — Gurukripa Bricks Industry*'];
     if (quote && quote.id) lines.push(`Enquiry ref: *${quote.id}*`);
     lines.push(`Name: ${payload.name}`);
     if (payload.company) lines.push(`Firm / Project: ${payload.company}`);
@@ -441,8 +441,8 @@ function sendBulkQuoteViaWhatsApp() {
     lines.push(`Site: ${payload.site}`);
     lines.push(`Road access: ${payload.roadAccess === 'narrow' ? 'Narrow village road (mini trolley)' : 'Wide road (standard trolley)'}`);
     lines.push(`Unloading: ${payload.unloadingReq === 'self' ? 'Self-unloading at site' : 'Bhatta unloading labour required'}`);
-    if (gstOk) lines.push(`GSTIN: ${gstin} -” please bill in our firm name.`);
-    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters -” kindly check before invoicing.`);
+    if (gstOk) lines.push(`GSTIN: ${gstin} — please bill in our firm name.`);
+    else if (gstin) lines.push(`GSTIN on file (${gstin}) is not 15 characters — kindly check before invoicing.`);
     lines.push('');
     lines.push('Please share the latest rate and the next dispatch slot from the Jalalpur yard.');
 

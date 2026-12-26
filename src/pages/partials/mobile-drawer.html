@@ -19,8 +19,8 @@
             </button>
         </div>
 
-        <!-- 1. User Card -->
-        <div class="drawer-user-card" id="drawerUserCard">
+        <!-- 1. User Card (hidden until real auth server exists) -->
+        <div class="drawer-user-card" id="drawerUserCard" hidden>
             <button type="button" class="drawer-user-row" onclick="handleDrawerProfile()">
                 <span class="drawer-user-avatar" id="drawerUserAvatar">G</span>
                 <span class="drawer-user-meta">
@@ -143,7 +143,6 @@
             </div>
             <div class="drawer-qc-meta">
                 <span data-i18n="topbar.hours">Mon–Sat | 8:00 AM – 6:00 PM</span>
-                <button type="button" class="drawer-ops-link" onclick="closeDrawerThen(function(){openAdminPortal();})" data-i18n="topbar.ops">Operations Portal</button>
             </div>
         </div>
 

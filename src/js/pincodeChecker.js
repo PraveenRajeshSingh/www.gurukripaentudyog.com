@@ -115,7 +115,7 @@
 
  const isTruck = document.getElementById('vehTruck')?.checked;
  const vehicle = isTruck ? 'truck' : 'trolley';
- const trolleys = (typeof cart !== 'undefined' && cart.length) ? Math.max(1, Math.ceil(cart.reduce((s,i)=>s+i.qty,0) 4000)) : 1;
+ const trolleys = (typeof cart !== 'undefined' && cart.length) ? Math.max(1, Math.ceil(cart.reduce((s,i)=>s+i.qty,0) / 4000)) : 1;
  const res = window.checkPincodeDelivery(pin, trolleys, vehicle);
 
  resEl.style.display = 'block';
@@ -188,7 +188,7 @@
  }
 
  const trolleys = (typeof cart !== 'undefined' && cart.length)
- ? Math.max(1, Math.ceil(cart.reduce((s, i) => s + i.qty, 0) 4000))
+ ? Math.max(1, Math.ceil(cart.reduce((s, i) => s + i.qty, 0) / 4000))
  : 1;
  const res = window.checkPincodeDelivery(pin, trolleys, 'trolley');
 

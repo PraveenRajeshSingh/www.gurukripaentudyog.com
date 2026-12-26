@@ -89,9 +89,9 @@
               <div class="studio-field">
                 <label class="studio-label" for="calcThickness" data-i18n="calculator.thickness">Wall thickness</label>
                 <select class="studio-input" id="calcThickness" data-live-calc>
-                  <option value="4.5" data-i18n="calculator.th45">4.5 inch ? single partition wall</option>
-                  <option value="9" selected data-i18n="calculator.th9">9 inch ? main load-bearing wall</option>
-                  <option value="13.5" data-i18n="calculator.th135">13.5 inch ? foundation / triple wall</option>
+                  <option value="4.5" data-i18n="calculator.th45">4.5 inch — single partition wall</option>
+                  <option value="9" selected data-i18n="calculator.th9">9 inch — main load-bearing wall</option>
+                  <option value="13.5" data-i18n="calculator.th135">13.5 inch — foundation / triple wall</option>
                 </select>
                 <p class="studio-err" id="calcThicknessErr" aria-live="polite"></p>
               </div>
@@ -116,15 +116,15 @@
                 <select class="studio-input" id="calcBrickType" onchange="onBrickGradeChange('calcBrickType','calcRate')" data-live-calc>
                   <option value="7.05">Awwal (आव्वल) — ₹7.05/pc</option>
                   <option value="6.25">Laal Peti (लाल पेटी) — ₹6.25/pc</option>
-                  <option value="12" selected>Shiv Eent ? ?12/pc</option>
-                  <option value="10">Premium Red ? ?10/pc</option>
-                  <option value="8">Standard ? ?8/pc</option>
+                  <option value="12" selected>Shiv Eent — ₹12/pc</option>
+                  <option value="10">Premium Red — ₹10/pc</option>
+                  <option value="8">Standard — ₹8/pc</option>
                 </select>
               </div>
               <div class="studio-field">
-                <label class="studio-label" for="calcRate"><span data-i18n="calculator.rate">Brick rate</span> <em>? / pc</em></label>
+                <label class="studio-label" for="calcRate"><span data-i18n="calculator.rate">Brick rate</span> <em>₹ / pc</em></label>
                 <input type="number" class="studio-input" id="calcRate" min="0" step="0.05" value="12" inputmode="decimal" autocomplete="off" data-live-calc>
-                <p class="studio-hint" data-i18n="calculator.rateHint">Editable. Sets the cost below ? it does not change quantities.</p>
+                <p class="studio-hint" data-i18n="calculator.rateHint">Editable. Sets the cost below — it does not change quantities.</p>
                 <p class="studio-err" id="calcRateErr"></p>
               </div>
             </fieldset>
@@ -152,14 +152,14 @@
                 <div class="studio-field">
                   <label class="studio-label" for="houseBrickRate" data-i18n="calculator.grade">Brick grade</label>
                   <select class="studio-input" id="houseBrickRate" onchange="onBrickGradeChange('houseBrickRate','houseRate')" data-live-calc>
-                    <option value="12">Shiv Eent ? ?12/pc</option>
-                    <option value="7.05" selected>Awwal ? ?7.05/pc</option>
-                    <option value="6.25">Laal Peti ? ?6.25/pc</option>
+                    <option value="12">Shiv Eent — ₹12/pc</option>
+                    <option value="7.05" selected>Awwal — ₹7.05/pc</option>
+                    <option value="6.25">Laal Peti — ₹6.25/pc</option>
                   </select>
                 </div>
               </div>
               <div class="studio-field">
-                <label class="studio-label" for="houseRate"><span data-i18n="calculator.rate">Brick rate</span> <em>? / pc</em></label>
+                <label class="studio-label" for="houseRate"><span data-i18n="calculator.rate">Brick rate</span> <em>₹ / pc</em></label>
                 <input type="number" class="studio-input" id="houseRate" min="0" step="0.05" value="7.05" inputmode="decimal" autocomplete="off" data-live-calc>
                 <p class="studio-err" id="houseRateErr"></p>
               </div>
@@ -182,7 +182,7 @@
                   <p class="studio-err" id="boundaryHeightErr"></p>
                 </div>
               </div>
-              <p class="studio-hint studio-hint--box" data-i18n="calculator.boundHint">Boundary walls are estimated at the standard Awwal rate of ?7.05/pc with 9? brickwork.</p>
+              <p class="studio-hint studio-hint--box" data-i18n="calculator.boundHint">Boundary walls are estimated at the standard Awwal rate of ₹7.05/pc with 9″ brickwork.</p>
             </fieldset>
 
             <div class="studio-actions studio-actions--v2">
@@ -210,8 +210,8 @@
 
             <div class="studio-live" id="calcLiveSummary">
               <div class="studio-live__item"><span class="studio-live__k">Mode</span><strong class="studio-live__v" id="calcLiveMode">Wall / Brick</strong></div>
-              <div class="studio-live__item"><span class="studio-live__k">Size</span><strong class="studio-live__v" id="calcLiveSize">20 ? 10 ft</strong></div>
-              <div class="studio-live__item"><span class="studio-live__k">Rate</span><strong class="studio-live__v" id="calcLiveRate">?12 / pc</strong></div>
+              <div class="studio-live__item"><span class="studio-live__k">Size</span><strong class="studio-live__v" id="calcLiveSize">20 × 10 ft</strong></div>
+              <div class="studio-live__item"><span class="studio-live__k">Rate</span><strong class="studio-live__v" id="calcLiveRate">₹12 / pc</strong></div>
               <div class="studio-live__item"><span class="studio-live__k">Status</span><strong class="studio-live__v studio-live__v--status" id="calcLiveStatus">Ready to calculate</strong></div>
             </div>
 

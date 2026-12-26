@@ -1256,7 +1256,7 @@ function initContactSection() {
         const isOpen = businessOpen();
         statusPill.classList.toggle('is-open', isOpen);
         statusPill.classList.toggle('is-closed', !isOpen);
-        statusText.textContent = isOpen ? (t.open + ' ? ' + t.openNowNote) : (t.closed + ' ? ' + t.closedNote);
+        statusText.textContent = isOpen ? (t.open + ' · ' + t.openNowNote) : (t.closed + ' · ' + t.closedNote);
     };
 
     let activeChannel = 'whatsapp';
@@ -1456,7 +1456,7 @@ function initCalcStudioUI() {
     const getUnit = () => ($('calcUnit') && $('calcUnit').value) === 'm' ? 'm' : 'ft';
     const fmtRate = (v) => {
         const n = Number(v);
-        return Number.isFinite(n) && n > 0 ? ('?' + (Math.round(n * 100) / 100) + ' / pc') : '?';
+        return Number.isFinite(n) && n > 0 ? ('₹' + (Math.round(n * 100) / 100) + ' / pc') : '—';
     };
     const setStatus = (text, state) => {
         const el = $('calcLiveStatus');
@@ -1475,23 +1475,23 @@ function initCalcStudioUI() {
         if (badge) badge.textContent = modeBadge[mode] || modeBadge.wall;
         if (modeEl) modeEl.textContent = modeLabels[mode] || modeLabels.wall;
 
-        let size = '?';
-        let rate = '?';
+        let size = '—';
+        let rate = '—';
         if (mode === 'house') {
             const area = $('houseArea')?.value || '0';
             const floors = $('houseFloors')?.value || '1';
-            size = area + ' ' + areaUnit + ' ? ' + floors + ' floor' + (String(floors) === '1' ? '' : 's');
+            size = area + ' ' + areaUnit + ' × ' + floors + ' floor' + (String(floors) === '1' ? '' : 's');
             rate = fmtRate($('houseRate')?.value);
         } else if (mode === 'boundary') {
             const len = $('boundaryLength')?.value || '0';
             const ht = $('boundaryHeight')?.value || '0';
-            size = len + ' ? ' + ht + ' ' + unit;
-            rate = fmtRate(typeof BOUNDARY_RATE !== 'undefined' ? BOUNDARY_RATE : 7.05);
+            size = len + ' × ' + ht + ' ' + unit;
+            rate = fmtRate(typeof GB_CONFIG !== 'undefined' ? GB_CONFIG.boundaryRatePerPc : 7.05);
         } else {
             const len = $('calcLength')?.value || '0';
             const ht = $('calcHeight')?.value || '0';
             const th = $('calcThickness')?.value || '9';
-            size = len + ' ? ' + ht + ' ' + unit + ' ? ' + th + '" thick';
+            size = len + ' × ' + ht + ' ' + unit + ' · ' + th + '″ thick';
             rate = fmtRate($('calcRate')?.value);
         }
         if (sizeEl) sizeEl.textContent = size;
