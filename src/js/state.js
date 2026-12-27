@@ -84,6 +84,4 @@ const APP_CONFIG = {
     }
 })();
 
-function saveCart() {
-    setSafeStorage('gb_cart', cart);
-}
+// Cart persistence (saveCart) is owned by cart.js.

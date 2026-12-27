@@ -1788,12 +1788,7 @@ function initScrollReveal() {
     nodes.forEach(el => revealObserver.observe(el));
 }
 
-// ══════════════════════════════════════════
-// TOUCH SWIPE (for mobile carousels etc.)
-// ══════════════════════════════════════════
-function initTouchSwipe() {
-    // Reserved for future carousel/swipe gestures
-}
+// Touch swipe for cart drawer is implemented in cart.js (initTouchSwipe).
 
 
 window.addEventListener('pageshow', function () { try { if (typeof syncOverlayScrollLock === 'function') syncOverlayScrollLock(); } catch (_) {} });
