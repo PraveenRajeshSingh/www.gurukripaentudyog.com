@@ -99,4 +99,24 @@
     global.refreshAccountPopupStats = refreshAccountPopupStats;
     global.fillAccountPopupIdentity = fillAccountPopupIdentity;
     global.openAccountEditProfile = openAccountEditProfile;
+
+    // Arrow-key navigation inside #userDropdown
+    if (typeof document !== 'undefined') {
+        document.addEventListener('keydown', function (e) {
+            var dd = document.getElementById('userDropdown');
+            if (!dd || !dd.classList.contains('open')) return;
+            var key = e.key;
+            if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return;
+            var items = Array.prototype.slice.call(dd.querySelectorAll('.ud-item[role="menuitem"]'));
+            if (!items.length) return;
+            e.preventDefault();
+            var idx = items.indexOf(document.activeElement);
+            var next = idx;
+            if (key === 'ArrowDown') next = idx < 0 ? 0 : (idx + 1) % items.length;
+            else if (key === 'ArrowUp') next = idx < 0 ? items.length - 1 : (idx - 1 + items.length) % items.length;
+            else if (key === 'Home') next = 0;
+            else if (key === 'End') next = items.length - 1;
+            items[next].focus();
+        });
+    }
 })(window);

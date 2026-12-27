@@ -1170,144 +1170,162 @@ html { scroll-padding-top: var(--ux-header-offset); }
 #authModal .auth-submit { min-height: 48px; border-radius: var(--ux-radius-control); }
 #authModal .auth-input { min-height: 48px; }
 
-/* ── 4. Profile menu: above backdrop, fully scrollable, closes cleanly ── */
-/* Improved Navbar Actions: Get Quote, Sign In, Sign Up, Profile button */
+/* ── 4. Navbar Actions & Profile Menu (340px desktop / bottom sheet mobile) ── */
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: nowrap;
 }
+.nav-actions .nav-icon-btn,
 .nav-quote-btn,
 .nav-signin-btn,
-.nav-signup-btn,
 .user-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px;
-  min-height: 42px !important;
-  height: 42px;
-  padding: 0 16px !important;
-  border-radius: 999px !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  white-space: nowrap !important;
-  flex: 0 0 auto;
-  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
-}
-.nav-quote-btn {
-  background: linear-gradient(180deg, #b84a32 0%, #993520 100%) !important;
-  color: #fff !important;
-  border: 1px solid #993520 !important;
-  box-shadow: 0 4px 12px rgba(153, 53, 32, .22);
-}
-.nav-quote-btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(153, 53, 32, .28);
-}
-.nav-auth {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.nav-signin-btn {
-  background: #fff !important;
-  color: var(--ux-ink) !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
-}
-.nav-signin-btn:hover {
-  background: #f1f5f9 !important;
-  border-color: #94a3b8 !important;
-}
-.nav-signup-btn {
-  background: var(--ux-navy) !important;
-  color: #fff !important;
-  border: 1px solid var(--ux-navy) !important;
-  box-shadow: 0 4px 12px rgba(23, 35, 56, .18);
-}
-.nav-signup-btn:hover {
-  background: #233452 !important;
-  transform: translateY(-1px);
-}
-.user-btn {
-  padding: 4px 12px 4px 4px !important;
-  background: #fff !important;
-  color: var(--ux-ink) !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
-}
-.user-btn:hover {
-  background: #f8fafc !important;
-  border-color: #94a3b8 !important;
-}
-.user-avatar-sm {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 50% !important;
-  flex: 0 0 32px;
-}
-.user-btn-name {
-  max-width: 110px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-#accountPopupBackdrop {
-  z-index: 1099 !important;
-  background: rgba(20, 17, 16, .36) !important;
-}
-#userDropdown {
-  z-index: 1110 !important;
-  max-height: min(85dvh, 620px) !important;
-  overflow: hidden !important;
-}
-#navAuthBtns.hidden, #navAuthBtns[hidden] {
-  display: none !important;
-}
-#userDropdown .account-popup__sheet {
-  display: flex !important;
-  flex-direction: column !important;
-  max-height: min(85dvh, 620px) !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-}
-#userDropdown .account-popup__header {
-  flex: 0 0 auto;
-  background: #fff;
-  border-bottom: 1px solid var(--ux-line);
-}
-#userDropdown .account-popup__metrics { flex: 0 0 auto; }
-#userDropdown .account-popup__nav {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior: contain !important;
-  -webkit-overflow-scrolling: touch !important;
-  scrollbar-gutter: stable;
-}
-#userDropdown .account-popup__close {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--ux-radius-control);
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: var(--ux-radius-control, 10px);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.nav-quote-btn {
+  padding: 0 14px;
+  background: #A8402A;
+  color: #fff;
+  border: 1px solid #A8402A;
+}
+.nav-quote-btn:hover { background: #8E3321; border-color: #8E3321; }
+.nav-quote-btn:active { transform: scale(.98); }
+.nav-quote-arrow { transition: transform 180ms ease; }
+.nav-quote-btn:hover .nav-quote-arrow { transform: translateX(3px); }
+
+.nav-auth { display: inline-flex; align-items: center; gap: 8px; }
+.nav-auth.hidden, .nav-auth[hidden] { display: none; }
+.nav-signin-btn {
+  padding: 0 14px;
+  background: transparent;
+  color: var(--ux-ink);
+  border: 1px solid #cbd5e1;
+}
+.nav-signin-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.nav-signin-btn:active { transform: scale(.98); }
+
+.user-btn {
+  padding: 3px 10px 3px 4px;
+  background: var(--ux-paper, #fff);
+  color: var(--ux-ink);
+  border: 1px solid #cbd5e1;
+}
+.user-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+.user-btn-caret { transition: transform 180ms ease; }
+.user-btn[aria-expanded="true"] .user-btn-caret { transform: rotate(180deg); }
+.user-avatar-sm { width: 32px; height: 32px; border-radius: 50%; flex: 0 0 32px; }
+.user-btn-name { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .nav-quote-btn { display: none; }
+}
+
+#accountPopupBackdrop {
+  z-index: 1099;
+  background: rgba(20, 17, 16, .36);
+}
+#userDropdown {
+  width: min(340px, calc(100vw - 24px));
+  z-index: 1110;
+  max-height: calc(100dvh - 80px);
+  overflow: hidden;
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(.97) translateY(-4px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+#userDropdown.open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+}
+#userDropdown .account-popup__sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 80px);
+  min-height: 0;
+  overflow: hidden;
+}
+#userDropdown .account-popup__header {
+  flex: 0 0 auto;
+  background: var(--ux-paper, #fff);
+  border-bottom: 1px solid var(--ux-line);
+}
+#userDropdown .account-popup__metrics {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--ux-line);
+}
+#userDropdown .account-popup__metric {
+  border: 0;
+  background: transparent;
+  padding: 10px 6px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 160ms ease;
+}
+#userDropdown .account-popup__metric:hover { background: #f1f5f9; }
+#userDropdown .account-popup__nav {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+#userDropdown .account-popup__footer {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--ux-line);
+  background: var(--ux-paper, #fff);
+}
+#userDropdown .ud-item {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#userDropdown .ud-item::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-top: 1.8px solid currentColor;
+  border-right: 1.8px solid currentColor;
+  transform: rotate(45deg);
+  opacity: .42;
+  flex: 0 0 auto;
+}
+#userDropdown .ud-logout::after { display: none; }
+#userDropdown .account-popup__footer .ud-logout { color: #b42318; }
+#userDropdown .account-popup__close {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ux-radius-control, 10px);
   background: #eef3f8;
   color: var(--ux-ink);
 }
-#userDropdown .ud-item { min-height: 52px; }
-#userDropdown .ud-item__title { font-size: 16px; color: var(--ux-ink); }
-#userDropdown .ud-item__hint,
-#userDropdown .ud-grouplabel { font-size: 14px; color: var(--ux-ink-muted); }
-#userDropdown .account-popup__nav .ud-logout { color: #b42318; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-quote-arrow, .user-btn-caret, #userDropdown { transition: none; }
+}
 
 /* ── 5. Cart drawer: products first, one primary WhatsApp action ─── */
 #cartDrawer {

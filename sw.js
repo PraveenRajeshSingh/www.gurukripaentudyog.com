@@ -1,4 +1,4 @@
-const CACHE_VERSION = '4.9.0';
+const CACHE_VERSION = '4.9.1';
 const VERSION = CACHE_VERSION;
 const CACHE_NAME = `gurukripa-cache-v${VERSION}`;
 
@@ -26,6 +26,7 @@ const ASSETS_TO_PRECACHE = [
     './src/assets/vendors/three/three.module.min.js',
     './src/js/scene3d/core.js',
     './src/js/scene3d/index.js',
+    './src/js/kiln-ambient.js',
 ];
 
 // ── Install: precache critical assets ─────────────────────────────────
