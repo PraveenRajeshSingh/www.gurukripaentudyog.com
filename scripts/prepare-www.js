@@ -24,9 +24,11 @@ const OUT = path.join(ROOT, 'www');
 const EXCLUDE_ROOT = new Set([
   'node_modules', '.git', '.github', '.qoder', '.vscode',
   'www', 'android', 'ios', 'docs', 'scripts', 'backend', 'flutter_app', 'tests',
+  'apps', 'packages', 'scratch', 'qa', '.demo',
   'package.json', 'package-lock.json', 'npm-shrinkwrap.json',
   'capacitor.config.json', 'capacitor.config.ts',
-  '.gitignore', '.editorconfig', 'README.md', 'LICENSE', 'LICENSE.md'
+  '.gitignore', '.editorconfig', 'README.md', 'LICENSE', 'LICENSE.md',
+  'ROADMAP.md', 'DEPLOYMENT_GUIDE.md', 'TEST_ACCOUNTS.local.md', 'docker-compose.yml'
 ]);
 
 // Whole subtree excluded even though its parent ships.
