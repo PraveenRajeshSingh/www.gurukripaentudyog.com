@@ -1488,23 +1488,8 @@
       </div>
     </div>
 
-    <!-- Trolley Capacity Load Bar & 3D Trolley Mount -->
-    <div class="cart-trolley-progress" id="cartTrolleyProgress">
-      <div class="gk-3d-stage gk-3d-stage--trolley" id="trolley3dStage" data-3d-scene="trolley">
-        <div class="gk-3d-fallback gk-3d-fallback--trolley" aria-hidden="true">4,000 pcs / trolley</div>
-      </div>
-      <div class="cart-trolley-progress__row">
-        <span data-i18n="cart.trolleyLoad">Trolley Load (4,000 pcs)</span>
-        <span class="cart-trolley-progress__pct" id="cartTrolleyPct">0%</span>
-      </div>
-      <div class="cart-trolley-progress__track">
-        <div class="cart-trolley-progress__fill" id="cartTrolleyFill"></div>
-      </div>
-      <div class="cart-trolley-progress__hint" id="cartTrolleyLadder" data-i18n="cart.ladderEmpty">
-        Add 4,000 bricks to complete 1 full trolley load &amp; unlock 5% bulk discount.
-      </div>
-    </div>
     <div class="cart-body" id="cartBody">
+      <div id="cartItemsList" style="display:none" aria-live="polite" aria-label="Cart items"></div>
       <div class="cart-empty" id="cartEmpty">
         <div class="cart-empty-anim">
           <svg width="48" height="48" fill="none" stroke="var(--brand)" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -1513,9 +1498,13 @@
         </div>
         <h3 data-i18n="cart.emptyTitle">Your Cart is Empty</h3>
         <p data-i18n="cart.emptyText">Add bricks to calculate project cost and delivery.</p>
-        <button type="button" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart();scrollToSection('products')" data-i18n="cart.browse">Browse Products</button>
+        <div class="empty-primary">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeCart();scrollToSection('products')" data-i18n="cart.browse">Browse Products</button>
+        </div>
+        <div class="empty-secondary">
+          <button type="button" id="repeatLastOrderBtn" onclick="repeatLastOrder()" data-i18n="cart.repeatLastOrder" disabled>Repeat last order</button>
+        </div>
       </div>
-      <div id="cartItemsList" style="display:none" aria-live="polite" aria-label="Cart items"></div>
       <!-- Coupon -->
       <div id="cartCouponSection" style="display:none;margin-top:16px">
         <div class="cart-coupon">
@@ -1557,20 +1546,21 @@
     <div class="cart-footer" id="cartFooter" style="display:none">
       <!-- Offline orders waiting for a WhatsApp handoff -->
       <div class="cart-outbox-notice" id="cartOutboxNotice" style="display:none"></div>
+      <div class="cart-total-line">
+        <span data-i18n="cart.grandTotal">Grand Total</span>
+        <span id="cartFooterTotal">₹0</span>
+      </div>
       <button type="button" class="cart-checkout-btn" onclick="openCheckout()" id="checkoutBtn">
-        <span data-i18n="cart.checkout">Place Order on WhatsApp</span></button>
-      <div class="cart-extra-actions" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-  <button type="button" class="cart-wa-btn" style="flex:1" id="repeatLastOrderBtn" onclick="repeatLastOrder()" data-i18n="cart.repeatLastOrder" disabled>Repeat last order</button>
-  <button type="button" class="cart-wa-btn" style="flex:1" id="downloadQuoteBtn" onclick="downloadQuotePDF()" data-i18n="cart.downloadQuote">Download quote</button>
-</div>
-      <div class="cart-extra-actions" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-  <button type="button" class="btn btn-outline btn-sm" style="flex:1" id="cartContinueBtn" onclick="closeCart()" data-i18n="cart.continue">Continue shopping</button>
-  <button type="button" class="btn btn-outline btn-sm" style="flex:1;color:var(--danger,#dc3545)" id="clearCartBtn" onclick="clearCartWithConfirm()" data-i18n="cart.clear">Clear cart</button>
-</div>
-<button type="button" class="cart-wa-btn" onclick="WhatsAppOrder.orderFromCart()">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
         <span data-i18n="cart.orderWhatsApp">Order on WhatsApp</span>
       </button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" id="downloadQuoteBtn" onclick="downloadQuotePDF()" data-i18n="cart.downloadQuote">Download quote</button>
+      </div>
+      <div class="cart-quiet-links">
+        <button type="button" class="cart-quiet-link" id="cartContinueBtn" onclick="closeCart()" data-i18n="cart.continue">Continue shopping</button>
+        <button type="button" class="cart-quiet-link cart-quiet-link--danger" id="clearCartBtn" onclick="clearCartWithConfirm()" data-i18n="cart.clear">Clear cart</button>
+      </div>
     </div>
   </div>
 

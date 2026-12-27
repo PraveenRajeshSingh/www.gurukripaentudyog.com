@@ -333,6 +333,8 @@ function renderCartItems() {
     if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);
     const totalEl = document.getElementById('cartTotal');
     if (totalEl) totalEl.textContent = formatINR(total);
+    const footerTotalEl = document.getElementById('cartFooterTotal');
+    if (footerTotalEl) footerTotalEl.textContent = formatINR(total);
 
     const dRow = document.getElementById('discountRow');
     if (couponDiscount > 0 && dRow) {

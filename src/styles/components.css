@@ -1172,13 +1172,16 @@ html { scroll-padding-top: var(--ux-header-offset); }
 
 /* ── 4. Profile menu: above backdrop, fully scrollable, closes cleanly ── */
 #accountPopupBackdrop {
-  z-index: 300 !important;
+  z-index: 1099 !important;
   background: rgba(20, 17, 16, .36) !important;
 }
 #userDropdown {
-  z-index: 310 !important;
+  z-index: 1110 !important;
   max-height: 90dvh !important;
   overflow: hidden !important;
+}
+#navAuthBtns.hidden, #navAuthBtns[hidden] {
+  display: none !important;
 }
 #userDropdown .account-popup__sheet {
   display: flex;

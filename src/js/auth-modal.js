@@ -295,7 +295,7 @@ function updateAuthUI() {
     const drawerAuth = document.getElementById('drawerAuthBtns');
 
     if (user) {
-        authBtns?.classList.add('hidden');
+        if (authBtns) { authBtns.classList.add('hidden'); authBtns.hidden = true; }
         userMenu?.classList.remove('hidden');
         const initial = user.name?.[0]?.toUpperCase() || 'U';
 
@@ -328,7 +328,7 @@ function updateAuthUI() {
         const mnLabel = document.getElementById('mnProfileLabel');
         if (mnLabel) mnLabel.textContent = user.name?.split(' ')[0] || 'Me';
     } else {
-        authBtns?.classList.remove('hidden');
+        if (authBtns) { authBtns.classList.remove('hidden'); authBtns.hidden = false; }
         userMenu?.classList.add('hidden');
         closeUserDropdown();
         const drawerName = document.getElementById('drawerUserName');

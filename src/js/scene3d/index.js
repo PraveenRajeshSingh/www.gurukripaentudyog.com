@@ -55,13 +55,15 @@
     function runHero(THREE, container) {
         var session = global.GBSceneCore.acquireRenderer(THREE, container, container.clientHeight || 300);
         var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(36, session.w / session.h, 0.1, 50);
-        camera.position.set(2.5, 1.9, 3.6);
+        var aspect = (session.w || 300) / Math.max(1, session.h || 300);
+        var baseFov = aspect < 1 ? Math.min(54, 38 / Math.max(0.68, aspect)) : 38;
+        var camera = new THREE.PerspectiveCamera(baseFov, aspect, 0.1, 50);
+        camera.position.set(2.8, 2.1, 4.3);
         camera.lookAt(0, 0, 0);
         global.GBSceneCore.addLighting(THREE, scene);
 
         var brick = global.GBSceneCore.createBrickMesh(THREE, '#A8402A', 'SHIV');
-        brick.position.set(0.35, 0.15, 0.3);
+        brick.position.set(0.08, 0.05, 0.08);
         scene.add(brick);
 
         // Mini-wall assembly on first load behind the hero brick
