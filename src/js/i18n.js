@@ -403,7 +403,14 @@ const TRANSLATIONS = {
         'checkout.step3Sub': 'Verify brick count & quality before payment',
         'checkout.recording': 'Recording order\u2026',
         'checkout.recordingSub': 'Saving your order token. No online payment is charged on this site.',
-        'checkout.backDetails': '\u2190 Back to details',
+        'checkout.backDetails': 'Back',
+        'checkout.placeOrderWa': 'Review order',
+        'checkout.reviewOrder': 'Review order',
+        'checkout.sendOrderWa': 'Send order on WhatsApp',
+        'checkout.estimatedTotal': 'Estimated total',
+        'checkout.deliveryDate': 'Preferred delivery date',
+        'checkout.note': 'Note for yard (optional)',
+        'checkout.pressSendHint': 'Press Send in WhatsApp to complete your order.',
 
         // Quality Process
         'quality.tag': 'Our Process', 'quality.title': 'Built on Quality. Fired by Passion.',
@@ -1331,7 +1338,14 @@ const TRANSLATIONS = {
         'checkout.step3Sub': 'भुगतान से पहले ईंटों की गिनती और गुणवत्ता जाँचें',
         'checkout.recording': 'ऑर्डर दर्ज हो रहा है…',
         'checkout.recordingSub': 'आपका ऑर्डर टोकन सहेजा जा रहा है। इस साइट पर कोई ऑनलाइन भुगतान नहीं लिया जाता।',
-        'checkout.backDetails': '← विवरण पर वापस',
+        'checkout.backDetails': 'वापस',
+        'checkout.placeOrderWa': 'ऑर्डर जांचें',
+        'checkout.reviewOrder': 'ऑर्डर जांचें',
+        'checkout.sendOrderWa': 'WhatsApp पर ऑर्डर भेजें',
+        'checkout.estimatedTotal': 'अनुमानित कुल',
+        'checkout.deliveryDate': 'डिलीवरी की तारीख',
+        'checkout.note': 'भट्टे के लिए नोट (वैकल्पिक)',
+        'checkout.pressSendHint': 'ऑर्डर पूरा करने के लिए WhatsApp में Send दबाएँ।',
 
         // Quality Process
         'quality.tag': '\u0939\u092e\u093e\u0930\u0940 \u092a\u094d\u0930\u0915\u094d\u0930\u093f\u092f\u093e', 'quality.title': '\u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u092a\u0930 \u0928\u093f\u0930\u094d\u092e\u093f\u0924\u0964 \u091c\u0941\u0928\u0942\u0928 \u0938\u0947 \u0924\u092a\u093e\u092f\u093e\u0964',

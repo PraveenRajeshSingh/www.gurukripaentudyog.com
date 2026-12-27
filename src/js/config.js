@@ -97,6 +97,7 @@ const GB_CONFIG = {
     order: {
         // No server accepts or confirms orders on this static site.
         serverAccepted: false,
+        minOrderQty: null, // TODO(owner): set minimum order quantity in pieces, or leave null
         confirmationMessage: 'Send your order on WhatsApp to confirm. The yard will check stock, rate and delivery, then confirm with you.',
         pendingLabel: 'Awaiting yard confirmation on WhatsApp',
         paymentNote: 'No online card payment is taken on this website. Payment terms are confirmed with the yard.'
