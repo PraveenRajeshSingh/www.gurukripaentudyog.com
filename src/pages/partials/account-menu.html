@@ -24,18 +24,18 @@
                                 </header>
 
                                 <div class="account-popup__metrics" id="accountPopupMetrics" aria-label="Account summary">
-                                    <div class="account-popup__metric">
+                                    <button type="button" class="account-popup__metric" onclick="closeUserDropdown();openProfileTab('orders')">
                                         <span class="account-popup__metric-val" id="udStatOrders">0</span>
                                         <span class="account-popup__metric-label" data-i18n="account.orders">Orders</span>
-                                    </div>
-                                    <div class="account-popup__metric">
+                                    </button>
+                                    <button type="button" class="account-popup__metric" onclick="closeUserDropdown();openProfileTab('sites')">
                                         <span class="account-popup__metric-val" id="udStatSites">0</span>
                                         <span class="account-popup__metric-label" data-i18n="account.sites">Sites</span>
-                                    </div>
-                                    <div class="account-popup__metric">
+                                    </button>
+                                    <button type="button" class="account-popup__metric" onclick="closeUserDropdown();openWishlistDrawer()">
                                         <span class="account-popup__metric-val" id="udStatWish">0</span>
                                         <span class="account-popup__metric-label" data-i18n="wishlist.title">Wishlist</span>
-                                    </div>
+                                    </button>
                                 </div>
 
                                 <nav class="account-popup__nav" aria-label="Account actions" data-i18n-aria-label="account.actionsAria">
