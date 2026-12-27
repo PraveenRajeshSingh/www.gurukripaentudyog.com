@@ -263,8 +263,21 @@ function renderProductCard(product, index = 0) {
           </div>
           <div class="product-per1000">${sanitizeHTML(catalogText('catalog.perThousand', '₹{price} per 1,000 pcs', { price: formatRupee(perThousand(price)) }))}</div>
           <div class="product-stock-status ${stockClass}"><span class="stock-status-dot" aria-hidden="true"></span><span>${sanitizeHTML(stockLabel(product))}</span></div>
-          <div class="product-card-actions">
-            <button type="button" class="product-add-btn" data-action="add-cart" data-product-id="${product.id}" aria-label="${sanitizeHTML(addLabel)}" ${outOfStock ? 'disabled' : ''}>${_cartSVG}<span>${sanitizeHTML(catalogText('catalog.add', 'Add'))}</span></button>
+          <div class="product-card-actions" data-card-actions="${product.id}">
+            ${(() => {
+                const inCart = (typeof cart !== 'undefined' && Array.isArray(cart))
+                    ? cart.find(i => String(i.id) === String(product.id))
+                    : null;
+                const cartQty = inCart ? Math.max(0, Math.floor(Number(inCart.qty) || 0)) : 0;
+                if (cartQty > 0 && !outOfStock) {
+                    return `<div class="product-card-stepper" data-stepper-id="${product.id}" role="group" aria-label="${sanitizeHTML(name)} quantity">
+                      <button type="button" class="stepper-btn" data-action="qty-dec" data-product-id="${product.id}" onclick="changeQty('${product.id}', -1)" aria-label="Decrease quantity">−</button>
+                      <span class="stepper-val" aria-live="polite">${cartQty}</span>
+                      <button type="button" class="stepper-btn" data-action="qty-inc" data-product-id="${product.id}" onclick="changeQty('${product.id}', 1)" aria-label="Increase quantity">+</button>
+                    </div>`;
+                }
+                return `<button type="button" class="product-add-btn" data-action="add-cart" data-product-id="${product.id}" aria-label="${sanitizeHTML(addLabel)}" ${outOfStock ? 'disabled' : ''}>${_cartSVG}<span>${sanitizeHTML(catalogText('catalog.add', 'Add'))}</span></button>`;
+            })()}
             ${outOfStock
                 ? `<a class="product-wa-btn product-notify-btn" href="${waOrderURL(productName(product), product.minOrder || 100)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(catalogText('catalog.notify', 'Notify on WhatsApp'))}">${_waSVG}</a>`
                 : `<a class="product-wa-btn" href="${waOrderURL(productName(product), 1000)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(whatsappLabel)}" title="${sanitizeHTML(whatsappLabel)}">${_waSVG}</a>`}
@@ -274,6 +287,47 @@ function renderProductCard(product, index = 0) {
       </article>
     </li>`;
 }
+
+function syncProductCardSteppers() {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    document.querySelectorAll('[data-card-actions]').forEach((wrap) => {
+        const pid = wrap.getAttribute('data-card-actions');
+        const p = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS))
+            ? PRODUCTS.find(x => String(x.id) === String(pid))
+            : null;
+        if (!p || p.stock === 'out-of-stock') return;
+        const inCart = (typeof cart !== 'undefined' && Array.isArray(cart))
+            ? cart.find(i => String(i.id) === String(pid))
+            : null;
+        const qty = inCart ? Math.max(0, Math.floor(Number(inCart.qty) || 0)) : 0;
+        const existingStepper = wrap.querySelector('.product-card-stepper');
+        const existingAdd = wrap.querySelector('.product-add-btn');
+        if (qty > 0) {
+            if (existingStepper) {
+                const valEl = existingStepper.querySelector('.stepper-val');
+                if (valEl) valEl.textContent = String(qty);
+            } else if (existingAdd) {
+                const div = document.createElement('div');
+                div.className = 'product-card-stepper';
+                div.setAttribute('data-stepper-id', pid);
+                div.setAttribute('role', 'group');
+                div.setAttribute('aria-label', productName(p) + ' quantity');
+                div.innerHTML = `<button type="button" class="stepper-btn" data-action="qty-dec" data-product-id="${pid}" onclick="changeQty('${pid}', -1)" aria-label="Decrease quantity">−</button><span class="stepper-val" aria-live="polite">${qty}</span><button type="button" class="stepper-btn" data-action="qty-inc" data-product-id="${pid}" onclick="changeQty('${pid}', 1)" aria-label="Increase quantity">+</button>`;
+                existingAdd.replaceWith(div);
+            }
+        } else if (existingStepper) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'product-add-btn';
+            btn.setAttribute('data-action', 'add-cart');
+            btn.setAttribute('data-product-id', pid);
+            btn.setAttribute('aria-label', catalogText('catalog.addLabel', 'Add ' + productName(p) + ' to cart', { name: productName(p) }));
+            btn.innerHTML = `${_cartSVG}<span>${sanitizeHTML(catalogText('catalog.add', 'Add'))}</span>`;
+            existingStepper.replaceWith(btn);
+        }
+    });
+}
+if (typeof window !== 'undefined') window.syncProductCardSteppers = syncProductCardSteppers;
 
 function copyCatalogFilters(target, source) {
     target.categories = [...source.categories];

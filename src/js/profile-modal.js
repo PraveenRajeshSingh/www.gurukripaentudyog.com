@@ -349,7 +349,7 @@ function switchProfileTab(tabName, btn, options = {}) {
     const body = profileBodyEl();
     if (body && _profileActiveTab !== tabName) _profileScrollPositions.set(_profileActiveTab, body.scrollTop);
 
-    const buttons = Array.from(modal?.querySelectorAll?.('.profile-tabs [role="tab"]') || []);
+    const buttons = Array.from(modal?.querySelectorAll?.('.profile__tabs [role="tab"], .profile-tabs [role="tab"]') || []);
     const active = buttons.find(item => item.dataset.profileTab === tabName) || btn;
     buttons.forEach(item => {
         const selected = item === active;
@@ -367,8 +367,7 @@ function switchProfileTab(tabName, btn, options = {}) {
 
     _profileActiveTab = tabName;
     if (body) {
-        const restore = options.restore !== false && _profileScrollPositions.has(tabName);
-        body.scrollTop = restore ? (_profileScrollPositions.get(tabName) || 0) : 0;
+        body.scrollTop = 0;
     }
     const rail = modal?.querySelector?.('.profile__tabs');
     if (rail && active && typeof rail.scrollTo === 'function') {
