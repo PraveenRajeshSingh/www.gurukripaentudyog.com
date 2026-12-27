@@ -1,0 +1,629 @@
+/* ══════════════════════════════════════════════════════════════════
+   UX POLISH — final design-system & accessibility layer
+   Loaded last in head.html. Every rule here is scoped to a concrete
+   surface so the existing storefront features and test hooks stay intact.
+   Spacing: 8 / 16 / 24 / 32px  ·  Radii: 10px (controls) / 18px (panels)
+   Motion: 180–220ms, disabled under prefers-reduced-motion.
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --ux-space-1: 8px;
+  --ux-space-2: 16px;
+  --ux-space-3: 24px;
+  --ux-space-4: 32px;
+  --ux-radius-control: 10px;
+  --ux-radius-panel: 18px;
+  --ux-ink: #172338;
+  --ux-ink-muted: #4a5b6e;
+  --ux-navy: #172338;
+  --ux-brand: #a8402a;
+  --ux-brand-dark: #842f1e;
+  --ux-paper: #ffffff;
+  --ux-line: #d5dfe9;
+  --ux-focus: #f0a52b;
+  --ux-dur: 200ms;
+  --ux-header-offset: 80px;
+}
+
+/* ── 1. Shared interaction states, typography & touch targets ───── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, .btn, a.btn, input, select, textarea,
+[role="tab"], [role="button"], .ud-item, .contact-channel,
+.contact-topic-chip, .gk-3d-btn, .footer-legal-link, .footer-backtop {
+  transition: background-color var(--ux-dur) ease, color var(--ux-dur) ease,
+              border-color var(--ux-dur) ease, box-shadow var(--ux-dur) ease,
+              transform var(--ux-dur) ease, opacity var(--ux-dur) ease;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--ux-focus) !important;
+  outline-offset: 2px !important;
+}
+
+button:active:not(:disabled), .btn:active:not(.disabled),
+.ud-item:active, .contact-channel:active, .contact-topic-chip:active {
+  transform: translateY(1px);
+}
+
+button:disabled, .btn:disabled, .btn[aria-disabled="true"] {
+  opacity: .52 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn, button.btn, a.btn, .btn-sm, .modal-close-btn, .cart-close,
+.nav-icon-btn, .nav-lang-btn, .ud-item, .contact-channel,
+.contact-topic-chip, .gk-3d-btn, .footer-legal-link, .footer-backtop,
+.cart-item-remove, .qty-btn, .auth-pw-toggle, .auth-tab, .auth-social-btn {
+  min-height: 44px !important;
+  min-width: 44px;
+}
+
+.btn-sm { font-size: 15px; padding: 8px 16px; border-radius: var(--ux-radius-control); }
+.btn, .btn-primary, .btn-outline, .btn-whatsapp, .btn-ghost {
+  border-radius: var(--ux-radius-control) !important;
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn-outline, body .btn-outline {
+  background: #fff !important;
+  color: var(--ux-ink) !important;
+  border: 1px solid #b8c9db !important;
+}
+.btn-outline:hover, body .btn-outline:hover {
+  background: #eef5fc !important;
+  border-color: #6e8cae !important;
+}
+.btn-primary, body .btn-primary {
+  background: var(--ux-brand) !important;
+  color: #fff !important;
+  border: 1px solid var(--ux-brand) !important;
+}
+.btn-primary:hover, body .btn-primary:hover {
+  background: var(--ux-brand-dark) !important;
+}
+.btn-whatsapp, body .btn-whatsapp {
+  background: #1f7a54 !important;
+  color: #fff !important;
+  border: 1px solid #1f7a54 !important;
+}
+
+/* A visible busy/loading state for submit actions */
+.is-loading, [aria-busy="true"] { position: relative; pointer-events: none; opacity: .72; }
+.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: uxSpin .7s linear infinite;
+}
+@keyframes uxSpin { to { transform: rotate(360deg); } }
+
+/* Sticky header clearance so anchor targets are never hidden beneath it */
+section[id], header[id], div[id^="section-"] {
+  scroll-margin-top: var(--ux-header-offset) !important;
+}
+html { scroll-padding-top: var(--ux-header-offset); }
+
+/* Two corner sizes across cards / popups */
+.modal-box, .auth-shell, .cart-drawer, .contact-panel-card,
+.contact-form-wrap--dynamic, .contact-map-card--dynamic,
+.user-dropdown.account-popup, .account-popup__sheet, .ux-section-card,
+.profile-modal__sheet, .co-sheet, .product-card, .studio-card {
+  border-radius: var(--ux-radius-panel) !important;
+}
+
+/* ── 2. Navbar: full brand, auth state, search icon below 1440px ── */
+#navAuthBtns[hidden], #navAuthBtns.hidden,
+#navUserMenu[hidden], #navUserMenu.hidden,
+.nav-auth[hidden], .nav-auth.hidden,
+.user-menu[hidden], .user-menu.hidden {
+  display: none !important;
+}
+.nav-brand-name {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  font-size: clamp(15px, 1.25vw, 18px) !important;
+  line-height: 1.25 !important;
+  max-width: none !important;
+}
+.nav-brand-name em { font-style: normal; font-weight: 800; }
+.nav-brand-text small { font-size: 12px; color: var(--ux-ink-muted); }
+.nav-brand { flex: 0 1 auto; }
+.nav-link.active, .nav-link[aria-current="true"] {
+  color: var(--ux-brand) !important;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 var(--ux-brand);
+}
+
+/* Search collapses into a 44px icon under 1440px so links/buttons fit */
+@media (max-width: 1439px) {
+  .nav-search { display: none !important; }
+  .nav-search-toggle { display: inline-flex !important; }
+}
+@media (min-width: 1440px) {
+  .nav-search-toggle { display: none !important; }
+}
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .nav-links { display: flex !important; }
+  .nav-toggle { display: none !important; }
+  .nav-links .nav-link { padding: 8px 10px; font-size: 15px; }
+  .nav-actions { gap: 8px; }
+  .nav-quote-btn { padding: 8px 12px; font-size: 14px; }
+}
+
+/* ── 3. Auth modal: 90dvh, fixed header, scrolling form body ────── */
+#authModal .auth-shell {
+  max-height: 90dvh !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+@media (min-width: 880px) {
+  #authModal .auth-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    width: min(880px, 94vw) !important;
+    height: min(90dvh, 740px) !important;
+    max-height: 90dvh !important;
+  }
+  #authModal .auth-aside { align-self: stretch; }
+}
+#authModal .auth-main,
+#authModal .auth-main__head,
+#authModal .auth-main__body {
+  min-width: 0;
+  min-height: 0;
+}
+#authModal .auth-main { display: flex !important; flex-direction: column !important; }
+#authModal .auth-main__head {
+  flex: 0 0 auto !important;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 16px 24px !important;
+  background: var(--ux-navy) !important;
+  border-bottom: 0 !important;
+  color: #fff !important;
+}
+#authModal .auth-main__head .modal-title,
+#authModal .auth-main__head .modal-subtitle,
+#authModal .auth-main__kick,
+#authModal .auth-main__head .modal-badge {
+  color: #fff !important;
+}
+#authModal .auth-main__kick {
+  font-size: 12px !important;
+  letter-spacing: .08em !important;
+  opacity: .82;
+}
+#authModal .auth-main__head .modal-title {
+  font-size: 1.45rem !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 !important;
+}
+#authModal .auth-main__head .modal-subtitle { font-size: 14px; opacity: .85; }
+#authModal .auth-main__head .modal-close-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,.16) !important;
+  color: #fff !important;
+  border-radius: var(--ux-radius-control) !important;
+}
+#authModal .auth-main__body {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: 16px 24px 24px !important;
+}
+#authModal .auth-aside { min-height: 0; overflow-y: auto; }
+/* The repeated "Account access" card is gone; tabs live directly in the body */
+#authModal .auth-access-card { display: none !important; }
+#authModal .auth-tabs {
+  display: flex !important;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 4px;
+  background: #eef3f8;
+  border-radius: var(--ux-radius-control);
+}
+#authModal .auth-tab {
+  flex: 1 1 50%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ux-ink-muted);
+  font-size: 16px;
+  font-weight: 700;
+}
+#authModal .auth-tab.active {
+  background: #fff;
+  color: var(--ux-ink);
+  box-shadow: 0 1px 4px rgba(23,35,56,.14);
+}
+#authModal .auth-device-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ux-ink-muted);
+  line-height: 1.5;
+}
+#authModal .auth-label,
+#authModal .auth-input,
+#authModal .auth-submit,
+#authModal .auth-social-btn {
+  font-size: 16px;
+}
+#authModal .auth-submit { min-height: 48px; border-radius: var(--ux-radius-control); }
+#authModal .auth-input { min-height: 48px; }
+
+/* ── 4. Profile menu: above backdrop, fully scrollable, closes cleanly ── */
+#accountPopupBackdrop {
+  z-index: 300 !important;
+  background: rgba(20, 17, 16, .36) !important;
+}
+#userDropdown {
+  z-index: 310 !important;
+  max-height: 90dvh !important;
+  overflow: hidden !important;
+}
+#userDropdown .account-popup__sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh !important;
+  min-height: 0;
+  overflow: hidden !important;
+}
+#userDropdown .account-popup__header {
+  flex: 0 0 auto;
+  background: #fff;
+  border-bottom: 1px solid var(--ux-line);
+}
+#userDropdown .account-popup__metrics { flex: 0 0 auto; }
+#userDropdown .account-popup__nav {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#userDropdown .account-popup__close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ux-radius-control);
+  background: #eef3f8;
+  color: var(--ux-ink);
+}
+#userDropdown .ud-item { min-height: 52px; }
+#userDropdown .ud-item__title { font-size: 16px; color: var(--ux-ink); }
+#userDropdown .ud-item__hint,
+#userDropdown .ud-grouplabel { font-size: 14px; color: var(--ux-ink-muted); }
+#userDropdown .account-popup__nav .ud-logout { color: #b42318; }
+
+/* ── 5. Cart drawer: products first, one primary WhatsApp action ─── */
+#cartDrawer {
+  display: flex;
+  flex-direction: column;
+  max-height: 100dvh;
+}
+#cartDrawer .cart-head,
+#cartDrawer .cart-delivery-progress { flex: 0 0 auto; }
+#cartDrawer .cart-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#cartDrawer #cartTrolleyProgress,
+#cartDrawer #trolley3dStage { display: none !important; }
+#cartDrawer #cartFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  background: #fff;
+  border-top: 1px solid var(--ux-line);
+  padding: 16px;
+  box-shadow: 0 -6px 18px rgba(23,35,56,.06);
+}
+#cartDrawer #cartFooter .cart-total-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ux-ink);
+  margin: 0 0 12px;
+}
+#cartDrawer #checkoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--ux-radius-control);
+  background: var(--ux-brand) !important;
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 800;
+}
+#cartDrawer #downloadQuoteBtn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  border: 1px solid var(--ux-line);
+  border-radius: var(--ux-radius-control);
+  background: #f4f7fa;
+  color: var(--ux-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+#cartDrawer .cart-quiet-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+#cartDrawer .cart-quiet-link {
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ux-ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#cartDrawer .cart-quiet-link:hover { color: var(--ux-brand); }
+#cartDrawer .cart-quiet-link--danger:hover { color: #b42318; }
+#cartDrawer #cartEmpty .empty-primary { margin-top: 16px; }
+#cartDrawer #cartEmpty .empty-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+#cartDrawer #cartEmpty #repeatLastOrderBtn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ux-line);
+  border-radius: var(--ux-radius-control);
+  background: #fff;
+  color: var(--ux-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+#cartDrawer .cart-item-img img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+#cartDrawer .cart-item, #cartDrawer .bill-row { font-size: 16px; }
+#cartDrawer .cart-item-price span { font-size: 14px !important; color: var(--ux-ink-muted) !important; }
+#cartDrawer .cart-coupon-input { min-height: 44px; font-size: 16px; }
+#cartDrawer .cart-gst-state { font-size: 14px; }
+
+/* ── 6. Contact & footer: legible tabs, visible copy, balanced columns ── */
+.contact-grid--dynamic {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+.contact-panel-card, .contact-form-wrap--dynamic, .contact-map-card--dynamic {
+  padding: 20px !important;
+}
+.contact-panel-eyebrow, .contact-quick-topics__label {
+  font-size: 14px !important;
+  color: var(--ux-ink-muted) !important;
+  font-weight: 700;
+  margin: 0 0 8px !important;
+}
+.contact-panel-title {
+  font-size: 1.25rem !important;
+  margin: 0 0 16px !important;
+  color: var(--ux-ink) !important;
+}
+.contact-channel-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+.contact-channel {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 16px !important;
+  border: 1px solid var(--ux-line) !important;
+  border-radius: var(--ux-radius-control) !important;
+  background: #f8fbfe !important;
+}
+.contact-channel.is-active,
+.contact-channel[aria-selected="true"] {
+  border: 2px solid var(--ux-brand) !important;
+  background: #fff5f1 !important;
+  box-shadow: 0 4px 14px rgba(168,64,42,.10) !important;
+}
+.contact-channel__label { font-size: 14px !important; color: var(--ux-ink-muted) !important; }
+.contact-channel.is-active .contact-channel__label { color: #7c2c19 !important; font-weight: 800; }
+.contact-channel__value { font-size: 16px !important; color: var(--ux-ink) !important; }
+.contact-channel__meta { font-size: 14px !important; color: var(--ux-ink-muted) !important; }
+.contact-action-panel {
+  margin-top: 16px !important;
+  padding: 16px !important;
+  border-radius: var(--ux-radius-panel) !important;
+  background: var(--ux-navy) !important;
+  color: #fff !important;
+}
+.contact-action-panel__label { font-size: 14px !important; color: #c8d9ea !important; }
+.contact-action-panel__value { font-size: 20px !important; color: #fff !important; }
+.contact-action-panel__note { font-size: 15px !important; color: #dbe7f3 !important; }
+.contact-action-panel__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.contact-action-panel__actions .btn { flex: 1 1 180px; }
+/* High-contrast Copy number in every theme & on every panel */
+#contactCopyAction, body .contact-action-panel .btn-outline,
+body .contact-action-panel #contactCopyAction {
+  background: #fff !important;
+  color: var(--ux-ink) !important;
+  border: 1px solid #fff !important;
+  font-size: 16px !important;
+  min-height: 44px !important;
+}
+#contactCopyAction:hover, body .contact-action-panel #contactCopyAction:hover {
+  background: #eaf2fb !important;
+  color: var(--ux-ink) !important;
+}
+.contact-topic-chip {
+  min-height: 44px;
+  border: 1px solid var(--ux-line);
+  border-radius: var(--ux-radius-control);
+  background: #fff;
+  color: var(--ux-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+.contact-topic-chip.is-active {
+  background: var(--ux-navy);
+  border-color: var(--ux-navy);
+  color: #fff;
+}
+.contact-quick-topics { margin-top: 16px; }
+.contact-topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-form-head { margin-bottom: 16px; }
+.contact-form-note { margin-bottom: 16px; font-size: 15px; }
+.contact-map-meta, .contact-map-actions { gap: 8px 16px; }
+.contact-map-meta__item { font-size: 15px; }
+
+.footer-main { padding: 32px 0 24px !important; }
+.footer-grid-v3, .footer-grid--3col {
+  gap: 24px !important;
+  align-items: start !important;
+}
+.footer-col-title { margin: 0 0 12px !important; font-size: 18px; }
+.footer-links { gap: 8px !important; }
+.footer-brand-desc { margin: 12px 0 16px !important; }
+.footer-bottom { padding: 16px 0 24px !important; }
+.footer-copy, .footer-legal-link, .footer-backtop {
+  font-size: 15px !important;
+  color: #dce5ef !important;
+}
+
+/* ── 7. Hero 3D stage: reserve space, keep brick fully inside ───── */
+.gk-3d-stage--hero {
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
+  overflow: hidden !important;
+  border-radius: var(--ux-radius-panel);
+}
+@media (min-width: 900px) { .gk-3d-stage--hero { aspect-ratio: 1 / 1; } }
+.gk-3d-stage--hero .gk-3d-fallback.hero-story__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gk-3d-stage--hero canvas.gk-3d-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+.gk-3d-controls { bottom: 16px !important; right: 16px !important; gap: 8px; }
+.gk-3d-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: var(--ux-radius-control);
+  background: rgba(23,35,56,.72);
+  color: #fff;
+  font-size: 20px;
+}
+
+/* ── 8. Popups: visible close & scrollable body everywhere ─────── */
+.modal-overlay.open, .co-sheet, .profile-modal__sheet, .filter-sheet,
+.drawer, .wishlist-drawer {
+  max-height: 90dvh !important;
+}
+.modal-box, .pincode-modal-box, .legal-modal-box,
+.profile-modal__sheet, .co-sheet, .filter-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 90dvh !important;
+  overflow: hidden !important;
+}
+.modal-head, .modal-foot, .co-foot, .profile-modal__foot {
+  flex: 0 0 auto;
+}
+.modal-body, .co-body, .profile-modal__body, .filter-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+.modal-close-btn, .modal-close, .co-close, .profile-modal__close, .filter-sheet__close {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  color: var(--ux-ink) !important;
+  background: #eef3f8 !important;
+  border: 0 !important;
+  border-radius: var(--ux-radius-control) !important;
+}
+#authModal .modal-close-btn { color: #fff !important; background: rgba(255,255,255,.16) !important; }
+
+/* Toast action button (Undo / View cart) */
+#toast-container .toast { font-size: 16px; }
+.toast-action {
+  margin-left: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 8px;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.toast-action:hover { background: rgba(255,255,255,.26); }
+
+/* ── 9. Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
