@@ -369,6 +369,12 @@ function switchProfileTab(tabName, btn, options = {}) {
     if (body) {
         body.scrollTop = 0;
     }
+    if (typeof renderProfileData === 'function' && modal?.classList.contains('open')) {
+        if (tabName === 'orders' && typeof renderOrderHistory === 'function') renderOrderHistory();
+        else if (tabName === 'enquiries' && typeof renderEnquiriesInProfile === 'function') renderEnquiriesInProfile();
+        else if (tabName === 'wishlist' && typeof renderWishlistInProfile === 'function') renderWishlistInProfile();
+        else if (tabName === 'gst' && typeof renderGstForm === 'function') renderGstForm();
+    }
     const rail = modal?.querySelector?.('.profile__tabs');
     if (rail && active && typeof rail.scrollTo === 'function') {
         const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

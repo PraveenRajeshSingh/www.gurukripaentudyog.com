@@ -517,32 +517,19 @@ function registerSafeSW() {
     window.addEventListener('load', async () => {
         try {
             const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-            const showUpdate = (waiting) => {
-                if (!waiting) return;
-                if (document.getElementById('swUpdateBanner')) return;
-                const bar = document.createElement('div');
-                bar.id = 'swUpdateBanner';
-                bar.setAttribute('role','status');
-                bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px/1.4 system-ui,sans-serif;';
-                bar.innerHTML = '<span>' + ((typeof t==='function' && t('pwa.updateAvailable')!=='pwa.updateAvailable')?t('pwa.updateAvailable'):'A new version is available.') + '</span>';
-                const btn = document.createElement('button');
-                btn.textContent = (typeof t==='function' && t('pwa.refresh')!=='pwa.refresh')?t('pwa.refresh'):'Refresh';
-                btn.style.cssText = 'background:#b45309;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;';
-                btn.onclick = () => { waiting.postMessage({type:'SKIP_WAITING'}); };
-                bar.appendChild(btn);
-                document.body.appendChild(bar);
-            };
-            if (reg.waiting) showUpdate(reg.waiting);
+            // Remove any previously injected update banner if present.
+            document.getElementById('swUpdateBanner')?.remove();
+            if (reg.waiting) {
+                try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+            }
             reg.addEventListener('updatefound', () => {
                 const nw = reg.installing;
                 if (!nw) return;
                 nw.addEventListener('statechange', () => {
-                    if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw);
+                    if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                        try { nw.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+                    }
                 });
-            });
-            let refreshing = false;
-            navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (refreshing) return; refreshing = true; window.location.reload();
             });
         } catch (e) { console.warn('[SW] registration failed', e); }
     });
