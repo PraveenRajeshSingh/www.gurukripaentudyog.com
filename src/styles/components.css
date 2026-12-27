@@ -1431,6 +1431,83 @@ body .contact-action-panel #contactCopyAction {
 }
 
 /* ── 7. Hero 3D stage: reserve space, keep brick fully inside ───── */
+.hero-story__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.hero-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--ux-ink);
+  border: 1px solid var(--ux-line);
+}
+.hero-meta-pill--rate {
+  background: #fff5f1;
+  color: #7c2c19;
+  border-color: #f1c5b5;
+}
+.hero-meta-pill--status.is-open {
+  background: #ecfdf3;
+  color: #067647;
+  border-color: #abefc6;
+}
+.hero-meta-pill--status.is-closed {
+  background: #fef3f2;
+  color: #b42318;
+  border-color: #fecdca;
+}
+
+/* Larger product photos & inline quantity stepper */
+.product-card-media {
+  aspect-ratio: 4 / 3;
+}
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-card-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-height: 44px;
+  border: 1px solid var(--ux-brand);
+  border-radius: var(--ux-radius-control);
+  background: #fff5f1;
+  overflow: hidden;
+}
+.product-card-stepper .stepper-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ux-brand);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.product-card-stepper .stepper-btn:hover {
+  background: rgba(168, 64, 42, .12);
+}
+.product-card-stepper .stepper-val {
+  min-width: 32px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ux-ink);
+}
+
 .gk-3d-stage--hero {
   aspect-ratio: 4 / 3;
   min-height: 260px;
