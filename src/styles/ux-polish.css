@@ -151,6 +151,28 @@ html { scroll-padding-top: var(--ux-header-offset); }
 }
 
 /* Search collapses into a 44px icon under 1440px so links/buttons fit */
+.nav-search {
+  border: 1px solid var(--ux-line) !important;
+  border-radius: 12px !important;
+  background: #f6f8fa !important;
+  box-shadow: none !important;
+}
+.nav-search:focus-within {
+  border-color: #8fb0d6 !important;
+  background: #fff !important;
+  outline: 3px solid var(--ux-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+.nav-search-input,
+.nav-search-input:focus,
+.nav-search-input:focus-visible {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
 @media (max-width: 1439px) {
   .nav-search { display: none !important; }
   .nav-search-toggle { display: inline-flex !important; }
