@@ -22,6 +22,18 @@ const Platform = (function () {
         if (!AppPlugin) return;
 
         AppPlugin.addListener('backButton', ({ canGoBack }) => {
+            const chatBox = document.getElementById('chatbotBox');
+            if (chatBox && chatBox.classList.contains('open')) {
+                if (typeof toggleChatbot === 'function') toggleChatbot(false);
+                else chatBox.classList.remove('open');
+                return;
+            }
+            const dd = document.getElementById('userDropdown');
+            if (dd && dd.classList.contains('open')) {
+                if (typeof closeUserDropdown === 'function') closeUserDropdown();
+                else dd.classList.remove('open');
+                return;
+            }
             // Check topmost active overlay
             if (typeof activeOverlay === 'function') {
                 const openModal = activeOverlay();

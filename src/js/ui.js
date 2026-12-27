@@ -1867,9 +1867,6 @@ function openSearchOverlay(prefill) {
         if (typeof overlayLock === 'function') overlayLock();
         else document.body.classList.add('modal-open');
         document.body.classList.add('overlay-open');
-        if (typeof history !== 'undefined' && history.pushState) {
-            try { history.pushState({ modal: 'searchOverlay' }, '', ''); } catch (_) {}
-        }
     }
     renderGlobalSearchSuggestions();
     if (input) {
