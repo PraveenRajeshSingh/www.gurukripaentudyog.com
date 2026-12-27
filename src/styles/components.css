@@ -1540,26 +1540,56 @@ body .contact-action-panel #contactCopyAction {
 }
 
 /* ── 8. Popups: visible close & scrollable body everywhere ─────── */
-.modal-overlay.open, .co-sheet, .profile-modal__sheet, .filter-sheet,
+.modal-overlay.open, .co-sheet, .profile-modal__sheet, .profile-shell, .filter-sheet,
 .drawer, .wishlist-drawer {
   max-height: 90dvh !important;
 }
 .modal-box, .pincode-modal-box, .legal-modal-box,
-.profile-modal__sheet, .co-sheet, .filter-sheet {
+.profile-modal__sheet, .profile-shell, .co-sheet, .filter-sheet {
   display: flex;
   flex-direction: column;
   min-height: 0;
   max-height: 90dvh !important;
   overflow: hidden !important;
 }
-.modal-head, .modal-foot, .co-foot, .profile-modal__foot {
+.modal-head, .modal-foot, .co-foot, .profile-modal__foot,
+.profile__header, .profile__tabs {
   flex: 0 0 auto;
 }
-.modal-body, .co-body, .profile-modal__body, .filter-sheet__body {
+.profile__tabs {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ux-line);
+}
+.profile__tabs::-webkit-scrollbar { display: none; }
+.profile__tabs .profile-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.profile__tabs .profile-tab svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  display: block;
+  opacity: 1;
+}
+.modal-body, .co-body, .profile-modal__body, .profile__body, .filter-sheet__body,
+.chatbot-messages, .search-overlay__body {
   flex: 1 1 auto;
   min-height: 0 !important;
   overflow-y: auto !important;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .modal-close-btn, .modal-close, .co-close, .profile-modal__close, .filter-sheet__close {
   display: inline-flex !important;

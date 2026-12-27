@@ -1,4 +1,4 @@
-const CACHE_VERSION = '4.8.0';
+const CACHE_VERSION = '4.9.0';
 const VERSION = CACHE_VERSION;
 const CACHE_NAME = `gurukripa-cache-v${VERSION}`;
 
