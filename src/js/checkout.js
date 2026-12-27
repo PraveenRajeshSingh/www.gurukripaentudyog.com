@@ -94,11 +94,34 @@ function renderCheckoutFooter(n) {
     foot.classList.remove('is-busy');
 
     if (n === 1) {
-        primary.innerHTML = (typeof t==='function'?t('checkout.placeOrderWa'):'Place Order on WhatsApp') + ' →';
-        primary.setAttribute('aria-label', (typeof t==='function'?t('checkout.placeOrderWa'):'Place Order on WhatsApp'));
+        const label = (typeof t === 'function' ? t('checkout.reviewOrder') : 'Review order');
+        primary.textContent = label;
+        primary.setAttribute('aria-label', label);
     } else {
-        primary.innerHTML = (typeof t==='function'?t('checkout.confirmWa'):'Confirm on WhatsApp') + ' →';
-        primary.setAttribute('aria-label', (typeof t==='function'?t('checkout.confirmWa'):'Confirm on WhatsApp'));
+        const label = (typeof t === 'function' ? t('checkout.sendOrderWa') : 'Send order on WhatsApp');
+        primary.textContent = label;
+        primary.setAttribute('aria-label', label);
+    }
+    updateCheckoutMinOrderNote();
+}
+
+function updateCheckoutMinOrderNote() {
+    const noteEl = document.getElementById('checkoutMinOrderNote');
+    if (!noteEl) return;
+    const min = window.GB_CONFIG?.order?.minOrderQty;
+    if (!Number.isFinite(Number(min)) || Number(min) <= 0) {
+        noteEl.hidden = true;
+        return;
+    }
+    const qty = (Array.isArray(cart) ? cart : []).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+    if (qty < Number(min)) {
+        noteEl.hidden = false;
+        const isHi = document.documentElement.lang === 'hi';
+        noteEl.textContent = isHi
+            ? `न्यूनतम ऑर्डर मात्रा ${Number(min).toLocaleString('en-IN')} ईंट है (अभी ${qty.toLocaleString('en-IN')})।`
+            : `Minimum order quantity is ${Number(min).toLocaleString('en-IN')} bricks (currently ${qty.toLocaleString('en-IN')}).`;
+    } else {
+        noteEl.hidden = true;
     }
 }
 
@@ -106,7 +129,17 @@ function renderCheckoutFooter(n) {
 // step means, which is why the sheet never shows two primary actions.
 function coFootPrimaryAction() {
     if (checkoutStep === 1) { goToPayment(); return; }
-    if (checkoutStep === 2) { placeOrder(); return; }
+    if (checkoutStep === 2) {
+        if (typeof confirmOrderOnWhatsApp === 'function') {
+            confirmOrderOnWhatsApp();
+            if (typeof showToast === 'function') {
+                showToast(typeof t === 'function' ? t('checkout.pressSendHint') : 'Press Send in WhatsApp to complete your order.', 'info');
+            }
+        } else {
+            placeOrder();
+        }
+        return;
+    }
     closeCheckout();
 }
 

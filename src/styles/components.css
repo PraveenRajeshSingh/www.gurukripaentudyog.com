@@ -1647,9 +1647,81 @@ body .contact-action-panel #contactCopyAction {
 }
 
 /* ── 8. Popups: visible close & scrollable body everywhere ─────── */
-.co-sheet, .profile-modal__sheet, .profile-shell, .filter-sheet,
+.profile-modal__sheet, .profile-shell, .filter-sheet,
 .drawer, .wishlist-drawer {
   max-height: 90dvh !important;
+}
+#checkoutModal.modal-overlay {
+  inset: 0;
+  padding: 0;
+  max-height: none;
+  border-radius: 0;
+  align-items: center;
+  justify-content: center;
+}
+#checkoutBox {
+  display: flex;
+  flex-direction: column;
+  width: min(880px, 94vw);
+  max-width: 880px;
+  max-height: 90dvh;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--ux-radius-panel, 18px);
+}
+#checkoutBox .co-sheet__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--ux-line);
+}
+#checkoutBox .co-sheet__title { font-size: 1.15rem; font-weight: 800; color: var(--ux-ink); }
+#checkoutBox .checkout-steps-bar {
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--ux-line);
+}
+#checkoutBox .co-sheet__body {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px;
+}
+#checkoutBox .co-sheet__foot {
+  flex: 0 0 auto;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ux-line);
+  background: var(--ux-paper, #fff);
+}
+#checkoutBox .co-primary-cta {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--ux-radius-control, 10px);
+  font-size: 16px;
+  font-weight: 800;
+}
+.co-min-order-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  #checkoutBox {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
 }
 .modal-box, .pincode-modal-box, .legal-modal-box,
 .profile-modal__sheet, .profile-shell, .co-sheet, .filter-sheet {
