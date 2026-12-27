@@ -56,7 +56,9 @@
 
     function haptic() {
         try {
-            if (typeof navigator.vibrate === 'function') navigator.vibrate(10);
+            if (typeof navigator.vibrate === 'function' && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) {
+                navigator.vibrate(10);
+            }
         } catch (_e) { /* optional feedback only */ }
     }
 
