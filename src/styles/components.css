@@ -1171,23 +1171,110 @@ html { scroll-padding-top: var(--ux-header-offset); }
 #authModal .auth-input { min-height: 48px; }
 
 /* ── 4. Profile menu: above backdrop, fully scrollable, closes cleanly ── */
+/* Improved Navbar Actions: Get Quote, Sign In, Sign Up, Profile button */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.nav-quote-btn,
+.nav-signin-btn,
+.nav-signup-btn,
+.user-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  min-height: 42px !important;
+  height: 42px;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.nav-quote-btn {
+  background: linear-gradient(180deg, #b84a32 0%, #993520 100%) !important;
+  color: #fff !important;
+  border: 1px solid #993520 !important;
+  box-shadow: 0 4px 12px rgba(153, 53, 32, .22);
+}
+.nav-quote-btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(153, 53, 32, .28);
+}
+.nav-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-signin-btn {
+  background: #fff !important;
+  color: var(--ux-ink) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+.nav-signin-btn:hover {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+.nav-signup-btn {
+  background: var(--ux-navy) !important;
+  color: #fff !important;
+  border: 1px solid var(--ux-navy) !important;
+  box-shadow: 0 4px 12px rgba(23, 35, 56, .18);
+}
+.nav-signup-btn:hover {
+  background: #233452 !important;
+  transform: translateY(-1px);
+}
+.user-btn {
+  padding: 4px 12px 4px 4px !important;
+  background: #fff !important;
+  color: var(--ux-ink) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
+}
+.user-btn:hover {
+  background: #f8fafc !important;
+  border-color: #94a3b8 !important;
+}
+.user-avatar-sm {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  flex: 0 0 32px;
+}
+.user-btn-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 #accountPopupBackdrop {
   z-index: 1099 !important;
   background: rgba(20, 17, 16, .36) !important;
 }
 #userDropdown {
   z-index: 1110 !important;
-  max-height: 90dvh !important;
+  max-height: min(85dvh, 620px) !important;
   overflow: hidden !important;
 }
 #navAuthBtns.hidden, #navAuthBtns[hidden] {
   display: none !important;
 }
 #userDropdown .account-popup__sheet {
-  display: flex;
-  flex-direction: column;
-  max-height: 90dvh !important;
-  min-height: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(85dvh, 620px) !important;
+  min-height: 0 !important;
   overflow: hidden !important;
 }
 #userDropdown .account-popup__header {
@@ -1197,11 +1284,13 @@ html { scroll-padding-top: var(--ux-header-offset); }
 }
 #userDropdown .account-popup__metrics { flex: 0 0 auto; }
 #userDropdown .account-popup__nav {
-  flex: 1 1 auto;
+  flex: 1 1 0% !important;
   min-height: 0 !important;
   overflow-y: auto !important;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-gutter: stable;
 }
 #userDropdown .account-popup__close {
   flex: 0 0 44px;
@@ -1599,6 +1688,12 @@ body .contact-action-panel #contactCopyAction {
   height: 15px;
   display: block;
   opacity: 1;
+}
+#profileModal .profile-tab-panel {
+  display: none !important;
+}
+#profileModal .profile-tab-panel.active:not([hidden]) {
+  display: block !important;
 }
 .modal-body, .co-body, .profile-modal__body, .profile__body, .filter-sheet__body,
 .chatbot-messages, .search-overlay__body {
