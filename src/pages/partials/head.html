@@ -157,15 +157,12 @@
       @media (min-width: 900px) { :root { --tabbar-h: 0px; } .mobile-nav { display: none; } }
     </style>
 
-    <!-- Stylesheets (cascade order: tokens -> base -> sections -> overlays -> extras -> app -> mobile-fixes -> refinements -> ops-console) -->
+    <!-- Stylesheets (cascade order: tokens -> base -> sections -> popups -> extras -> refinements -> account -> ops-console -> ios-ui -> responsive-nav -> redesign -> app-v2 -> components) -->
     <link rel="stylesheet" href="src/styles/tokens.css">
     <link rel="stylesheet" href="src/styles/base.css">
     <link rel="stylesheet" href="src/styles/sections.css">
-    <link rel="stylesheet" href="src/styles/overlays.css">
     <link rel="stylesheet" href="src/styles/popups.css">
     <link rel="stylesheet" href="src/styles/extras.css">
-    <link rel="stylesheet" href="src/styles/app.css">
-    <link rel="stylesheet" href="src/styles/mobile-fixes.css">
     <link rel="stylesheet" href="src/styles/refinements.css">
     <link rel="stylesheet" href="src/styles/account.css">
     <!-- Last: the checkout slide-over and the yard console override the
@@ -178,5 +175,6 @@
     <!-- App V2: final full-page storefront layer (nav, hero, catalog, editorial,
          tools, trust, contact, sheets). Owns the visual design end-to-end. -->
     <link rel="stylesheet" href="src/styles/app-v2.css">
-    <link rel="stylesheet" href="src/styles/site-v3.css">
+    <!-- Consolidated components & UX polish layer. -->
+    <link rel="stylesheet" href="src/styles/components.css">
 </head>

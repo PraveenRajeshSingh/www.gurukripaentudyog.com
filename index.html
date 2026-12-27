@@ -160,15 +160,12 @@
       @media (min-width: 900px) { :root { --tabbar-h: 0px; } .mobile-nav { display: none; } }
     </style>
 
-    <!-- Stylesheets (cascade order: tokens -> base -> sections -> overlays -> extras -> app -> mobile-fixes -> refinements -> ops-console) -->
+    <!-- Stylesheets (cascade order: tokens -> base -> sections -> popups -> extras -> refinements -> account -> ops-console -> ios-ui -> responsive-nav -> redesign -> app-v2 -> components) -->
     <link rel="stylesheet" href="src/styles/tokens.css">
     <link rel="stylesheet" href="src/styles/base.css">
     <link rel="stylesheet" href="src/styles/sections.css">
-    <link rel="stylesheet" href="src/styles/overlays.css">
     <link rel="stylesheet" href="src/styles/popups.css">
     <link rel="stylesheet" href="src/styles/extras.css">
-    <link rel="stylesheet" href="src/styles/app.css">
-    <link rel="stylesheet" href="src/styles/mobile-fixes.css">
     <link rel="stylesheet" href="src/styles/refinements.css">
     <link rel="stylesheet" href="src/styles/account.css">
     <!-- Last: the checkout slide-over and the yard console override the
@@ -181,7 +178,8 @@
     <!-- App V2: final full-page storefront layer (nav, hero, catalog, editorial,
          tools, trust, contact, sheets). Owns the visual design end-to-end. -->
     <link rel="stylesheet" href="src/styles/app-v2.css">
-    <link rel="stylesheet" href="src/styles/site-v3.css">
+    <!-- Consolidated components & UX polish layer. -->
+    <link rel="stylesheet" href="src/styles/components.css">
 </head>
 
 <body>
@@ -247,7 +245,7 @@
                         <circle cx="11" cy="11" r="8" />
                         <path d="M21 21l-4.35-4.35" />
                     </svg>
-                    <input type="search" class="nav-search-input" placeholder="Search bricks, prices... (Ctrl+K)" id="navSearch" onclick="openSearchOverlay(this.value)" onfocus="openSearchOverlay(this.value)" readOnly
+                    <input type="search" class="nav-search-input" placeholder="Search bricks, prices... (Ctrl+K)" id="navSearch" onclick="openSearchOverlay(this.value)" readOnly
                         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions"
                         autocomplete="off" data-i18n="search.placeholder" aria-label="Search brick products, grades, and prices">
                     <button id="voiceSearchBtn" type="button" class="nav-voice-btn"
@@ -334,7 +332,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <button type="button" class="account-popup__close" onclick="closeUserDropdown()" aria-label="Close account menu">
+                                    <button type="button" class="account-popup__close" onclick="closeUserDropdown()" aria-label="Close account menu" data-i18n-aria-label="account.closeAria">
                                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                                     </button>
                                 </header>
@@ -342,105 +340,105 @@
                                 <div class="account-popup__metrics" id="accountPopupMetrics" aria-label="Account summary">
                                     <div class="account-popup__metric">
                                         <span class="account-popup__metric-val" id="udStatOrders">0</span>
-                                        <span class="account-popup__metric-label">Orders</span>
+                                        <span class="account-popup__metric-label" data-i18n="account.orders">Orders</span>
                                     </div>
                                     <div class="account-popup__metric">
                                         <span class="account-popup__metric-val" id="udStatSites">0</span>
-                                        <span class="account-popup__metric-label">Sites</span>
+                                        <span class="account-popup__metric-label" data-i18n="account.sites">Sites</span>
                                     </div>
                                     <div class="account-popup__metric">
                                         <span class="account-popup__metric-val" id="udStatWish">0</span>
-                                        <span class="account-popup__metric-label">Wishlist</span>
+                                        <span class="account-popup__metric-label" data-i18n="wishlist.title">Wishlist</span>
                                     </div>
                                 </div>
 
-                                <nav class="account-popup__nav" aria-label="Account actions">
+                                <nav class="account-popup__nav" aria-label="Account actions" data-i18n-aria-label="account.actionsAria">
                                     <div class="ud-body">
-                                        <div class="ud-grouplabel">Account</div>
+                                        <div class="ud-grouplabel" data-i18n="account.groupAccount">Account</div>
                                         <button type="button" class="ud-item" onclick="openProfile();closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                                             <span class="ud-item__text">
                                                 <span class="ud-item__title" data-i18n="auth.myProfile">My Profile</span>
-                                                <span class="ud-item__hint">View account details</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintProfile">View account details</span>
                                             </span>
                                         </button>
-                                        <button type="button" class="ud-item" onclick="openAccountEditProfile()" role="menuitem">
+                                        <button type="button" class="ud-item" onclick="closeUserDropdown();openAccountEditProfile()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Edit Profile</span>
-                                                <span class="ud-item__hint">Update name, email &amp; mobile</span>
+                                                <span class="ud-item__title" data-i18n="account.editProfile">Edit Profile</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintEdit">Update name, email &amp; mobile</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="openProfileTab('sites');closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">My Addresses</span>
-                                                <span class="ud-item__hint">Saved construction sites</span>
+                                                <span class="ud-item__title" data-i18n="account.addresses">My Addresses</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintAddresses">Saved construction sites</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="openProfileTab('gst');closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Account Settings</span>
-                                                <span class="ud-item__hint">Business / GST for invoices</span>
+                                                <span class="ud-item__title" data-i18n="account.settings">Account Settings</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintGst">Business / GST for invoices</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="closeUserDropdown();handleForgotPw()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Change Password</span>
-                                                <span class="ud-item__hint">Request a yard password reset</span>
+                                                <span class="ud-item__title" data-i18n="account.changePw">Change Password</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintPw">Request a yard password reset</span>
                                             </span>
                                         </button>
                                     </div>
                                     <div class="ud-divider" role="separator"></div>
                                     <div class="ud-body">
-                                        <div class="ud-grouplabel">Orders &amp; Delivery</div>
+                                        <div class="ud-grouplabel" data-i18n="account.groupOrders">Orders &amp; Delivery</div>
                                         <button type="button" class="ud-item" onclick="openProfileTab('orders');closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">My Orders &amp; Invoices</span>
-                                                <span class="ud-item__hint">History on this device</span>
+                                                <span class="ud-item__title" data-i18n="account.ordersInvoices">My Orders &amp; Invoices</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintHistory">History on this device</span>
                                             </span>
                                             <span class="ud-item__badge" id="udOrdersBadge" hidden>0</span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="openProfileTab('enquiries');closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">My Enquiries</span>
-                                                <span class="ud-item__hint">RFQs &amp; quotations</span>
+                                                <span class="ud-item__title" data-i18n="account.enquiries">My Enquiries</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintEnquiries">RFQs &amp; quotations</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="openTrackerModal();closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Track Delivery</span>
-                                                <span class="ud-item__hint">Yard dispatch status</span>
+                                                <span class="ud-item__title" data-i18n="nav.trackOrder">Track Delivery</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintTrack">Yard dispatch status</span>
                                             </span>
                                         </button>
                                     </div>
                                     <div class="ud-divider" role="separator"></div>
                                     <div class="ud-body">
-                                        <div class="ud-grouplabel">More</div>
+                                        <div class="ud-grouplabel" data-i18n="account.groupMore">More</div>
                                         <button type="button" class="ud-item" onclick="openNotificationCenter();closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Notification Settings</span>
-                                                <span class="ud-item__hint">Order &amp; rate alerts</span>
+                                                <span class="ud-item__title" data-i18n="account.notifications">Notification Settings</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintAlerts">Order &amp; rate alerts</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="openWishlistDrawer();closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Wishlist</span>
-                                                <span class="ud-item__hint">Saved brick products</span>
+                                                <span class="ud-item__title" data-i18n="wishlist.title">Wishlist</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintWishlist">Saved brick products</span>
                                             </span>
                                         </button>
                                         <button type="button" class="ud-item" onclick="scrollToSection('contact');closeUserDropdown()" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Help &amp; Support</span>
-                                                <span class="ud-item__hint">Call or WhatsApp the yard</span>
+                                                <span class="ud-item__title" data-i18n="account.help">Help &amp; Support</span>
+                                                <span class="ud-item__hint" data-i18n="account.hintHelp">Call or WhatsApp the yard</span>
                                             </span>
                                         </button>
                                     </div>
@@ -449,7 +447,7 @@
                                         <button type="button" class="ud-item ud-logout" onclick="requestSignOut(this)" role="menuitem">
                                             <span class="ud-item__icon" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>
                                             <span class="ud-item__text">
-                                                <span class="ud-item__title">Sign Out</span>
+                                                <span class="ud-item__title" data-i18n="auth.signOut">Sign Out</span>
                                             </span>
                                         </button>
                                     </div>
@@ -1681,23 +1679,15 @@
                     <!-- Rate Limit Lockout Warning -->
                     <div class="auth-lockout" id="authLockoutAlert" role="alert">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+                        <span><span data-i18n="auth.lockoutText">Too many failed attempts. Try again in</span> <strong id="lockoutTimer">30</strong><span data-i18n="auth.lockoutUnit">s.</span></span>
                     </div>
 
-                    <!-- Tabs.
-                         Plain buttons with aria-current rather than role="tab": the
-                         inactive panel is removed from the a11y tree by `hidden`, so
-                         every panel is reachable with Tab and no tabpanel/aria-selected
-                         contract has to be maintained by hand. Matches the profile hub. -->
-                    <div class="ux-section-card auth-access-card">
-                        <p class="ux-kicker">Account access</p>
-                        <p class="ux-section-sub" style="margin-bottom:12px">Sign in to manage orders, or create an account for faster checkout and site details.</p>
-                        <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
-                            <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" role="tab" aria-controls="loginPanel" aria-selected="true" aria-current="true" data-i18n="auth.signIn">Sign In</button>
-                            <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" role="tab" aria-controls="registerPanel" aria-selected="false" data-i18n="auth.signUp">Sign Up</button>
-                        </div>
-                        <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
+                    <!-- Sign in / Sign up tabs (no repeated "Account access" card) -->
+                    <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+                        <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" role="tab" aria-controls="loginPanel" aria-selected="true" aria-current="true" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" role="tab" aria-controls="registerPanel" aria-selected="false" data-i18n="auth.signUp">Sign Up</button>
                     </div>
+                    <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
 
                     <!-- Login Panel -->
                     <div id="loginPanel" class="auth-panel" role="tabpanel" aria-labelledby="tabLogin">
@@ -2195,7 +2185,7 @@
                         </div>
                     </div>
 
-                    <!-- Panel 3: COD Sub-Panel (default — works without an online online payment on this site) -->
+                    <!-- Panel 3: COD Sub-Panel (default — works without an online payment on this site) -->
                     <div class="payment-panel visible" id="panelCod">
                         <div class="cod-box">
                             <div class="cod-icon-row">
@@ -3000,18 +2990,22 @@
         </div>
     </div>
 
-    <!-- ━━━━━━━━━━━━━━━━━ JAVASCRIPT MODULES ━━━━━━━━━━━━━━━━━ -->
+    <!-- ━━━━━━━━━━━━━━━━━ JAVASCRIPT MODULES (GROUPED BY FEATURE) ━━━━━━━━━━━━━━━━━ -->
+    <!-- Core Utilities, Data & Services -->
     <script src="src/js/utils.js" defer></script>
     <script src="src/js/data.js" defer></script>
     <script src="src/services/index.js" defer></script>
     <script src="src/services/maps-service.js" defer></script>
     <script src="src/services/payment-service.js" defer></script>
     <script src="src/js/i18n.js" defer></script>
+
+    <!-- State, API & Offline Storage -->
     <script src="src/js/state.js" defer></script>
     <script src="src/js/api-client.js" defer></script>
     <script src="src/js/offline-store.js" defer></script>
-    <!-- Address book + buyer type load before checkout/profile use them -->
     <script src="src/js/saved-sites.js" defer></script>
+
+    <!-- ERP & Operations Modules -->
     <script src="src/js/erp-core.js" defer></script>
     <script src="src/js/erp-inventory.js" defer></script>
     <script src="src/js/erp-documents.js" defer></script>
@@ -3021,34 +3015,45 @@
     <script src="src/js/erp-logistics.js" defer></script>
     <script src="src/js/erp-notify.js" defer></script>
     <script src="src/js/erp-invoice.js" defer></script>
+
+    <!-- UI, Overlays, Search & Navigation -->
     <script src="src/js/ui.js" defer></script>
     <script src="src/js/dialogs.js" defer></script>
     <script src="src/js/pincodeChecker.js" defer></script>
     <script src="src/js/voice-search.js" defer></script>
     <script src="src/js/search-engine.js" defer></script>
+
+    <!-- Catalog, Cart, Wishlist & Checkout -->
     <script src="src/js/products.js" defer></script>
     <script src="src/js/cart.js" defer></script>
     <script src="src/js/wishlist-drawer.js" defer></script>
+    <script src="src/js/checkout.js" defer></script>
+    <script src="src/js/dispatch-ops.js" defer></script>
+    <script src="src/js/whatsapp-order.js" defer></script>
+    <script src="src/js/invoice.js" defer></script>
+
+    <!-- Auth, Account & Profile -->
     <script src="src/js/auth-modal.js" defer></script>
     <script src="src/js/account-popup.js" defer></script>
     <script src="src/js/profile-modal.js" defer></script>
     <script src="src/js/google-auth.js" defer></script>
-    <script src="src/js/checkout.js" defer></script>
-    <script src="src/js/dispatch-ops.js" defer></script>
+
+    <!-- Calculators, Tracker & Support -->
     <script src="src/js/estimatorPreview.js" defer></script>
     <script src="src/js/calculator.js" defer></script>
     <script src="src/js/tracker.js" defer></script>
-    <script src="src/js/whatsapp-order.js" defer></script>
+    <script src="src/js/chatbot.js" defer></script>
+
+    <!-- Native, Platform & Entry -->
     <script src="src/js/push-notifications.js" defer></script>
     <script src="src/js/native-camera.js" defer></script>
-    <script src="src/js/chatbot.js" defer></script>
-    <script src="src/js/invoice.js" defer></script>
     <script src="src/js/platform.js" defer></script>
     <script src="src/js/main.js" defer></script>
     <script src="src/js/ios-ui.js" defer></script>
     <script src="src/js/responsive-nav.js" defer></script>
     <script src="src/js/scene3d/core.js" defer></script>
     <script src="src/js/scene3d/index.js" defer></script>
+
 </body>
 
 </html>

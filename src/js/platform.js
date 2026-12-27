@@ -22,6 +22,18 @@ const Platform = (function () {
         if (!AppPlugin) return;
 
         AppPlugin.addListener('backButton', ({ canGoBack }) => {
+            const chatBox = document.getElementById('chatbotBox');
+            if (chatBox && chatBox.classList.contains('open')) {
+                if (typeof toggleChatbot === 'function') toggleChatbot(false);
+                else chatBox.classList.remove('open');
+                return;
+            }
+            const dd = document.getElementById('userDropdown');
+            if (dd && dd.classList.contains('open')) {
+                if (typeof closeUserDropdown === 'function') closeUserDropdown();
+                else dd.classList.remove('open');
+                return;
+            }
             // Check topmost active overlay
             if (typeof activeOverlay === 'function') {
                 const openModal = activeOverlay();
@@ -63,8 +75,8 @@ const Platform = (function () {
             const isDark = theme === 'dark' || (!theme && document.documentElement.getAttribute('data-theme') === 'dark');
             await StatusBar.setStyle({ style: isDark ? 'DARK' : 'LIGHT' });
             await StatusBar.setBackgroundColor({ color: isDark ? '#130B05' : '#A83226' });
-        } catch (e) {
-            console.debug('StatusBar sync notice:', e);
+        } catch (_e) {
+            /* StatusBar plugin unavailable on web */
         }
     }
 
@@ -73,8 +85,8 @@ const Platform = (function () {
         if (!Splash) return;
         try {
             await Splash.hide({ fadeOutDuration: 300 });
-        } catch (e) {
-            console.debug('Splash screen notice:', e);
+        } catch (_e) {
+            /* SplashScreen plugin unavailable on web */
         }
     }
 
@@ -126,8 +138,8 @@ const Platform = (function () {
             try {
                 await BrowserPlugin.open({ url, presentationStyle: 'popover' });
                 return;
-            } catch (e) {
-                console.debug('Browser plugin notice:', e);
+            } catch (_e) {
+                /* Browser plugin unavailable; fall back to window.open */
             }
         }
         window.open(url, '_blank', 'noopener,noreferrer');
@@ -142,8 +154,8 @@ const Platform = (function () {
                 else if (type === 'warning') Haptics.notification({ type: 'WARNING' });
                 else Haptics.impact({ style: 'LIGHT' });
                 return;
-            } catch (e) {
-                console.debug('Haptics notice:', e);
+            } catch (_e) {
+                /* Haptics plugin unavailable on web */
             }
         }
 

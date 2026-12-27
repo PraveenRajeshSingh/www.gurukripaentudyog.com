@@ -32,7 +32,19 @@ function loadGoogleGsi(cb) {
 
 function initGoogleSignIn() {
     const clientId = APP_CONFIG.googleClientId;
-    if (!clientId) return; // feature intentionally dormant until configured
+    if (!clientId) {
+        // Hide Google Sign-In UI when OAuth Client ID is not configured.
+        ['googleCustomBtn', 'googleCustomBtnReg'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.style.display = 'none';
+            const wrap = btn && btn.closest('.auth-social-btns');
+            if (wrap) wrap.style.display = 'none';
+        });
+        document.querySelectorAll('#authModal .auth-divider').forEach(el => {
+            el.style.display = 'none';
+        });
+        return;
+    }
     loadGoogleGsi(() => {
         try {
             window.google.accounts.id.initialize({

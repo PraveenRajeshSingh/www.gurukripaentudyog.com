@@ -267,16 +267,26 @@
 
     // Android Back / browser popstate closes the topmost open overlay
     var _pushedState = false;
+    var _ignorePop = false;
     function hasOpenOverlay() {
-        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .drawer.open');
+        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .wishlist-drawer.open, .drawer.open, #userDropdown.open, #chatbotBox.open');
     }
     if (typeof MutationObserver !== 'undefined' && document.body) {
         var _obs = new MutationObserver(function () {
-            if (hasOpenOverlay() && !_pushedState && window.history && history.pushState) {
-                _pushedState = true;
-                try { history.pushState({ gbDialogOpen: true }, ''); } catch (_e) {}
-            } else if (!hasOpenOverlay()) {
-                _pushedState = false;
+            var openNow = hasOpenOverlay();
+            if (openNow && !_pushedState && window.history && history.pushState) {
+                if (!history.state || (!history.state.gbProfileOpen && !history.state.gbDrawerOpen && !history.state.gbDialogOpen)) {
+                    _pushedState = true;
+                    try { history.pushState({ gbDialogOpen: true }, ''); } catch (_e) {}
+                }
+            } else if (!openNow) {
+                if (_pushedState && window.history && history.state && history.state.gbDialogOpen && typeof history.back === 'function') {
+                    _pushedState = false;
+                    _ignorePop = true;
+                    try { history.back(); } catch (_e) { _ignorePop = false; }
+                } else {
+                    _pushedState = false;
+                }
             }
         });
         _obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
@@ -284,17 +294,40 @@
 
     if (typeof window.addEventListener === 'function') {
         window.addEventListener('popstate', function () {
+            if (_ignorePop) { _ignorePop = false; return; }
             if (!hasOpenOverlay()) { _pushedState = false; return; }
             _pushedState = false;
-            if (typeof OVERLAY_STACK !== 'undefined') {
-                for (var i = 0; i < OVERLAY_STACK.length; i++) {
-                    var pair = OVERLAY_STACK[i];
-                    var node = document.getElementById(pair[0]);
-                    if (node && node.classList.contains('open')) { pair[1](); return; }
+
+            var chatBox = document.getElementById('chatbotBox');
+            if (chatBox && chatBox.classList.contains('open')) {
+                if (typeof toggleChatbot === 'function') toggleChatbot(false);
+                else chatBox.classList.remove('open');
+                return;
+            }
+            var dd = document.getElementById('userDropdown');
+            if (dd && dd.classList.contains('open')) {
+                if (typeof closeUserDropdown === 'function') closeUserDropdown();
+                else dd.classList.remove('open');
+                return;
+            }
+            if (typeof activeOverlay === 'function') {
+                var pair = activeOverlay();
+                if (pair) {
+                    if (pair[0] === 'profileModal' && typeof closeProfile === 'function') {
+                        closeProfile({ fromHistory: true });
+                    } else if (pair[0] === 'mobileDrawer' && typeof toggleDrawer === 'function') {
+                        toggleDrawer({ fromHistory: true });
+                    } else {
+                        pair[1]();
+                    }
+                    return;
                 }
             }
-            var openEl = document.querySelector('.modal-overlay.open, .cart-drawer.open, .drawer.open');
-            if (openEl) openEl.classList.remove('open');
+            var openEl = document.querySelector('.modal-overlay.open, .cart-drawer.open, .wishlist-drawer.open, .drawer.open');
+            if (openEl) {
+                openEl.classList.remove('open');
+                openEl.setAttribute('aria-hidden', 'true');
+            }
         });
     }
 })();

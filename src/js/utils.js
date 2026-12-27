@@ -19,6 +19,9 @@ function formatNum(n) {
 }
 
 
-// Compatibility alias used by some UI snippets.
-function formatRupee(n){ return Number(n||0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
-if (typeof window !== 'undefined') window.formatRupee = window.formatRupee || formatRupee;
+// Compatibility alias used by some UI snippets (canonical formatRupee lives in products.js).
+if (typeof window !== 'undefined') {
+    window.formatRupee = window.formatRupee || function (n) {
+        return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    };
+}

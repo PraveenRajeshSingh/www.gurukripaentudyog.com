@@ -66,23 +66,15 @@
                     <!-- Rate Limit Lockout Warning -->
                     <div class="auth-lockout" id="authLockoutAlert" role="alert">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                        <span>Too many failed attempts. Try again in <strong id="lockoutTimer">30</strong>s.</span>
+                        <span><span data-i18n="auth.lockoutText">Too many failed attempts. Try again in</span> <strong id="lockoutTimer">30</strong><span data-i18n="auth.lockoutUnit">s.</span></span>
                     </div>
 
-                    <!-- Tabs.
-                         Plain buttons with aria-current rather than role="tab": the
-                         inactive panel is removed from the a11y tree by `hidden`, so
-                         every panel is reachable with Tab and no tabpanel/aria-selected
-                         contract has to be maintained by hand. Matches the profile hub. -->
-                    <div class="ux-section-card auth-access-card">
-                        <p class="ux-kicker">Account access</p>
-                        <p class="ux-section-sub" style="margin-bottom:12px">Sign in to manage orders, or create an account for faster checkout and site details.</p>
-                        <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
-                            <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" role="tab" aria-controls="loginPanel" aria-selected="true" aria-current="true" data-i18n="auth.signIn">Sign In</button>
-                            <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" role="tab" aria-controls="registerPanel" aria-selected="false" data-i18n="auth.signUp">Sign Up</button>
-                        </div>
-                        <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
+                    <!-- Sign in / Sign up tabs (no repeated "Account access" card) -->
+                    <div class="auth-tabs" role="tablist" aria-label="Sign in or create an account">
+                        <button type="button" class="auth-tab active" onclick="switchAuthTab('login',this)" id="tabLogin" role="tab" aria-controls="loginPanel" aria-selected="true" aria-current="true" data-i18n="auth.signIn">Sign In</button>
+                        <button type="button" class="auth-tab" onclick="switchAuthTab('register',this)" id="tabRegister" role="tab" aria-controls="registerPanel" aria-selected="false" data-i18n="auth.signUp">Sign Up</button>
                     </div>
+                    <p class="auth-device-note" data-i18n="auth.deviceNote">Passwords are verified by the yard server when connected. This browser never stores your password.</p>
 
                     <!-- Login Panel -->
                     <div id="loginPanel" class="auth-panel" role="tabpanel" aria-labelledby="tabLogin">
