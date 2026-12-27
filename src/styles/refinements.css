@@ -1993,9 +1993,9 @@ main [id].cta-banner {
    the identity header (and its close button) pinned, so no account content is
    ever unreachable. */
 @media (max-height: 700px) {
-    .profile-modal-box { overflow-y: auto !important }
-    .profile-modal-body { flex: none !important; min-height: 0 !important; overflow: visible !important }
-    .profile-header { position: sticky; top: 0; z-index: 5 }
+    .profile-modal-box { display: flex !important; flex-direction: column !important; max-height: 90dvh !important; overflow: hidden !important }
+    .profile-modal-body { flex: 1 1 0% !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain }
+    .profile__header { padding: 10px 16px !important }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
