@@ -55,7 +55,8 @@
         const dx = Number(opts && opts.dx) || 0;
         const dy = Number(opts && opts.dy) || 0;
         const width = Math.max(1, Number(opts && opts.width) || 360);
-        return dx > 0 && dx >= Math.min(96, width * 0.28) && dx >= Math.abs(dy) * 1.25;
+        // Left-side drawer: natural dismiss is a leftward swipe; accept either direction.
+        return Math.abs(dx) >= Math.min(72, width * 0.24) && Math.abs(dx) >= Math.abs(dy) * 1.25;
     }
 
     const api = {
@@ -179,18 +180,44 @@
         const drawer = document.getElementById('mobileDrawer');
         if (!drawer) return;
 
-        // Categories accordion (one open at a time)
+        // Categories accordion (smooth expand/collapse with rotating chevron)
         const catToggle = document.getElementById('drawerCatToggle');
         const catPanel = document.getElementById('drawerCatPanel');
-        if (catToggle && catPanel) {
+        if (catToggle && catPanel && !catToggle.__gbAccordionBound) {
+            catToggle.__gbAccordionBound = true;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const setCatExpanded = (expand) => {
+                catToggle.setAttribute('aria-expanded', String(expand));
+                catPanel.hidden = false;
+                if (reduceMotion) {
+                    catPanel.hidden = !expand;
+                    return;
+                }
+                if (expand) {
+                    catPanel.style.maxHeight = '0px';
+                    catPanel.style.opacity = '0';
+                    catPanel.getBoundingClientRect();
+                    catPanel.style.maxHeight = catPanel.scrollHeight + 'px';
+                    catPanel.style.opacity = '1';
+                } else {
+                    catPanel.style.maxHeight = catPanel.scrollHeight + 'px';
+                    catPanel.style.opacity = '1';
+                    catPanel.getBoundingClientRect();
+                    catPanel.style.maxHeight = '0px';
+                    catPanel.style.opacity = '0';
+                }
+            };
             catToggle.addEventListener('click', () => {
-                const expanded = catToggle.getAttribute('aria-expanded') === 'true';
-                catToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-                catPanel.hidden = expanded;
+                setCatExpanded(catToggle.getAttribute('aria-expanded') !== 'true');
+            });
+            catPanel.addEventListener('transitionend', (e) => {
+                if (e.target !== catPanel || e.propertyName !== 'max-height') return;
+                if (catToggle.getAttribute('aria-expanded') !== 'true') catPanel.hidden = true;
+                else catPanel.style.maxHeight = 'none';
             });
         }
 
-        // Swipe right to dismiss without stealing vertical scrolling from the drawer.
+        // Swipe left (or right) to dismiss without stealing vertical scroll.
         let swipe = null;
         let suppressClickUntil = 0;
         drawer.addEventListener('pointerdown', (e) => {
@@ -204,17 +231,18 @@
             const dy = e.clientY - swipe.y;
             if (!swipe.active) {
                 if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-                if (dx <= 0 || Math.abs(dx) <= Math.abs(dy)) {
+                if (Math.abs(dx) <= Math.abs(dy)) {
                     swipe = null;
                     return;
                 }
                 swipe.active = true;
                 drawer.classList.add('is-swiping');
                 try { drawer.setPointerCapture?.(e.pointerId); } catch (_) {}
+                try { e.preventDefault(); } catch (_) {}
             }
             const width = drawer.offsetWidth || 360;
-            drawer.style.transform = `translateX(${Math.max(0, Math.min(dx, width))}px)`;
-        }, { passive: true });
+            drawer.style.transform = `translateX(${Math.max(-width, Math.min(dx, 0))}px)`;
+        }, { passive: false });
 
         function finishDrawerSwipe(event, cancelled) {
             if (!swipe || swipe.id !== event.pointerId) return;
@@ -245,9 +273,14 @@
         const alertBadge = document.getElementById('alertBadgeNav');
         const menuDot = document.getElementById('navToggleDot');
         function syncMenuNotificationDot() {
-            if (!menuDot) return;
-            const unread = Boolean(alertBadge && !alertBadge.hidden && String(alertBadge.textContent || '').trim() !== '0');
-            menuDot.hidden = !unread;
+            const unreadRaw = alertBadge && !alertBadge.hidden ? String(alertBadge.textContent || '').trim() : '';
+            const unread = Boolean(unreadRaw && unreadRaw !== '0');
+            if (menuDot) menuDot.hidden = !unread;
+            const drawerAlert = document.getElementById('drawerAlertCount');
+            if (drawerAlert) {
+                drawerAlert.textContent = unreadRaw || '0';
+                drawerAlert.hidden = !unread;
+            }
         }
         syncMenuNotificationDot();
         if (alertBadge && menuDot && typeof MutationObserver === 'function') {

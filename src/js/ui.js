@@ -369,15 +369,18 @@ function toggleDrawer(options = {}) {
             if (typeof overlayUnlock === 'function') overlayUnlock();
             if (_drawerHistoryOpen) {
                 _drawerHistoryOpen = false;
-                if (!settings.fromHistory && window.history?.state?.gbDrawerOpen && typeof window.history.back === 'function') {
-                    _drawerIgnorePop = true;
-                    try { window.history.back(); } catch (_) { _drawerIgnorePop = false; runDrawerAfterClose(); }
-                } else {
-                    runDrawerAfterClose();
+                // Clear the back-button marker without navigating history: a real
+                // history.back() fires dialogs.js's popstate closer, which would
+                // immediately close the overlay opened by this drawer action.
+                if (window.history?.replaceState && window.history?.state?.gbDrawerOpen) {
+                    try {
+                        const next = Object.assign({}, window.history.state);
+                        delete next.gbDrawerOpen;
+                        window.history.replaceState(next, '', window.location.href);
+                    } catch (_) {}
                 }
-            } else {
-                runDrawerAfterClose();
             }
+            runDrawerAfterClose();
             if (trigger && typeof trigger.focus === 'function') {
                 setTimeout(() => { try { trigger.focus({ preventScroll: true }); } catch (_) {} }, 0);
             }
@@ -855,6 +858,12 @@ function setLang(lang, options = {}) {
     langHi?.classList.toggle('active', lang === 'hi');
     langEn?.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     langHi?.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
+    const drawerLangEn = document.getElementById('drawerLangEn');
+    const drawerLangHi = document.getElementById('drawerLangHi');
+    drawerLangEn?.classList.toggle('active', lang === 'en');
+    drawerLangHi?.classList.toggle('active', lang === 'hi');
+    drawerLangEn?.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    drawerLangHi?.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
 
     const drawerLang = document.getElementById('drawerLangLabel');
     if (drawerLang) drawerLang.textContent = lang === 'hi' ? t('lang.switchToHindi') : t('lang.switchToEnglish');
@@ -2014,3 +2023,12 @@ window.clearGlobalSearch = clearGlobalSearch;
 window.runGlobalSearch = renderGlobalSearchResults;
 window.openGlobalSearch = openSearchOverlay;
 window.closeGlobalSearch = closeSearchOverlay;
+
+
+function initMobileDrawerEnhancements() {
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  // close when clicking non-link area is handled by overlay; links already close via closeDrawerThen/closeDrawerAndNavigate
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMobileDrawerEnhancements);
+else initMobileDrawerEnhancements();
