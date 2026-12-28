@@ -1215,27 +1215,27 @@ function initContactSection() {
         return {
             open: hi ? 'अभी खुला है' : 'Open now',
             closed: hi ? 'अभी बंद है' : 'Closed now',
-            opensAt: hi ? 'सोम–शनि, सुबह 8:00 बजे खुलता है' : 'Opens Mon-Sat, 8:00 AM',
-            openNowNote: hi ? 'तुरंत जवाब के लिए अभी कॉल या WhatsApp करें।' : 'Call or WhatsApp now for a quick response.',
-            closedNote: hi ? 'अभी संदेश भेजें, कार्य समय पर जवाब देंगे।' : 'Send a message now and we will reply during business hours.',
+            opensAt: hi ? 'सोम-शनि, सुबह 8:00 बजे खुलेगा' : 'Opens Mon-Sat, 8:00 AM',
+            openNowNote: hi ? 'त्वरित जवाब के लिए कॉल या WhatsApp करें।' : 'Call or WhatsApp now for a quick response.',
+            closedNote: hi ? 'अभी संदेश भेजें, हम काम के समय जवाब देंगे।' : 'Send a message now and we will reply during business hours.',
             whatsapp: 'WhatsApp',
-            call: hi ? 'फ़ोन कॉल' : 'Phone call',
-            visit: hi ? 'भट्ठा देखें' : 'Kiln visit',
-            waNote: hi ? 'मात्रा, ईंट का प्रकार और डिलीवरी स्थान बताएं — जल्दी जवाब मिलेगा।' : 'Share quantity, brick type and delivery location for a fast quote.',
-            callNote: hi ? 'ज़रूरी ऑर्डर, उपलब्धता या डिस्पैच के लिए कॉल करें।' : 'Call for urgent orders, availability, or dispatch.',
-            visitNote: hi ? 'स्टॉक, दर और डिस्पैच की जानकारी के लिए भट्ठे पर आएं।' : 'Visit the kiln for stock confirmation, live rates, and dispatch planning.',
-            chat: hi ? 'WhatsApp पर चैट करें' : 'Chat on WhatsApp',
-            callBtn: hi ? 'अभी कॉल करें' : 'Call now',
-            directions: hi ? 'रास्ता देखें' : 'Get directions',
-            copyNumber: hi ? 'नंबर कॉपी करें' : 'Copy number',
-            copyAddress: hi ? 'पता कॉपी करें' : 'Copy address',
+            call: hi ? 'फ़ोन' : 'Phone',
+            visit: hi ? 'पता' : 'Address',
+            waNote: hi ? 'तेज़ कोट के लिए मात्रा, ईंट का प्रकार और डिलीवरी स्थान लिखें।' : 'Share quantity, brick type and delivery location for a fast quote.',
+            callNote: hi ? 'तुरंत ऑर्डर, उपलब्धता या डिस्पैच के लिए कॉल करें।' : 'Call for urgent orders, availability, or dispatch.',
+            visitNote: hi ? 'स्टॉक, लाइव रेट और डिस्पैच योजना के लिए भट्ठे पर आएं।' : 'Visit the kiln for stock confirmation, live rates, and dispatch planning.',
+            chat: hi ? 'WhatsApp चैट' : 'Chat',
+            callBtn: hi ? 'कॉल करें' : 'Call',
+            directions: hi ? 'दिशा देखें' : 'Directions',
+            copyNumber: hi ? 'नंबर कॉपी' : 'Copy',
+            copyAddress: hi ? 'पता कॉपी' : 'Copy',
             copied: hi ? 'कॉपी हो गया' : 'Copied',
-            copyFail: hi ? 'कॉपी नहीं हो सका' : 'Could not copy',
-            topicHint: hi ? 'सुझाव: संदेश पहले से भरने के लिए विषय चुनें।' : 'Tip: select a quick topic to prefill your message.',
+            copyFail: hi ? 'कॉपी नहीं हुआ' : 'Could not copy',
+            topicHint: hi ? 'सुझाव: संदेश भरने के लिए विषय चुनें।' : 'Tip: select a quick topic to prefill your message.',
             topics: {
                 quote: hi ? 'मुझे ईंट का रेट चाहिए। मात्रा: ____ | ईंट का प्रकार: ____ | डिलीवरी स्थान: ____' : 'I need a brick rate quote. Quantity: ____ | Brick type: ____ | Delivery location: ____',
-                bulk: hi ? 'मुझे थोक ऑर्डर का कोटेशन चाहिए। मात्रा: ____ | ईंट का प्रकार: ____ | साइट स्थान: ____' : 'I need a bulk order quote. Quantity: ____ | Brick type: ____ | Site location: ____',
-                delivery: hi ? 'मुझे डिलीवरी उपलब्धता/शुल्क जानना है। स्थान: ____ | मात्रा: ____' : 'I want to know delivery availability and charges. Delivery location: ____ | Quantity: ____',
+                bulk: hi ? 'मुझे बल्क ऑर्डर कोट चाहिए। मात्रा: ____ | ईंट का प्रकार: ____ | साइट स्थान: ____' : 'I need a bulk order quote. Quantity: ____ | Brick type: ____ | Site location: ____',
+                delivery: hi ? 'मुझे डिलीवरी उपलब्धता/चार्ज जानना है। डिलीवरी स्थान: ____ | मात्रा: ____' : 'I want to know delivery availability and charges. Delivery location: ____ | Quantity: ____',
                 product: hi ? 'मुझे उत्पाद जानकारी चाहिए। ईंट प्रकार/ग्रेड: ____ | उपयोग: ____' : 'I need product details. Brick type/grade: ____ | Usage: ____'
             }
         };
@@ -1398,7 +1398,7 @@ function initContactSection() {
         const place = card.dataset.mapPlace || 'Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur';
         if (mapTitle) mapTitle.textContent = title;
         if (mapAddr) mapAddr.textContent = addr;
-        if (mapCoords) mapCoords.textContent = Number(lat).toFixed(4) + '? N, ' + Number(lng).toFixed(4) + '? E';
+        if (mapCoords) mapCoords.textContent = Number(lat).toFixed(4) + '° N, ' + Number(lng).toFixed(4) + '° E';
         const embed = 'https://maps.google.com/maps?q=' + encodeURIComponent(lat + ',' + lng) + '&z=16&output=embed';
         const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(lat + ',' + lng);
         const open = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lat + ',' + lng);
