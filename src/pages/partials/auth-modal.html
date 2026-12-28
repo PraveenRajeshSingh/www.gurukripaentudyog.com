@@ -95,7 +95,7 @@
                                     <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
                                         placeholder="Enter password" data-i18n="auth.passwordPh" required autocomplete="current-password">
                                     <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                     <span class="auth-error-msg" id="loginPasswordErr" role="status" aria-live="polite"></span>
                                 </div>
                             </div>
@@ -177,7 +177,7 @@
                                             placeholder="Min 6 characters" data-i18n="auth.newPasswordPh" required autocomplete="new-password"
                                             oninput="checkPwStrength(this.value)">
                                         <button type="button" class="auth-pw-toggle"
-                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                         <span class="auth-error-msg" id="regPasswordErr" role="status" aria-live="polite"></span>
                                         <div class="pw-strength">
                                             <div class="pw-strength-bar">
@@ -195,7 +195,7 @@
                                         <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
                                             placeholder="Repeat password" data-i18n="auth.confirmPh" required autocomplete="new-password">
                                         <button type="button" class="auth-pw-toggle"
-                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                         <span class="auth-error-msg" id="regConfirmErr" role="status" aria-live="polite"></span>
                                     </div>
                                 </div>

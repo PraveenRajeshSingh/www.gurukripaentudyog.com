@@ -707,8 +707,8 @@
      <span>9 × 4.5 × 3 in</span>
    </div>
    <div class="gk-3d-controls" aria-label="Rotate 3D brick">
-     <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
-     <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
+     <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+     <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
    </div>
  </div>
  </div>
@@ -1165,22 +1165,21 @@
         </div>
     </section>
 
-    <!-- ━━━━━━━━━━━━━━━━━ FAQ ━━━━━━━━━━━━━━━━━ -->
+        <!-- FAQ -->
     <section class="sec" id="faq">
         <div class="container">
             <header class="sec-head">
                 <div>
                     <span class="sec-tag" data-i18n="faq.tag">FAQ</span>
                     <h2 class="sec-title" data-i18n="faq.title">Frequently Asked Questions</h2>
-                    <p class="sec-sub" data-i18n="faq.desc">Everything you need to know about Gurukripa Bricks</p>
+                    <p class="sec-sub" data-i18n="faq.desc">Common questions about rates, delivery, and ordering.</p>
                 </div>
             </header>
-            <!-- FAQ accordion -->
             <div class="faq-list">
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
-                        <span>ईंट का रेट क्या है? / What is the brick rate?</span>
-                        <div class="faq-icon">+</div>
+                        <span data-i18n="faq.q1">What is the brick rate?</span>
+                        <div class="faq-icon" aria-hidden="true">+</div>
                     </button>
                     <div class="faq-a">
                         <div class="faq-a-inner" data-i18n="faq.a1">Current listed prices are shown in the Products section. For bulk quantity and final rate, call or WhatsApp us.</div>
@@ -1188,8 +1187,8 @@
                 </div>
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
-                        <span>डिलीवरी कैसे होती है? / How does delivery work?</span>
-                        <div class="faq-icon">+</div>
+                        <span data-i18n="faq.q2">How does delivery work?</span>
+                        <div class="faq-icon" aria-hidden="true">+</div>
                     </button>
                     <div class="faq-a">
                         <div class="faq-a-inner" data-i18n="faq.a2">Delivery is coordinated after order confirmation. Share your location on call or WhatsApp to confirm availability and timing.</div>
@@ -1197,8 +1196,8 @@
                 </div>
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
-                        <span>न्यूनतम ऑर्डर कितना है? / What is the minimum order?</span>
-                        <div class="faq-icon">+</div>
+                        <span data-i18n="faq.q3">What is the minimum order?</span>
+                        <div class="faq-icon" aria-hidden="true">+</div>
                     </button>
                     <div class="faq-a">
                         <div class="faq-a-inner" data-i18n="faq.a3">Please contact us on call or WhatsApp with your required quantity. We will confirm what is possible for your order.</div>
@@ -1206,8 +1205,8 @@
                 </div>
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
-                        <span>भुगतान कैसे होता है? / How is payment handled?</span>
-                        <div class="faq-icon">+</div>
+                        <span data-i18n="faq.q4">How is payment handled?</span>
+                        <div class="faq-icon" aria-hidden="true">+</div>
                     </button>
                     <div class="faq-a">
                         <div class="faq-a-inner" data-i18n="faq.a4">Payment terms are confirmed on call or WhatsApp before dispatch. No online payment is collected on this website.</div>
@@ -1215,8 +1214,8 @@
                 </div>
                 <div class="faq-item">
                     <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
-                        <span>गुणवत्ता या ऑर्डर समस्या में क्या करें? / What if I have a quality or order issue?</span>
-                        <div class="faq-icon">+</div>
+                        <span data-i18n="faq.q5">What if I have a quality or order issue?</span>
+                        <div class="faq-icon" aria-hidden="true">+</div>
                     </button>
                     <div class="faq-a">
                         <div class="faq-a-inner" data-i18n="faq.a5">For product quality questions, grade details, or any issue with an order, contact the yard directly on call or WhatsApp.</div>
@@ -1725,7 +1724,7 @@
                                     <input type="password" id="loginPassword" name="password" class="auth-input auth-input-pw"
                                         placeholder="Enter password" data-i18n="auth.passwordPh" required autocomplete="current-password">
                                     <button type="button" class="auth-pw-toggle"
-                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                        onclick="togglePw('loginPassword','loginPwEye')" id="loginPwEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                     <span class="auth-error-msg" id="loginPasswordErr" role="status" aria-live="polite"></span>
                                 </div>
                             </div>
@@ -1807,7 +1806,7 @@
                                             placeholder="Min 6 characters" data-i18n="auth.newPasswordPh" required autocomplete="new-password"
                                             oninput="checkPwStrength(this.value)">
                                         <button type="button" class="auth-pw-toggle"
-                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                            onclick="togglePw('regPassword','regPwEye')" id="regPwEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                         <span class="auth-error-msg" id="regPasswordErr" role="status" aria-live="polite"></span>
                                         <div class="pw-strength">
                                             <div class="pw-strength-bar">
@@ -1825,7 +1824,7 @@
                                         <input type="password" id="regConfirm" name="confirmPassword" class="auth-input auth-input-pw"
                                             placeholder="Repeat password" data-i18n="auth.confirmPh" required autocomplete="new-password">
                                         <button type="button" class="auth-pw-toggle"
-                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                            onclick="togglePw('regConfirm','regConfirmEye')" id="regConfirmEye" aria-label="Show password"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
                                         <span class="auth-error-msg" id="regConfirmErr" role="status" aria-live="polite"></span>
                                     </div>
                                 </div>
@@ -2779,32 +2778,32 @@
 <!-- Phase 3: mobile-floating-quick-action-bar removed - every control it held
      (Call, WhatsApp, Live Track, Estimator) already lives in the help FAB,
      the bottom nav and the drawer, so it only duplicated floating actions. -->
-    <!-- ━━━━━━━━━━━━━━━━━ KILN ASSISTANT (bilingual helper) ━━━━━━━━━━━━━━━━━ -->
+    <!-- KILN ASSISTANT (bilingual helper) -->
     <div class="chatbot-wrap" id="chatbotWrap" role="dialog" aria-label="Kiln Assistant" data-i18n-aria-label="chat.title" aria-hidden="true">
         <div class="chatbot-box" id="chatbotBox">
             <div class="chatbot-head">
                 <div class="chatbot-avatar" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V5l7-3z"/><path d="M9 12l2 2 4-5"/></svg></div>
                 <div class="chatbot-info">
                     <h4 data-i18n="chat.title">Kiln Assistant</h4>
-                    <p data-i18n="chat.sub">Automated helper · Hindi &amp; English</p>
+                    <p data-i18n="chat.sub">Automated helper - Hindi &amp; English</p>
                 </div>
                 <button type="button" class="chatbot-head-min" onclick="clearChat()" aria-label="Clear chat" title="Clear chat" data-i18n-aria-label="chat.clear" data-i18n-title="chat.clear">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
                 </button>
                 <button type="button" class="chatbot-head-min" data-chat-minimize="minimize" onclick="toggleChatMinimize()" aria-label="Minimize chat" title="Minimize" data-i18n-aria-label="chat.minimize" data-i18n-title="chat.minimize">
-                    <span data-min-icon aria-hidden="true">−</span>
+                    <span data-min-icon aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
                 </button>
-                <button type="button" class="chatbot-head-close" onclick="toggleChatbot(false)" aria-label="Close" title="Close">✕</button>
+                <button type="button" class="chatbot-head-close" onclick="toggleChatbot(false)" aria-label="Close chat" title="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
             </div>
             <div class="chatbot-messages" id="chatMessages" role="log" aria-live="polite">
-                <div class="chat-msg bot" data-i18n="chat.greeting">Namaste! 🙏 I am the Gurukripa Kiln helper. I can share brick rates, delivery and tracking info, and help you estimate material. Tap a topic below, or type your question in Hindi or English.</div>
+                <div class="chat-msg bot" data-i18n="chat.greeting">Namaste! I am the Gurukripa Kiln helper. I can share brick rates, delivery and tracking info, and help you estimate material. Tap a topic below, or type your question in Hindi or English.</div>
             </div>
             <!-- Quick Action Chips -->
             <div class="chatbot-chips">
-                <button type="button" class="chat-chip" onclick="sendChatChip('Brick prices')" data-i18n="chat.chipPrices">🧱 Brick Prices</button>
-                <button type="button" class="chat-chip" onclick="sendChatChip('Delivery &amp; trolley tracking')" data-i18n="chat.chipDelivery">🚚 Delivery</button>
-                <button type="button" class="chat-chip" onclick="sendChatChip('Calculate wall bricks')" data-i18n="chat.chipEstimate">📐 Estimate</button>
-                <button type="button" class="chat-chip chat-chip--wa" onclick="openWhatsAppBhattaManager()" data-i18n="chat.chipManager">💬 Talk to Manager</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Brick prices')" data-i18n="chat.chipPrices">Brick Prices</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Delivery &amp; trolley tracking')" data-i18n="chat.chipDelivery">Delivery</button>
+                <button type="button" class="chat-chip" onclick="sendChatChip('Calculate wall bricks')" data-i18n="chat.chipEstimate">Estimate</button>
+                <button type="button" class="chat-chip chat-chip--wa" onclick="openWhatsAppBhattaManager()" data-i18n="chat.chipManager">Talk to Manager</button>
             </div>
             <div class="chatbot-input-row">
                 <label class="sr-only" for="chatInput" data-i18n="chat.inputLabel">Message the Kiln Assistant</label>
@@ -2814,7 +2813,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
             </div>
-            <p class="chatbot-disclaimer" data-i18n="chat.disclaimer">Automated answers from our published information — not a live chat agent. A Bhatta Manager replies on WhatsApp.</p>
+            <p class="chatbot-disclaimer" data-i18n="chat.disclaimer">Automated answers from our published information - not a live chat agent. A yard manager replies on WhatsApp.</p>
         </div>
     </div>
 
