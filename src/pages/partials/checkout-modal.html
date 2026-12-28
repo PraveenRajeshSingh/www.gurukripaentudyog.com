@@ -120,17 +120,40 @@
                         <p class="ux-kicker">Step 2</p>
                         <h3 class="ux-section-title">Payment preference</h3>
                         <p class="ux-section-sub">Choose how you want to coordinate payment. Online payment is not auto-charged by this website unless a real gateway is configured.</p>
-                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Select Payment Method:</div>
+                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Payment preference</div>
                     <div class="payment-methods-grid">
                         <div class="pay-method selected" data-method="cod" onclick="selectPayMethod(this)">
-                            <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-                            <span data-i18n="checkout.cod">Cash on Delivery</span>
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M7 10h.01M17 14h.01"/><circle cx="12" cy="12" r="2.3"/></svg>
+                            </span>
+                            <span class="pay-method-name" data-i18n="checkout.cod">Cash on Delivery</span>
+                            <span class="pay-method-sub">Pay at site</span>
                         </div>
                         <div class="pay-method" data-method="upi" onclick="selectPayMethod(this)">
-                            <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            <span data-i18n="checkout.upiManual">UPI (manual)</span>
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h11a3 3 0 013 3v7H7a3 3 0 01-3-3V7z"/><path d="M15 7l2-3 3 6"/><path d="M8 12h5"/></svg>
+                            </span>
+                            <span class="pay-method-name" data-i18n="checkout.upiManual">UPI (manual)</span>
+                            <span class="pay-method-sub">Confirm with yard</span>
+                        </div>
+                        <div class="pay-method" data-method="card" onclick="selectPayMethod(this)">
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/><path d="M7 15h4"/></svg>
+                            </span>
+                            <span class="pay-method-name">Card</span>
+                            <span class="pay-method-sub">Not available online</span>
                         </div>
                     </div>
+                    <div class="payment-app-strip" aria-label="Common payment options">
+                      <span class="payment-app-strip__label">Common options:</span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--cash" aria-hidden="true">₹</span><span>Cash</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--upi" aria-hidden="true">UPI</span><span>UPI</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--gpay" aria-hidden="true">G</span><span>GPay</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--phonepe" aria-hidden="true">Pe</span><span>PhonePe</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--paytm" aria-hidden="true">P</span><span>Paytm</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--card" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/></svg></span><span>Card</span></span>
+                    </div>
+                    <p class="payment-safe-note" role="note">No online payment is charged automatically on this website. Payment is confirmed on call/WhatsApp or at delivery, as agreed with the yard.</p>
 
                     <!-- Panel 1: UPI Sub-Panel -->
                     <div class="payment-panel" id="panelUpi">
@@ -149,7 +172,20 @@
                         </div>
                     </div>
 
-                    <!-- Panel 3: COD Sub-Panel (default — works without an online payment on this site) -->
+                    <!-- Panel Card (not connected) -->
+                    <div class="payment-panel" id="panelCard">
+                        <div class="cod-box" style="background:var(--bg-subtle);">
+                            <div class="cod-icon-row">
+                                <div class="cod-icon"><svg width="26" height="26" fill="none" stroke="var(--brand)" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/><path d="M7 15h4"/></svg></div>
+                                <div>
+                                    <div class="cod-title">Card payment not available online</div>
+                                    <div class="cod-sub">This website does not process card payments automatically. Please confirm payment method on call/WhatsApp or choose Cash on Delivery.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: COD Sub-Panel (default) -->
                     <div class="payment-panel visible" id="panelCod">
                         <div class="cod-box">
                             <div class="cod-icon-row">

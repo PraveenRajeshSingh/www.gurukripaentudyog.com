@@ -270,9 +270,11 @@ function selectPayMethod(el) {
 
     const pUpi = document.getElementById('panelUpi');
     const pCod = document.getElementById('panelCod');
+    const pCard = document.getElementById('panelCard');
 
     if (pUpi) pUpi.classList.toggle('visible', selectedPayMethod === 'upi');
     if (pCod) pCod.classList.toggle('visible', selectedPayMethod === 'cod');
+    if (pCard) pCard.classList.toggle('visible', selectedPayMethod === 'card');
 }
 
 function copyUpiId() {
@@ -294,8 +296,8 @@ function placeOrder() {
         showToast(t('checkout.onlinePayUnavailable') || 'Online card/UPI checkout is not connected yet. Use Cash on Delivery or confirm on WhatsApp.', 'warning');
         const title = document.querySelector('#paymentProcessingState .processing-title');
         const sub = document.querySelector('#paymentProcessingState .processing-sub');
-        if (title) title.textContent = (typeof t==='function'?t('checkout.onlineUnavailableTitle'):'Online payment unavailable');
-        if (sub) sub.textContent = (typeof t==='function'?t('checkout.onlineUnavailableBody'):'No online online payment is configured on this site. Confirm your order on WhatsApp or by phone.');
+        if (title) title.textContent = (typeof t==='function'&&t('checkout.onlineUnavailableTitle')!=='checkout.onlineUnavailableTitle'?t('checkout.onlineUnavailableTitle'):'Online payment unavailable');
+        if (sub) sub.textContent = (typeof t==='function'&&t('checkout.onlineUnavailableBody')!=='checkout.onlineUnavailableBody'?t('checkout.onlineUnavailableBody'):'No online payment gateway is configured on this site. Confirm your order on WhatsApp or by phone.');
         if (procState) procState.style.display = 'block';
         if (btnsRow) btnsRow.style.display = 'flex';
         setCheckoutBusy(false);
@@ -306,8 +308,8 @@ function placeOrder() {
     if (procState) {
         const title = procState.querySelector('.processing-title');
         const sub = procState.querySelector('.processing-sub');
-        if (title) title.textContent = (typeof t==='function'?t('checkout.codRecordingTitle'):'Saving your order details');
-        if (sub) sub.textContent = (typeof t==='function'?t('checkout.codRecordingBody'):'Saving your order details on this device. The yard confirms availability and delivery by phone or WhatsApp. No online payment is charged.');
+        if (title) title.textContent = (typeof t==='function'&&t('checkout.codRecordingTitle')!=='checkout.codRecordingTitle'?t('checkout.codRecordingTitle'):'Saving your order details');
+        if (sub) sub.textContent = (typeof t==='function'&&t('checkout.codRecordingBody')!=='checkout.codRecordingBody'?t('checkout.codRecordingBody'):'Saving your order details on this device. The yard confirms availability and delivery by phone or WhatsApp. No online payment is charged.');
         procState.style.display = 'block';
     }
     setCheckoutBusy(true);

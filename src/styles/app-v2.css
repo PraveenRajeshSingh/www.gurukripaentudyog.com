@@ -9580,3 +9580,64 @@ body .final-cta__meta { display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:
   body .process-step { padding:16px; }
   body .final-cta__actions .btn { width:100%; }
 }
+
+
+/* Contact responsive/mobile fixes */
+.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;}
+.contact-left,.contact-form-wrap,.contact-panel-card,.contact-map-card,.contact-action-panel{min-width:0;}
+.contact-channel__value,.contact-action-panel__value,.contact-map-info__addr,.contact-map-info__coords,.contact-item-value{overflow-wrap:anywhere;word-break:break-word;}
+.contact-map-frame{display:block;width:100%;max-width:100%;border:0;}
+.contact-map-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.contact-map-actions .btn{min-height:44px;}
+@media (max-width: 900px){
+  .contact-grid,.contact-grid--dynamic{grid-template-columns:1fr !important;}
+  .contact-left,.contact-form-wrap{width:100%;max-width:100%;}
+}
+@media (max-width: 640px){
+  .contact-sec .container{padding-left:16px;padding-right:16px;}
+  .contact-panel-card,.contact-map-card--dynamic,.contact-form-wrap--dynamic,.contact-form-wrap{padding:16px !important;border-radius:18px;}
+  .contact-channel{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px;}
+  .contact-channel__icon{width:40px;height:40px;border-radius:12px;}
+  .contact-channel__value{font-size:.9rem;line-height:1.45;}
+  .contact-channel__meta{font-size:.74rem;}
+  .contact-action-panel{padding:14px;border-radius:16px;}
+  .contact-action-panel__actions{flex-direction:column;}
+  .contact-action-panel__actions .btn,.contact-action-btn{width:100%;}
+  .contact-map-card__head{flex-direction:column;align-items:flex-start;}
+  .contact-map-meta{flex-direction:column;align-items:flex-start;gap:6px;}
+  .contact-map-actions{flex-direction:column;}
+  .contact-map-actions .btn{width:100%;}
+  .contact-form-wrap .form-row{grid-template-columns:1fr !important;gap:0;}
+  .contact-form-wrap .btn-full,.contact-form-wrap button[type="submit"]{width:100%;}
+  .contact-topic-chip{flex:1 1 calc(50% - 8px);min-width:0;}
+}
+
+/* Section borders lighter */
+.sec{border-top:1px solid rgba(120,90,70,.10);}
+.contact-item,.contact-form-wrap,.contact-map-card,.contact-panel-card,.contact-action-panel,.contact-location-card,.product-card,.why-card,.review-card{border-color:rgba(120,90,70,.12) !important;}
+
+/* Payment method UI */
+.payment-methods-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.pay-method{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:14px;border:1px solid rgba(120,90,70,.16);border-radius:16px;background:#fff;text-align:left;}
+.pay-method.selected{border-color:#b4532a;background:#fff8f5;box-shadow:0 8px 20px rgba(180,83,42,.08);}
+.pay-method-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#f8f4f1;color:#8a3a20;margin-bottom:4px;}
+.pay-method-name{font-size:.9rem;font-weight:700;color:#2b211d;line-height:1.25;}
+.pay-method-sub{font-size:.72rem;color:#6f625d;line-height:1.35;}
+.payment-app-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px;}
+.payment-app-strip__label{font-size:.74rem;color:#6f625d;font-weight:700;margin-right:4px;}
+.payment-app-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid rgba(120,90,70,.14);font-size:.74rem;font-weight:700;color:#3a302c;}
+.payment-app-badge__icon{width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;font-size:.58rem;font-weight:800;color:#fff;flex:0 0 auto;}
+.payment-app-badge__icon--cash{background:#16a34a;}
+.payment-app-badge__icon--upi{background:#334155;font-size:.5rem;}
+.payment-app-badge__icon--gpay{background:#2563eb;}
+.payment-app-badge__icon--phonepe{background:#7c3aed;}
+.payment-app-badge__icon--paytm{background:#06b6d4;color:#063b46;}
+.payment-app-badge__icon--card{background:#475569;}
+.payment-safe-note{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#fbf7f4;border:1px solid rgba(120,90,70,.10);font-size:.76rem;line-height:1.6;color:#5f554f;}
+@media (max-width: 640px){
+  .payment-methods-grid{grid-template-columns:1fr;}
+  .pay-method{min-height:0;flex-direction:row;align-items:center;gap:12px;}
+  .pay-method-icon{margin-bottom:0;flex:0 0 auto;}
+  .pay-method-name{display:block;}
+  .pay-method-sub{display:block;}
+}

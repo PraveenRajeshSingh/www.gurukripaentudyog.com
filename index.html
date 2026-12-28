@@ -683,6 +683,21 @@
 
  <!-- Right: 3D Brick Stage + Kiln Photo Fallback -->
  <div class="hero-story__media">
+                    <div class="hero-3d-wrap" id="hero3dWrap" aria-hidden="true" style="pointer-events:none">
+                      <div class="hero-3d-shadow"></div>
+                      <div class="hero-3d-scene" id="hero3dScene">
+                        <div class="hero-3d-cube">
+                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+                        </div>
+                        <div class="hero-3d-cube small">
+                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+                        </div>
+                        <div class="hero-3d-cube top">
+                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+                        </div>
+                      </div>
+                      <p class="hero-3d-caption">9 × 4.5 × 3 in <span style="opacity:.75">(listed size)</span></p>
+                    </div>
  <div class="gk-3d-stage gk-3d-stage--hero" id="hero3dStage" data-3d-scene="hero-brick">
    <img class="gk-3d-fallback hero-story__image"
      src="src/assets/images/gurukripaEnt.jpg"
@@ -2038,16 +2053,9 @@
     <!-- ━━━━━━━━━━━━━━━━━ CHECKOUT SLIDE-OVER (MOBILE-FIRST) ━━━━━━━━━━━━━━━━━ -->
     <div class="modal-overlay checkout-modal co-sheet" id="checkoutModal" onclick="handleCheckoutOverlayClick(event)">
         <div class="modal-box modal-box--lg" id="checkoutBox" role="dialog" aria-modal="true" aria-labelledby="coSheetTitle">
-            <!-- Sticky sheet header -->
+            <!-- Compact sticky header -->
             <div class="co-sheet__head">
-                <div>
-                    <span class="co-sheet__kick">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                        <span data-i18n="checkout.kick">Direct Kiln Dispatch · Jalalpur Yard</span>
-                    </span>
-                    <div class="co-sheet__title" id="coSheetTitle" data-i18n="checkout.title">Checkout &amp; Order Summary</div>
-                    <div class="co-sheet__sub" data-i18n="checkout.sub">The yard confirms the loading slot after the order reaches it.</div>
-                </div>
+                <div class="co-sheet__title" id="coSheetTitle" data-i18n="checkout.title">Checkout</div>
                 <button type="button" class="modal-close-btn" onclick="closeCheckout()" aria-label="Close">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -2090,7 +2098,7 @@
                             </div>
                             <div class="auth-field">
                                 <label class="co-form-label" for="coPhone"><span data-i18n="checkout.phone">Phone Number</span> <span class="co-required">*</span></label>
-                                <input type="tel" id="coPhone" class="co-input" placeholder="10-digit mobile number" data-i18n="checkout.phonePh" required pattern="[0-9]{10}">
+                                <input type="tel" id="coPhone" class="co-input" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" data-i18n="checkout.phonePh" required pattern="[0-9]{10}">
                             </div>
                         </div>
                         <div class="auth-field" style="margin-top:10px">
@@ -2107,9 +2115,19 @@
                                 <input type="text" id="coPincode" class="co-input" inputmode="numeric" maxlength="6" placeholder="e.g. Jalalpur 222001" data-i18n="checkout.pincodePh" oninput="handleCheckoutAddressCheck()">
                             </div>
                         </div>
-                        <div id="serviceabilityBadge" style="display:none;font-size:0.75rem;padding:8px 10px;border-radius:8px;margin-top:10px" aria-live="polite"></div>
-                        <div id="checkoutStep1Error" class="auth-error-msg" role="status" aria-live="polite" style="margin-top:10px"></div>
+                        <div class="auth-row" style="margin-top:10px">
+                            <div class="auth-field">
+                                <label class="co-form-label" for="coDeliveryDate" data-i18n="checkout.deliveryDate">Preferred delivery date</label>
+                                <input type="date" id="coDeliveryDate" class="co-input">
+                            </div>
+                            <div class="auth-field">
+                                <label class="co-form-label" for="coNote" data-i18n="checkout.note">Note for yard (optional)</label>
+                                <input type="text" id="coNote" class="co-input" maxlength="160" placeholder="Landmark, timing, unloading">
+                            </div>
                         </div>
+                        <div id="serviceabilityBadge" style="display:none;font-size:0.75rem;padding:8px 10px;border-radius:8px;margin-top:10px" aria-live="polite"></div>
+                        <div id="checkoutMinOrderNote" class="co-min-order-note" hidden aria-live="polite"></div>
+                        <div id="checkoutStep1Error" class="auth-error-msg" role="status" aria-live="polite" style="margin-top:10px"></div>
                         <!-- Optional site photo for dispatch planning (native camera / web capture) -->
                         <div class="co-site-photo" style="margin-top:12px">
                             <button type="button" class="co-photo-btn" onclick="SiteInspection.captureForCheckout()">
@@ -2154,17 +2172,40 @@
                         <p class="ux-kicker">Step 2</p>
                         <h3 class="ux-section-title">Payment preference</h3>
                         <p class="ux-section-sub">Choose how you want to coordinate payment. Online payment is not auto-charged by this website unless a real gateway is configured.</p>
-                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Select Payment Method:</div>
+                    <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:8px" data-i18n="checkout.payTitle">Payment preference</div>
                     <div class="payment-methods-grid">
                         <div class="pay-method selected" data-method="cod" onclick="selectPayMethod(this)">
-                            <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-                            <span data-i18n="checkout.cod">Cash on Delivery</span>
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M7 10h.01M17 14h.01"/><circle cx="12" cy="12" r="2.3"/></svg>
+                            </span>
+                            <span class="pay-method-name" data-i18n="checkout.cod">Cash on Delivery</span>
+                            <span class="pay-method-sub">Pay at site</span>
                         </div>
                         <div class="pay-method" data-method="upi" onclick="selectPayMethod(this)">
-                            <span class="pay-method-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            <span data-i18n="checkout.upiManual">UPI (manual)</span>
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h11a3 3 0 013 3v7H7a3 3 0 01-3-3V7z"/><path d="M15 7l2-3 3 6"/><path d="M8 12h5"/></svg>
+                            </span>
+                            <span class="pay-method-name" data-i18n="checkout.upiManual">UPI (manual)</span>
+                            <span class="pay-method-sub">Confirm with yard</span>
+                        </div>
+                        <div class="pay-method" data-method="card" onclick="selectPayMethod(this)">
+                            <span class="pay-method-icon" aria-hidden="true">
+                              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/><path d="M7 15h4"/></svg>
+                            </span>
+                            <span class="pay-method-name">Card</span>
+                            <span class="pay-method-sub">Not available online</span>
                         </div>
                     </div>
+                    <div class="payment-app-strip" aria-label="Common payment options">
+                      <span class="payment-app-strip__label">Common options:</span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--cash" aria-hidden="true">₹</span><span>Cash</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--upi" aria-hidden="true">UPI</span><span>UPI</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--gpay" aria-hidden="true">G</span><span>GPay</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--phonepe" aria-hidden="true">Pe</span><span>PhonePe</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--paytm" aria-hidden="true">P</span><span>Paytm</span></span>
+                      <span class="payment-app-badge"><span class="payment-app-badge__icon payment-app-badge__icon--card" aria-hidden="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/></svg></span><span>Card</span></span>
+                    </div>
+                    <p class="payment-safe-note" role="note">No online payment is charged automatically on this website. Payment is confirmed on call/WhatsApp or at delivery, as agreed with the yard.</p>
 
                     <!-- Panel 1: UPI Sub-Panel -->
                     <div class="payment-panel" id="panelUpi">
@@ -2183,7 +2224,20 @@
                         </div>
                     </div>
 
-                    <!-- Panel 3: COD Sub-Panel (default — works without an online payment on this site) -->
+                    <!-- Panel Card (not connected) -->
+                    <div class="payment-panel" id="panelCard">
+                        <div class="cod-box" style="background:var(--bg-subtle);">
+                            <div class="cod-icon-row">
+                                <div class="cod-icon"><svg width="26" height="26" fill="none" stroke="var(--brand)" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 9.5h19"/><path d="M7 15h4"/></svg></div>
+                                <div>
+                                    <div class="cod-title">Card payment not available online</div>
+                                    <div class="cod-sub">This website does not process card payments automatically. Please confirm payment method on call/WhatsApp or choose Cash on Delivery.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: COD Sub-Panel (default) -->
                     <div class="payment-panel visible" id="panelCod">
                         <div class="cod-box">
                             <div class="cod-icon-row">
@@ -2238,22 +2292,17 @@
 
             </div>
 
-            <!-- Sticky action bar: the only place a buyer can order from -->
+            <!-- Fixed footer: Estimated total + single primary action per step -->
             <div class="co-sheet__foot" id="coFoot">
                 <div class="co-foot__total">
-                    <span class="co-foot__label">Total Payable</span>
+                    <span class="co-foot__label" data-i18n="checkout.estimatedTotal">Estimated total</span>
                     <span class="co-foot__val" id="coPayableTotal">₹0</span>
                 </div>
                 <div id="coFootActions">
-                    <button type="button" class="co-wa-cta" id="coFootWa" onclick="confirmOrderOnWhatsApp()">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.10.55 4.05 1.6 5.78L2 22l4.42-1.66a9.9 9.9 0 0 0 5.62 1.72h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.42 1.31-1.96 1.36-.54.05-1.04.24-3.5-.72-2.95-1.16-4.82-4.2-4.97-4.39-.15-.19-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.58-.37.78-.37.2 0 .4 0 .57.006.18.006.43-.07.67.51.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.26.1 1.66.78 1.94.92.29.15.48.22.55.34.07.12.07.68-.17 1.36z"/></svg>
-                        <span>Instant WhatsApp Order</span>
-                    </button>
-                    <button type="button" class="co-primary-cta" id="coFootPrimary" onclick="coFootPrimaryAction()">Place Order on WhatsApp</button>
+                    <button type="button" class="co-primary-cta" id="coFootPrimary" onclick="coFootPrimaryAction()" data-i18n="checkout.reviewOrder">Review order</button>
                 </div>
                 <div class="co-foot__hint" id="coFootHint">
-                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>WhatsApp sends the full order to the yard; UPI / COD goes through the payment screen.</span>
+                    <span data-i18n="checkout.pressSendHint">Press Send in WhatsApp to complete your order.</span>
                 </div>
             </div>
         </div>
