@@ -541,13 +541,39 @@ function init3DEnhancements() {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const scene = document.getElementById('hero3dScene');
+  const wrap = document.getElementById('hero3dWrap');
+  const leftBtn = document.getElementById('hero3dRotateLeft');
+  const rightBtn = document.getElementById('hero3dRotateRight');
   if (scene) {
-    if (reduce) { scene.style.animation = 'none'; }
-    else if ('IntersectionObserver' in window) {
+    let angle = -28;
+    let auto = !reduce;
+    const apply = () => { scene.style.transform = `rotateX(-18deg) rotateY(${angle}deg)`; };
+    const setAuto = (on) => {
+      auto = !!on && !reduce;
+      scene.classList.toggle('is-auto', auto);
+      scene.style.animationPlayState = auto ? 'running' : 'paused';
+      if (!auto) apply();
+    };
+    setAuto(!reduce);
+    if (!reduce && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { scene.style.animationPlayState = e.isIntersecting ? 'running' : 'paused'; });
+        entries.forEach(e => { scene.style.animationPlayState = (auto && e.isIntersecting) ? 'running' : 'paused'; });
       }, { threshold: 0.05 });
       io.observe(scene);
+    }
+    const rotate = (dir) => { angle += dir * 28; setAuto(false); };
+    leftBtn?.addEventListener('click', (e) => { e.preventDefault(); rotate(-1); });
+    rightBtn?.addEventListener('click', (e) => { e.preventDefault(); rotate(1); });
+    if (!reduce && finePointer && wrap) {
+      wrap.style.pointerEvents = 'auto';
+      wrap.addEventListener('mousemove', (e) => {
+        if (auto) return;
+        const r = wrap.getBoundingClientRect();
+        const x = (e.clientX - r.left) / Math.max(r.width, 1);
+        const y = (e.clientY - r.top) / Math.max(r.height, 1);
+        scene.style.transform = `rotateX(${(-14 - (y - 0.5) * 10).toFixed(2)}deg) rotateY(${(angle + (x - 0.5) * 18).toFixed(2)}deg)`;
+      });
+      wrap.addEventListener('mouseleave', () => { if (!auto) apply(); });
     }
   }
   if (!reduce && finePointer) {

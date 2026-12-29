@@ -70,14 +70,17 @@ describe('Responsive Nav HTML & CSS Contracts', () => {
         assert.ok(nav.includes('<noscript>'));
     });
 
-    test('mobile drawer opens from right, has Categories accordion, quick contact, theme and install', () => {
+    test('mobile drawer is compact, has language switch, categories accordion, account section, and call/whatsapp footer', () => {
         const drawer = read('src/pages/partials/mobile-drawer.html');
         const css = read('src/styles/responsive-nav.css');
         assert.ok(drawer.includes('role="dialog"'));
         assert.ok(drawer.includes('aria-modal="true"'));
         assert.ok(drawer.includes('id="drawerCatToggle"'));
-        assert.ok(drawer.includes('id="drawerThemeBtn"'));
-        assert.ok(drawer.includes('id="drawerInstallBtn"'));
+        assert.ok(drawer.includes('id="drawerLangEn"'));
+        assert.ok(drawer.includes('id="drawerLangHi"'));
+        assert.ok(drawer.includes('data-i18n="drawer.account"'));
+        assert.ok(drawer.includes('data-i18n="drawer.call"'));
+        assert.ok(drawer.includes('data-i18n="drawer.whatsapp"'));
         assert.ok(css.includes('right: 0;'));
         assert.ok(css.includes('transform: translateX(100%)'));
         assert.ok(css.includes('container-type: inline-size'));

@@ -572,13 +572,13 @@
 
             <div class="drawer-extra" aria-label="More actions">
                 <button type="button" class="drawer-extra-link" onclick="closeDrawerThen(function(){openTrackerModal();})">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
                     <span data-i18n="drawer.trackDelivery">Track delivery</span>
                 </button>
                 <button type="button" class="drawer-extra-link" onclick="closeDrawerThen(function(){openBulkQuoteModal();})">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7l-5-5Z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg>
                     <span data-i18n="nav.getQuote">Get a quote</span>
                 </button>
-                <button type="button" class="drawer-extra-link" id="drawerThemeBtn" aria-label="Switch color theme">Theme: Light</button>
-                <button type="button" class="drawer-extra-link" id="drawerInstallBtn" hidden data-i18n="drawer.installApp">Install app</button>
             </div>
         </nav>
 
@@ -604,7 +604,7 @@
 
 
 <main id="main-content" role="main">
- <!-- HERO SECTION (Headline, 1-line subtitle, View rates + WhatsApp, Kiln photo + 3D Brick Stage) -->
+  <!-- HERO SECTION (Headline, 1-line subtitle, View rates + WhatsApp, 3D brick showcase) -->
  <section id="home" class="hero-story" aria-labelledby="heroStoryTitle">
  <span id="about" class="hero-story__anchor" aria-hidden="true"></span>
  <div class="container hero-story__container">
@@ -614,7 +614,7 @@
  <div class="hero-story__copy">
  <p class="hero-story__eyebrow">
  <span class="hero-story__eyebrow-dot" aria-hidden="true"></span>
- <span data-i18n="hero.eyebrow">Newada, Jalalpur · Jaunpur, UP</span>
+ <span data-i18n="hero.eyebrow">Newada, Jalalpur, Jaunpur, UP</span>
  </p>
 
  <h1 class="hero-story__title" id="heroStoryTitle">
@@ -622,7 +622,7 @@
  <span class="hero-story__title-accent">Direct from Kiln.</span>
  </h1>
 
- <p class="hero-story__text">
+ <p class="hero-story__text" data-i18n="hero.desc">
  Clay bricks from our Newada, Jalalpur kiln with clear rates and direct call/WhatsApp dispatch.
  </p>
 
@@ -631,49 +631,54 @@
  <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="btn btn-whatsapp hero-story__btn" data-i18n="drawer.whatsapp">WhatsApp</a>
  </div>
  <div class="hero-story__meta" id="heroMetaStrip" aria-live="polite">
- <span class="hero-meta-pill hero-meta-pill--rate" id="heroMinRate">From ₹6.25 / pc</span>
+ <span class="hero-meta-pill hero-meta-pill--rate" id="heroMinRate">From factory rates</span>
  <span class="hero-meta-pill hero-meta-pill--status" id="heroOpenStatus" hidden></span>
  <span class="hero-meta-pill hero-meta-pill--date" id="heroRatesUpdated" hidden></span>
  </div>
  </div>
 
- <!-- Right: 3D Brick Stage + Kiln Photo Fallback -->
+ <!-- Right: 3D Brick Showcase -->
  <div class="hero-story__media">
-                    <div class="hero-3d-wrap" id="hero3dWrap" aria-hidden="true" style="pointer-events:none">
-                      <div class="hero-3d-shadow"></div>
-                      <div class="hero-3d-scene" id="hero3dScene">
-                        <div class="hero-3d-cube">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube small">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                        <div class="hero-3d-cube top">
-                          <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
-                        </div>
-                      </div>
-                      <p class="hero-3d-caption">9 × 4.5 × 3 in <span style="opacity:.75">(listed size)</span></p>
-                    </div>
- <div class="gk-3d-stage gk-3d-stage--hero" id="hero3dStage" data-3d-scene="hero-brick">
-   <img class="gk-3d-fallback hero-story__image"
-     src="src/assets/images/gurukripaEnt.jpg"
-     alt="Gurukripa Bricks Industry clay brick kiln in Newada, Jalalpur, Jaunpur"
-     width="960" height="720" fetchpriority="high" decoding="async">
-   <div class="gk-3d-dims" aria-label="Listed brick dimensions">
-     <span>9 × 4.5 × 3 in</span>
+  <div class="hero-3d-showcase gk-3d-stage gk-3d-stage--hero" id="hero3dStage" data-3d-scene="hero-brick">
+   <div class="hero-3d-showcase__glow" aria-hidden="true"></div>
+   <div class="hero-3d-showcase__grid" aria-hidden="true"></div>
+   <div class="hero-3d-names" aria-hidden="true">
+    <span class="hero-3d-name hero-3d-name--a"><span class="hero-3d-name__dot"></span>Shiv Eent</span>
+    <span class="hero-3d-name hero-3d-name--b"><span class="hero-3d-name__dot"></span>Awwal</span>
+    <span class="hero-3d-name hero-3d-name--c"><span class="hero-3d-name__dot"></span>Laal Peti</span>
+   </div>
+   <div class="hero-3d-showcase__badge">
+    <span class="hero-3d-showcase__badge-dot" aria-hidden="true"></span>
+    <span data-i18n="hero.3dBadge">3D Brick Preview</span>
+   </div>
+   <div class="hero-3d-wrap" id="hero3dWrap" aria-hidden="true">
+    <div class="hero-3d-shadow"></div>
+    <div class="hero-3d-platform"></div>
+    <div class="hero-3d-scene" id="hero3dScene">
+     <div class="hero-3d-cube">
+      <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+     </div>
+     <div class="hero-3d-cube small">
+      <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+     </div>
+     <div class="hero-3d-cube top">
+      <div class="hero-3d-face front"></div><div class="hero-3d-face back"></div><div class="hero-3d-face right"></div><div class="hero-3d-face left"></div><div class="hero-3d-face topf"></div><div class="hero-3d-face bottom"></div>
+     </div>
+    </div>
+    <p class="hero-3d-caption">9 × 4.5 × 3 in <span class="hero-3d-caption__muted">(listed size)</span></p>
    </div>
    <div class="gk-3d-controls" aria-label="Rotate 3D brick">
-     <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-     <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="gk-3d-btn" id="hero3dRotateLeft" data-3d-rot="left" aria-label="Rotate left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button type="button" class="gk-3d-btn" id="hero3dRotateRight" data-3d-rot="right" aria-label="Rotate right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
    </div>
- </div>
+  </div>
  </div>
  </div>
  </div>
  </div>
  </section>
 
-    <!-- ━━━━━━━━━━━━━━━━━ PRODUCTS CATALOG SECTION ━━━━━━━━━━━━━━━━━ -->
+    <!-- PRODUCTS CATALOG SECTION -->
     <section class="sec products-sec" id="products" aria-labelledby="productsTitle">
         <div class="container">
             <div class="catalog-head catalog-head--products">
@@ -699,6 +704,7 @@
             <div class="catalog-main">
                     <div class="products-toolbar">
                         <div class="products-toolbar-left">
+                            <span class="products-count-label" data-i18n="catalog.showingLabel">Showing</span>
                             <span class="products-count" id="productsCount" aria-live="polite">8 products</span>
                         </div>
                         <div class="products-toolbar-right">
@@ -738,24 +744,25 @@
                     </div>
                 </div>
             </div>
+                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden onclick="if(event.target.closest('.catalog-enquiry-dock__close,.catalog-dock-wa'))return; openCart();" role="button" tabindex="0" aria-label="Open cart">
+                        <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                        <div class="catalog-enquiry-dock__summary">
+                            <span data-i18n="cart.title">My Cart</span>
+                            <strong id="catalogDockTotal">₹0</strong>
+                            <small id="catalogDockCount">0 bricks</small>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
+                        <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
+                    </div>
 
-                                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden onclick="if(event.target.closest('.catalog-enquiry-dock__close,.catalog-dock-wa'))return; openCart();" role="button" tabindex="0" aria-label="Open cart">
-                <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-                <div class="catalog-enquiry-dock__summary">
-                    <span data-i18n="cart.title">My Cart</span>
-                    <strong id="catalogDockTotal">₹0</strong>
-                    <small id="catalogDockCount">0 bricks</small>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
-                <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
+                    <div class="catalog-recent" id="recentlyViewed" hidden>
+                        <h3 class="catalog-recent__title" data-i18n="catalog.recentTitle">Recently viewed</h3>
+                        <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
+                    </div>
+
+                    <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
             </div>
-                </div>
-                <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
-            </section>
-            <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
         </div>
-
-
     </section>
 
   <!-- SMART CONSTRUCTION STUDIO / 3-in-1 ESTIMATOR -->

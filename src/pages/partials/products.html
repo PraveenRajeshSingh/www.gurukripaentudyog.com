@@ -1,4 +1,4 @@
-    <!-- ━━━━━━━━━━━━━━━━━ PRODUCTS CATALOG SECTION ━━━━━━━━━━━━━━━━━ -->
+    <!-- PRODUCTS CATALOG SECTION -->
     <section class="sec products-sec" id="products" aria-labelledby="productsTitle">
         <div class="container">
             <div class="catalog-head catalog-head--products">
@@ -24,6 +24,7 @@
             <div class="catalog-main">
                     <div class="products-toolbar">
                         <div class="products-toolbar-left">
+                            <span class="products-count-label" data-i18n="catalog.showingLabel">Showing</span>
                             <span class="products-count" id="productsCount" aria-live="polite">8 products</span>
                         </div>
                         <div class="products-toolbar-right">
@@ -63,22 +64,23 @@
                     </div>
                 </div>
             </div>
+                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden onclick="if(event.target.closest('.catalog-enquiry-dock__close,.catalog-dock-wa'))return; openCart();" role="button" tabindex="0" aria-label="Open cart">
+                        <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+                        <div class="catalog-enquiry-dock__summary">
+                            <span data-i18n="cart.title">My Cart</span>
+                            <strong id="catalogDockTotal">₹0</strong>
+                            <small id="catalogDockCount">0 bricks</small>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
+                        <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
+                    </div>
 
-                                    <div class="catalog-enquiry-dock" id="catalogEnquiryDock" hidden onclick="if(event.target.closest('.catalog-enquiry-dock__close,.catalog-dock-wa'))return; openCart();" role="button" tabindex="0" aria-label="Open cart">
-                <button type="button" class="catalog-enquiry-dock__close modal-close-btn" onclick="dismissEnquiryDock()" aria-label="Close" title="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-                <div class="catalog-enquiry-dock__summary">
-                    <span data-i18n="cart.title">My Cart</span>
-                    <strong id="catalogDockTotal">₹0</strong>
-                    <small id="catalogDockCount">0 bricks</small>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openCart()" data-i18n="catalog.viewCart">View cart</button>
-                <a class="btn btn-primary btn-sm" id="catalogDockWhatsapp" href="https://wa.me/919198923230" target="_blank" rel="noopener" data-i18n="catalog.whatsapp">Order on WhatsApp</a>
+                    <div class="catalog-recent" id="recentlyViewed" hidden>
+                        <h3 class="catalog-recent__title" data-i18n="catalog.recentTitle">Recently viewed</h3>
+                        <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
+                    </div>
+
+                    <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
             </div>
-                </div>
-                <div class="catalog-recent__grid" id="recentlyViewedGrid"></div>
-            </section>
-            <div class="sr-only" id="catalogLiveRegion" aria-live="polite"></div>
         </div>
-
-
     </section>

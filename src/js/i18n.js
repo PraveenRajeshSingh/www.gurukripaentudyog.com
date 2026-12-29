@@ -41,6 +41,10 @@ const TRANSLATIONS = {
         // Products
         'products.tag': 'Verified Quality', 'products.title': 'Our Products',
         'products.desc': 'Clay bricks listed with available rates. Select a product, check details, and request a quote.',
+        'products.point.factory': 'Factory direct',
+        'products.point.rates': 'Clear rates',
+        'products.point.whatsapp': 'WhatsApp order',
+        'catalog.showingLabel': 'Showing',
 'products.filterAll': 'All Products', 'products.addToCart': 'Add to Cart',
         'products.empty': 'No products found in this category.',
         'products.orderNow': 'Order Now', 'products.inStock': 'In Stock', 'products.lowStock': 'Limited Stock',
@@ -978,6 +982,10 @@ const TRANSLATIONS = {
         // Products
         'products.tag': '\u092a\u094d\u0930\u092e\u093e\u0923\u093f\u0924 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e', 'products.title': '\u0939\u092e\u093e\u0930\u0947 \u0909\u0924\u094d\u092a\u093e\u0926',
         'products.desc': '\u0939\u0930 \u0928\u093f\u0930\u094d\u092e\u093e\u0923 \u0906\u0935\u0936\u094d\u092f\u0915\u0924\u093e \u0915\u0947 \u0932\u093f\u090f \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0908\u0902\u091f\u094b\u0902 \u0915\u0940 \u091a\u092f\u0928\u093f\u0924 \u0936\u094d\u0930\u0947\u0923\u0940',
+        'products.point.factory': 'फैक्ट्री से सीधे',
+        'products.point.rates': 'स्पष्ट रेट',
+        'products.point.whatsapp': 'WhatsApp ऑर्डर',
+        'catalog.showingLabel': 'दिखा रहे हैं',
         'products.filterAll': '\u0938\u092d\u0940 \u0909\u0924\u094d\u092a\u093e\u0926', 'products.addToCart': '\u0915\u093e\u0930\u094d\u091f \u092e\u0947\u0902 \u091c\u094b\u0921\u093c\u0947\u0902',
         'products.empty': '\u0907\u0938 \u0936\u094d\u0930\u0947\u0923\u0940 \u092e\u0947\u0902 \u0915\u094b\u0908 \u0909\u0924\u094d\u092a\u093e\u0926 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964',
         'products.orderNow': 'अभी ऑर्डर करें', 'products.inStock': 'स्टॉक में', 'products.lowStock': 'सीमित स्टॉक',
