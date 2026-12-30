@@ -234,6 +234,118 @@ function updateEnquiryDock() {
     const hideBecauseDismissed = typeof window.__enquiryDockDismissedQty === 'number' && quantity <= window.__enquiryDockDismissedQty;
     dock.hidden = cart.length === 0 || hideBecauseDismissed;
     dock.classList.toggle('is-visible', !dock.hidden);
+    document.body.classList.toggle('has-cart-dock', !dock.hidden);
+    const count = document.getElementById('catalogDockCount');
+    const total = document.getElementById('catalogDockTotal');
+    if (count) {
+            const n = quantity.toLocaleString('en-IN');
+            const unit = quantity === 1 ? t('cart.brick') : t('cart.bricks');
+            count.textContent = n + ' ' + unit;
+        }
+    if (total) total.textContent = '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const whatsapp = document.getElementById('catalogDockWhatsapp');
+    if (whatsapp) {
+        const lines = cart.map(item => `${item.name} x ${item.qty} @ ₹${item.price}`).join('\n');
+        const message = t('cart.whatsappGreeting') + `\n${lines}\n${t('cart.estimatedTotal')}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+        whatsapp.href = `https://wa.me/919198923230?text=${encodeURIComponent(message)}`;
+    }
+}
+
+function dismissEnquiryDock() {
+    const dock = document.getElementById('catalogEnquiryDock');
+    if (!dock) return;
+    const quantity = cart.reduce((sum, item) => sum + cartFiniteNumber(item.qty), 0);
+    window.__enquiryDockDismissedQty = quantity;
+    dock.hidden = true;
+    dock.classList.remove('is-visible');
+}
+
+function cartFiniteNumber(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0 ? number : 0;
+}
+
+function openCart() {
+    document.getElementById('cartOverlay')?.classList.add('open');
+    document.getElementById('cartDrawer')?.classList.add('open');
+    overlayLock();
+    renderCartItems();
+    if (window.WhatsAppOrder) WhatsAppOrder.renderQueuedNotice();
+}
+
+function closeCart() {
+    document.getElementById('cartOverlay')?.classList.remove('open');
+    document.getElementById('cartDrawer')?.classList.remove('open');
+    if (window.Gurukripa3D && typeof window.Gurukripa3D.dispose === 'function') window.Gurukripa3D.dispose();
+    overlayUnlock();
+}
+
+function renderCartItems() {
+    const empty = document.getElementById('cartEmpty');
+    const list = document.getElementById('cartItemsList');
+    const bill = document.getElementById('cartBill');
+    const footer = document.getElementById('cartFooter');
+    const couponSection = document.getElementById('cartCouponSection');
+
+    const delProg = document.getElementById('cartDeliveryProgress');
+    const trolProg = document.getElementById('cartTrolleyProgress');
+
+    if (!cart.length) {
+        if (empty) empty.style.display = 'block';
+        if (list) list.style.display = 'none';
+        if (bill) bill.classList.add('hidden');
+        if (footer) footer.style.display = 'none';
+        if (couponSection) couponSection.style.display = 'none';
+        if (delProg) delProg.style.display = 'none';
+        if (trolProg) trolProg.style.display = 'none';
+        updateRepeatOrderBtn();
+        return;
+    }
+    if (empty) empty.style.display = 'none';
+    if (list) list.style.display = 'block';
+    if (bill) bill.classList.remove('hidden');
+    if (footer) footer.style.display = 'block';
+    if (couponSection) couponSection.style.display = 'block';
+    if (delProg) delProg.style.display = 'block';
+    if (trolProg) trolProg.style.display = 'block';
+    updateRepeatOrderBtn();
+
+    if (list) {
+        list.innerHTML = cart.map(item => {
+            const qty = normalizeCartQty(item.qty, 1);
+            const line = (Number(item.price)||0) * qty;
+            const name = sanitizeHTML(typeof productName==='function'?productName(item): (item.name||'Product'));
+            const img = item.img || 'src/assets/images/brick-product-1.jpg';
+            return `
+            <div class="cart-item cart-item--compact">
+              <div class="cart-item-img"><img src="${img}" alt="${name}" loading="lazy" decoding="async" width="56" height="56" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG||'src/assets/images/brick-product-1.jpg';"></div>
+              <div class="cart-item-info">
+                <div class="cart-item-name">${name}</div>
+                <div class="cart-item-meta">${formatINR(item.price)} / ${sanitizeHTML(item.unit || 'pc')}</div>
+                <div class="cart-item-qty cart-qty">
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="Decrease quantity">−</button>
+                  <span class="qty-val" aria-live="polite">${qty}</span>
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <div class="cart-item-end">
+                <div class="cart-item-line-total">${formatINR(line)}</div>
+                <button type="button" class="cart-item-remove" onclick="removeFromCart(${item.id})" title="${t('cart.remove')}" aria-label="${t('cart.remove')}">${_trashSVG}</button>
+              </div>
+            </div>`;
+        }).join('');
+    }
+
+    const subtotal = cart.reduce((sum, item) => sum + cartFiniteNumber(item.price) * cartFiniteNumber(item.qty), 0);
+    const discount = typeof couponDiscount !== 'undefined' ? cartFiniteNumber(couponDiscount) : 0;
+    const amount = Math.max(0, subtotal - discount);
+    const dismissed = window.__enquiryDockDismissedQty;
+    // Keep dock hidden until the user adds another item after dismissing.
+    if (typeof dismissed === 'number' && quantity > dismissed) window.__enquiryDockDismissedQty = null;
+    const hideBecauseDismissed = typeof window.__enquiryDockDismissedQty === 'number' && quantity <= window.__enquiryDockDismissedQty;
+    dock.hidden = cart.length === 0 || hideBecauseDismissed;
+    dock.classList.toggle('is-visible', !dock.hidden);
+    document.body.classList.toggle('has-cart-dock', !dock.hidden);
     const count = document.getElementById('catalogDockCount');
     const total = document.getElementById('catalogDockTotal');
     if (count) {

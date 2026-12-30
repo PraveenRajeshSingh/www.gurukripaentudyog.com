@@ -204,22 +204,31 @@ function renderEstimate(r) {
     notes += `<li>${t('studio.disclaimer')}</li>`;
 
     box.innerHTML = `
-        <div class="studio-grid-tiles">${tiles.join('')}</div>
-        <div class="studio-cost">
-            <div class="studio-cost__head">${t('studio.costTitle')}</div>
-            <table class="studio-ctable"><thead><tr><th scope="col">Material</th><th scope="col">Quantity × rate</th><th scope="col">Amount</th></tr></thead><tbody>${rows}</tbody></table>
-            <div class="studio-total">
-                <div><div class="studio-total__lab">${t('studio.totalLabel')}</div><div class="studio-total__sub">${t('studio.totalSub')}</div></div>
-                <div class="studio-total__val">${formatINR(r.cost)}</div>
-            </div>
+        <div class="studio-summary-compact">
+          <div class="studio-summary-compact__item"><span class="studio-summary-compact__k">${t('studio.bricks')}</span><strong class="studio-summary-compact__v">${formatNum(r.bricks)}</strong></div>
+          <div class="studio-summary-compact__item studio-summary-compact__item--cost"><span class="studio-summary-compact__k">${t('studio.totalLabel')}</span><strong class="studio-summary-compact__v">${formatINR(r.cost)}</strong></div>
         </div>
-        <details class="studio-notes"><summary>${t('studio.assumptionsTitle')}</summary><ul>${notes}</ul></details>
-        <div class="studio-act">
-            <button type="button" class="studio-act__wa" onclick="sendEstimateWhatsApp()">${t('studio.whatsapp')}</button>
-            <button type="button" class="studio-act__btn" onclick="addCalcToCart('${estimateCartName(r)}', ${r.bricks}, ${r.price})">${t('studio.addCart')}</button>
-            <button type="button" class="studio-act__btn" onclick="printEstimate()">${t('studio.print')}</button>
-            <button type="button" class="studio-act__btn" onclick="shareEstimate()">${t('studio.share')}</button>
-        </div>`;
+        <details class="calc-details" id="calcDetailsBlock">
+          <summary class="calc-details__summary">${(window.gbI18n&&window.gbI18n.getLang&&window.gbI18n.getLang()==='hi') ? 'विवरण देखें' : 'View details'}</summary>
+          <div class="calc-details__body">
+            <div class="studio-grid-tiles">${tiles.join('')}</div>
+            <div class="studio-cost">
+                <div class="studio-cost__head">${t('studio.costTitle')}</div>
+                <table class="studio-ctable"><thead><tr><th scope="col">Material</th><th scope="col">Qty × rate</th><th scope="col">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+                <div class="studio-total">
+                    <div><div class="studio-total__lab">${t('studio.totalLabel')}</div><div class="studio-total__sub">${t('studio.totalSub')}</div></div>
+                    <div class="studio-total__val">${formatINR(r.cost)}</div>
+                </div>
+            </div>
+            <details class="studio-notes"><summary>${t('studio.assumptionsTitle')}</summary><ul>${notes}</ul></details>
+            <div class="studio-act">
+                <button type="button" class="studio-act__wa" onclick="sendEstimateWhatsApp()">${t('studio.whatsapp')}</button>
+                <button type="button" class="studio-act__btn" onclick="addCalcToCart('${estimateCartName(r)}', ${r.bricks}, ${r.price})">${t('studio.addCart')}</button>
+                <button type="button" class="studio-act__btn" onclick="printEstimate()">${t('studio.print')}</button>
+                <button type="button" class="studio-act__btn" onclick="shareEstimate()">${t('studio.share')}</button>
+            </div>
+          </div>
+        </details>`;
 }
 
 function estimateCartName(r) {

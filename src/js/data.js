@@ -14,6 +14,7 @@ const PRODUCTS = [
         grade: '', grade_hi: '', size: '9 × 4.5 × 3 in',
         trolleyPrice: 48000, dispatch: 'scheduled', newest: 8,
         img: 'src/assets/images/brick-product-3.jpg', imageWebp: 'src/assets/images/brick-product-3.webp',
+        images: [{"src":"src/assets/images/brick-product-3.jpg","webp":"src/assets/images/brick-product-3.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     },
@@ -27,6 +28,7 @@ const PRODUCTS = [
         grade: 'Awwal', grade_hi: 'आव्वल', size: '9 × 4.5 × 3 in',
         trolleyPrice: 28200, dispatch: 'scheduled', newest: 6,
         img: 'src/assets/images/brick-product-1.jpg', imageWebp: 'src/assets/images/brick-product-1.webp',
+        images: [{"src":"src/assets/images/brick-product-1.jpg","webp":"src/assets/images/brick-product-1.webp"}],
         features: ['Clay brick product', 'Size as listed', '₹28,200 per trolley (4,000 bricks)'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', '₹28,200 प्रति ट्रॉली (4,000 ईंट)']
     },
@@ -40,6 +42,7 @@ const PRODUCTS = [
         grade: 'Laal Peti', grade_hi: 'लाल पेटी', size: '9 × 4.5 × 3 in',
         trolleyPrice: 25000, dispatch: 'scheduled', newest: 5,
         img: 'src/assets/images/brick-product-2.jpg', imageWebp: 'src/assets/images/brick-product-2.webp',
+        images: [{"src":"src/assets/images/brick-product-2.jpg","webp":"src/assets/images/brick-product-2.webp"}],
         features: ['Clay brick product', 'Size as listed', '₹25,000 per trolley (4,000 bricks)'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', '₹25,000 प्रति ट्रॉली (4,000 ईंट)']
     },
@@ -53,6 +56,7 @@ const PRODUCTS = [
         grade: 'Premium Red', grade_hi: 'प्रीमियम लाल', size: '9 × 4.5 × 3 in',
         trolleyPrice: 40000, dispatch: 'scheduled', newest: 4,
         img: 'src/assets/images/brick-product-2.jpg', imageWebp: 'src/assets/images/brick-product-2.webp',
+        images: [{"src":"src/assets/images/brick-product-2.jpg","webp":"src/assets/images/brick-product-2.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     },
@@ -66,6 +70,7 @@ const PRODUCTS = [
         grade: 'Standard', grade_hi: 'स्टैंडर्ड', size: '9 × 4.5 × 3 in',
         trolleyPrice: 32000, dispatch: 'scheduled', newest: 3,
         img: 'src/assets/images/brick-product-standard.jpg', imageWebp: 'src/assets/images/brick-product-standard.webp',
+        images: [{"src":"src/assets/images/brick-product-standard.jpg","webp":"src/assets/images/brick-product-standard.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     },
@@ -79,6 +84,7 @@ const PRODUCTS = [
         grade: 'Machine Wirecut', grade_hi: 'मशीन वायरकट', size: '9 × 4.5 × 3 in',
         trolleyPrice: 44000, dispatch: 'scheduled', newest: 7,
         img: 'src/assets/images/brick-product-1.jpg', imageWebp: 'src/assets/images/brick-product-1.webp',
+        images: [{"src":"src/assets/images/brick-product-1.jpg","webp":"src/assets/images/brick-product-1.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     },
@@ -92,6 +98,7 @@ const PRODUCTS = [
         grade: 'First Class', grade_hi: 'फर्स्ट क्लास', size: '9 × 4.5 × 3 in',
         trolleyPrice: 40000, dispatch: 'scheduled', newest: 2,
         img: 'src/assets/images/brick-product-3.jpg', imageWebp: 'src/assets/images/brick-product-3.webp',
+        images: [{"src":"src/assets/images/brick-product-3.jpg","webp":"src/assets/images/brick-product-3.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     },
@@ -105,6 +112,7 @@ const PRODUCTS = [
         grade: 'Standard Hollow', grade_hi: 'स्टैंडर्ड हॉलो', size: '9 × 4.5 × 3 in',
         trolleyPrice: 36000, dispatch: 'scheduled', newest: 1,
         img: 'src/assets/images/brick-product-2.jpg', imageWebp: 'src/assets/images/brick-product-2.webp',
+        images: [{"src":"src/assets/images/brick-product-2.jpg","webp":"src/assets/images/brick-product-2.webp"}],
         features: ['Clay brick product', 'Size as listed', 'Confirm details before order'],
         features_hi: ['मिट्टी की ईंट उत्पाद', 'सूची के अनुसार आकार', 'ऑर्डर से पहले विवरण पुष्टि करें']
     }

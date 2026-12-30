@@ -217,15 +217,9 @@ function catalogFirstRowCount() {
 function renderProductCard(product, index = 0) {
     const isWish = Array.isArray(wishlist) && wishlist.includes(product.id);
     const name = sanitizeHTML(productName(product));
-    const grade = sanitizeHTML(productGrade(product));
-    const size = sanitizeHTML(product.size || '9 × 4.5 × 3 in');
     const price = finiteNonNegative(product.price);
     const mrp = finiteNonNegative(product.mrp);
     const discount = discountPercent(price, mrp);
-    const stockClass = product.stock === 'low-stock' ? 'low' : (product.stock === 'out-of-stock' ? 'out' : 'in');
-    const badge = product.badgeKey
-        ? catalogText(product.badgeKey, product.badge || productGrade(product))
-        : productGrade(product);
     const image = product.img || 'src/assets/images/brick-product-1.jpg';
     const webp = product.imageWebp || image;
     const eager = index < catalogFirstRowCount();
@@ -233,9 +227,9 @@ function renderProductCard(product, index = 0) {
         isWish ? 'Remove ' + productName(product) + ' from wishlist' : 'Add ' + productName(product) + ' to wishlist',
         { name: productName(product) });
     const addLabel = catalogText('catalog.addLabel', 'Add ' + productName(product) + ' to cart', { name: productName(product) });
-    const whatsappLabel = catalogText('catalog.whatsapp', 'Order on WhatsApp');
     const imageAlt = catalogText('catalog.imageAlt', productName(product) + ' brick', { name: productName(product) });
     const outOfStock = product.stock === 'out-of-stock';
+    const lowStock = product.stock === 'low-stock';
 
     return `
     <li class="product-card-item">
@@ -243,26 +237,19 @@ function renderProductCard(product, index = 0) {
         <div class="product-card-media">
           <button type="button" class="product-image-button" data-action="quick-view" data-product-id="${product.id}" aria-label="${sanitizeHTML(catalogText('catalog.quickView', 'Quick view'))}: ${name}">
             <picture class="product-card-picture is-loading">
-              <source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px">
-              <img class="product-card-img" src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 599px) calc(50vw - 24px), (max-width: 899px) calc(33vw - 24px), 220px" alt="${sanitizeHTML(imageAlt)}" width="640" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''} onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;">
+              <source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 599px) calc(33vw - 16px), (max-width: 899px) calc(25vw - 20px), 220px">
+              <img class="product-card-img" src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 599px) calc(33vw - 16px), (max-width: 899px) calc(25vw - 20px), 220px" alt="${sanitizeHTML(imageAlt)}" width="640" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''} onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;">
             </picture>
           </button>
-          <span class="product-pill-badge product-card-badge">${sanitizeHTML(badge)}</span>
           <button type="button" class="wishlist-btn ${isWish ? 'active' : ''}" data-wish-id="${product.id}" aria-pressed="${isWish ? 'true' : 'false'}" aria-label="${sanitizeHTML(wishlistLabel)}">${_heartSVG(isWish)}</button>
           ${discount >= 5 ? `<span class="product-discount-chip">-${discount}%</span>` : ''}
         </div>
         <div class="product-card-body">
-          <p class="product-card-eyebrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg><span>${sanitizeHTML(catalogText('products.cardEyebrow','Gurukripa kiln brick'))}</span></p>
           <h3 class="product-card-name"><button type="button" class="product-card-name-btn" data-action="quick-view" data-product-id="${product.id}">${name}</button></h3>
-          <div class="product-card-meta">
-            <span class="product-card-grade">${grade} <span aria-hidden="true">|</span> ${size}</span>
+          <div class="product-card-price-row">
+            <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}<span class="product-price-unit">${sanitizeHTML(catalogText('catalog.perPiece', '/pc'))}</span></div>
           </div>
-<div class="product-card-price-row">
-            <div class="price-val-group"><span class="product-price-current">₹${formatRupee(price)}</span>${mrp > price ? `<span class="product-price-old">₹${formatRupee(mrp)}</span>` : ''}</div>
-            <span class="product-price-unit">${sanitizeHTML(catalogText('catalog.perPiece', '/ pc'))}</span>
-          </div>
-          <div class="product-per1000">${sanitizeHTML(catalogText('catalog.perThousand', '₹{price} per 1,000 pcs', { price: formatRupee(perThousand(price)) }))}</div>
-          <div class="product-stock-status ${stockClass}"><span class="stock-status-dot" aria-hidden="true"></span><span>${sanitizeHTML(stockLabel(product))}</span></div>
+          ${lowStock ? `<div class="product-stock-status low"><span class="stock-status-dot" aria-hidden="true"></span><span>${sanitizeHTML(stockLabel(product))}</span></div>` : ''}
           <div class="product-card-actions" data-card-actions="${product.id}">
             ${(() => {
                 const inCart = (typeof cart !== 'undefined' && Array.isArray(cart))
@@ -278,10 +265,6 @@ function renderProductCard(product, index = 0) {
                 }
                 return `<button type="button" class="product-add-btn" data-action="add-cart" data-product-id="${product.id}" aria-label="${sanitizeHTML(addLabel)}" ${outOfStock ? 'disabled' : ''}>${_cartSVG}<span>${sanitizeHTML(catalogText('catalog.add', 'Add'))}</span></button>`;
             })()}
-            ${outOfStock
-                ? `<a class="product-wa-btn product-notify-btn" href="${waOrderURL(productName(product), product.minOrder || 100)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(catalogText('catalog.notify', 'Notify on WhatsApp'))}">${_waSVG}</a>`
-                : `<a class="product-wa-btn" href="${waOrderURL(productName(product), 1000)}" target="_blank" rel="noopener" aria-label="${sanitizeHTML(whatsappLabel)}" title="${sanitizeHTML(whatsappLabel)}">${_waSVG}</a>`}
-                    <button type="button" class="product-compare-btn ${isCompared(product.id)?'active':''}" data-compare-id="${product.id}" aria-pressed="${isCompared(product.id)?'true':'false'}" aria-label="${sanitizeHTML(catalogText('catalog.compareToggle','Compare {name}',{name:productName(product)}))}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H5a2 2 0 00-2 2v5m11-7h5a2 2 0 012 2v5M3 14v5a2 2 0 002 2h5m4 0h5a2 2 0 002-2v-5"/></svg></button>
           </div>
         </div>
       </article>
@@ -1044,9 +1027,10 @@ function openProductDetail(id) {
     if (!content) return;
     const baseGrades = PD_GRADES[p.category] || [[p.name, p.price]];
     const grades = baseGrades.some((grade) => grade[1] === p.price) ? baseGrades : [[p.name, p.price], ...baseGrades];
-    const related = PRODUCTS.filter(item => item.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 2);
-    const galleryProducts = [p, ...related];
     const minOrder = finiteNonNegative(p.minOrder) || 100;
+    const imgs = (Array.isArray(p.images) && p.images.length ? p.images : [{ src: p.img || 'src/assets/images/brick-product-1.jpg', webp: p.imageWebp || p.img || 'src/assets/images/brick-product-1.jpg' }])
+        .filter(it => it && (it.src || it.webp));
+    const galleryProducts = imgs.length ? imgs : [{ src: p.img || 'src/assets/images/brick-product-1.jpg', webp: p.imageWebp || p.img || 'src/assets/images/brick-product-1.jpg' }];
     content.dataset.productId = String(p.id);
     content.dataset.grade = grades[0][0];
     content.dataset.unitPrice = String(grades[0][1]);
@@ -1054,30 +1038,30 @@ function openProductDetail(id) {
     content.innerHTML = `
         <div class="pd-layout">
             <section class="pd-gallery-column">
-                <div class="gk-3d-stage gk-3d-stage--product" id="product3dStage" data-3d-scene="product-brick">
-                    <div class="gk-3d-dims"><span>9 × 4.5 × 3 in</span></div>
-                    <div class="gk-3d-controls" aria-label="Rotate and zoom 3D brick">
-                        <button type="button" class="gk-3d-btn" data-3d-rot="left" aria-label="Rotate left">↺</button>
-                        <button type="button" class="gk-3d-btn" data-3d-rot="right" aria-label="Rotate right">↻</button>
-                        <button type="button" class="gk-3d-btn" data-3d-rot="in" aria-label="Zoom in">+</button>
-                        <button type="button" class="gk-3d-btn" data-3d-rot="out" aria-label="Zoom out">−</button>
-                    </div>
-                </div>
-                <div class="pd-gallery" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
+                <div class="pd-gallery-wrap">
+                  <div class="pd-gallery" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
                     ${galleryProducts.map((item, i) => {
-                        const image = item.img || 'src/assets/images/brick-product-1.jpg';
-                        const webp = item.imageWebp || image;
-                        return `<figure><picture class="pd-gallery-picture"><source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 767px) 100vw, 440px"><img src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 767px) 100vw, 440px" alt="${sanitizeHTML(productName(p))} — ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"></picture><figcaption>${i ? sanitizeHTML(productName(related[i - 1])) : sanitizeHTML(productGrade(p))}</figcaption></figure>`;
+                        const image = item.src || item.img || p.img || 'src/assets/images/brick-product-1.jpg';
+                        const webp = item.webp || item.imageWebp || image;
+                        return `<figure class="pd-slide"><button type="button" class="pd-slide-zoom" data-lightbox-src="${sanitizeHTML(image)}" aria-label="${sanitizeHTML(catalogText('catalog.quick.zoom','Open image'))}"><picture class="pd-gallery-picture"><source type="image/webp" srcset="${sanitizeHTML(imageVariant(webp, 320))} 320w, ${sanitizeHTML(webp)} 640w" sizes="(max-width: 767px) 92vw, 440px"><img src="${sanitizeHTML(image)}" srcset="${sanitizeHTML(imageVariant(image, 320))} 320w, ${sanitizeHTML(image)} 640w" sizes="(max-width: 767px) 92vw, 440px" alt="${sanitizeHTML(productName(p))} - ${i + 1}" width="640" height="480" loading="${i ? 'lazy' : 'eager'}" decoding="async" onerror="this.onerror=null;this.src=window.BRICK_PLACEHOLDER_SVG;"></picture></button></figure>`;
                     }).join('')}
+                  </div>
+                  ${galleryProducts.length > 1 ? `<button type="button" class="pd-gallery-nav prev" data-gallery-nav="-1" aria-label="${sanitizeHTML(catalogText('catalog.quick.prev','Previous image'))}">&#10094;</button><button type="button" class="pd-gallery-nav next" data-gallery-nav="1" aria-label="${sanitizeHTML(catalogText('catalog.quick.next','Next image'))}">&#10095;</button>` : ''}
                 </div>
-                <div class="pd-gallery-dots" role="group" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
+                ${galleryProducts.length > 1 ? `<div class="pd-gallery-dots" role="group" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
                     ${galleryProducts.map((_, i) => `<button type="button" class="${i === 0 ? 'is-active' : ''}" data-gallery-dot="${i}" aria-label="${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}
                 </div>
+                <div class="pd-gallery-thumbs" aria-label="${sanitizeHTML(catalogText('catalog.quick.gallery', '{name} image gallery', { name: productName(p) }))}">
+                    ${galleryProducts.map((item, i) => {
+                        const image = item.src || item.img || p.img || 'src/assets/images/brick-product-1.jpg';
+                        return `<button type="button" class="pd-thumb ${i === 0 ? 'is-active' : ''}" data-gallery-dot="${i}" aria-label="${i + 1}" aria-pressed="${i === 0}"><img src="${sanitizeHTML(image)}" alt="" loading="lazy" decoding="async" width="64" height="64"></button>`;
+                    }).join('')}
+                </div>` : ''}
                 <div class="pd-section-title">${sanitizeHTML(catalogText('catalog.quick.specs', 'Specifications'))}</div>
                 <div class="pd-spec-wrap">
                     <table class="pd-spec-table"><tbody>
                         <tr><td>${sanitizeHTML(catalogText('catalog.quick.material', 'Material'))}</td><td>${sanitizeHTML(catalogText('catalog.quick.materialValue', 'Red clay masonry brick'))}</td></tr>
-                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.size', 'Nominal size'))}</td><td>${sanitizeHTML(p.size || '230 × 110 × 70 mm')}</td></tr>
+                        <tr><td>${sanitizeHTML(catalogText('catalog.quick.size', 'Nominal size'))}</td><td>${sanitizeHTML(p.size || '230 x 110 x 70 mm')}</td></tr>
                         <tr><td>${sanitizeHTML(catalogText('catalog.quick.selectedGrade', 'Selected grade'))}</td><td id="pdSpecGrade">${sanitizeHTML(pdGradeLabel(grades[0][0]))}</td></tr>
                         <tr><td>${sanitizeHTML(catalogText('catalog.quick.trolleyLoad', 'Trolley load'))}</td><td>4,000 ${sanitizeHTML(catalogText('studio.bricks', 'Bricks'))}</td></tr>
                         <tr><td>${sanitizeHTML(catalogText('catalog.quick.trolleyRate', 'Trolley rate'))}</td><td id="pdTrolleyRate">₹${formatRupee(trolleyPrice(p))}</td></tr>
@@ -1123,12 +1107,6 @@ function openProductDetail(id) {
         </div>`;
     const modal = document.getElementById('productModal');
     if (!modal) return;
-    if (window.Gurukripa3D) {
-        const tints = { 'shiv-eent': '#A8402A', 'awwal': '#B84B31', 'laal-peti': '#C95E42', 'premium': '#92301E', 'machine-made': '#9E3A26', 'standard': '#B0543C' };
-        window.Gurukripa3D.setProductTint(tints[p.category] || '#A8402A');
-        const stage = document.getElementById('product3dStage');
-        if (stage) window.Gurukripa3D.mount(stage);
-    }
     const changed = !modal.classList.contains('open');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
@@ -1136,7 +1114,7 @@ function openProductDetail(id) {
     const body = document.getElementById('productModalBody');
     if (body) body.scrollTop = 0;
     updatePdTotals();
-    if (changed) overlayLock();
+    if (changed) { overlayLock(); try { history.pushState({ gbModal: 'product' }, ''); } catch (_e) {} }
 }
 
 function refreshProductDetailLanguage() {
@@ -1649,3 +1627,11 @@ function selectQty(btn, qty) {
   if (input) { input.value = String(normalizeCartQty ? normalizeCartQty(qty,1) : Math.max(1, Number(qty)||1)); input.dispatchEvent(new Event('input',{bubbles:true})); }
 }
 if (typeof window !== 'undefined') { window.selectQty = window.selectQty || selectQty; window.selectGrade = window.selectGrade || (typeof updatePdGrade==='function' ? function(btn){ updatePdGrade(btn); } : undefined); }
+
+
+window.addEventListener('popstate', function () {
+  const modal = document.getElementById('productModal');
+  if (modal && modal.classList.contains('open')) {
+    closeProductModal();
+  }
+});

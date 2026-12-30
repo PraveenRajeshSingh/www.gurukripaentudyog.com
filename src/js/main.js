@@ -536,6 +536,35 @@ function registerSafeSW() {
 }
 if(!window.__gbSwSafe){window.__gbSwSafe=true; registerSafeSW();}
 
+// unified toast (single, above bottom bar)
+window.showToast = function(message, type, opts){
+  try{
+    type = type || 'info';
+    opts = opts || {};
+    var existing = document.getElementById('gbToast');
+    var toast = existing || document.createElement('div');
+    toast.id='gbToast';
+    toast.className='gb-toast gb-toast--'+type;
+    toast.setAttribute('role', type==='error' ? 'alert' : 'status');
+    toast.setAttribute('aria-live', type==='error' ? 'assertive' : 'polite');
+    toast.setAttribute('aria-atomic','true');
+    var title = opts.title || (type==='success' ? (typeof t==='function'?t('toast.addedTitle','Added to cart'):'Added to cart') : type==='error' ? (typeof t==='function'?t('toast.error','Error'):'Error') : (typeof t==='function'?t('toast.notice','Notice'):'Notice'));
+    var img = opts.image ? '<img class="gb-toast__img" src="'+String(opts.image).replace(/"/g,'&quot;')+'" alt="" loading="lazy" decoding="async" width="40" height="40">' : '<span class="gb-toast__icon" aria-hidden="true">✓</span>';
+    var action = opts.actionLabel ? '<button type="button" class="gb-toast__action" id="gbToastAction">'+String(opts.actionLabel)+'</button>' : '';
+    toast.innerHTML = img + '<div class="gb-toast__body"><div class="gb-toast__title">'+String(title)+'</div><div class="gb-toast__msg">'+String(message||'')+'</div></div>' + action + '<button type="button" class="gb-toast__close" id="gbToastClose" aria-label="Close">×</button>';
+    toast.dataset.type = type;
+    if(!existing) document.body.appendChild(toast);
+    toast.classList.add('is-visible');
+    var close=function(){ toast.classList.remove('is-visible'); };
+    var c=toast.querySelector('#gbToastClose'); if(c) c.onclick = close;
+    var a=toast.querySelector('#gbToastAction'); if(a && opts.onAction) a.onclick = function(){ try{opts.onAction();}catch(e){} close(); };
+    clearTimeout(window.__gbToastT);
+    var ms = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 2000 : (opts.duration||3000);
+    window.__gbToastT = setTimeout(close, ms);
+  }catch(e){ console.warn('toast failed',e); }
+};
+
+
 
 function init3DEnhancements() {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -599,4 +628,54 @@ function init3DEnhancements() {
     }
   }
 }
-window.addEventListener('load', () => { try { init3DEnhancements(); } catch(e){ console.warn('3D init failed', e); } });
+window.addEventListener('load', () => { try { init3DEnhancements(); } catch(e){ console.warn('3D init failed', e); } try { initCalcPresets(); } catch(e){ console.warn('Calc presets init failed', e); } });
+
+
+function initCalcPresets() {
+  const presets = {
+    'room-wall': () => { switchCalcTab('wall'); setVal('calcLength',20); setVal('calcHeight',10); setVal('calcThickness','9'); setVal('calcOpenings',0); setVal('calcBrickType','12'); setVal('calcRate',12); },
+    'small-room': () => { switchCalcTab('wall'); setVal('calcLength',12); setVal('calcHeight',10); setVal('calcThickness','9'); setVal('calcOpenings',20); setVal('calcBrickType','7.05'); setVal('calcRate',7.05); },
+    'house-1000': () => { switchCalcTab('house'); setVal('houseArea',1000); setVal('houseFloors','2'); setVal('houseBrickRate','7.05'); setVal('houseRate',7.05); },
+    'boundary-150': () => { switchCalcTab('boundary'); setVal('boundaryLength',150); setVal('boundaryHeight',6); }
+  };
+  function setVal(id,val){ const el=document.getElementById(id); if(!el) return; el.value=String(val); el.dispatchEvent(new Event('change',{bubbles:true})); el.dispatchEvent(new Event('input',{bubbles:true})); }
+  document.querySelectorAll('[data-calc-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const fn = presets[btn.getAttribute('data-calc-preset')];
+      if (fn) { fn(); if (typeof runEstimate==='function') runEstimate(); }
+    });
+  });
+  const sync = () => {
+    const lang = (window.gbI18n && window.gbI18n.getLang) ? window.gbI18n.getLang() : (localStorage.getItem('siteLang') || 'en');
+    const tr = (en, hi) => (lang === 'hi' ? hi : en);
+    const active = document.querySelector('.calc-tab-panel.active')?.id || 'calcTabWall';
+    const mode = active==='calcTabHouse' ? tr('Full Building Materials','पूरा भवन सामग्री') : active==='calcTabBoundary' ? tr('Boundary Wall','बाउंड्री वॉल') : tr('Wall / Brick','दीवार / ईंट');
+    const modeEl=document.getElementById('calcLiveMode'); if(modeEl) modeEl.textContent=mode;
+    const badge=document.getElementById('calcLiveModeBadge'); if(badge) badge.textContent = active==='calcTabHouse' ? tr('House estimate','घर अनुमान') : active==='calcTabBoundary' ? tr('Boundary estimate','बाउंड्री अनुमान') : tr('Wall estimate','दीवार अनुमान');
+    const unit = document.getElementById('calcUnit')?.value === 'm' ? 'm' : 'ft';
+    const unitLabel = (unit==='m') ? tr('sq m','वर्ग मी') : tr('sq ft','वर्ग फुट');
+    let size='—';
+    if(active==='calcTabHouse'){ const a=document.getElementById('houseArea')?.value||'0'; const f=document.getElementById('houseFloors')?.selectedOptions?.[0]?.textContent||''; size = a + ' ' + unitLabel + ' / ' + f.trim(); }
+    else if(active==='calcTabBoundary'){ size=(document.getElementById('boundaryLength')?.value||'0') + ' × ' + (document.getElementById('boundaryHeight')?.value||'0') + ' ' + unit; }
+    else { size=(document.getElementById('calcLength')?.value||'0') + ' × ' + (document.getElementById('calcHeight')?.value||'0') + ' ' + unit; }
+    const sizeEl=document.getElementById('calcLiveSize'); if(sizeEl) sizeEl.textContent=size;
+    const rate = active==='calcTabHouse' ? document.getElementById('houseRate')?.value : active==='calcTabBoundary' ? '7.05' : document.getElementById('calcRate')?.value;
+    const rateEl=document.getElementById('calcLiveRate'); if(rateEl) rateEl.textContent='₹' + (rate||'0') + tr(' / pc',' / ईंट');
+    const statusEl=document.getElementById('calcLiveStatus'); if(statusEl && !statusEl.dataset.userSet) statusEl.textContent = tr('Ready to calculate','गणना के लिए तैयार');
+  };
+  document.getElementById('calculator')?.addEventListener('input', sync);
+  document.getElementById('calculator')?.addEventListener('change', sync);
+  document.querySelectorAll('.studio-tab').forEach(b=>b.addEventListener('click', ()=>setTimeout(sync,0)));
+  const waBtn = document.getElementById('calcWhatsAppBtn');
+  if (waBtn) {
+    waBtn.addEventListener('click', () => {
+      try {
+        if (typeof runEstimate === 'function') runEstimate(true);
+        if (typeof sendEstimateWhatsApp === 'function') { sendEstimateWhatsApp(); }
+        else if (window.WhatsAppOrder && typeof window.WhatsAppOrder.send === 'function') { window.WhatsAppOrder.send(); }
+      } catch (e) { console.warn('Estimate WhatsApp failed', e); }
+    });
+  }
+  sync();
+}
+
