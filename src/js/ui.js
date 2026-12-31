@@ -340,6 +340,7 @@ function toggleDrawer(options = {}) {
     const settings = typeof options === 'boolean' ? { open: options } : (options || {});
     const isOpen = typeof settings.open === 'boolean' ? settings.open : !d.classList.contains('open');
     if (isOpen === d.classList.contains('open')) { _drawerToggling = false; return; }
+    if (isOpen && typeof closeAllPopups === 'function') closeAllPopups('mobileDrawer');
     // Prevent double-toggle when inline onclick and a JS listener both fire for the same user action.
     if (!settings.force && _drawerToggling) return;
     _drawerToggling = true;

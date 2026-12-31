@@ -113,7 +113,15 @@ function addCartItem(product, qty = 1, options) {
     const actionAmount = (typeof formatINR === 'function') ? formatINR(actionAmountValue) : ('₹' + Math.round(actionAmountValue).toLocaleString('en-IN'));
     const unit = actionQty === 1 ? t('cart.brick') : t('cart.bricks');
     if (!silent && typeof showToast === 'function') {
-        showToast(t('toast.addedToCart', { name: label, qty: actionQty, unit: unit, amount: actionAmount }), 'success');
+        showToast(t('toast.addedToCart', { name: label, qty: actionQty, unit: unit, amount: actionAmount }), 'success', {
+            title: (typeof t === 'function' ? t('toast.addedTitle') : 'Added to cart'),
+            image: source.img || (base && base.img) || '',
+            actionLabel: (typeof t === 'function' ? t('catalog.viewCart') : 'View cart'),
+            onAction: function () { if (typeof openCart === 'function') openCart(); },
+            qty: actionQty,
+            amount: actionAmount,
+            summary: label + ' × ' + actionQty + ' ' + unit
+        });
     }
     return true;
 }
@@ -147,7 +155,7 @@ function removeFromCart(id, options) {
     renderCartItems();
     if (!silent && removed && typeof showToast === 'function') {
         const label = typeof productName === 'function' ? productName(removed) : (removed.name || 'Item');
-        showToast(t('toast.itemRemoved', { name: label }), 'success');
+        showToast(t('toast.itemRemoved', { name: label }), 'info', { title: (typeof t === 'function' ? t('toast.removedTitle') : 'Removed from cart') });
     }
 }
 
@@ -167,7 +175,7 @@ function changeQty(id, delta) {
         renderCartItems();
         if (typeof showToast === 'function') {
             const label = typeof productName === 'function' ? productName(removed) : (removed.name || 'Item');
-            showToast(t('toast.itemRemoved', { name: label }), 'success');
+            showToast(t('toast.itemRemoved', { name: label }), 'info', { title: (typeof t === 'function' ? t('toast.removedTitle') : 'Removed from cart') });
         }
         return;
     }
@@ -180,17 +188,18 @@ function changeQty(id, delta) {
         const qty = cartFiniteNumber(item.qty);
         const amount = formatINR(cartFiniteNumber(item.price) * qty);
         const unit = qty === 1 ? t('cart.brick') : t('cart.bricks');
-        showToast(t('toast.cartUpdated', { name: label, qty: qty, unit: unit, amount: amount }), 'success');
+        showToast(t('toast.cartUpdated', { name: label, qty: qty, unit: unit, amount: amount }), 'success', { title: (typeof t === 'function' ? t('toast.updatedTitle') : 'Cart updated') });
     }
 }
 
 function updateCartUI() {
     normalizeCartState();
     const total = cart.reduce((s, i) => s + normalizeCartQty(i.qty, 0), 0);
+    const badgeText = total > 99 ? '99+' : String(total);
     const navBadge = document.getElementById('cartBadgeNav');
-    if (navBadge) navBadge.textContent = total;
+    if (navBadge) navBadge.textContent = badgeText;
     const mb = document.getElementById('mobileCartBadge') || document.getElementById('mn-cart-badge');
-    if (mb) mb.textContent = total;
+    if (mb) mb.textContent = badgeText;
     // An empty cart shows no pill at all — a permanent "0" reads as a glitch.
     [navBadge, mb].forEach(b => { if (b) b.classList.toggle('cart-badge-off', total === 0); });
     const headCount = document.getElementById('cartHeadCount');
@@ -265,17 +274,73 @@ function cartFiniteNumber(value) {
     return Number.isFinite(number) && number >= 0 ? number : 0;
 }
 
+function closeAllPopups(except) {
+    let closedAny = false;
+    const ids = ['cartOverlay', 'wishlistOverlay', 'orderModal', 'checkoutModal', 'productModal', 'orderConfirmModal', 'lightbox', 'bulkQuoteModal', 'siteSearchOverlay', 'dashOverlay', 'authModal', 'exitIntentModal', 'drawerOverlay'];
+    ids.forEach(id => {
+        if (except && id === except) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        const wasOpen = el.classList.contains('open') || (id === 'cartOverlay' && el.style.display === 'block');
+        el.classList.remove('open');
+        if (id === 'cartOverlay') el.style.display = '';
+        el.setAttribute('aria-hidden', 'true');
+        if (wasOpen) closedAny = true;
+    });
+    ['cartDrawer', 'wishlistDrawer'].forEach(id => {
+        if (except && id === except) return;
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('open')) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); closedAny = true; }
+    });
+    const mobileNav = document.getElementById('mobileDrawer');
+    if (mobileNav && mobileNav.classList.contains('open')) {
+        mobileNav.classList.remove('open');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        mobileNav.setAttribute('inert', '');
+        document.getElementById('navToggle')?.classList.remove('open', 'is-open');
+        document.getElementById('navToggle')?.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('drawer-open');
+        closedAny = true;
+    }
+    const chatWrap = document.getElementById('chatbotWrap');
+    if (chatWrap && chatWrap.classList.contains('open') && except !== 'chatbotWrap') {
+        chatWrap.classList.remove('open');
+        chatWrap.setAttribute('aria-hidden', 'true');
+        document.getElementById('chatbotBox')?.classList.remove('open');
+        closedAny = true;
+    }
+    document.body.classList.remove('modal-open', 'gb-chat-open', 'drawer-open');
+    if (closedAny && typeof overlayUnlock === 'function') { try { overlayUnlock(); } catch (_e) {} }
+}
+
 function openCart() {
-    document.getElementById('cartOverlay')?.classList.add('open');
-    document.getElementById('cartDrawer')?.classList.add('open');
+    closeAllPopups('cartOverlay');
+    const overlay = document.getElementById('cartOverlay');
+    if (overlay) {
+        overlay.style.display = 'block';
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+    }
+    const drawer = document.getElementById('cartDrawer');
+    drawer?.classList.add('open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
     overlayLock();
     renderCartItems();
     if (window.WhatsAppOrder) WhatsAppOrder.renderQueuedNotice();
 }
 
 function closeCart() {
-    document.getElementById('cartOverlay')?.classList.remove('open');
-    document.getElementById('cartDrawer')?.classList.remove('open');
+    const overlay = document.getElementById('cartOverlay');
+    if (overlay) {
+        overlay.style.display = 'none';
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+    const drawer = document.getElementById('cartDrawer');
+    drawer?.classList.remove('open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
     if (window.Gurukripa3D && typeof window.Gurukripa3D.dispose === 'function') window.Gurukripa3D.dispose();
     overlayUnlock();
 }
@@ -286,9 +351,9 @@ function renderCartItems() {
     const bill = document.getElementById('cartBill');
     const footer = document.getElementById('cartFooter');
     const couponSection = document.getElementById('cartCouponSection');
-
     const delProg = document.getElementById('cartDeliveryProgress');
     const trolProg = document.getElementById('cartTrolleyProgress');
+    const title = document.getElementById('cartDrawerTitle');
 
     if (!cart.length) {
         if (empty) empty.style.display = 'block';
@@ -298,6 +363,7 @@ function renderCartItems() {
         if (couponSection) couponSection.style.display = 'none';
         if (delProg) delProg.style.display = 'none';
         if (trolProg) trolProg.style.display = 'none';
+        if (title) title.textContent = t('cart.title') + ' (0)';
         updateRepeatOrderBtn();
         return;
     }
@@ -308,13 +374,15 @@ function renderCartItems() {
     if (couponSection) couponSection.style.display = 'block';
     if (delProg) delProg.style.display = 'block';
     if (trolProg) trolProg.style.display = 'block';
+    const totalQty = cart.reduce((s, i) => s + normalizeCartQty(i.qty, 0), 0);
+    if (title) title.textContent = t('cart.title') + ' (' + totalQty + ')';
     updateRepeatOrderBtn();
 
     if (list) {
         list.innerHTML = cart.map(item => {
             const qty = normalizeCartQty(item.qty, 1);
-            const line = (Number(item.price)||0) * qty;
-            const name = sanitizeHTML(typeof productName==='function'?productName(item): (item.name||'Product'));
+            const line = (Number(item.price) || 0) * qty;
+            const name = sanitizeHTML(typeof productName === 'function' ? productName(item) : (item.name || 'Product'));
             const img = item.img || 'src/assets/images/brick-product-1.jpg';
             return `
             <div class="cart-item cart-item--compact">
@@ -323,9 +391,9 @@ function renderCartItems() {
                 <div class="cart-item-name">${name}</div>
                 <div class="cart-item-meta">${formatINR(item.price)} / ${sanitizeHTML(item.unit || 'pc')}</div>
                 <div class="cart-item-qty cart-qty">
-                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="Decrease quantity">−</button>
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="${t('cart.decrease','Decrease quantity')}">−</button>
                   <span class="qty-val" aria-live="polite">${qty}</span>
-                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="Increase quantity">+</button>
+                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="${t('cart.increase','Increase quantity')}">+</button>
                 </div>
               </div>
               <div class="cart-item-end">
@@ -336,110 +404,7 @@ function renderCartItems() {
         }).join('');
     }
 
-    const subtotal = cart.reduce((sum, item) => sum + cartFiniteNumber(item.price) * cartFiniteNumber(item.qty), 0);
-    const discount = typeof couponDiscount !== 'undefined' ? cartFiniteNumber(couponDiscount) : 0;
-    const amount = Math.max(0, subtotal - discount);
-    const dismissed = window.__enquiryDockDismissedQty;
-    // Keep dock hidden until the user adds another item after dismissing.
-    if (typeof dismissed === 'number' && quantity > dismissed) window.__enquiryDockDismissedQty = null;
-    const hideBecauseDismissed = typeof window.__enquiryDockDismissedQty === 'number' && quantity <= window.__enquiryDockDismissedQty;
-    dock.hidden = cart.length === 0 || hideBecauseDismissed;
-    dock.classList.toggle('is-visible', !dock.hidden);
-    document.body.classList.toggle('has-cart-dock', !dock.hidden);
-    const count = document.getElementById('catalogDockCount');
-    const total = document.getElementById('catalogDockTotal');
-    if (count) {
-            const n = quantity.toLocaleString('en-IN');
-            const unit = quantity === 1 ? t('cart.brick') : t('cart.bricks');
-            count.textContent = n + ' ' + unit;
-        }
-    if (total) total.textContent = '₹' + amount.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-    const whatsapp = document.getElementById('catalogDockWhatsapp');
-    if (whatsapp) {
-        const lines = cart.map(item => `${item.name} x ${item.qty} @ ₹${item.price}`).join('\n');
-        const message = t('cart.whatsappGreeting') + `\n${lines}\n${t('cart.estimatedTotal')}: ₹${amount.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
-        whatsapp.href = `https://wa.me/919198923230?text=${encodeURIComponent(message)}`;
-    }
-}
-
-function dismissEnquiryDock() {
-    const dock = document.getElementById('catalogEnquiryDock');
-    if (!dock) return;
-    const quantity = cart.reduce((sum, item) => sum + cartFiniteNumber(item.qty), 0);
-    window.__enquiryDockDismissedQty = quantity;
-    dock.hidden = true;
-    dock.classList.remove('is-visible');
-}
-
-function cartFiniteNumber(value) {
-    const number = Number(value);
-    return Number.isFinite(number) && number >= 0 ? number : 0;
-}
-
-function openCart() {
-    document.getElementById('cartOverlay')?.classList.add('open');
-    document.getElementById('cartDrawer')?.classList.add('open');
-    overlayLock();
-    renderCartItems();
-    if (window.WhatsAppOrder) WhatsAppOrder.renderQueuedNotice();
-}
-
-function closeCart() {
-    document.getElementById('cartOverlay')?.classList.remove('open');
-    document.getElementById('cartDrawer')?.classList.remove('open');
-    if (window.Gurukripa3D && typeof window.Gurukripa3D.dispose === 'function') window.Gurukripa3D.dispose();
-    overlayUnlock();
-}
-
-function renderCartItems() {
-    const empty = document.getElementById('cartEmpty');
-    const list = document.getElementById('cartItemsList');
-    const bill = document.getElementById('cartBill');
-    const footer = document.getElementById('cartFooter');
-    const couponSection = document.getElementById('cartCouponSection');
-
-    const delProg = document.getElementById('cartDeliveryProgress');
-    const trolProg = document.getElementById('cartTrolleyProgress');
-
-    if (!cart.length) {
-        if (empty) empty.style.display = 'block';
-        if (list) list.style.display = 'none';
-        if (bill) bill.classList.add('hidden');
-        if (footer) footer.style.display = 'none';
-        if (couponSection) couponSection.style.display = 'none';
-        if (delProg) delProg.style.display = 'none';
-        if (trolProg) trolProg.style.display = 'none';
-        updateRepeatOrderBtn();
-        return;
-    }
-    if (empty) empty.style.display = 'none';
-    if (list) list.style.display = 'block';
-    if (bill) bill.classList.remove('hidden');
-    if (footer) footer.style.display = 'block';
-    if (couponSection) couponSection.style.display = 'block';
-    if (delProg) delProg.style.display = 'block';
-    if (trolProg) trolProg.style.display = 'block';
-    updateRepeatOrderBtn();
-
-    if (list) {
-        list.innerHTML = cart.map(item => `
-            <div class="cart-item">
-              <div class="cart-item-img"><img src="${item.img}" alt="${sanitizeHTML(item.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23eef2f6%22/%3E%3Ctext x=%2260%22 y=%2264%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2212%22 fill=%22%236b7a87%22%3ENo image%3C/text%3E%3C/svg%3E';"></div>
-              <div class="cart-item-info">
-                <div class="cart-item-name">${sanitizeHTML(item.name)}</div>
-                <div class="cart-item-price">${formatINR(item.price * item.qty)} <span style="font-size:.72rem;color:var(--ink-3)">(₹${item.price}/${item.unit || 'pc'})</span></div>
-                <div class="cart-item-qty">
-                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},-1)" aria-label="Decrease quantity">−</button>
-                  <span class="qty-val">${item.qty}</span>
-                  <button type="button" class="qty-btn" onclick="changeQty(${item.id},1)" aria-label="Increase quantity">+</button>
-                </div>
-              </div>
-              <button type="button" class="cart-item-remove" onclick="removeFromCart(${item.id})" title="${t('cart.remove')}" aria-label="${t('cart.remove')}">${_trashSVG}</button>
-            </div>
-        `).join('');
-    }
-
-    const subtotal = cart.reduce((s, i) => s + (Number(i.price)||0) * normalizeCartQty(i.qty, 0), 0);
+    const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * normalizeCartQty(i.qty, 0), 0);
     const total = Math.max(0, subtotal - couponDiscount);
     const subtotalEl = document.getElementById('cartSubtotal');
     if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);
@@ -456,15 +421,9 @@ function renderCartItems() {
         if (dAmt) dAmt.textContent = '-' + formatINR(couponDiscount);
     } else if (dRow) { dRow.style.display = 'none'; }
 
-    // Keep the tax split in step with the amount actually being paid.
     calculateCartGstBreakup();
 }
 
-// ── B2B GST input ─────────────────────────────────────────────────
-// Brick rates here are quoted GST-inclusive at 5% (2.5% CGST + 2.5% SGST),
-// which is the same reading the cash memo in invoice.js uses. So this panel
-// splits the tax already inside the total — it never adds to the amount the
-// buyer pays. The yard's tax invoice remains the final word.
 const CART_GST_PCT = 5;
 
 function toggleCartGst(on) {

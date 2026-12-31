@@ -1108,6 +1108,7 @@ function openProductDetail(id) {
     const modal = document.getElementById('productModal');
     if (!modal) return;
     const changed = !modal.classList.contains('open');
+    if (changed && typeof closeAllPopups === 'function') closeAllPopups('productModal');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     modal.removeAttribute('inert');
@@ -1629,7 +1630,7 @@ function selectQty(btn, qty) {
 if (typeof window !== 'undefined') { window.selectQty = window.selectQty || selectQty; window.selectGrade = window.selectGrade || (typeof updatePdGrade==='function' ? function(btn){ updatePdGrade(btn); } : undefined); }
 
 
-window.addEventListener('popstate', function () {
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('popstate', function () {
   const modal = document.getElementById('productModal');
   if (modal && modal.classList.contains('open')) {
     closeProductModal();

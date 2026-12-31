@@ -410,6 +410,7 @@ if (typeof document !== 'undefined') {
     const willOpen = typeof force === 'boolean' ? force : !box.classList.contains('open');
     GBChat.minimized = false;
     box.classList.remove('minimized');
+    if (willOpen && typeof closeAllPopups === 'function') closeAllPopups('chatbotWrap');
     box.classList.toggle('open', willOpen);
     wrap.classList.toggle('open', willOpen);
     wrap.setAttribute('aria-hidden', String(!willOpen));

@@ -213,6 +213,7 @@ function openBulkQuoteModal(prefill) {
             else { note.hidden = true; note.textContent = ''; }
         }
     }
+    if (typeof closeAllPopups === 'function') closeAllPopups('bulkQuoteModal');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     overlayLock();
@@ -535,6 +536,14 @@ function registerSafeSW() {
     });
 }
 if(!window.__gbSwSafe){window.__gbSwSafe=true; registerSafeSW();}
+// Ensure every overlay/popup lives at body level so it can never be trapped inside a hidden ancestor.
+(function relocateOverlays(){
+  try{
+    var sel='.modal-overlay, .cart-overlay, .cart-drawer, .wishlist-overlay, .wishlist-drawer, .lightbox, #mobileDrawer, #chatbotWrap, #drawerOverlay, #gbToast';
+    document.querySelectorAll(sel).forEach(function(el){ if(el.parentElement && el.parentElement !== document.body) document.body.appendChild(el); });
+  }catch(e){}
+})();
+
 
 // unified toast (single, above bottom bar)
 window.showToast = function(message, type, opts){
@@ -548,10 +557,12 @@ window.showToast = function(message, type, opts){
     toast.setAttribute('role', type==='error' ? 'alert' : 'status');
     toast.setAttribute('aria-live', type==='error' ? 'assertive' : 'polite');
     toast.setAttribute('aria-atomic','true');
-    var title = opts.title || (type==='success' ? (typeof t==='function'?t('toast.addedTitle','Added to cart'):'Added to cart') : type==='error' ? (typeof t==='function'?t('toast.error','Error'):'Error') : (typeof t==='function'?t('toast.notice','Notice'):'Notice'));
+    function gbiTr(k, fb){ try{ var v = typeof t==='function' ? t(k) : ''; return (v && v !== k) ? v : fb; }catch(e){ return fb; } } var defTitle = type==='success' ? gbiTr('toast.addedTitle','Added to cart') : type==='error' ? gbiTr('toast.error','Error') : gbiTr('toast.notice','Notice'); var title = opts.title || defTitle; if (/^[a-z]+(\.[a-zA-Z0-9]+)+$/.test(String(title))) title = defTitle;
     var img = opts.image ? '<img class="gb-toast__img" src="'+String(opts.image).replace(/"/g,'&quot;')+'" alt="" loading="lazy" decoding="async" width="40" height="40">' : '<span class="gb-toast__icon" aria-hidden="true">✓</span>';
     var action = opts.actionLabel ? '<button type="button" class="gb-toast__action" id="gbToastAction">'+String(opts.actionLabel)+'</button>' : '';
-    toast.innerHTML = img + '<div class="gb-toast__body"><div class="gb-toast__title">'+String(title)+'</div><div class="gb-toast__msg">'+String(message||'')+'</div></div>' + action + '<button type="button" class="gb-toast__close" id="gbToastClose" aria-label="Close">×</button>';
+    var visualMsg = opts.summary ? String(opts.summary) : String(message||'');
+    toast.setAttribute('aria-label', String(title) + (message ? ', ' + String(message) : ''));
+    toast.innerHTML = img + '<div class="gb-toast__body"><div class="gb-toast__title">'+String(title)+'</div><div class="gb-toast__msg">'+visualMsg+'</div></div>' + action + '<button type="button" class="gb-toast__close" id="gbToastClose" aria-label="Close">×</button>';
     toast.dataset.type = type;
     if(!existing) document.body.appendChild(toast);
     toast.classList.add('is-visible');
@@ -569,42 +580,7 @@ window.showToast = function(message, type, opts){
 function init3DEnhancements() {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const scene = document.getElementById('hero3dScene');
-  const wrap = document.getElementById('hero3dWrap');
-  const leftBtn = document.getElementById('hero3dRotateLeft');
-  const rightBtn = document.getElementById('hero3dRotateRight');
-  if (scene) {
-    let angle = -28;
-    let auto = !reduce;
-    const apply = () => { scene.style.transform = `rotateX(-18deg) rotateY(${angle}deg)`; };
-    const setAuto = (on) => {
-      auto = !!on && !reduce;
-      scene.classList.toggle('is-auto', auto);
-      scene.style.animationPlayState = auto ? 'running' : 'paused';
-      if (!auto) apply();
-    };
-    setAuto(!reduce);
-    if (!reduce && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { scene.style.animationPlayState = (auto && e.isIntersecting) ? 'running' : 'paused'; });
-      }, { threshold: 0.05 });
-      io.observe(scene);
-    }
-    const rotate = (dir) => { angle += dir * 28; setAuto(false); };
-    leftBtn?.addEventListener('click', (e) => { e.preventDefault(); rotate(-1); });
-    rightBtn?.addEventListener('click', (e) => { e.preventDefault(); rotate(1); });
-    if (!reduce && finePointer && wrap) {
-      wrap.style.pointerEvents = 'auto';
-      wrap.addEventListener('mousemove', (e) => {
-        if (auto) return;
-        const r = wrap.getBoundingClientRect();
-        const x = (e.clientX - r.left) / Math.max(r.width, 1);
-        const y = (e.clientY - r.top) / Math.max(r.height, 1);
-        scene.style.transform = `rotateX(${(-14 - (y - 0.5) * 10).toFixed(2)}deg) rotateY(${(angle + (x - 0.5) * 18).toFixed(2)}deg)`;
-      });
-      wrap.addEventListener('mouseleave', () => { if (!auto) apply(); });
-    }
-  }
+  // The hero's interactive 3D brick is owned by src/js/scene3d (Three.js).
   if (!reduce && finePointer) {
     const bindTilt = (card) => {
       if (!card || card.__tiltBound) return;

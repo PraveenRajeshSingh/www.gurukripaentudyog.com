@@ -153,6 +153,7 @@ function setCheckoutBusy(on) {
 function openCheckout() {
     if (!cart.length) { showToast(typeof t==='function'?t('checkout.emptyCart'):'Your cart is empty.'); return; }
     closeCart();
+    if (typeof closeAllPopups === 'function') closeAllPopups('checkoutModal');
     resetCheckout();
     buildCheckoutSummary();
     if (window.SavedSites) SavedSites.renderAll();
