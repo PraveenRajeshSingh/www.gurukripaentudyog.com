@@ -12,6 +12,13 @@ window.GurukripaMaps = window.GurukripaMaps || {};
     const BHATTA_COORDS = { lat: 25.6041031, lng: 82.7939421 };
     const BHATTA_ADDRESS = 'Newada, Jalalpur-Chavri Road, Jalalpur, Jaunpur (UP) — 222001';
     const PLACE_URL = 'https://www.google.com/maps/place/Guru+Kripa+Eant+Udyog,+Newada,+Jalalpur,+Jaunpur/@25.6041079,82.7913672,17z/data=!3m1!4b1!4m6!3m5!1s0x39902fb80ba0141f:0x8383316b344c0741!8m2!3d25.6041031!4d82.7939421!16s%2Fg%2F11j48jlhtf';
+    // Google Place ID for "Guru Kripa Eant Udyog, Newada, Jalalpur, Jaunpur".
+    // Derived from the FTID in PLACE_URL (0x39902fb80ba0141f:0x8383316b344c0741).
+    // This identifier is the only Place detail stored locally; photos are fetched
+    // live through the official Maps JavaScript API / Places API (New).
+    const PLACE_ID = 'ChIJHxSgC7gvkDkRQQdMNGsxg4M';
+    // Short share link for the business listing ("View on Google Maps").
+    const SHORT_PLACE_URL = 'https://maps.app.goo.gl/9CujHsBqmR2Fcc2MA?g_st=ac';
     const EMBED_URL = 'https://maps.google.com/maps?q=25.6041031,82.7939421&z=16&output=embed';
     const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=25.6041031,82.7939421';
     const MAX_SERVICEABLE_KM = 120;
@@ -19,6 +26,8 @@ window.GurukripaMaps = window.GurukripaMaps || {};
     exports.BhattaCoords = BHATTA_COORDS;
     exports.BhattaAddress = BHATTA_ADDRESS;
     exports.PlaceUrl = PLACE_URL;
+    exports.PlaceId = PLACE_ID;
+    exports.ShortPlaceUrl = SHORT_PLACE_URL;
     exports.EmbedUrl = EMBED_URL;
     exports.DirectionsUrl = DIRECTIONS_URL;
     exports.MaxServiceableKm = MAX_SERVICEABLE_KM;

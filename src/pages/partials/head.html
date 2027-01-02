@@ -56,7 +56,11 @@
     <meta name="gb-chat-endpoint" content="">
     <!-- Razorpay & Google Maps Integration Meta Tags -->
     <meta name="razorpay-key-id" content="">
-    <meta name="google-maps-api-key" content="">
+    <!-- Filled at build time by scripts/build.js from the GOOGLE_MAPS_API_KEY build
+         setting (empty when unset). Never put a real key in this partial. Restrict
+         the browser key by HTTP referrer; it is used only to load live Google Maps
+         photos in the gallery when that section scrolls into view. -->
+    <meta name="google-maps-api-key" content="{{GOOGLE_MAPS_API_KEY}}">
 
     <!-- Web Push (optional). Paste a VAPID public key + your subscribe endpoint to turn
          on server-sent order/rate alerts. Leave empty to keep alerts device-local. -->
@@ -177,4 +181,8 @@
     <link rel="stylesheet" href="src/styles/app-v2.css">
     <!-- Consolidated components & UX polish layer. -->
     <link rel="stylesheet" href="src/styles/components.css">
+    <!-- Scroll landing (scenes 1-2): warm cream/terracotta theme, loads last. -->
+    <link rel="stylesheet" href="src/styles/landing.css">
+    <!-- Live Google Maps photo gallery (cards + full-screen viewer). -->
+    <link rel="stylesheet" href="src/styles/google-gallery.css">
 </head>

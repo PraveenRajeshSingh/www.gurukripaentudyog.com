@@ -38,15 +38,46 @@ function resolveIncludes(file, seen = new Set()) {
   return content;
 }
 
+const MAPS_KEY_META_RE = /(<meta\s+name="google-maps-api-key"\s+content=")([^"]*)(")/i;
+
+// Build-time setting for the live Google Maps photo gallery. The browser key is
+// read from the build environment and written only into the generated
+// index.html; it is never stored in a partial or committed to the repo.
+// Leave the variable unset to ship with the local photo fallback only.
+function escapeAttr(value) {
+  return String(value)
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function injectGoogleMapsKey(html) {
+  if (!MAPS_KEY_META_RE.test(html)) {
+    throw new Error('head partial is missing <meta name="google-maps-api-key" content="...">');
+  }
+  const raw = String(process.env.GOOGLE_MAPS_API_KEY || '').trim();
+  return {
+    html: html.replace(MAPS_KEY_META_RE, (_, open, _old, close) => open + escapeAttr(raw) + close),
+    configured: raw.length > 0,
+  };
+}
+
 function main() {
   if (!fs.existsSync(TEMPLATE)) {
     console.error(`Template not found: ${TEMPLATE}`);
     process.exit(1);
   }
-  const html = resolveIncludes(TEMPLATE);
+  let html = resolveIncludes(TEMPLATE);
+  const injected = injectGoogleMapsKey(html);
+  html = injected.html;
   fs.writeFileSync(OUTPUT, html.replace(/^\uFEFF/, ''), 'utf8');
   const lineCount = html.split('\n').length;
   console.log(`build.js: wrote ${path.relative(ROOT, OUTPUT)} (${lineCount} lines, ${Buffer.byteLength(html)} bytes)`);
+  console.log(injected.configured
+    ? 'build.js: GOOGLE_MAPS_API_KEY found in build env (injected into generated index.html only)'
+    : 'build.js: GOOGLE_MAPS_API_KEY not set - gallery stays on local photos');
 }
 
 main();

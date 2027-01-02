@@ -145,6 +145,9 @@ function initImageFallbacks() {
     const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#eef2f6"/><g fill="none" stroke="#98a7b5" stroke-width="2"><rect x="260" y="200" width="280" height="190" rx="12"/><circle cx="320" cy="255" r="22"/><path d="M290 360l70-78 52 54 34-34 64 58"/></g><text x="400" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#6b7a87">Image unavailable</text></svg>');
     const apply = (img) => {
         if (!img || img.__gbImgFallback) return;
+        // Live Google Maps photos are rendered only by google-gallery.js, which
+        // hides broken cards or falls back to the local gallery instead.
+        if (img.closest && img.closest('.gg-live, .gg-viewer')) return;
         img.__gbImgFallback = true;
         img.addEventListener('error', function () {
             if (img.dataset.fallbackApplied === '1') return;
@@ -873,6 +876,9 @@ function setLang(lang, options = {}) {
     const docTitle = translationValue('doc.title');
     if (docTitle !== null) document.title = docTitle;
     applyTranslations(document);
+    if (window.GBGoogleGallery && typeof window.GBGoogleGallery.refreshLanguage === 'function') {
+        try { window.GBGoogleGallery.refreshLanguage(); } catch (_) { /* gallery refresh is optional */ }
+    }
 
     if (settings.render !== false) {
         if (typeof renderProducts === 'function') renderProducts();
@@ -906,7 +912,7 @@ var __overlayScrollY = 0;
 var __overlayBodyStyle = null;
 function hasOpenOverlayLayers() {
     try {
-        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .cart-overlay.open, .drawer.open, .wishlist-drawer.open, #searchOverlay.open, .filter-sheet.open, .filter-sheet-backdrop.open');
+        return !!document.querySelector('.modal-overlay.open, .cart-drawer.open, .cart-overlay.open, .drawer.open, .wishlist-drawer.open, #searchOverlay.open, .filter-sheet.open, .filter-sheet-backdrop.open, #lb.open, .gg-viewer.open');
     } catch (_) { return false; }
 }
 function _clearOverlayScrollLockStyles() {
@@ -1031,7 +1037,8 @@ const OVERLAY_STACK = [
     ['searchOverlay', () => typeof closeSearchOverlay === 'function' && closeSearchOverlay()],
     ['wishlistDrawer',   () => typeof closeWishlistDrawer === 'function' && closeWishlistDrawer()],
     ['cartDrawer',       () => typeof closeCart           === 'function' && closeCart()],
-    ['mobileDrawer',     () => typeof toggleDrawer        === 'function' && toggleDrawer()]
+    ['mobileDrawer',     () => typeof toggleDrawer        === 'function' && toggleDrawer()],
+    ['ggViewer',         () => !!(window.GBGoogleGallery && typeof window.GBGoogleGallery.closeViewer === 'function' && window.GBGoogleGallery.closeViewer())]
 ];
 
 function activeOverlay() {

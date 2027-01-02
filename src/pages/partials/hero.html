@@ -1,76 +1,191 @@
-  <!-- HERO SECTION (Headline, 1-line subtitle, View rates + WhatsApp, 3D brick showcase) -->
- <section id="home" class="hero-story" aria-labelledby="heroStoryTitle">
+ <!-- SCROLL LANDING (scene 1 hero brick + scene 2 kiln yard map; products/calculator stay below) -->
+ <section id="home" class="gk-landing" data-gk-landing data-gk-mode="static" data-gk-3d="off" data-gk-step="0" aria-labelledby="heroStoryTitle">
  <span id="about" class="hero-story__anchor" aria-hidden="true"></span>
- <div class="container hero-story__container">
- <div class="hero-story__card">
- <div class="hero-story__grid">
- <!-- Left: copy -->
- <div class="hero-story__copy">
- <p class="hero-story__eyebrow">
- <span class="hero-story__eyebrow-dot" aria-hidden="true"></span>
- <span data-i18n="hero.eyebrow">Newada, Jalalpur, Jaunpur, UP</span>
- </p>
+ <div class="gk-landing__viewport" id="gkLandingViewport">
 
- <h1 class="hero-story__title" id="heroStoryTitle">
- Quality Bricks.
- <span class="hero-story__title-accent">Direct from Kiln.</span>
- </h1>
+  <!-- One full-viewport WebGL canvas (lazy: only mounted when visible on capable devices) -->
+  <div class="gk-landing__canvas" id="gkLandingCanvas" aria-hidden="true"></div>
 
- <p class="hero-story__text" data-i18n="hero.desc">
- Clay bricks from our Newada, Jalalpur kiln with clear rates and direct call/WhatsApp dispatch.
- </p>
-
- <div class="hero-story__actions">
- <a href="#products" class="btn btn-primary hero-story__btn" data-i18n="hero.cta1">View rates</a>
- <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="btn btn-whatsapp hero-story__btn" data-i18n="drawer.whatsapp">WhatsApp</a>
- </div>
- <div class="hero-story__meta" id="heroMetaStrip" aria-live="polite">
- <span class="hero-meta-pill hero-meta-pill--rate" id="heroMinRate">From factory rates</span>
- <span class="hero-meta-pill hero-meta-pill--status" id="heroOpenStatus" hidden></span>
- <span class="hero-meta-pill hero-meta-pill--date" id="heroRatesUpdated" hidden></span>
- </div>
- </div>
-
- <!-- Right: 3D Brick Showcase (static photo first, Three.js canvas when visible, same photo as fallback) -->
- <div class="hero-story__media">
-  <div class="hero-3d-showcase" id="hero3dStage" data-3d-scene="hero-brick" data-hero3d-state="idle" data-grade="shiv">
-   <div class="hero-3d-showcase__glow" aria-hidden="true"></div>
-   <div class="hero-3d-showcase__grid" aria-hidden="true"></div>
-   <div class="hero-3d-showcase__badge">
-    <span class="hero-3d-showcase__badge-dot" aria-hidden="true"></span>
-    <span data-i18n="hero.3dBadge">3D Brick Preview</span>
+  <!-- Scene 1: Hero brick -->
+  <div class="gk-landing__scene gk-landing__scene--hero" data-gk-scene="hero">
+   <div class="gk-landing__hero-copy" data-gk-hero-copy>
+    <p class="gk-eyebrow">
+     <span class="gk-eyebrow__dot" aria-hidden="true"></span>
+     <span data-i18n="landing.eyebrow">Since 1998 · Newada, Jalalpur, Jaunpur</span>
+    </p>
+    <h1 class="gk-hero__title" id="heroStoryTitle">
+     <span data-i18n="landing.title1">Quality Bricks.</span>
+     <span class="gk-hero__title-accent" data-i18n="landing.title2">Direct from Kiln.</span>
+    </h1>
+    <p class="gk-hero__text" data-i18n="landing.desc">Clay bricks from our Newada, Jalalpur kiln with clear rates and direct call/WhatsApp dispatch.</p>
+    <div class="gk-hero__actions">
+     <a href="https://wa.me/919198923230" target="_blank" rel="noopener" class="btn btn-whatsapp gk-hero__btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.08c-.24.68-1.4 1.3-1.93 1.35-.53.06-1.02.25-3.45-.72-2.92-1.16-4.77-4.17-4.91-4.36-.14-.19-1.17-1.56-1.17-2.98 0-1.41.74-2.11 1-2.4.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.95.93.29.14.48.21.55.33.07.12.07.68-.17 1.36Z"/></svg>
+      <span data-i18n="landing.orderWhatsApp">Order on WhatsApp</span>
+     </a>
+     <a href="#products" class="btn btn-outline gk-hero__btn gk-hero__btn--ghost" data-i18n="hero.cta1">Explore Products</a>
+    </div>
+    <div class="gk-hero__meta" id="heroMetaStrip" aria-live="polite">
+     <span class="hero-meta-pill hero-meta-pill--rate" id="heroMinRate">From factory rates</span>
+     <span class="hero-meta-pill hero-meta-pill--status" id="heroOpenStatus" hidden></span>
+     <span class="hero-meta-pill hero-meta-pill--date" id="heroRatesUpdated" hidden></span>
+    </div>
+    <p class="gk-hero__spec">
+     <span class="gk-hero__spec-label" data-i18n="landing.sizeLabel">Listed size</span>
+     <strong>9 × 4.5 × 3 in</strong>
+    </p>
    </div>
-   <div class="hero-3d-viewport" id="hero3dViewport" role="img" aria-label="Shiv Eent clay brick preview, listed size 9 × 4.5 × 3 in" data-i18n-aria-label="hero.3dAltShiv">
-    <picture class="gk-3d-fallback hero-3d-fallback" id="hero3dFallback">
-     <source id="hero3dFallbackWebp" type="image/webp" srcset="src/assets/images/brick-product-3.webp">
-     <img id="hero3dFallbackImg" src="src/assets/images/brick-product-3.jpg" alt="" aria-hidden="true" width="520" height="480" loading="eager" decoding="async" draggable="false">
+
+   <div class="gk-landing__hero-media" aria-hidden="true">
+    <picture class="gk-hero__fallback" id="gkLandingFallback">
+     <img src="src/assets/images/redbricks.jpg" alt="" width="772" height="510" loading="eager" decoding="async" fetchpriority="high" draggable="false">
     </picture>
-    <div class="hero-3d-loader" id="hero3dLoader" aria-hidden="true">
-     <span class="hero-3d-loader__ring"></span>
-     <span class="hero-3d-loader__text" data-i18n="hero.3dLoading">Loading 3D…</span>
+    <div class="gk-landing__loader" data-gk-loader>
+     <span class="gk-landing__loader-ring"></span>
+     <span data-i18n="hero.3dLoading">Loading 3D…</span>
     </div>
+   </div>
+
+   <p class="gk-landing__scroll-hint" data-gk-hero-hint>
+    <span class="gk-landing__hint-icon" aria-hidden="true"><span></span></span>
+    <span data-i18n="landing.heroHint">Scroll to rotate the brick</span>
+   </p>
+  </div>
+
+  <!-- Scene 2: Kiln yard map (scroll moves the camera area to area, tap a pin to zoom) -->
+  <div class="gk-landing__scene gk-landing__scene--map" data-gk-scene="map" aria-labelledby="gkMapTitle">
+   <div class="gk-map__head">
+    <p class="gk-eyebrow"><span class="gk-eyebrow__dot" aria-hidden="true"></span><span data-i18n="landing.mapTag">Kiln map</span></p>
+    <h2 class="gk-map__title" id="gkMapTitle" data-i18n="landing.mapTitle">From clay to loaded bricks</h2>
+    <p class="gk-map__hint" data-i18n="landing.mapHint">Scroll or tap a numbered area to zoom in.</p>
+   </div>
+
+   <div class="gk-map__pins" data-gk-pins role="group" aria-label="Kiln yard areas" data-i18n-aria-label="landing.mapLabel">
+    <button type="button" class="gk-pin" data-gk-pin="0">
+     <span class="gk-pin__num" aria-hidden="true">1</span>
+     <span class="gk-pin__label" data-i18n="landing.area1">Clay</span>
+    </button>
+    <button type="button" class="gk-pin" data-gk-pin="1">
+     <span class="gk-pin__num" aria-hidden="true">2</span>
+     <span class="gk-pin__label" data-i18n="landing.area2">Moulding</span>
+    </button>
+    <button type="button" class="gk-pin" data-gk-pin="2">
+     <span class="gk-pin__num" aria-hidden="true">3</span>
+     <span class="gk-pin__label" data-i18n="landing.area3">Drying</span>
+    </button>
+    <button type="button" class="gk-pin" data-gk-pin="3">
+     <span class="gk-pin__num" aria-hidden="true">4</span>
+     <span class="gk-pin__label" data-i18n="landing.area4">Kiln</span>
+    </button>
+    <button type="button" class="gk-pin" data-gk-pin="4">
+     <span class="gk-pin__num" aria-hidden="true">5</span>
+     <span class="gk-pin__label" data-i18n="landing.area5">Loading</span>
+    </button>
+   </div>
+
+   <div class="gk-map__bottom">
+    <div class="gk-steps" role="group" aria-label="Kiln yard areas" data-i18n-aria-label="landing.mapLabel">
+     <button type="button" class="gk-step is-active" data-gk-step-btn="0" aria-current="step"><span class="gk-step__num">1</span><span class="gk-step__label" data-i18n="landing.area1">Clay</span></button>
+     <button type="button" class="gk-step" data-gk-step-btn="1"><span class="gk-step__num">2</span><span class="gk-step__label" data-i18n="landing.area2">Moulding</span></button>
+     <button type="button" class="gk-step" data-gk-step-btn="2"><span class="gk-step__num">3</span><span class="gk-step__label" data-i18n="landing.area3">Drying</span></button>
+     <button type="button" class="gk-step" data-gk-step-btn="3"><span class="gk-step__num">4</span><span class="gk-step__label" data-i18n="landing.area4">Kiln</span></button>
+     <button type="button" class="gk-step" data-gk-step-btn="4"><span class="gk-step__num">5</span><span class="gk-step__label" data-i18n="landing.area5">Loading</span></button>
+    </div>
+
+    <article class="gk-note" data-gk-note aria-live="polite">
+     <div class="gk-note__top">
+      <span class="gk-note__count"><span data-gk-note-num>01</span> / 05</span>
+      <span class="gk-note__badge" data-gk-note-badge>Clay</span>
+     </div>
+     <h3 class="gk-note__title" data-gk-note-title>Clay preparation</h3>
+     <p class="gk-note__text" data-gk-note-text>Raw clay is prepared at the kiln before moulding.</p>
+     <button type="button" class="gk-note__next" data-gk-note-next>
+      <span data-gk-note-next-label data-i18n="landing.next">Next area</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+     </button>
+    </article>
    </div>
   </div>
 
-  <div class="hero-3d-panel">
-   <div class="hero-3d-grades" role="group" aria-label="Choose brick grade" data-i18n-aria-label="hero.3dGrades">
-    <button type="button" class="hero-3d-grade is-active" data-hero-grade="shiv" aria-pressed="true"><span data-i18n="catalog.category.shivEent">Shiv Eent</span></button>
-    <button type="button" class="hero-3d-grade" data-hero-grade="awwal" aria-pressed="false"><span data-i18n="catalog.category.awwal">Awwal</span></button>
-    <button type="button" class="hero-3d-grade" data-hero-grade="laal" aria-pressed="false"><span data-i18n="catalog.category.laalPeti">Laal Peti</span></button>
+  <a href="#products" class="gk-landing__skip" data-gk-skip>
+   <span data-i18n="landing.skip">Skip to products</span>
+   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+
+  <!-- Static map (no WebGL / reduced motion / no-JS): same facts, no scroll animation -->
+  <div class="gk-landing__map-static" data-gk-map-static>
+   <div class="gk-map__head gk-map__head--static">
+    <p class="gk-eyebrow"><span class="gk-eyebrow__dot" aria-hidden="true"></span><span data-i18n="landing.mapTag">Kiln map</span></p>
+    <h2 class="gk-map__title" data-i18n="landing.mapTitle">From clay to loaded bricks</h2>
    </div>
-   <div class="hero-3d-foot">
-    <div class="hero-3d-meta">
-     <p class="hero-3d-caption">9 × 4.5 × 3 in <span class="hero-3d-caption__muted" data-i18n="hero.sizeListed">(listed size)</span></p>
-     <p class="hero-3d-hint" id="hero3dHint" data-i18n="hero.3dHint">Drag to rotate</p>
-    </div>
-    <div class="gk-3d-controls" role="group" aria-label="Rotate 3D brick" data-i18n-aria-label="hero.3dRotate">
-     <button type="button" class="gk-3d-btn" id="hero3dRotateLeft" data-3d-rot="left" aria-label="Rotate left" data-i18n-aria-label="hero.rotateLeft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-     <button type="button" class="gk-3d-btn" id="hero3dRotateRight" data-3d-rot="right" aria-label="Rotate right" data-i18n-aria-label="hero.rotateRight"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
+   <div class="gk-static-map__art" role="img" aria-label="Illustrated map of the kiln yard areas." data-i18n-aria-label="landing.staticNote">
+    <svg viewBox="0 0 720 300" width="720" height="300" aria-hidden="true" focusable="false">
+     <rect x="8" y="8" width="704" height="284" rx="28" fill="#f8ecd7" stroke="#e7cfa8" stroke-width="2"/>
+     <ellipse cx="150" cy="70" rx="86" ry="30" fill="#f3e2c4"/>
+     <ellipse cx="480" cy="252" rx="120" ry="26" fill="#f3e2c4"/>
+     <ellipse cx="640" cy="64" rx="58" ry="22" fill="#f3e2c4"/>
+     <path d="M64 218 C 130 118 200 238 268 162 S 360 68 404 148 S 512 240 556 142 S 632 104 672 198" fill="none" stroke="#ead3ae" stroke-width="28" stroke-linecap="round"/>
+     <path d="M64 218 C 130 118 200 238 268 162 S 360 68 404 148 S 512 240 556 142 S 632 104 672 198" fill="none" stroke="#d8b98a" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+     <!-- 1 clay -->
+     <path d="M48 216 Q 60 178 80 196 Q 92 168 108 198 Q 122 186 132 216 Z" fill="#8f5e49" stroke="#744836" stroke-width="2"/>
+     <circle cx="136" cy="178" r="15" fill="#a63f22" stroke="#fff8ee" stroke-width="3"/>
+     <text x="136" y="183" text-anchor="middle" font-size="15" font-weight="800" fill="#fff8ee" font-family="Mukta, Arial, sans-serif">1</text>
+     <!-- 2 moulding -->
+     <rect x="224" y="150" width="22" height="11" rx="2" fill="#b8552f" stroke="#8f3f21" stroke-width="1.5"/>
+     <rect x="250" y="150" width="22" height="11" rx="2" fill="#c25e36" stroke="#8f3f21" stroke-width="1.5"/>
+     <rect x="220" y="162" width="72" height="9" rx="3" fill="#a9744a" stroke="#7f5331" stroke-width="1.5"/>
+     <rect x="226" y="171" width="7" height="30" rx="2" fill="#8a5a38"/>
+     <rect x="279" y="171" width="7" height="30" rx="2" fill="#8a5a38"/>
+     <circle cx="302" cy="140" r="15" fill="#a63f22" stroke="#fff8ee" stroke-width="3"/>
+     <text x="302" y="145" text-anchor="middle" font-size="15" font-weight="800" fill="#fff8ee" font-family="Mukta, Arial, sans-serif">2</text>
+     <!-- 3 drying -->
+     <path d="M360 126 L 400 94 L 442 126 Z" fill="#b4522f" stroke="#8d3d20" stroke-width="2"/>
+     <rect x="370" y="126" width="6" height="30" rx="2" fill="#8e5f3c"/>
+     <rect x="424" y="126" width="6" height="30" rx="2" fill="#8e5f3c"/>
+     <rect x="378" y="142" width="44" height="9" rx="2" fill="#c05a33" stroke="#8f3f21" stroke-width="1.5"/>
+     <rect x="382" y="134" width="36" height="8" rx="2" fill="#b8552f" stroke="#8f3f21" stroke-width="1.5"/>
+     <circle cx="448" cy="98" r="15" fill="#a63f22" stroke="#fff8ee" stroke-width="3"/>
+     <text x="448" y="103" text-anchor="middle" font-size="15" font-weight="800" fill="#fff8ee" font-family="Mukta, Arial, sans-serif">3</text>
+     <!-- 4 kiln -->
+     <rect x="555" y="74" width="11" height="46" rx="3" fill="#cbb9a2" stroke="#9d8a76" stroke-width="2"/>
+     <path d="M530 176 L 540 128 Q 560 114 580 128 L 590 176 Z" fill="#b8542f" stroke="#8d3d20" stroke-width="2"/>
+     <path d="M551 176 L 551 162 Q 560 152 569 162 L 569 176 Z" fill="#3a2018"/>
+     <circle cx="600" cy="112" r="15" fill="#a63f22" stroke="#fff8ee" stroke-width="3"/>
+     <text x="600" y="117" text-anchor="middle" font-size="15" font-weight="800" fill="#fff8ee" font-family="Mukta, Arial, sans-serif">4</text>
+     <!-- 5 loading -->
+     <rect x="626" y="186" width="16" height="9" rx="2" fill="#b8552f" stroke="#8f3f21" stroke-width="1.5"/>
+     <rect x="646" y="186" width="16" height="9" rx="2" fill="#c25e36" stroke="#8f3f21" stroke-width="1.5"/>
+     <rect x="624" y="197" width="52" height="12" rx="3" fill="#8a5a36" stroke="#6f4528" stroke-width="1.5"/>
+     <rect x="670" y="180" width="22" height="30" rx="5" fill="#c2532f" stroke="#8d3d20" stroke-width="2"/>
+     <rect x="674" y="186" width="9" height="8" rx="1.5" fill="#f6ddba"/>
+     <circle cx="638" cy="212" r="8" fill="#2f2622"/><circle cx="638" cy="212" r="2.6" fill="#d9c8b2"/>
+     <circle cx="678" cy="212" r="8" fill="#2f2622"/><circle cx="678" cy="212" r="2.6" fill="#d9c8b2"/>
+     <circle cx="692" cy="166" r="15" fill="#a63f22" stroke="#fff8ee" stroke-width="3"/>
+     <text x="692" y="171" text-anchor="middle" font-size="15" font-weight="800" fill="#fff8ee" font-family="Mukta, Arial, sans-serif">5</text>
+    </svg>
    </div>
+   <ol class="gk-static-map__steps">
+    <li>
+     <span class="gk-static-map__num" aria-hidden="true">1</span>
+     <div><h3 data-i18n="landing.area1Title">Clay preparation</h3><p data-i18n="landing.area1Text">Raw clay is prepared at the kiln before moulding.</p></div>
+    </li>
+    <li>
+     <span class="gk-static-map__num" aria-hidden="true">2</span>
+     <div><h3 data-i18n="landing.area2Title">Moulding</h3><p data-i18n="landing.area2Text">Clay is moulded into consistent brick shapes for reliable masonry work.</p></div>
+    </li>
+    <li>
+     <span class="gk-static-map__num" aria-hidden="true">3</span>
+     <div><h3 data-i18n="landing.area3Title">Drying</h3><p data-i18n="landing.area3Text">Moulded bricks are dried before kiln firing.</p></div>
+    </li>
+    <li>
+     <span class="gk-static-map__num" aria-hidden="true">4</span>
+     <div><h3 data-i18n="landing.area4Title">Kiln firing</h3><p data-i18n="landing.area4Text">Bricks are kiln-fired with controlled handling and double-fired for strength and durability.</p></div>
+    </li>
+    <li>
+     <span class="gk-static-map__num" aria-hidden="true">5</span>
+     <div><h3 data-i18n="landing.area5Title">Loading &amp; dispatch</h3><p data-i18n="landing.area5Text">Quantity, rate, road access and unloading are confirmed before dispatch.</p></div>
+    </li>
+   </ol>
   </div>
- </div>
- </div>
- </div>
  </div>
  </section>

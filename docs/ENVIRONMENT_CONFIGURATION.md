@@ -57,6 +57,14 @@ Used by Maps / payment integrations in the legacy client when wired:
 
 Browser keys must be HTTP-referrer restricted in Google Cloud.
 
+For the static site, `GOOGLE_MAPS_API_KEY` is a **build-time** setting: `node scripts/build.js`
+reads it from the environment and writes it only into the generated `index.html`
+(`<meta name="google-maps-api-key">`); partials never hold a real key. The gallery uses it to load
+public business photos live through the Maps JavaScript API and Places API (New) when the gallery
+scrolls into view. Leave it unset and the gallery stays on the local photos in the HTML. In GitHub
+Actions, store it as the `GOOGLE_MAPS_API_KEY` repository secret (passed to the build step in
+`.github/workflows/deploy.yml` and `web-ci-deploy.yml`).
+
 ---
 
 ## Docker Compose

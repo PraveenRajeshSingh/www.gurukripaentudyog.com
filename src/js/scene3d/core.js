@@ -694,7 +694,7 @@
         acquireRenderer: acquireRenderer,
         disposeActive: function (options) {
             if (!activeSession) return;
-            if (options && options.keepHero && activeSession.container && activeSession.container.closest && activeSession.container.closest('.hero-3d-showcase')) {
+            if (options && options.keepHero && activeSession.container && activeSession.container.closest && (activeSession.container.closest('.hero-3d-showcase') || activeSession.container.closest('.gk-landing'))) {
                 return;
             }
             disposeSession(activeSession);

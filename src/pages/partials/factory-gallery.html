@@ -1,5 +1,5 @@
     <!-- FACTORY / KILN GALLERY -->
-    <section class="gallery-sec factory-sec" id="gallery">
+    <section class="gallery-sec factory-sec" id="gallery" data-google-gallery-root data-gallery-source="local">
         <div class="container">
             <header class="sec-head gallery-head factory-head">
                 <div>
@@ -9,6 +9,12 @@
                 </div>
                 <a href="#contact" class="btn btn-outline gallery-visit-btn" data-i18n="gallery.visitCta">Plan a kiln visit</a>
             </header>
+
+            <!-- Local fallback gallery (always in the initial HTML). When the build has a
+                 Google Maps API key and this section scrolls into view, google-gallery.js
+                 loads the business's public photos live from Google Places API (New) and
+                 shows them in [data-google-gallery] instead; if anything fails, this stays. -->
+            <div class="gg-live" data-google-gallery hidden></div>
 
             <div class="factory-showcase" data-factory-gallery>
                 <div class="factory-feature">

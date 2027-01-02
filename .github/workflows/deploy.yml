@@ -59,6 +59,9 @@ jobs:
 
       - name: Assemble site (index.html from partials + stage clean web bundle)
         # build.js / prepare-www.js are dependency-free Node — no npm install needed.
+        # Optional repository secret: injects the browser key into generated index.html only.
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
         run: node scripts/build.js && node scripts/prepare-www.js
 
       - name: Setup Pages

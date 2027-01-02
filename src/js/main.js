@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'initNavHighlight': () => initNavHighlight(),
         'initScrollReveal': () => initScrollReveal(),
         'initFactoryGallery': () => initFactoryGallery(),
+        'initGoogleGallery': () => { if (window.GBGoogleGallery && typeof window.GBGoogleGallery.init === 'function') window.GBGoogleGallery.init(); },
         'initContactSection': () => initContactSection(),
         'initCalcStudioUI': () => initCalcStudioUI(),
         'initTouchSwipe': () => initTouchSwipe(),

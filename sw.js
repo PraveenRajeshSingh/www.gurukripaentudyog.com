@@ -24,8 +24,17 @@ const ASSETS_TO_PRECACHE = [
     './src/js/products.js',
     './src/js/offline-store.js',
     './src/assets/vendors/three/three.module.min.js',
+    './src/assets/vendors/lenis/lenis.min.js',
+    './src/assets/vendors/gsap/gsap.min.js',
+    './src/assets/vendors/gsap/ScrollTrigger.min.js',
+    './src/styles/landing.css',
+    './src/styles/google-gallery.css',
+    './src/js/google-gallery.js',
     './src/js/scene3d/core.js',
     './src/js/scene3d/index.js',
+    './src/js/scene3d/landing-hero.js',
+    './src/js/scene3d/landing-yard.js',
+    './src/js/scene3d/landing.js',
     './src/js/kiln-ambient.js',
 ];
 
